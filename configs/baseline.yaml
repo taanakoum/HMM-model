@@ -1,0 +1,86 @@
+version: baseline-v1
+fit_scope: []
+support_scope: []
+query_scope: []
+starting_values:
+  Time scale / fusion / observation widths: 100 s / 64 / 16
+  Force: Verified cached Mantis-8M first; no fine-tuning
+  Vision: Verified compatible cached DINOv2-B first (768), else DINOv2-S (384); choose
+    once from inventory, record reason
+  Text: Frozen Qwen3-Embedding-0.6B, last-valid-token pooling + L2
+  Observation granularity: Completed force record/pass summary plus distinct inspection
+    events; 10-second landmarks disabled
+  Raw force rate/window: Nonastreda candidate 1 kHz / 8192; MATWI rate resolved by
+    native-spectrum audit; matched physical window, verified anti-alias conversion
+  Temporal pooling/image pooling: Four force bins per axis / CLS + 2x4 grid
+  Token adapter: Per-feature training scaling, Linear(d_encoder,64), LayerNorm(eps=1e-5),
+    type/axis/pool-position embeddings
+  Force independent-backbone mixer: One pre-LN Transformer block, four heads, GELU
+    FFN 64->128->64, dropout .1
+  Image/text refinement: One residual pre-LN GELU FFN 64->128->64, dropout .1; no
+    extra self-attention
+  Descriptor projection: 'Axis: [16 values,16 known flags,3 reference-mode flags]
+    =35 ->32->64; cross: [12 values,12 known flags] =24 ->32->64; GELU; three axis
+    tokens + one cross token'
+  Modality resampler: Two learned queries, four heads; V=LN(Q+MHA(Q,U,U)); no additional
+    resampler FFN
+  History: Latest 64-d pooled summary per modality (192), three log ages, three observed-ever
+    flags; 198->32 GELU ->32 = chi; a temporary feed outage does not erase previously
+    observed memory
+  No-history content: Learned per-modality no-history context vectors; never fresh
+    emission keys; source IDs stay outside tensors
+  Status path: Three 64-d status vectors plus chi^- [32], Linear(224,64) added to
+    bottleneck queries
+  Gate: '[z_m(64), q_m(5), quality_known(5), log_age(1), available(1), fresh(1)] ->16
+    GELU ->1; unknown quality values zero with explicit known flags'
+  F0 weights / attention reliability: w=masked_softmax(gate_logit); r=sigmoid(gate_logit),
+    no calibration claim
+  F1 interaction: Four bottleneck queries, one four-head pre-LN cross-attention/FFN
+    block (FFN 128), dropout .1
+  Interaction residual: alpha=1{at least 2 fresh real modalities}*sigmoid(a), a initialized
+    -3
+  Shared/private split, MoE, extra CNN: Disabled
+  HMM D/O embeddings: 16 each; shared state identities across transition/emission
+    modules
+  Rate networks: '[e_d,e_o,c] or [e_o,e_o'',c] ->64 GELU ->1, softplus + 1e-6'
+  Rate initialization: lambda=4/(training mean lifetime /100); each off-diagonal rho=.05
+    per normalized unit; no domain-specific rate fitting outside training units
+  Initial transient prior: pi_D=[.97,.01,.01,.01], pi_O=uniform, finite common learned
+    logits; not a claim that every tool is new
+  Emission: One hidden layer 64 GELU, mean + scale heads; sigma=.05+9.95*sigmoid(raw),
+    standardized fixed observation space
+  RUL head: Exact persistent-history 139-d readout above; sigma_log=.05+1.95*sigmoid(raw);
+    mu_log unconstrained
+  Loss weights: observation 1, endpoint 1, mixture NLL 1, Huber .1, unimodal .2, explicit
+    regularizer 1e-4
+  Loss denominators: observation -mean_u(sum_valid log c/n_valid); endpoint -mean_u(log
+    g_u); RUL/Huber mean within positive landmarks then across eligible tools; unimodal
+    average across eligible modality/tool combinations
+  Regularizer: Mean squared log emission scale relative to zero, coefficient above;
+    rate/occupancy/ordering/ranking penalties disabled initially
+  Stage ceilings / patience: fusion 50, HMM 100, RUL warm-up 50, joint 30 epochs;
+    patience 10, warm-up 5%
+  Development/final seeds: 0 for development; [0,1,2] for final shortlist
+  Default threads / tool batch: 2 / 2, tune only for measured throughput without changing
+    sample weighting
+resolved:
+  time_scale_s: 100
+  d: 64
+  d_z: 16
+  K_D: 5
+  K_O: 3
+  G: 4
+  vision: facebook/dinov2-small
+  vision_width: 384
+  vision_revision: ed25f3a31f01632728cabb09d1542f84ab7b0056
+  force: paris-noah/Mantis-8M
+  force_revision: bc7d5ab40c02133386a28e2c127f35c17c86901d
+  text: Qwen/Qwen3-Embedding-0.6B
+  text_revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+  quality_schema: configs/quality.yaml
+  waveform_rate_status: WP01 native rate and band audit pending
+  roi_status: WP04 edge retention check before extraction
+  device: cpu
+  threads: 2
+  tool_batch: 2
+additional_candidates_enabled: false

@@ -1,0 +1,11 @@
+{
+  "version":"wp05-fusion-v1","outages":"configs/outages.yaml","quality":"configs/quality.yaml",
+  "hypothesis":"Source-dependent modalities can improve single-branch synthetic forecasts over the same model with no evidence, while causal replay keeps duplicate and physically absent evidence out of fusion.",
+  "arms":["F0","F1"],"train_tools":32,"validation_tools":8,"test_tools":12,"seed":0,
+  "synthetic":"Independent balanced slow/fast wear cohorts. Different lifetimes within class. Fixed-cadence force and intermittent images measure a noisy physical rate; text deterministically bins measured force. Synthetic frozen encoder features are stand-ins.",
+  "training":"16 epochs maximum, patience 10 validation evaluations, two tools per optimizer update. AdamW lr .0003, 5% warmup then cosine, clip 1. Direct and eligible unimodal lognormal objectives. Equal tool weights.",
+  "validation":"Every epoch minimize fixed outage-v1 J. Evaluate full temporary/stale diagnostics on selected checkpoints; keep the final test tools separate from selection.",
+  "acceptance":"Numerical masking, chronology, source-dependency, history, single-branch and cache-to-fusion checks pass. F0 informative F/I/T feed-only MAEs must each improve over F0 all-missing on independent synthetic test. No requirement for F1 to beat F0.",
+  "epochs":16,"batch_size":2,"threads":2,"wall_budget_s":1200,"fits":2,"gpu_s":0,"score_unlock":false,
+  "real_scope":"Unfitted forward on WP04 source fixtures only. No supervised machine-tool evaluation."
+}

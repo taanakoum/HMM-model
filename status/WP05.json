@@ -1,0 +1,111 @@
+{
+ "package": "WP05",
+ "status": "PASSED_AFTER_REPAIR",
+ "requirement_ids": [
+  "fusion",
+  "source-dependent-replay",
+  "observation-map"
+ ],
+ "code_artifact_sha256": {
+  "wp05/audit.py": "8791304e9d456b79ae6222c3eafa0bc47003836c9367f0993a8763d96c4522e9",
+  "wp05/batch.py": "a0773301c0bee9b78ef3bbed6a13fa180120de7996b2c81f76c9263e47141464",
+  "wp05/fusion.py": "4ef7eb7216eebdeddf03e85929fc47e1bc69d2e36afdf8c85cda3fb9366d6de8",
+  "wp05/observation.py": "6a19ddbfc8a5b34b02f840abe8cf26fd92469ae5571812ac39694a8f1054f1a5",
+  "wp05/pilot.py": "07cbaaf0d771990a9af03d80f6b7a523fde43a3bc5a59df0b874c233afce58b2",
+  "wp05/quality.py": "ad88ce9ccc12215632fc85b2573993af8bca5cc18afce9e2b27a29389db405bf",
+  "wp05/replay.py": "1e8f72df7ce61c2a75306fbcb64b6003a275b41382db9da6a92f51f0711a8471",
+  "wp05/__init__.py": "cbc4023b723b6f2e0dcc8a4322cd1c9754a17e0f37c97f298d781d0618702a05",
+  "artifacts/wp05/audit.json": "7c4bbb35b9b59d995388be37628ba26013a9c29e93c00a2e1b075ea986bcabb2",
+  "artifacts/wp05/F0-observation.pt": "c210f5da3c8a5d446554f4ab4df50057da5dd5eda06138415b6adc253457a9fa",
+  "artifacts/wp05/F0.pt": "74458fee37cd263f153bd4326a2a676ed22fc6e590534a4032af4a24fe53ebf7",
+  "artifacts/wp05/F1-observation.pt": "e78ae5abb8e14a80d45a2d482293a9c57653945a839438fb4ff93552c3df85dd",
+  "artifacts/wp05/F1.pt": "410d09470e0765eb7a1b5a296f2a35d1faf63dc5f4139953068c9f3c2f433781",
+  "artifacts/wp05/freeze.json": "70199684d7f8005673f2d7a107db71cf380901654eaae9fda9fa3d0c90e53259",
+  "artifacts/wp05/metrics.csv": "556c07e7eed4b12c726b0ea7097048add5c1bd31b57f1210e9dcc2be00d30452",
+  "artifacts/wp05/observations.json": "91f3a121a69a846c65c3ba356aaee7c70b3bca526213f164c55684e7f46fd161",
+  "artifacts/wp05/replay.jsonl.gz": "bfd34872e145763c47f2c9b84ad0e38422b713289bc908d9b8d4680d37c3d361",
+  "artifacts/wp05/result.json": "88e3abfbda2c449ba7ca018ac69c2a667c061a2b7cd712952e415ba124d39e86",
+  "configs/wp05.json": "8c83c94ee85adb46abca5d046d5ac57e2ad51bcd003cb10156e07629783e5025",
+  "configs/outages.yaml": "06fd8853c070052429e91b0fe79bcd4fa4671348e1ea07cb225871d428f1f460",
+  "configs/quality.yaml": "70e74a7df2077bc7e71151d5c1d1f810c62de26145c7093c553d1f5f8c7a7fe4",
+  "tests/test_wp05.py": "17514d0902daf8900fd05e75480f1e57160cbe9437ffb9a50cf300076b5da3ef",
+  "tests/acceptance/test_wp05_fusion.py": "a1e6b07843d83d61d4321142f1573202b4ffa34e24eb46b36553dc0c2ea75431",
+  "WP05_FUSION_REPORT.md": "09925c0b850dc82eae25f52c211634d2464daaa0a7644e115333088b4a3078be",
+  "REQUIREMENT_TEST_MATRIX.csv": "6c725ec941d153ffb0a9d3dddbd4bd6ff69a437b05adcd81fd9c6fac1caaf26f",
+  "EXPERIMENT_REGISTRY.yaml": "bb12c58e983d6962b7298fe8561a9594c64a68514ece859881828a93c6e019b4",
+  "DECISIONS.md": "1bd666113d97937e276d9a904a82bb7c9eda6dbaa5893cf5623ee107d6e28e49"
+ },
+ "config_sha256": "8c83c94ee85adb46abca5d046d5ac57e2ad51bcd003cb10156e07629783e5025",
+ "upstream_status_sha256": "585c93e647d5305c480571d0831f45cdbe2b7235e0b0ce7e8e81ffba08f5d25d",
+ "fit_scope": "synthetic training only (32 tools)",
+ "support_scope": [],
+ "query_scope": "synthetic validation (8) and held-out test (12)",
+ "score_unlock": false,
+ "commands": [
+  {
+   "command": "python -B -m wp05.pilot",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m wp05.audit",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m wp05.observation",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m unittest discover -s tests -v",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m unittest discover -s tests/acceptance -v",
+   "exit_code": 0
+  }
+ ],
+ "tests": {
+  "default": {
+   "passed": 43,
+   "failed": 0,
+   "skipped": 0
+  },
+  "acceptance": {
+   "passed": 15,
+   "failed": 0,
+   "skipped": 0
+  }
+ },
+ "runtime": {
+  "first_attempt": {
+   "pilot_wall_s": 99.90599999995902,
+   "pilot_cpu_s": 179.390625,
+   "gpu_s": 0,
+   "synthetic_fits": 2
+  },
+  "corrected_pilot_wall_s": 56.061999999918044,
+  "corrected_pilot_cpu_s": 101.359375,
+  "fit_executions": 4,
+  "gpu_s": 0
+ },
+ "findings": [
+  "F0 selected epoch 13 and F1 epoch 12",
+  "Repaired query-only sampler consumption and asynchronous image-report delay",
+  "Registered single-branch gate passed; 14,080 metric rows independently recomputed",
+  "Both fresh observation maps passed rank checks; no outer scores opened"
+ ],
+ "unresolved": [
+  "Machine-tool predictive performance, rank and calibration remain unevaluated",
+  "Single synthetic seed and twelve test tools"
+ ],
+ "review": "reviews/WP05-review-02.md",
+ "next_action": "WP06 CPU integration of frozen fusion maps with HMM, RUL heads and streaming.",
+ "prior_review": {
+  "path": "reviews/WP05-review-01.md",
+  "sha256": "bbb222ef82d47837a891a26d6df79e791954fc50c80b3a2b9adf9073ddee638b",
+  "disposition": "FAIL",
+  "snapshot": "status/wp05-before-repair/status/WP05.json",
+  "snapshot_sha256": "7f8710d3d21d4498ab72741455d07b4a80d22fe3bea0c8206cc92d235c609dd1"
+ },
+ "review_sha256": "26663567e22df6b64906a4d9c761a1106fc8f829217afe597e7ceeb47392ff48",
+ "review_disposition": "PASS"
+}

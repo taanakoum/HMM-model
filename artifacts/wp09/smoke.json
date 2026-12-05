@@ -1,0 +1,16 @@
+{
+ "kind": "WP09 trainer smoke on real fold-0 inner roles, tiny ceilings 2/2/2/2, original reviewed fold-0 caches; NOT results",
+ "date": "2026-11-26 23:29",
+ "trainer_sha256": "6821117a6e79e57b3c1156281138d582fb119f52fbf6ff3b9f4ab3e31f4dd4d6",
+ "threads": 2,
+ "output": [
+  "nonastreda A2 inner0 12s {'fusion': (2, 2), 'hmm': (2, 2), 'expert': (2, 2), 'joint': (2, 2)} views 16",
+  "nonastreda A2 inner1 9s {'fusion': (2, 2), 'hmm': (2, 2), 'expert': (2, 2), 'joint': (2, 2)} views 16",
+  "nonastreda A2 inner2 9s {'fusion': (2, 2), 'hmm': (2, 2), 'expert': (2, 2), 'joint': (2, 2)} views 16",
+  "nonastreda A2 inner3 8s {'fusion': (2, 2), 'hmm': (2, 2), 'expert': (2, 2), 'joint': (2, 2)} views 16",
+  "matwi A0 inner0 33s {'fusion': (1, 2), 'hmm': (2, 2), 'expert': (1, 2), 'joint': (1, 2)} views 16",
+  "nonastreda A1 inner0 8s {'fusion': (2, 2), 'hmm': (2, 2), 'expert': (2, 2), 'joint': (2, 2)} views 16",
+  "epochs for refit: {'fusion': 2, 'hmm': 2, 'expert': 2, 'joint': 2}",
+  "calibration: {'interval_scale': 0.8, 'interval_scale_capped': False, 'thresholds': {'ctmc': 0.13284795893230883, 'neural': 0.0746303296537997}, 'oof_tools': 8, 'kind': 'approximate empirical (inner OOF, applied to refit)'}"
+ ]
+}

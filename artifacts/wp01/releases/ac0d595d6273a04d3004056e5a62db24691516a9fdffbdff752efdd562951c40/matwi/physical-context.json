@@ -1,0 +1,247 @@
+{
+ "fit_scope": [],
+ "support_scope": [],
+ "query_scope": [],
+ "preprocessing_hash": "9a91615b7af9e8f5d57eb28387bf848437c2fc2df61bd3f5f7c4e6b615c42723",
+ "acquisition_index_sha256": "37fba4fe931f4c5b4840ffb3fee543f0809dfd56532598b45644b152d7a7e797",
+ "content": {
+  "Set01": {
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set01",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set02": {
+   "cutting_speed_m_min": 120.0,
+   "feed_per_tooth_mm": 0.08,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set02",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set03": {
+   "cutting_speed_m_min": 150.0,
+   "feed_per_tooth_mm": 0.05,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set03",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set04": {
+   "cutting_speed_m_min": 174.0,
+   "feed_per_tooth_mm": 0.05,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set04",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set05": {
+   "cutting_speed_m_min": 174.0,
+   "feed_per_tooth_mm": 0.04,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set05",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set06": {
+   "cutting_speed_m_min": 174.0,
+   "feed_per_tooth_mm": 0.04,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set06",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set07": {
+   "cutting_speed_m_min": 174.0,
+   "feed_per_tooth_mm": 0.045,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set07",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set08": {
+   "cutting_speed_m_min": 174.0,
+   "feed_per_tooth_mm": 0.048,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set08",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set09": {
+   "cutting_speed_m_min": 174.0,
+   "feed_per_tooth_mm": 0.048,
+   "axial_depth_mm": 0.5,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set09",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set10": {
+   "cutting_speed_m_min": 174.0,
+   "feed_per_tooth_mm": 0.05,
+   "axial_depth_mm": 0.5,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set10",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set11": {
+   "cutting_speed_m_min": 174.0,
+   "feed_per_tooth_mm": 0.043,
+   "axial_depth_mm": 1.0,
+   "material": "CK45",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set11",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set12": {
+   "cutting_speed_m_min": 120.0,
+   "feed_per_tooth_mm": 0.05,
+   "axial_depth_mm": 0.5,
+   "material": "RVS 304",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set12",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set13": {
+   "cutting_speed_m_min": 150.0,
+   "feed_per_tooth_mm": 0.05,
+   "axial_depth_mm": 0.5,
+   "material": "RVS 304",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set13",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set14": {
+   "cutting_speed_m_min": 135.0,
+   "feed_per_tooth_mm": 0.06,
+   "axial_depth_mm": 0.5,
+   "material": "RVS 304",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set14",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set15": {
+   "cutting_speed_m_min": 120.0,
+   "feed_per_tooth_mm": 0.03,
+   "axial_depth_mm": 1.0,
+   "material": "RVS 304",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set15",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set16": {
+   "cutting_speed_m_min": 150.0,
+   "feed_per_tooth_mm": 0.03,
+   "axial_depth_mm": 1.0,
+   "material": "RVS 304",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set16",
+   "insert_count": 1,
+   "source": "sets.csv"
+  },
+  "Set17": {
+   "cutting_speed_m_min": 150.0,
+   "feed_per_tooth_mm": 0.03,
+   "axial_depth_mm": 1.0,
+   "material": "RVS304",
+   "known": {
+    "cutting_speed_m_min": true,
+    "feed_per_tooth_mm": true,
+    "axial_depth_mm": true
+   },
+   "physical_group": "Set17",
+   "insert_count": 2,
+   "source": "sets.csv"
+  }
+ }
+}

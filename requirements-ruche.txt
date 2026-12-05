@@ -1,0 +1,16 @@
+# Ruche environment for WP09 extraction, training (GPU or CPU) and scoring (pins from status/environment-lock.txt).
+# Recommended: clone RUL-Fuse's env, which already has torch 2.14.1+cu126 (RUCHE_RUNBOOK.md §5):
+#   conda create -n p14 --clone rulfuse -y && source activate p14 && pip install --no-cache-dir -r requirements-ruche.txt
+# Fresh env: python -m pip install --no-cache-dir torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+pillow==13.0.0
+PyYAML==6.0.3
+threadpoolctl==3.7.0
+# encoder extraction on Ruche (Mantis-8M, DINOv2-S, Qwen3-Embedding-0.6B) and login-node prefetch
+transformers==5.20.2
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.3.0
+mantis-tsfm==1.1.0

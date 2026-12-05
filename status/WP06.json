@@ -1,0 +1,102 @@
+{
+ "package": "WP06",
+ "status": "PASSED_AFTER_REPAIR",
+ "requirement_ids": [
+  "online"
+ ],
+ "upstream_status_sha256": "636722dc008882fa83da481762e5b109882ca251d026dbc41ea98c6de86e0106",
+ "code_artifact_sha256": {
+  "wp06/audit.py": "8152b7a971c2d874e3209fd2f789ce6411474e4d033145d9b9a00290403d4e64",
+  "wp06/model.py": "3f0363fb0d5811669e0a5e0a8b3e8a477451b6897aee0b33327504ff654c8ca0",
+  "wp06/native.py": "0c243c0c551f53723adb449ebdaaac9e53631289d57ce0239001f5bdee458ff0",
+  "wp06/restart.py": "95f050c668e40143e8308d10ea23a76647056677bad26f222fe07ed3ab3016c3",
+  "wp06/run.py": "d5b32d8b51cd9990937faa6b11c12d094fc65779ac6fb7e4c1c2487ea6a1344b",
+  "artifacts/wp06/expert-resume.pt": "4e6b6b753861f8fcac0432d70825ad133c5e286f105e4cd9fc5b3a761998724f",
+  "artifacts/wp06/fixture-forward.json": "86be472608590546feef724e04f339d45464796c83f70a5de793c2e8e07f3e33",
+  "artifacts/wp06/freeze.json": "32dffab80488d8fcbdeb5bef774bbfb810315e121f29d421411f9a3eeb13328d",
+  "artifacts/wp06/hmm-resume.pt": "a8269f5923512ea56f2b1081fb7c785d2d971186e44dceb193fa41c8ec558673",
+  "artifacts/wp06/joint-resume.pt": "4d60e57f956b00465505fe5ca06f02434cacf21efb2208017a38dc6354ea10b4",
+  "artifacts/wp06/metrics.csv": "94ac61e1434cad722c3bc371486e2375823ee3e142fba305df8649c70cdef9a7",
+  "artifacts/wp06/native-e2e.json": "724dd61079f79f3dccb9d7a0b0df9fa63f7d3b0f8be5ad31c51fba5825551531",
+  "artifacts/wp06/result.json": "e1d22dc42fef43b7a988370feb9e9fab67c4910ff7b85beca29b4b6a8ce33de9",
+  "artifacts/wp06/selected.pt": "8c62cf2b9d67c90239f4d7316899bd002dfce61d1904a2cceb689446b694fcd1",
+  "configs/wp06.json": "a2db80537b895e8121b109ee344c50de557f1f7e0da44769cafe135e1d1b7337",
+  "wp03/model.py": "674e13c82e6f9b8110e80cfd65a78f82f50915f0a341b26b6fc298baf7d942e5",
+  "wp05/batch.py": "c3837a18defeee5872719b20f0860abb50407d1ec4d23fb2137f3443000c174a",
+  "wp05/fusion.py": "66046a654741a7f467100d4b2b728411c100986c90d69903f6cc2a2877084dd8",
+  "wp05/pilot.py": "65618477190c3c93ab71de1d80a7039ed3b634968efc6a026222c7c2e6baf6f0",
+  "tests/test_wp06.py": "cd787a362c896c1ee5b6fea17958beae0cf817283888ea6cbc89e44f3095a278",
+  "tests/acceptance/test_wp03_pilot.py": "38d06ecc29c109efd0b4a54479c595bcca9a8a770c4a1e410911b700bc300c86",
+  "tests/acceptance/test_wp06.py": "ad389cbe96475f2f114b2a17a5d7d89551bbedce912e134a38dd1e4951fd9a2b",
+  "WP06_INTEGRATION_REPORT.md": "6f27d3081e446fce604ffc19e5f3802f825dd8effa07efa50d147f5f0214b9b0",
+  "REQUIREMENT_TEST_MATRIX.csv": "9ba4844159ce3e7698d9e434e3c6a7d73360ee82cb314e1ceb1705dc10e52576",
+  "EXPERIMENT_REGISTRY.yaml": "469dc124e09ce51958935b37e34629659f096dc0c6d33ead84856c45958fc80b",
+  "DECISIONS.md": "17627e7632e1f5a267cdd5dd8677b299415162cd1527e8afba6593a2e13bec5a",
+  "artifacts/wp06/restart-audit.json": "9e0e0f41414f6b6d95e31772249f51b3f332cb7157dda2935f5b5cc041c3bedc"
+ },
+ "fit_scope": "synthetic only; 32 pilot tools; native fixture 3 per target kind",
+ "support_scope": [],
+ "query_scope": "synthetic only; 8 selection and 12 test pilot tools; native fixture 2 selection and 1 test per target kind",
+ "score_unlock": false,
+ "runtime": {
+  "final_pilot_wall_s": 24.04700000000048,
+  "final_pilot_cpu_s": 44.609375,
+  "gpu_s": 0
+ },
+ "findings": [
+  "Natural-view neural mean MAE 28.01 s; first-passage mean MAE 155.29 s.",
+  "Native natural-view raw 90% interval coverage 0/3 per dataset."
+ ],
+ "prior_review": {
+  "path": "reviews/WP06-review-01.md",
+  "sha256": "5662fb34ca78f70159c694d7eb56f1224405e4994c2fb4ebd4f933eeea1fcf41",
+  "disposition": "FIX AND RE-REVIEW"
+ },
+ "unresolved": [
+  "Single pilot seed and reused synthetic test cohort",
+  "Physical unseen-tool accuracy and calibration pending WP07/WP09",
+  "Streaming duplicate-detection identifiers grow with the number of events"
+ ],
+ "next_action": "WP07 nested source-only CPU experiments and out-of-tool calibration; maintain outer score lock until protocol review.",
+ "commands": [
+  {
+   "command": "python -B -m wp06.native",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m wp06.run",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m wp06.audit",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m wp06.restart",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m unittest discover -s tests -v",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m unittest discover -s tests/acceptance -v",
+   "exit_code": 0
+  }
+ ],
+ "tests": {
+  "default": {
+   "passed": 47,
+   "failed": 0,
+   "skipped": 0
+  },
+  "acceptance": {
+   "passed": 16,
+   "failed": 0,
+   "skipped": 0
+  }
+ },
+ "review": "reviews/WP06-review-02.md",
+ "review_sha256": "6a76242fe70a51ab1473abdade69e6beff921f4b722677ae4fa0cf973993176e",
+ "review_disposition": "PASS"
+}

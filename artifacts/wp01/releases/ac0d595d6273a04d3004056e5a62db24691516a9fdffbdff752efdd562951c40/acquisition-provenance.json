@@ -1,0 +1,56 @@
+{
+ "fit_scope": [],
+ "support_scope": [],
+ "query_scope": [],
+ "preprocessing_hash": "9a91615b7af9e8f5d57eb28387bf848437c2fc2df61bd3f5f7c4e6b615c42723",
+ "acquisition_index_sha256": "37fba4fe931f4c5b4840ffb3fee543f0809dfd56532598b45644b152d7a7e797",
+ "content": {
+  "index": {
+   "fit_scope": [],
+   "support_scope": [],
+   "query_scope": [],
+   "version": "native-index-v1",
+   "parser_sha256": "7e0bcd16f70d2d2c4d59f66a89b326ddfc3521114572cabf1bfeb7acb4d43567",
+   "reuse_manifest_sha256": "c26ff939c3f5e14ef5a5020bd77504b06956ce078d96f91157827ede3dec3f94",
+   "files": {
+    "matwi-01.json": "05d22fcd333f52e01d7d1d6d5647c36ee289fa98a6c18f97b7086154ec0aa415",
+    "matwi-02.json": "8898ca3a49235cc1303b8fd540e7095c9d58c14648e11830278168ea25bd9949",
+    "matwi-03.json": "b29b0a8db203fadf4d0c0e2e3e9a303c6e58666859f39ff5e17c4137bdd8d08e",
+    "matwi-04.json": "45866fc1ce39f43d418156dfa54506b2b76da979756a7c0cb79a4bd29bb101ea",
+    "matwi-05.json": "4b24625d247cdbd2dd7efa8e0518819e3a0b7416ece1ed1c0042fadd8b22ef6a",
+    "matwi-06.json": "e15184714e9386ed1ccb90c6bc4e30649de99a3fc6650549dfb54187bae3d179",
+    "matwi-07.json": "7c3abf4631324ce2eaf584cc01d9a8280a671302b7449f474deaf4e36139bf8e",
+    "matwi-08.json": "7ba29c6d5adb0a56f95c46b96d682e088620cbd91ca4663bdcb296a92148b81e",
+    "matwi-09.json": "26777bf9812d477a54bb028f00beda0a1ee13303f3df74f57c216f4f591713c3",
+    "matwi-10.json": "14cb50cdd9a737b1c11a9a81e7af26c958594ec92842bb1a3fca560c92a3d628",
+    "matwi-11.json": "c2c629e6aa23c166ddb25cebc5116a78069777d83913bfd64debcdb92106ba4f",
+    "matwi-12.json": "5a81e36371769953f0e65e060c6a7a83ad2e6b90a6bbcae981fafc05b3634d5a",
+    "matwi-13.json": "ec8547abb781846b9d62199d63b5c96ddf1d85d1c6e595558daf203ab2874f33",
+    "matwi-14.json": "01153866cbcdb499a5db2bd667891e59cb44e5e8ecf6522f79131e80cbdac46c",
+    "matwi-15.json": "2b374e67f2f978a8a49b4d5b357d203ae9f1d68af4da511a07dd2c4b0a0e6a62",
+    "matwi-16.json": "d2f80e4546e4cff67f837e44782ff96a945ca7bfe3a2500833083ca6c160f68f",
+    "matwi-17.json": "9cce8212371818e5466cac26dd0501e69fe01d05b50d5c0d2afcd5b66bec1c25",
+    "nonastreda.json": "0b76c8e1df8af1fbf47581a163514b71576dd3e8eabb129c7fb82b00b7028fb2"
+   }
+  },
+  "archives": {
+   "matwi-01": "2c5c252d7f6c85397274744b43dc0eca94a4f9f088f9e2002e00127dc9c72d75",
+   "matwi-02": "a11568ce4d2c90b047877994a7aaa3586aa23a85c31c57d720430e878a37875b",
+   "matwi-03": "4bdc867f30877b5c3ab4294f15790cceeed90dd3cf501747241646b81ec372bf",
+   "matwi-04": "24a77d325a20cf7b70533c38213e75da9d0b01a7153668f5d3a34b8ff996daea",
+   "matwi-05": "608219dcb48de352bfa208dba03d4fa929ad8525438567b69e58d8fe933de92e",
+   "matwi-06": "768f92136505d8bb60f6e67c7fd191fb4c684a72c43e2f21ad98ed5ff687edd6",
+   "matwi-07": "a7cf4565c602534e005931710226a59e325c2bfc0d79cbfcd888a48dc422e3d2",
+   "matwi-08": "f9f5d92632484fc6eb11a51ddbcadc8ad968f4bc81482b4b6ab3919fce0e637f",
+   "matwi-09": "04eeee438da319bce2eedcd0176c583dae3e114f331261448acfe5d3aef605d4",
+   "matwi-10": "c548c1e9e150c850a4f35e2a6df7a87fea8767778a26131b4e1b612f91969f5b",
+   "matwi-11": "5410b255fbdcb6d52fe217efa79d5ab6a080e3ab70493f520528eafab9a04ac5",
+   "matwi-12": "21adb7b11ee54ed71e0692e6cbdedd0731d09cc2d889a60baac6c5e74afca1b8",
+   "matwi-13": "cc17978bbd9587b82aeef9dfdb5587ff6032d9e39d08036a76f98b5b36fa739a",
+   "matwi-14": "dca14bea42f81e8fc5c74c1d0a82e385f86d3c92ca469c2fcea70e94a362950e",
+   "matwi-15": "ebca852b7fdbed7a1358ce6779032eb18f8f4a0115da7d4bfa06005240609758",
+   "matwi-16": "504a92303347b371989ab3a3c1b3cc3d878264fa3c5a5789a3072e459eadb175",
+   "matwi-17": "f91353f01b24f09abd465fff7f93f6c255d73a4ba5b25b0e46a58c74e536f743"
+  }
+ }
+}

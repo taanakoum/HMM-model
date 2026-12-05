@@ -1,0 +1,11 @@
+{
+  "version":"wp04-encoders-v1","release":"ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40",
+  "force":{"revision":"bc7d5ab40c02133386a28e2c127f35c17c86901d","width":256,"window_s":8.192,"chunk_samples":512,"bins":4,"rate":"Native measured record clock for MATWI; 1000 Hz Nonastreda. No rate conversion.","sampling":"Trailing native grid aligned to last available sample; timestamp deviation tolerance 5 percent of sample period; invalid samples excluded by axis."},
+  "image":{"revision":"ed25f3a31f01632728cabb09d1542f84ab7b0056","width":384,"resize":256,"crop":224,"nonastreda":"Central square of the tool-only camera frame. Retain the central cutting edge.","matwi":"Smallest expanded square surrounding the producer ROI such that the 224/256 center crop covers that ROI. Use only real image pixels; reject incompatible geometry."},
+  "text":{"revision":"97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3","width":1024,"max_length":256,"instruction":"","pooling":"last valid token and float32 L2","default_padding":"left","policy":"fresh measured force RMS values only; retain axis mask, capture time and force ancestry"},
+  "adapter":{"width":64,"scaling_sd_floor":0.0001,"force_tokens":16,"image_tokens":9,"text_tokens":1},
+  "cache":{"dtype":"float32","fit_scope":[],"support_scope":[],"query_scope":[],"feature_schema":"FEATURE_SCHEMA.json","quality_schema":"configs/quality.yaml"},
+  "fixtures":{"nonastreda":"T1","matwi":"Set01","routing":"first available completed force and first separately available tool inspection from WP01 fold 0 source tools"},
+  "device":"cpu","threads":2,"wall_budget_s":600,"gpu_minutes":0,"training_fits":0,"candidate":"Three selected backbones only; A3 and PatchTST disabled.",
+  "acceptance":"Real-weight deterministic extraction and source verification on both datasets; masked-force equivalence, physical bin support and missingness, retained cutting edge, DINO grid order, Qwen mixed-length padding and empty inputs, adapter shapes/gradients and cache integrity."
+}

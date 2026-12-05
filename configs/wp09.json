@@ -1,0 +1,191 @@
+{
+ "version": "wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref",
+ "registered": "2026-11-26",
+ "contract": "Project14_Implementation_Prompt.md sections 9, 9.1, 12, 14, 18.4, 19, 20 stage H/J",
+ "datasets": [
+  "nonastreda",
+  "matwi"
+ ],
+ "outer_folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "architectures": {
+  "A0": [
+   "F0",
+   1
+  ],
+  "A1": [
+   "F1",
+   1
+  ],
+  "A1r": [
+   "F1",
+   1,
+   {
+    "embedding_reference": true
+   }
+  ],
+  "A2": [
+   "F1",
+   3
+  ],
+  "A1c": [
+   "F1",
+   1,
+   {
+    "condition_dropout": 0.3,
+    "datasets": [
+     "matwi"
+    ]
+   }
+  ]
+ },
+ "optional_A3": "not run (zero allocated fits; Chronos-2 extraction not accepted)",
+ "inputs": "both: measured quality + operating conditions (WP07-repair canonical); frozen Mantis-8M / DINOv2-S / Qwen3-Embedding-0.6B features extracted label-free for all tools ON RUCHE by wp09.extract, from encoders downloaded on the Ruche login node (configs/encoders.json, audited checksums)",
+ "seeds": [
+  0
+ ],
+ "phase_ceilings": {
+  "fusion": 50,
+  "hmm": 100,
+  "expert": 50,
+  "joint": 30
+ },
+ "patience": 10,
+ "warmup_fraction": 0.05,
+ "learning_rates": {
+  "fusion": 0.0003,
+  "condition": 0.0003,
+  "hmm": 0.001,
+  "trunk": 0.0003,
+  "heads": 0.0003
+ },
+ "tools_per_update": 2,
+ "training_views": "wp05.replay.training_view(seed, sha(outer train), sha(fit units), epoch, tool): deterministic dependency-aware outage curriculum",
+ "inner": "For outer fold k and inner rotation r: validation = folds[k].inner[r].validation; monitor = first remaining outer-training tool in sha256('wp09-monitor|ds|k|r|tool') order; fit = the rest. Each phase stops after `patience` epochs without improvement of the monitor's registered outage-suite criterion (wp05.pilot.criterion over suites(large=False)); the best-epoch state is restored.",
+ "refit": "Fit on all outer-training tools of fold k, each phase run for the median (rounded half up) of the four inner best epochs, with the same per-phase cosine schedule spanning the ceiling. No monitor, no test labels.",
+ "calibration": "From the four inner out-of-fold natural-view predictions of the same (dataset, fold, architecture, seed): (1) one log-space interval scale s from a grid 0.50..3.00 step 0.05, the smallest s whose equal-tool coverage of the scaled 5-95% interval is >= 0.90; (2) five-minute warning thresholds via wp07_repair.warning.threshold for the CTMC and neural risks. Raw and calibrated intervals are both reported.",
+ "selection": "Per (dataset, fold): the architecture with the lowest seed-averaged equal-tool inner out-of-fold MAE is the 'selected' candidate (A0, A1, A1r, A2; A1c on MATWI). Every architecture and its '+bag' ensemble are reported regardless.",
+ "test_predictions": "Refit models forecast each outer test tool under the natural physical-source view and every view of wp05.pilot.suites(large=True), both policies. Sealed runs write predictions without labels; in this unsealed run (seal_test=false) the test labels are attached after training for reporting only.",
+ "sealing": "User instruction 2026-11-28: results are NOT sealed. Training still loads targets of fit/monitor tools only; test-tool labels are attached to refit and study outputs only after training, for reporting (report_labels), and scoring needs no unlock. Tests prove report labels cannot change any forecast.",
+ "controls_at_scoring": [
+  "constant",
+  "elapsed_life",
+  "ridge usage_context",
+  "ridge usage_abs",
+  "ridge usage_rel (60-value bank)",
+  "A1 = degradation-only HMM (K_O=1) vs A2 factorial (K_O=3)",
+  "A0 = F0 simple fusion vs A1 = F1",
+  "A1c = A1 + MATWI condition dropout vs A1"
+ ],
+ "target_exposed_at_scoring": "Section 19 G2: one scalar log-bias per test tool from its operations 1-10 labels applied to the frozen refit forecasts, queries from operation 13 (embargo 11-12); reported only under diagnostic/target_exposed.",
+ "metrics": "Per physical tool then equal-tool means, datasets separate: MAE (neural mean, first-passage mean), RMSE, near-end MAE (true RUL <= 600 s), mixture NLL, 90% coverage and width (raw, calibrated), interval score, warning recall and false-positive rate, per-view outage MAE. Seed-averaged and per seed; paired tool bootstrap (2000, seed 0) against elapsed_life and between architectures.",
+ "not_in_this_run": [
+  "Nonastreda recorded-only clock sensitivity",
+  "small GRU control",
+  "A3/Chronos-2"
+ ],
+ "budget": {
+  "configurations": 40,
+  "inner_fits": 160,
+  "refit_fits": 40,
+  "total": 239,
+  "device": "cuda (gpua100); cpu mode kept",
+  "threads_per_fit": 2,
+  "gpu_hours": "about 0.6-1.2 A100-hours per element x 4 elements (estimate; see RUCHE_RUNBOOK.md section 10)",
+  "study_fits": 39,
+  "run_now": {
+   "configurations": 20,
+   "fits": 100,
+   "study_fits": 15,
+   "total": 115,
+   "note": "Nonastreda: A0, A1, A1r, A2 x 5 folds x (4 inner + refit) + 15 learning-curve fits; every refit also builds the equal-weight bag (no extra fit)"
+  },
+  "registered_totals_note": "configurations/inner/refit/total count both datasets (Nonastreda 4 architectures + MATWI 5 incl. A1c) x 5 folds; study_fits as registered for both datasets"
+ },
+ "control_ridge": "wp02.probes.fit_probe on the fold's outer-training tools (true labels), fixed penalty 0.1, predictions max(0, 100*y)",
+ "near_end_s": 600,
+ "warning_horizon_s": 300,
+ "environment": "every fit records python and package versions; scoring reports any version differences across fits",
+ "seed_deviation": "User instruction 2026-11-27: train one of the three registered seeds (seed 0) for time. Contract 9.1 specifies seeds [0,1,2] for the final shortlist; results therefore carry no seed-to-seed variability estimate and are reported as single-seed. Seeds 1 and 2 can be added later without changing any other setting.",
+ "parallelism": "one configuration per array element by default: 4 inner fits side by side (4 workers x 2 threads), refit immediately after; elements are independent. Study fits (wp09.fewshot) are packed into free workers and ceil(39/4) extra elements.",
+ "revised": "2026-11-28: A1c arm (MATWI condition dropout), per-tool adaptation diagnostic in inner fits, cross-tool few-shot and Nonastreda learning-curve studies. Registered before any WP09 fit or score exists.",
+ "condition_dropout": "A1c only: during training, each fit tool's operating conditions are hidden (speed/feed/depth unknown, material unknown) with probability 0.3 per epoch, drawn from rng(seed, epoch, sha(tool)). MATWI conditions are nearly unique per set, so they can act as a tool identifier; A1c tests whether removing that shortcut helps. Evaluation always uses the real conditions. Chosen against A1 by the existing inner out-of-fold selection rule; Nonastreda has no known conditions, so A1c is MATWI only.",
+ "adaptation": {
+  "namespace": "diagnostic/target_exposed: per-tool adaptation on inner validation tools (outer-training tools only; the outer test stays sealed)",
+  "shots": [
+   3,
+   5,
+   10
+  ],
+  "embargo_operations": 2,
+  "query_from_operation": 13,
+  "methods": {
+   "bias": "one log-scale bias = mean log(y/mean) over labelled pass ends with operation <= k, applied to every later forecast",
+   "finetune": "copy of the fitted model; trunk and RUL heads trained 30 Adam steps at lr 3e-4 on the expert loss of pass ends with operation <= k (fusion and HMM frozen); fixed, no selection",
+   "label_endpoint": "control: endpoint estimate mean(tau + y) over the k labels, forecast max(0, endpoint - tau). Shows that any exact RUL label reveals the lifetime"
+  },
+  "finetune_steps": 30,
+  "finetune_lr": 0.0003,
+  "caveat": "Not deployable: one exact RUL label of a tool equals knowing its lifetime. Reported apart from strict results."
+ },
+ "studies": {
+  "architecture": "A1",
+  "seed": 0,
+  "cross_tool_matwi": {
+   "target_group": "RVS304 (Set12-Set17)",
+   "source_group": "CK45 (Set01-Set11)",
+   "shots": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "split": "for each RVS304 target tool t: monitor = first CK45 tool in sha256('wp09-fewshot-monitor|t|tool') order (same for every k); fit = the other 10 CK45 tools + the first k RVS304 tools other than t in sha256('wp09-fewshot-order|t|tool') order (nested in k); forecast t only, sealed",
+   "question": "zero-shot (no tool of the target material in training) vs few-shot (k complete lives of that material); the target tool itself is never seen"
+  },
+  "curve_nonastreda": {
+   "sizes": [
+    2,
+    4,
+    7
+   ],
+   "split": "for outer fold f: monitor = first training tool in sha256('wp09-curve-monitor|f|tool') order; fit = the first n remaining training tools in sha256('wp09-curve-order|f|tool') order (nested in n); forecast fold f's test tools, sealed",
+   "question": "how unseen-tool error changes with the number of complete training lives"
+  },
+  "scoring": "after the WP09 unlock only: equal-tool MAE per k / n, next to constant and elapsed-life controls fitted on the same fit tools; per-tool values; natural physical view"
+ },
+ "run_datasets": [
+  "nonastreda"
+ ],
+ "run_scope": "User instruction 2026-11-28: train and evaluate Nonastreda alone first, with all three modalities (force/Mantis-8M + descriptors, tool images/DINOv2-S, report text/Qwen3-Embedding). MATWI code, the A1c arm and the cross-material study stay registered and run when matwi is added to run_datasets (a new extraction and freeze).",
+ "seal_test": false,
+ "device": {
+  "training": "P14_DEVICE (cuda on gpua100, cpu otherwise); float64 HMM; several fits share one GPU (one process per fit, 1 CPU thread each)",
+  "extraction": "CPU (reviewed encoder loaders map weights to CPU; Nonastreda-only extraction takes minutes)",
+  "determinism": "torch.manual_seed per fit; on CUDA cudnn.deterministic and CUBLAS_WORKSPACE_CONFIG=:4096:8; GPU results are not bit-identical to CPU results"
+ },
+ "diagnostics": "Every phase records per-epoch pre-clip gradient norms per module group, the fraction of clipped steps and the train/monitor curves, to detect vanishing or exploding gradients and overfitting.",
+ "inner_weights": "Inner fits save their weights (.pt) as refits do, so new evaluation views or diagnostics can be computed later without re-fitting.",
+ "hmm_lr_deviation": "Contract section 9.1 sets the HMM learning rate to 1e-4. Registered deviation 2026-11-28, decided on synthetic tools only (no real label read): with 1e-4 (and 3e-4) the HMM phase never early-stopped (best epoch = 100-epoch ceiling in 5/5 folds), its held-out monitor objective was still falling, the stage posterior correlated weakly with life fraction (0.37 / 0.68) and the first-passage forecast was worse than elapsed life (1,008 / 1,081 s vs 619 s). With 1e-3 the HMM converged (early stop at 27-89), the monitor objective fell to 15.0 (vs 23.6), stage-life correlation 0.92, first-passage MAE 636 s; the neural forecast was unchanged within noise (349-365 s). Evidence: reviews/WP09-hmm-learning-rate-evidence.md.",
+ "ensemble": {
+  "enabled": true,
+  "name": "<arch>+bag",
+  "members": "the 4 inner fits and the refit of the same (dataset, fold, architecture, seed)",
+  "weights": "equal (1/5 each); never tuned",
+  "combination": "mixture of the members' predictive distributions: mean, first-passage mean and P(RUL<=300 s) averaged; quantiles of the pooled mixture",
+  "calibration": "none: intervals reported uncalibrated (coverage90_cal = coverage90); no warning thresholds",
+  "role": "secondary result, always reported next to the refit (primary contract result)",
+  "registered": "2026-11-28, user instruction, before any WP09 result exists"
+ },
+ "embedding_reference": {
+  "arm": "A1r = A1 + causal early-life references for the Mantis, DINOv2 and Qwen embeddings",
+  "rule": "contract 17.2 applied to encoder embeddings: componentwise median per token position of the tool's visible readings delivered at operations <= 4 and before the current event; frozen after operation 4; tool-balanced training fallback from the fit tools where none exists",
+  "model": "one relative token per absolute token: W clip(scale(x) - scale(ref), +-10 training sd) + kind/status embeddings, W = the absolute token's input-projection weight (shared, no bias or LayerNorm on the difference; +384 parameters); exactly invariant to tool-constant embedding offsets; the clip bounds tokens on coordinates with near-zero training variance (audit M6)",
+  "deviation": "Registered extension 2026-11-28 (user instruction): contract 17.2 references only the 60 hand-crafted force statistics. Checked before the run without any label: Nonastreda photographs exist at every pass from the first run (4 passes per run), so the 4-operation photo reference is the tool's first run."
+ }
+}

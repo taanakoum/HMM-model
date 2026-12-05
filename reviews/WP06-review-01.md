@@ -1,0 +1,18 @@
+# Independent WP06 boundary review
+
+**Verdict — FIX AND RE-REVIEW.** The CPU pilot produces usable synthetic integration evidence. The full CPU end-to-end and streaming gates remain open.
+
+## Blocking findings
+
+1. **Native end-to-end entry point missing.** Sections 11.3 and 12 require one documented CPU command that brings tiny native records through conversion, cached deterministic stand-ins, grouped selection, integrated training, prediction, calibration diagnostics and reporting. The training entry point builds prepared embeddings directly with `wp05.pilot.cohort`. The independent arithmetic audit uses the same generated test observations, then runs two separate physical source fixtures. Neither path connects native synthetic input files to the selected model and diagnostics. Include both target meanings and an interval of complete evidence loss followed by recovery in the connected fixture.
+2. **The streaming implementation reprocesses historical evidence.** A forward hook on the actual HMM recorded a one-event input for the first step and a two-event input for the next empty step. `Integrated.step` retains all packets, calls `pack` on the full prefix and calls `forward_sequence` on the result. This gives a causal prefix reference, but does not exercise the section 13 streaming update that computes a new emission once and advances the saved posterior. Carry the posterior and observable history across calls. Verify per-event emission counts, prefix equality, mixed physical settings and empty updates against offline filtering.
+3. **Endpoint types and readout moments.** The integrated objective fixes the terminal likelihood to exact density. It has no argument for the endpoint-kind vector, interval/bin bounds or right-censor exposure, although the numerical core exposes those factors. Preserve the declared endpoint type through the integrated loss and exercise mixed endpoint kinds including masked RUL targets. The primary readout also omits the mixture second moment and variance required by section 7.
+4. **Resume evidence lacks an independent restart.** The current test restores the same model and optimizer objects and passes the same preconstructed next batch. It does not use the stored order, offset or configuration identity to reconstruct that update, or test rejection of an incompatible artifact. Check restored next-update equivalence in a fresh process, including reconstruction of the view and correct hash of the observation map itself.
+
+## Independently inspected evidence
+
+- A CPU Python probe loaded the selected checkpoint and the real WP05 frozen components, issued one fresh and one same-time empty event, and checked both heads and the posterior. Absolute differences were 0.0000393 seconds for the primary mean, 0.000000166 seconds for the passage mean and below 0.000000038 for posterior coordinates. The small numerical differences were within the pilot tolerance.
+- Reading the saved CSV yielded 384 rows from 12 synthetic test tools, two heads and 16 scenarios. All rows used empty support. The 12 feed/natural per-tool MAEs averaged 28.008985 seconds for the primary forecast and 155.287583 seconds for first passage. None of the named scenarios tested temporary outage recovery.
+- The source fixture record contains 12 Nonastreda and 12 MATWI outputs. These are source-only forward checks. No physical outer-fold score or target-exposed result was accessed for this review.
+
+The primary agent had separate fixes in progress during inspection. This verdict applies to the inspected implementation. A fresh reviewer should verify the repaired artifacts, command and acceptance suites before WP07 begins.

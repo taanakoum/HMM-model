@@ -1,0 +1,39 @@
+{
+ "package": "WP07",
+ "status": "CURRENT_MODEL_DEVELOPMENT_GATE_PASSED_FINAL_READINESS_HELD",
+ "fit_scope": "outer fold zero source development; nested by physical tool",
+ "support_scope": [],
+ "query_scope": "held-out development tools",
+ "score_unlock": false,
+ "gpu_gate": "held",
+ "runtime": {
+  "cpu_device": true,
+  "wall_s": 396.4530000000086,
+  "gpu_s": 0
+ },
+ "tests": {
+  "default_passed": 49,
+  "acceptance_passed": 24
+ },
+ "review": "reviews/WP07-review-01.md",
+ "code_artifact_sha256": {
+  "configs/wp07.json": "4a20ce665cc05b294ce026221273547d3a8c3d83bd5496769035a93c8d4c603d",
+  "configs/wp07-dependency-lock.json": "2481b75a554ac26621cba12134749ffce26c1f27a19f56cc304265cb588208ae",
+  "wp07/nested.py": "9a3d3795b36d172cc7e3bda958e3422b2ac1b625c07cf42fa4172f08c168cecb",
+  "wp07/audit.py": "cbfa19454a56b346cdc0e26749460aece7ac74b0e491f4147dd48c4bae08d4a4",
+  "wp07/verify.py": "14e96e2b029b134e0fa48b1a70c22ad70a8d869f403a77f46a1abb5fb0efcdec",
+  "tests/acceptance/test_wp07_nested.py": "7c8f5666fbace2882a050a206f2a92a96544d7d138dc67ee28d2dc501c6011d5",
+  "WP07_STRICT_EVALUATION.md": "26d991858d7c76c7cd3173f3998a2550f152041324fdedbd296585d095e1bc0b",
+  "reviews/WP07-review-01.md": "6dbd19ee0acd37255117f71e3d9c02089d4711658b2229d7f286e775224b57df",
+  "EXPERIMENT_REGISTRY.yaml": "280aedf95118b3ba90681fcdb5bc533d9649972d2e725c384a4ee5a7b172c6b6",
+  "REQUIREMENT_TEST_MATRIX.csv": "0c7c48c1e4edd081550e4109c60e0898f9ae0ea734743c18bbd76b8d477d02a2",
+  "DECISIONS.md": "21881c1865fd4ae2ecf6573f71ed0e81fd5f599599dcf33d88b1abada5e22d46",
+  "artifacts/wp07/audit.json": "095e95e3a98102a1bfc80b1ccb668fb816e431774d50e8ef682cb4749700e005",
+  "artifacts/wp07/freeze.json": "3fceb4ab39b994a2654250666a16ef0e88f70f7fcce2243a5ed4d6750e906ee8",
+  "artifacts/wp07/matwi-fits.json": "ff0b473ec1f58d4339f62604610e6dc609cc524160484b0e10f578d3cff4f2e3",
+  "artifacts/wp07/nonastreda-fits.json": "bd703bb959cf5bc9959ef38cacccf29cf602801ab541fcf2498f92f9d9edb640",
+  "artifacts/wp07/preprocessing.json": "0560f8ae5ec9bcf8742e449df098c56a9395bce87fe8da7324a4af9644ef2add",
+  "artifacts/wp07/result.json": "ff602c65ff5b5936b420b15d06d0df58ec8dc5224ecbf3257fcebbeac97b29c3"
+ },
+ "next_action": "Resolve late-life and preprocessing failures, evaluate registered controls and architecture/search/outage suite, and obtain an independent final protocol freeze before outer unlock."
+}

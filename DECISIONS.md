@@ -1,0 +1,169 @@
+# Decision and exposure ledger
+
+`fit_scope=[] support_scope=[] query_scope=[]`
+
+2026-11-19. The complete user-supplied Markdown supersedes the earlier excerpt intake. All new work stays in the HMM model workspace. No older target or score is imported. Default device is CPU. Prior experiments on Nonastreda are historically exposed; classify future nested results accordingly. WP00 inspected methodology, metadata and fixtures. New evaluations, target adaptation and score unlock have zero executions.
+
+Use the frozen quality-v1 fields and the deterministic known-field mean in configs/quality.yaml. Low local contrast is an observable image defect proxy. The selected fresh image extraction uses the available DINO-S snapshot because the available B cache has incompatible geometry. Actual edge retention, sample rate, spectrum, condition units and real encoder acceptance remain with their specified gates. Preserve conflicting producer metadata and keep inaccessible or unverified artifacts excluded.
+
+WP01. Use gap-aware and recorded-only Nonastreda clocks with separate identities. Preserve original MATWI set grouping and the remaining-recorded-operation target. Deduplicate a repeated MATWI photo by acquisition path while retaining both annotations. All source-only spectral scopes use the registered 0–500 Hz band and 150 Hz split. Retain native waveforms for subsequent comparisons. No outer-score access or target adaptation occurred. WP00 versions of the three updated ledgers are under status/wp00-snapshot.
+
+WP02. The bounded pilot uses fold 0's outer-training partition for each dataset. Its four inner validation rotations supply the pseudo-targets. T3 and T5, and MATWI Set02, Set07, Set08 and Set14, were excluded from feature extraction, model selection and scoring. The 21 source tools have now participated in development; future interpretation of other outer folds must retain this exposure history. The retrospective clones used support labels only inside the isolated diagnostic. The measured force effects do not justify compute expansion. Keep the registered HMM and CPU gates. The WP01 versions of the updated ledgers are under status/wp01-snapshot.
+ 
+WP03, 2026-11-21. The registered three-seed synthetic learning gate failed on conditional endpoint density. The first checkpoint replay reproduced every trained metric. Independent review 01 identified lost multijump paths at very short positive exposure and missing result-row fields. Two further CPU replays exercised the corrected propagation and rare-path derivative. All seeds, training settings, comparison arms and thresholds stayed fixed. Keep WP04 and GPU work gated. Any new scientific claim requires a distinct experiment with untouched evaluation cohorts. WP02 ledger versions are under status/wp02-snapshot.
+ 
+WP03 confirmation. Preserve the failed original pilot. On the independently registered 140311 cohorts, the one-term §8 prefix composite improved informative endpoint NLL against both the original HMM and the gamma usage prior. The synthetic ablation applies to WP03 only. Real-model losses and score release require their own gates.
+ 
+WP04. Preserve native waveform clocks, including MATWI where source spectra contain power above 500 Hz. Use the central blade-edge view on Nonastreda and an expanded square enclosing the published MATWI ROI. Frozen features are unfitted and source-scoped here. The two-tool CPU acceptance job supports encoder correctness only. Supervised transfer, fusion and compute expansion retain their own gates.
+ 
+WP05. Use the paired direct-phase F0 and F1 checkpoints and their separately fitted synthetic observation maps for integration checks. Physical-source and feed-outage diagnostics retain all requested subsets, including empty realized histories. The single-branch synthetic result provides no real unseen-tool performance estimate. Preserve both architecture arms and the existing compute gates.
+ 
+WP05 repair. Review 01 reproduced two timing errors. Empty queries now preserve the packet sampler state, and image-dependent reports carry the configured inspection delay across separate arrival events. The two registered arms were rerun on the same synthetic cohort after the code correction. All earlier files and scores indexed by the initial review are archived under status/wp05-before-repair.
+
+## WP06 CPU integration
+
+Use the previously accepted F1 observation basis for the bounded A2 integration pilot. Train both heads on synthetic data only. Use native synthetic fixtures for grouped selection and raw interval diagnostics per target kind. Preserve the first-passage error alongside the neural result. Review 01 required native end-to-end evidence, incremental inference, mixed endpoints and independent restart evidence. The original WP03 model source is archived in status/wp03-confirmed-snapshot/model.py so prior evidence stays verifiable after adding an optional prior to the filter interface. The WP05 sources and ledgers touched by integration are archived in status/wp05-snapshot.
+
+## WP07 source-development evaluation
+
+Compare the current force and multimodal models on identical ordered inspection and pass events. Select between elapsed, force and multimodal scores using inner training groups only. Evaluate empirical interval scaling on the fixed multimodal model as a separate procedure. Retain all failure cases in the readiness report. Keep model-family, mask, calibration and late-life failure corrections in source development before any outer evaluation.
+
+## Feature-extension directive (E1–E4), 2026-11-26
+
+The 2026-11-26 implementation directive adds causal trend (E1), Fourier exposure (E2), residual FiLM (E3) and extra spectral (E4) proposals. Under its conflict policy they are candidate experiments, not changes to the contract. Each is implemented in `wp02x/` and stays **disabled by default**: `FourierTime(enabled=False)` and `ResidualFiLM(enabled=False)` are identity/empty, and no existing training or evaluation entry point imports `wp02x`. `configs/baseline.yaml`, the A0/A1/A2 registry, the 60-value bank, the outage policy and the HMM are unchanged. The bounded source-only ridge protocol (`configs/feature_ablations.yaml`) was registered before any scores and uses the outer fold 0 source rotations only. It allows at most 1,152 ridge fits and zero GPU. Passing its rule makes an extension only *eligible* for a separately registered, reviewed full-pipeline experiment.
+
+- Motivation: directive sections 5.2, 6, 7, 8.2 and 18. E1 asks whether exposure-normalized drift carries between-tool information that absolute and prefix-relative levels miss (WP02 found within-tool Fz correlations from −0.99 to +0.99 on MATWI). E2 asks whether a nonlinear exposure basis helps beyond the scalar. E3 asks whether operating settings modulate descriptor meaning. E4 asks whether band ratios, concentration and coherence add information to the bank's entropy and high-band fraction.
+- Compatibility: every extension uses only rows with availability ≤ the landmark, keeps no state across tools, and fits every statistic inside the individual fit. FiLM's interface accepts only the 16-d operating-context embedding. Quality, missingness, status and age cannot enter. Fourier features never replace the HMM's cutting-time intervals.
+- Costs and risks: there are 8 and 13 development tools, so added columns raise variance. E3's ridge arm is a linear interaction proxy, not a trained neural FiLM. E4 coherence is defined only on jointly contiguous valid samples.
+- Acceptance: see `eligibility_rule` in the protocol. A negative outcome stays in the registry.
+
+**Blocker, 2026-11-26.** The three WP01 release directories and `artifacts/wp02/runs/34d8375…` deny all access, including ACL listing, to the current user. These are exactly the label-bearing locations, and no project code sets these ACLs. The seal is treated as intentional. No label is read from any other artifact (for example stored `true_s` values) to get around it. The spectral cache and all real-label probes stop with exit code 3 and a BLOCKED message, and the real acceptance test fails rather than skips. Next command after read access is restored: `python -B -m wp02x.spectral_cache` then `python -B -m wp02x.run`.
+
+**Drift finding, 2026-11-26.** `tests/test_wp00.py::test_historical_checkpoints_quarantined` now fails (0 ≠ 101). The 101 quarantined `.pt` files under the external `RUL Model/runs` tree are no longer present. The workspace did not delete them. They were rejected for reuse, so no result depends on them. The locked test and manifest are left unchanged as evidence.
+
+**Cleanup, 2026-11-26 (user instruction).** 21 superseded, unreferenced items (136 files, 59.4 MB zipped) were archived to `D:/Project14/archive/hmm-cleanup-2026-11-26.zip` with a SHA-256 manifest, verified, and removed: early unlocked `artifacts/wp07-repair/fits`, `status/wp05-before-repair`, the `status/wp0*-snapshot` ledger copies, the real-force/real-development pilot reports, their artifacts and reviews, `wp06/forecast_real_force.py`, `wp06/forecast_development.py`, `tests/acceptance/test_real_force_training.py`, and `WP00-intake.md`. `wp06/train_real_force.py` and `wp06/repair_development.py` were kept because current WP07 code and a default test import them. Status records that hash archived files remain verifiable against the archive manifest.
+**Cleanup correction, 2026-11-26.** After read access to the release was restored, the acceptance suite showed that some archived files were still hash-pinned (configs/wp07-repair-code-lock.json, status records, a test path join). All status snapshots, `WP00-intake.md`, `wp06/forecast_real_force.py` and `wp06/forecast_development.py` (62 files) were restored byte-identical from the archive. Acceptance: 23/24 pass; the one failure is the not-yet-run feature-ablation probe. Removal now covers only `artifacts/wp07-repair/fits`, the real-force/real-development pilot artifacts, their two reports and reviews, and `tests/acceptance/test_real_force_training.py`.
+
+## WP09 final package, 2026-11-26
+
+The final run is a CPU job array on Ruche, prepared from the earlier repositories' runbooks and audits (lessons table in `RUCHE_RUNBOOK.md`). Protocol `configs/wp09.json`: A0/A1/A2 × seeds 0–2 × 5 outer folds × 2 datasets. Each configuration has 4 inner fits with contract ceilings 50/100/50/30 and patience-10 early stopping on a monitor tool, plus 1 refit at the median inner best epochs: 450 fits. Calibration and architecture selection use inner out-of-fold predictions only. Refit forecasts for outer-test tools are written without labels. `wp09.score --scope test` refuses to run until a fresh reviewer writes `configs/wp09-unlock.json` naming the freeze hash. E1–E4 are not part of the protocol.
+
+- Features are extracted locally, label-free, for all 27 tools by the reviewed extractors. `wp09/paths.py` redirects them to new folders, so no locked file changes. Ruche jobs therefore need no encoder weights or internet.
+- Parallelism is config-major and has no stage barrier: LPT-balanced elements of WORKERS × 2-thread subprocesses, each running a configuration's refit as soon as its 4 inner fits finish. A pilot job replaces the default costs with measured ones.
+- WP08 is recorded as not justified (`status/WP08.json`).
+- **Blocker:** the encoder stage of `wp09.extract` fails locally with Windows error 1455, because only about 2.5 GB of the 61.5 GB commit limit is free while other applications run. The descriptor stage (all 27 tools) and the DINO image pass completed. Rerunning `python -B -m wp09.extract` with more free memory resumes; it skips completed stages.
+- The first extraction attempt hit a recursion bug in `AllToolRelease`. It was fixed before any cache was written.
+
+## Ruche-only encoders, single seed and cleanup, 2026-11-27 (user instruction)
+
+- **Encoders are downloaded on Ruche, not the laptop.** `wp09.prefetch` runs on the login node and fetches exactly the audited files at the pinned revisions (`configs/encoders.json`, checksums from the WP00/WP04 manifest). `wp09.paths.hub_snapshot` replaces the laptop-path resolver and verifies every file before loading. The local Hugging Face cache (`D:/Project14/hf_cache`, 4.1 GB including unused MOMENT/AST/TimesFM) was deleted. `D:/Project14/weights/unifault` is a rejected checkpoint from the user's own repository and was left in place.
+- **Feature extraction moved to Ruche** (`p14-extract` job, `P14_DATA`). Only the 3,667 raw files the release references (about 18 GB) are uploaded (`wp09.pack_data`). The freeze is made on Ruche after extraction (`p14-prepare`), and the unit and code tests then run against the new caches.
+- **Single seed.** `configs/wp09.json` seeds = [0], giving 30 configurations and 150 fits. This deviates from contract §9.1 (seeds 0–2) at the user's request. Results carry no seed-variability estimate.
+- **Performance.** Packed batches are memoized by trace identity in `wp09.train`. Verified bit-identical on 6 real fits; MATWI fit time fell from 33 s to 22 s, and the gain grows with epochs because the monitor views were re-packed every epoch. One configuration per array element by default (4 inner fits in parallel, then the refit), in a single dependency chain (`slurm/run_all.sh`).
+- **Cleanup.** 1,191 files (superseded reports, finished side experiments wp02x/relabel with their configs, tests and artifacts, historical fit artifacts, superseded releases, status snapshots, old scripts) were archived to `D:/Project14/archive/cleanup-2026-11-27.zip` (289 MB, SHA-256 manifest, verified), then removed. Their findings are kept in RESULTS.md. Kept: code packages, the 12 configs the pipeline reads or documents, the active release, the four reviewed synthetic fusion checkpoints used by `tests/test_wp06.py`, status ledgers, reviews, and the code tests (41) plus WP09 unit tests. Unreachable git objects were pruned. A `refs/codex/...` checkpoint ref belongs to the Codex tool and was left.
+
+## RUL-Fuse audit, condition dropout arm and few-shot studies, 2026-11-28 (user instruction)
+
+Registered in `configs/wp09.json` (version `wp09-final-v3-single-seed-fewshot`) before any WP09 fit or score exists. Audit details are in `reviews/WP09-rulfuse-data-audit.md`.
+
+- **RUL-Fuse problems checked against this model.** Stale force counted as fresh evidence, image age, unrealistic outage training, a gate trusting experts' own scales, and checkpoint-selection optimism are absent by construction. New end-to-end tests in `tests/unit/test_wp09_fewshot.py` prove the first and the last of these. Items specific to RUL-Fuse's architecture (a passes clock, a readout-only photo input) do not apply.
+- **A1c arm (MATWI only).** MATWI's 17 sets have 15 distinct operating-condition combinations, so the condition input can act as a tool identifier and lets the model memorise lifetimes. A1c is A1 with each fit tool's conditions hidden with probability 0.3 per epoch during training only. It competes with A0/A1/A2 under the existing inner out-of-fold selection rule. This adds 25 fits.
+- **Few-shot, leakage-free.** Two studies, each with sealed forecasts scored only after the unlock (39 fits):
+  - MATWI cross-material: each RVS304 target is forecast from CK45 tools plus k = 0–3 complete RVS304 lives.
+  - Nonastreda learning curve: 2, 4 or 7 training tools.
+- **Few-shot, target-exposed diagnostic.** Every inner fit adapts to each validation tool using its labelled pass ends with operation ≤ k, for k = 3, 5, 10, by bias, fine-tuning and label-endpoint. Scoring starts at operation 13. One exact RUL label equals knowing the lifetime: the label-endpoint control is exact. So this is reported apart from all strict results and never used for selection.
+- **Copied-recording durations (minor, unchanged).** Earlier passes that share a copied Nonastreda force file take their duration from that file, which belongs to a later pass. A causal median substitute moves the 10 endpoints by −0.70% to +0.93% (at most 35 s). Kept as released, and listed as a limitation.
+- Total: 35 configurations (175 fits) plus 39 study fits.
+
+## Nonastreda first, unsealed results, GPU training, 2026-11-28 (user instruction)
+
+Protocol version `wp09-final-v4-nonastreda-first-unsealed-gpu`. No WP09 fit or score exists yet.
+
+- **Nonastreda alone first** (`run_datasets`). All three modalities are used: force (Mantis-8M tokens + descriptors), tool photos (DINOv2-S) and report text (Qwen3-Embedding).
+  - The run is 15 configurations (A0/A1/A2 × 5 folds, 75 fits) plus 15 learning-curve fits.
+  - MATWI, A1c and the cross-material study stay registered and join when MATWI is added.
+  - Extraction, freeze, packing, scoring and recompute follow the run's datasets.
+- **Results are not sealed** (`seal_test=false`). Training still loads targets of fit and monitor tools only. Test labels are attached to refit and study outputs after training (`report_labels`). A test proves they cannot change any forecast or weight. Scoring needs no unlock. This supersedes the reviewer-unlock rule for this run.
+- **GPU training** on `gpua100`: 4 elements (the per-user GPU limit), 8 fits per A100 with 1 thread each; CPU mode kept.
+  - Laptop evidence: on a small laptop GPU one fit was 2.1× slower than on one CPU thread. The model is launch-bound, so packing many fits per GPU is what uses it.
+  - GPU fits are reproducible, and the same weights forecast identically on CPU and GPU to 1e-4. Training trajectories still differ between devices, so one run uses one device (guarded).
+- **Diagnostics and post-hoc evaluation.**
+  - Every phase records per-module pre-clip gradient norms and the clipped fraction.
+  - Every fit saves its weights, PCA map and condition module. `wp09.reforecast` rebuilds any fit and re-evaluates it on CPU without re-fitting, exactly reproducing the stored forecasts.
+- **Environment.** Clone RUL-Fuse's `rulfuse` conda env (torch 2.14.1+cu126) as `p14`. Reuse RUL-Fuse's Nonastreda raw copy (verified file by file by the extraction) and its weights cache.
+- A fresh review agent's findings and their disposition are in `reviews/WP09-review-03-disposition.md`.
+
+## Final recheck, 2026-11-28 (user instruction)
+
+- **Learning check (synthetic, real trainer, contract ceilings).** On held-out synthetic tools whose lifetimes vary threefold, the model's MAE was 382 s, against 619 s for elapsed life and 719 s for the constant predictor. It beat elapsed on 9/10 tools. Fits took 70–150 s.
+- **HMM learning rate 1e-4 → 1e-3 (registered deviation from contract §9.1).** At 1e-4 the HMM phase never early-stopped and its first-passage forecast was worse than elapsed life. At 1e-3 it converges and its stages track wear (correlation 0.92). Decided on synthetic tools only; evidence in `reviews/WP09-hmm-learning-rate-evidence.md`.
+- **Metrics brought to the contract.** RMSE is now the root of the equal-tool mean MSE (§18.5; before, it was the mean of tool RMSEs). The worst outage-view error is recorded (§8). A non-finite loss or gradient now names the task, phase, epoch and tools.
+- **All three modalities in the synthetic fixture.** Report text was added, and every modality's projection receives gradients in a full fit.
+- **Finding, not changed:** on Nonastreda, F1's cross-attention almost never fires, because photos arrive in their own inspection events (PIPELINE.md §7.1).
+- **Parameter counts** are in PIPELINE.md §7.2: 310k (A0) to 347k (A2).
+
+## Registered before the run: equal-weight bag and A1r embedding references, 2026-11-28 (user instruction)
+
+Protocol version `wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref`. No WP09 fit or score exists yet. Both ideas are fixed now, before any result, and are reported whatever they show.
+
+- **Idea 1: `<arch>+bag`, a secondary result for every architecture** (`configs/wp09.json` `ensemble`, `wp09/ensemble.py`).
+  - The refit job combines the 4 inner fits and the refit of the same (fold, architecture, seed) as an equal-weight mixture of their predictive distributions. It does this on the refit's test tools and all 88 views, on the same device.
+  - Mean, first-passage mean and five-minute risk are the members' averages; quantiles come from the pooled mixture.
+  - **Fixed rules:**
+    - Equal weights.
+    - All 5 fits.
+    - No recalibration: intervals are reported raw, because the refit's calibration does not transfer.
+    - No warning thresholds.
+  - **Guarantees, tested:** the bag's NLL never exceeds the members' average NLL (Jensen). Its mean-forecast error never exceeds the members' average error, query by query. Beating the refit alone is not guaranteed, since each inner fit saw 5 tools instead of 8.
+  - The refit stays the primary contract result. `score` adds `<arch>+bag` arms (with outage views) and the paired comparison `<arch>+bag − <arch>`; `recompute` checks them independently.
+- **Idea 2: arm A1r = A1 + causal early-life references for the encoder embeddings** (`configs/wp09.json` `embedding_reference`, `wp09/reference.py`).
+  - **Rule:** contract §17.2, which so far covers only the 60 force descriptors, applied to the Mantis, DINOv2 and Qwen embeddings.
+    - For event t, the reference is the median, per token position, of the tool's visible readings delivered at operations ≤ 4 and before t.
+    - It is frozen after operation 4.
+    - Before then, a tool-balanced fallback from the fit tools is used.
+    - It is rebuilt inside every outage view, so hidden readings never enter it.
+  - **Model:** one relative token per absolute token, `W (scale(x) − scale(ref))` plus kind and status embeddings, with `W` the token's own input-projection weight. This adds 384 parameters. A tool-constant embedding offset cancels exactly (tested).
+  - **Label-free check of the data:** Nonastreda photographs exist at every pass from the first run, which has 4 passes. So the photo reference is the tool's first run.
+  - **Registration:** A1r is a fourth candidate in the inner out-of-fold selection, queued right after A1. The paired comparison `A1r − A1` is reported. **Registered extension of contract §17.2.**
+- **Cost, measured on synthetic tools** (1 thread, identical fixed epochs):
+  - A1r inner fits: +12–21%. A1r refits: +23–25%. The extra is the references rebuilt for each view.
+  - The bag: about 23 s per A1/A0/A2 refit and 29 s per A1r refit at synthetic size. That is 0.3–0.5 of a fit after batching the 88 views per member; it was 39–54 s before batching.
+  - The run grows from 90 to 115 fits (+25 A1r). Total compute rises by about 45%.
+- **Also fixed:** `slurm/collect_wp09.sh` flagged every study result that carries labels as "labels in sealed output", even in an unsealed run. Now it does so only for sealed results. It also checks that every refit carries a complete bag and that A1r fits used references.
+
+## Pre-Ruche audit and instrumentation, 2026-11-28 (user instruction)
+
+A fresh audit agent reviewed every WP09 module, script and test. It found no blocker: no crash path, no label leakage and no mis-scoring. Each finding below was verified and fixed.
+
+- **I1, the bag could discard the refit.** The refit's `.pt` and JSON are now written before the bag is computed. A bag failure is recorded as `ensemble={"error": ...}` plus a warning. Collect names the recovery command, `python -B -m wp09.ensemble <ds> <fold> <arch> <seed> --write`, which rebuilds the bag from the saved fits. Score, recompute and diagnose ignore a failed bag. Tested end to end.
+- **M1, jobs pending for ever.** Dependent jobs are submitted with `--kill-on-invalid-dep=yes`, so a failed prerequisite cancels them instead of leaving them stuck in `DependencyNeverSatisfied`.
+- **M2, no archive on an integrity failure.** Collect now writes the results archive even when an integrity check fails, and exits with the integrity status.
+- **M3, tests that did not test their claims.** Strengthened:
+  - The k-shot adaptation boundary is exactly operation k: the label at k+1 is never read, and the label at k is used.
+  - Report labels cannot change A1r forecasts or weights.
+  - The bag equals the members' average on outage views as well.
+  - The real `--only-missing` function is now tested.
+  - A1r GPU fits are reproducible.
+- **M4, incomplete independent recompute.** `wp09.recompute` now also checks RMSE (root of the equal-tool mean MSE), near-end MAE and NLL. Its per-tool metrics are tested equal to `wp09.score`'s.
+- **M5, stale text.** The `budget`, `selection`, `test_predictions` and `not_in_this_run` text in `configs/wp09.json` was updated.
+- **M6, unbounded A1r tokens.** The A1r relative difference is clipped at ±10 training standard deviations. Coordinates with near-zero training variance can no longer produce huge tokens, and the exact offset cancellation is kept.
+
+**Instrumentation** (user instruction: detect faults, overfitting and generalization errors):
+- **Per-fit trace.** Each fit's log shows its phases, every 10th epoch, early stops and timings.
+- **Hard stops.** A fit stops, with task, phase, epoch and tools, on: a non-finite loss, gradient or monitor score; a non-finite or non-positive forecast; crossed quantiles; predictive weights that do not sum to 1. These checks also cover the bag.
+- **Warnings** (`WARN` thresholds, stored in `warnings`):
+  - a phase stopped at its ceiling;
+  - the monitor rose more than 20% after its best epoch;
+  - a vanishing gradient;
+  - a generalization ratio above 2;
+  - a flat forecast;
+  - a collapsed or backward HMM;
+  - a modality that never appears.
+- **Per-fit `diagnostics`:**
+  - training-tool vs prediction-tool MAE, with the elapsed-life control;
+  - modality presence, F1 interaction rate and gate weights;
+  - HMM stage progression;
+  - A1r reference coverage.
+- **Run report.** `wp09.diagnose` writes `artifacts/wp09/score/diagnostics.md`. The collect job runs it before the integrity checks.
+
+**Synthetic check of A1r with tool-constant offsets** (contract ceilings, 5 folds × 2 held-out tools): neural MAE 410.6 s for A1 vs 400.7 s for A1r; A1r beats elapsed on 8/10 tools vs 6/10 for A1. The difference is within noise on 10 tools, but A1r learns at least as well.

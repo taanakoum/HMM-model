@@ -1,0 +1,4 @@
+# Shell scripts must keep LF line endings on Linux (CRLF breaks bash on Ruche).
+*.sh text eol=lf
+*.sbatch text eol=lf
+*.py text eol=lf

@@ -1,0 +1,83 @@
+{
+  "package": "WP02",
+  "status": "PASSED",
+  "requirement_ids": [
+    "physical-features",
+    "transfer"
+  ],
+  "fit_scope": "fold 0 source only; see fits.json",
+  "support_scope": "pseudo-targets only under diagnostic/target_exposed",
+  "query_scope": "four source validation rotations, no outer scoring",
+  "score_unlock": false,
+  "config_sha256": "b48b5af062f03f2ff89a26e4eb32bf9f32d520422c47985295ec4f99759c7e15",
+  "run": "34d8375706957756ad179b011b318d9787aef55b649f3b940b68e40272d14d22",
+  "manifest_sha256": "99cb0ecf54d2485fb72709d9702dbca4a674ddfe78b418ea978f19b805567981",
+  "feature_manifests": {
+    "nonastreda": "e4ae8a2acad7077eb4c4c28ff9934d0960754fc219c634a1c8aef53b17070325",
+    "matwi": "9c55d54b9b36f09410d8eccb33fad19342cec3bff54f315f47744e43a84c3cce"
+  },
+  "artifact_sha256": {
+    "wp02/controls.py": "f13e8b3fe08dc4ddf4a87f0040eb5e1c9e3fa437fd6b69d07630723056bd59eb",
+    "wp02/data.py": "967fd2cefcbcaaae6b29f07360fcbd26c0d0d05d791345f657202ad040119ea2",
+    "wp02/features.py": "3a30dd7591fd27fb8785b79dd48592bbeaf9ecc7ecc23060873898d1ceeee876",
+    "wp02/probes.py": "b34e53fd3d5b7d8405394933c8eaa5a6b5215548b92bbc685bc3b388d2d231b3",
+    "wp02/run.py": "7cce3e71bd195a74fca494037d804badf060f90d5c13ca8e4ba1dc92c5d73890",
+    "wp02/__init__.py": "19a58d20a25711ebbb9da138c80b15ef7c0858df104d37e5737133f81ab9d56b",
+    "configs/wp02.json": "b48b5af062f03f2ff89a26e4eb32bf9f32d520422c47985295ec4f99759c7e15",
+    "FEATURE_SCHEMA.json": "6038ddf28128a0e8bd786d9116b533914d0f76d824c083de4d916f7d48a4032c",
+    "tests/test_wp02.py": "2ad737fcd259ea1c3eb538870bb61fdd3d11786732f65d5f73ec5a6a7b2ba49d",
+    "tests/acceptance/test_wp02_real.py": "fd4713d634bccb66a45e1d46c2032fa3bbd7bbe588c23247502d76e6abf381f2",
+    "WP02_BASELINE_REPORT.md": "3f9067a89da6383f2c2d0d12ab8bfc931edd73b6c74693596d54513b1c4021d9",
+    "EXPERIMENT_REGISTRY.yaml": "4da3ff149f47b074984eaaf363bf00359127813f9bddde434cfd22f75fd74454",
+    "REQUIREMENT_TEST_MATRIX.csv": "193ab9c8c276c0392f083ce330cbca93fbf5526cad23daab9762d70ffa15ed74",
+    "DECISIONS.md": "b94e5d98f5cc5fbe111487e10859e51d187cf8d4042b724a8863bdf4ff5215c6",
+    "artifacts/wp02/CURRENT.json": "d84ade3441882e2b1d546c4047a9a4aa6dd26cd063692573677a1002458c1126"
+  },
+  "commands": [
+    {
+      "command": "python -B -m wp02.run (via runpy with process CPU timer)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -v",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m unittest discover -s tests/acceptance -v",
+      "exit_code": 0
+    }
+  ],
+  "tests": {
+    "default": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "acceptance": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "runtime": {
+    "raw_extraction_wall_s": 362.25,
+    "cached_run_wall_s": 21.313000000081956,
+    "cached_run_cpu_s": 17.078125,
+    "gpu_s": 0,
+    "real_ridge_fits": 216,
+    "synthetic_fits": 6
+  },
+  "findings": [
+    "Uncertain small absolute-force effect on Nonastreda; worse source-tool errors on MATWI",
+    "Maximum algebraic oracle residual 1.82e-12 s",
+    "Support labels and outer-test tools isolated"
+  ],
+  "unresolved": [
+    "WP04 compatible frozen encoder probes after real extraction",
+    "Outer test scores remain sealed",
+    "Known skew/offset controls do not establish transferable physical wear signal"
+  ],
+  "review": "reviews/WP02-review-01.md",
+  "next_action": "WP03 independent HMM numerical core, CPU only.",
+  "review_sha256": "1cd04feb949e33592858579621985253ba869cd68b383755ba93fae74853b54f"
+}

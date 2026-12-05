@@ -1,0 +1,9 @@
+﻿{
+ "scope":"CPU development only. Outer fold zero training tools, four fixed grouped rotations per dataset. No target support. No synthetic tools or WP05/06 learned weights.",
+ "arms":"Two matched no-lag and median-of-three-history arms in each of two families: force descriptors alone, and force descriptors plus real inspection image tokens and causal force-derived report tokens.",
+ "features":"Pinned frozen WP04 DINO and Qwen embeddings, raw inspection images at canonical delivery events. Reports describe current measured per-axis RMS in fixed decimal order-of-magnitude bins in newtons; no fitted thresholds or target fields. Encode identical strings once. Force ancestry mandatory.",
+ "history":"Per-axis median of three last strictly earlier usable force packets, per-axis known counts / 3, log1p(age of oldest / 100s). Fewer than three accepted with explicit counts. Reset per tool. History enters only the readout.",
+ "training":"Same seed 607, F0 direct 2 epochs, rank-checked source-only PCA16, joint 4 epochs per arm, learning rate .0003, same folds as real-force-training. 16 fusion fits and 32 joint fits. Frozen pretrained token backbones; train fusion/adapters and HMM/heads on real tools only.",
+ "evaluation":"Equal-tool MAE, bias, passage MAE, raw interval coverage and width, paired bootstrap intervals 2000 seed 607. For multimodal median3 also replay missing images, missing reports and all hidden during a fixed five-operation block, score post-block recovery. Compare prior real elapsed-only baseline.",
+ "threads":2,"extract_cap_s":900,"train_cap_s":900
+}

@@ -1,0 +1,102 @@
+{
+  "package": "WP00",
+  "status": "PASSED",
+  "fit_scope": [],
+  "support_scope": [],
+  "query_scope": [],
+  "requirement_ids": [
+    "contract",
+    "source-pins",
+    "legacy-caches",
+    "quality-suite",
+    "exposure",
+    "resources",
+    "historical-checkpoints"
+  ],
+  "artifact_sha256": {
+    "ADAPTATION_PROTOCOL.md": "8625af7b4d4b143b2b2c47fc4ad0f09c8180bf9f85bb92b468b2276f809b5955",
+    "ARCHITECTURE_AUDIT.md": "d80ad50a15bdfc08c5a03a2b7f040492b88148ba1580ffb5af6be4a7b835a236",
+    "configs/baseline.yaml": "a1701e58c55642923970dc9359314fcd5af62407d8c1ed8a9b49edf7faa01b5f",
+    "configs/outages.yaml": "06fd8853c070052429e91b0fe79bcd4fa4671348e1ea07cb225871d428f1f460",
+    "configs/quality.yaml": "70e74a7df2077bc7e71151d5c1d1f810c62de26145c7093c553d1f5f8c7a7fe4",
+    "configs/source-audit.tsv": "ab5273672739ffad232f9a4e2aa2f45055613a6e96e4f8de0274b2f33c677a64",
+    "DECISIONS.md": "a16384c6bd25e045210b03bb0668f9d2d20e845d007a68b2a57c1cfc02d8cfe5",
+    "EXPERIMENT_REGISTRY.yaml": "5c65a9f798d5f22c52054b19edfa5080cf65a8468c7d1ecb6c337a1b6a541888",
+    "Project14_Implementation_Prompt.md": "4f4a9bfa4c1a16c2d745abcd4fb1f640959f8a5954afbd87cd72d0721efd7a05",
+    "REQUIREMENT_TEST_MATRIX.csv": "f6ffae9f531667b7359a9f3039633c3fbd11e02ec741653ab095d1db472dcbc6",
+    "REUSE_MANIFEST.json": "c26ff939c3f5e14ef5a5020bd77504b06956ce078d96f91157827ede3dec3f94",
+    "RUN_PLAN.md": "04247a12d08e2db02827e1d911746693f853802a0376b033a0f069db03a7530f",
+    "scripts/audit_wp00.py": "aa5a86692a2ac544bad2029fc1aac05f3a58ae6055eca547f9391b5490f9288b",
+    "scripts/wp00_preflight.py": "67a8cb3a1968fc503c950ee0468a6a97fe22cc59a1833c7019abd10dd54f7972",
+    "status/environment-lock.txt": "9c19a70fb5d0a37593902a8cd9a6a753a679c29d8dc31c2ea3d1cdb757736f7c",
+    "status/wp00-preflight.json": "e31d7cbebb1cf22b2277d583bf91b1102381d99b0c7d2b568439c537bd8f1b31",
+    "tests/test_wp00.py": "d755fcfc264fdf54f7db58dac7ab1beb8b63ef413160dc45c4d50eaed82ee58e",
+    "WP00-intake.md": "9ddad0ce2cfd48d98ce55f4907bd6315579d6deabfe065e4d3574ce539df3d6f"
+  },
+  "commands": [
+    {
+      "command": "git ls-remote --symref https://github.com/taanakoum/{OmniFuser,RUL-Model,Multimodal-AI-for-Predictive-Maintenance}.git HEAD (each separately)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B scripts/audit_wp00.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B scripts/wp00_preflight.py --output status/wp00-preflight.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -v",
+      "exit_code": 0
+    },
+    {
+      "command": "D:\\RULModel\\.venv\\Scripts\\python.exe -B -m pytest -o addopts= -p no:cacheprovider -q tests/test_timeline.py::test_gap_axis_inserts_interior_runs_with_past_median tests/test_timeline.py::test_duplicate_attachment_rules tests/test_failure.py::test_ttf_rules_on_a_hand_made_sequence tests/test_uncertainty.py::test_inner_folds_disjoint_cover_and_deterministic",
+      "cwd": "../RUL Model",
+      "env": {
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0
+    }
+  ],
+  "tests": {
+    "audit": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_s": 6.711
+    },
+    "historical_fixture_subset": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_s": 9.13
+    }
+  },
+  "runtime": {
+    "real_preflight": "status/wp00-preflight.json",
+    "gpu_s": 0,
+    "training_fits": 0
+  },
+  "findings": [
+    "1,085 source/resource entries including 435 quarantined historical checkpoint candidates",
+    "Legacy pooled force and resized images incompatible",
+    "CPU environment and both real datasets located"
+  ],
+  "review": "reviews/WP00-review-02.md",
+  "unresolved": [
+    "WP01 recording clocks, duplicates, sensor/image ties and retirement evidence",
+    "WP04 actual-weight extraction, ROI edge retention"
+  ],
+  "next_action": "WP01 lifecycle adapters: verify acquired bytes, globally audit duplicates, validate clocks and ordered photo availability, then freeze physical-tool group splits.",
+  "previous_review": {
+    "location": "reviews/WP00-review-01.md",
+    "decision": "FAIL",
+    "sha256": "498f68631d260a4e7311bc872ec5ac4ec010bda663c0994b9c25445db58e15b7",
+    "correction": "Added opaque checkpoint hash inventory, independent coverage regression and corrected two descriptions."
+  },
+  "review_sha256": "67c86aba4a78c08561baaa362d27c2b01e0eae0efecb4fa21441909112d0efb2",
+  "score_unlock": false,
+  "gpu_gate": "closed"
+}

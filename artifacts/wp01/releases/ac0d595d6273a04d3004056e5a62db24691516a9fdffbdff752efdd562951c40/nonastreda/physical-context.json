@@ -1,0 +1,129 @@
+{
+ "fit_scope": [],
+ "support_scope": [],
+ "query_scope": [],
+ "preprocessing_hash": "9a91615b7af9e8f5d57eb28387bf848437c2fc2df61bd3f5f7c4e6b615c42723",
+ "acquisition_index_sha256": "37fba4fe931f4c5b4840ffb3fee543f0809dfd56532598b45644b152d7a7e797",
+ "content": {
+  "T1": {
+   "physical_group": "T1",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T2": {
+   "physical_group": "T2",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T3": {
+   "physical_group": "T3",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T4": {
+   "physical_group": "T4",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T5": {
+   "physical_group": "T5",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T6": {
+   "physical_group": "T6",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T7": {
+   "physical_group": "T7",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T8": {
+   "physical_group": "T8",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T9": {
+   "physical_group": "T9",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  },
+  "T10": {
+   "physical_group": "T10",
+   "cutting_speed_m_min": null,
+   "feed_per_tooth_mm": null,
+   "axial_depth_mm": null,
+   "material": null,
+   "known": {
+    "cutting_speed_m_min": false,
+    "feed_per_tooth_mm": false,
+    "axial_depth_mm": false
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "version": "wp03-numerical-v1",
+  "fit_scope": "independent synthetic training trajectories per condition and seed",
+  "support_scope": [],
+  "query_scope": "disjoint synthetic validation and test tools",
+  "production": {"degradation_states":5,"regimes":[1,3],"state_width":16,"hidden":64,"observations":16,"conditions":16,"history":32,"status":64,"seconds_per_rate_unit":100,"dtype":"float64"},
+  "upstream": {"physical_band_hz":[0,500],"high_from_hz":150,"force_window_s":8.192,"nonastreda_native_hz":1000,"matwi_native":"per-recording sample clock","quality_schema":"configs/quality.yaml","reference_schema":"FEATURE_SCHEMA.json","vision":"DINO-S/14 selected; extraction and ROI validation at WP04"},
+  "toy":{"degradation_states":3,"regimes":2,"conditions":1,"observations":2,"history":1,"status":1,"state_width":4,"hidden":16},
+  "seeds":[0,1,2],
+  "scenarios":["informative","noise"],
+  "train_tools":32,"validation_tools":16,"test_tools":40,
+  "epochs":65,"validation_every":5,"patience_evaluations":10,"learning_rate":0.012,
+  "training_fits":6,"device":"cpu","threads":2,"wall_budget_s":1200,"gpu_minutes":0,
+  "selection":"minimum validation mean-tool negative log observation scale per event plus mean-tool exact endpoint NLL in seconds",
+  "positive_gate":"Across paired seeds improve held-out weighted HMM objective vs initialization, and first-passage MAE and landmark conditional endpoint NLL vs the training-lifetime gamma usage prior.",
+  "negative_gate":"Verify observation-independent control, finite held-out outputs, and neutralization invariants. Report any apparent gain. No required gain over usage.",
+  "score_unlock":false
+}

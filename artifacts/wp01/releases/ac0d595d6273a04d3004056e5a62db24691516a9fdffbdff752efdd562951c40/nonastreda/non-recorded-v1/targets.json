@@ -1,0 +1,5101 @@
+{
+ "fit_scope": [],
+ "support_scope": [],
+ "query_scope": [],
+ "preprocessing_hash": "9a91615b7af9e8f5d57eb28387bf848437c2fc2df61bd3f5f7c4e6b615c42723",
+ "acquisition_index_sha256": "37fba4fe931f4c5b4840ffb3fee543f0809dfd56532598b45644b152d7a7e797",
+ "content": {
+  "landmarks": [
+   {
+    "event_id": "T1R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2903.918,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2903.918,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2808.092,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2808.092,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2712.016,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2712.016,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2615.94,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2615.94,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2519.487,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2519.487,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2423.08,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2423.08,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2326.208,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2326.208,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2229.336,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2229.336,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2135.238,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2135.238,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2040.117,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2040.117,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1942.991,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1942.991,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1845.865,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1845.865,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1742.552,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1742.552,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1646.035,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1646.035,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1549.251,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1549.251,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1452.467,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R5B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1452.467,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R6B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1355.204,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R6B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1355.204,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R6B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1257.636,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R6B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1257.636,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R6B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1160.01,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R6B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1160.01,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R6B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1062.384,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R6B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1062.384,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R7B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 971.91,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R7B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 971.91,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R7B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 875.018,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R7B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 875.018,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R7B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 777.975,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R7B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 777.975,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R7B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 680.932,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R7B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 680.932,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R8B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 583.561,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R8B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 583.561,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R8B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 486.162,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R8B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 486.162,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R8B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 388.79,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R8B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 388.79,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R8B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 291.418,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R8B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 291.418,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R9B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 194.334,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R9B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 194.334,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R9B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.255,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T1R9B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.255,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T1R9B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 5001.586,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 5001.586,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4879.756,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4879.756,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4765.212,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4765.212,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4650.668,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4650.668,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4533.153,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4533.153,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4411.488,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4411.488,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4289.184,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4289.184,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4166.88,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4166.88,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4046.546,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4046.546,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3924.505,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3924.505,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3801.781,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3801.781,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3679.057,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3679.057,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3558.2,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3558.2,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3436.033,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3436.033,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3312.929,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3312.929,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3189.825,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3189.825,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3068.464,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3068.464,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2945.839,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2945.839,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2822.335,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2822.335,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2698.831,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R5B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2698.831,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R6B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2577.25,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R6B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2577.25,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R6B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2454.593,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R6B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2454.593,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R6B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2330.947,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R6B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2330.947,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R6B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2207.301,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R6B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2207.301,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R7B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2085.481,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R7B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2085.481,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R7B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1963.335,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R7B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1963.335,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R7B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1839.75,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R7B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1839.75,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R7B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1716.165,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R7B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1716.165,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R8B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1594.022,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R8B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1594.022,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R8B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1471.857,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R8B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1471.857,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R8B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1348.39,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R8B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1348.39,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R8B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1224.923,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R8B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1224.923,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R9B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1102.894,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R9B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1102.894,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R9B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 980.804,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R9B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 980.804,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R9B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 857.335,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R9B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 857.335,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R9B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 733.866,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R9B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 733.866,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R10B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 611.97,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R10B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 611.97,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R10B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 490.12,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R10B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 490.12,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R10B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 366.696,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R10B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 366.696,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R10B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 243.272,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R10B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 243.272,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R11B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 121.625,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T10R11B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 121.625,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T10R11B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3738.239,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3738.239,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3642.125,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3642.125,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3546.016,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3546.016,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3449.907,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3449.907,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3353.661,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3353.661,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3258.019,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3258.019,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3163.244,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3163.244,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3068.469,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3068.469,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2975.998,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2975.998,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2880.562,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2880.562,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2784.872,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2784.872,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2689.182,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2689.182,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2609.112,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2609.112,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2513.449,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2513.449,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2416.498,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2416.498,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2319.547,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2319.547,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2223.896,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2223.896,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2128.009,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2128.009,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2031.778,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2031.778,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1935.547,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R5B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1935.547,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R6B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1839.552,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R6B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1839.552,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R6B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1743.321,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R6B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1743.321,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R6B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1646.747,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R6B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1646.747,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R6B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1550.173,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R6B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1550.173,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R7B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1453.719,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R7B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1453.719,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R7B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1357.297,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R7B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1357.297,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R7B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1260.632,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R7B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1260.632,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R7B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1163.967,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R7B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1163.967,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R8B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1067.554,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R8B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1067.554,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R8B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 971.001,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R8B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 971.001,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R8B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 874.129,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R8B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 874.129,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R8B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 777.257,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R8B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 777.257,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R9B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 680.344,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R9B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 680.344,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R9B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 583.092,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R9B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 583.092,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R9B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 486.124,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R9B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 486.124,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R9B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 389.156,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R9B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 389.156,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R11B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 291.952,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R11B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 291.952,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R11B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 194.626,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R11B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 194.626,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R11B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.313,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T2R11B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.313,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T2R11B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1821.083,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1821.083,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1737.064,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1737.064,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1642.996,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1642.996,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1548.928,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1548.928,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1453.017,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1453.017,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1356.52,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1356.52,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1259.319,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1259.319,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1162.118,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1162.118,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1066.204,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1066.204,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 969.993,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 969.993,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 872.567,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 872.567,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 775.141,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 775.141,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 679.437,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 679.437,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 583.493,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 583.493,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 485.992,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 485.992,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 388.491,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 388.491,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 292.577,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 292.577,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 196.454,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 196.454,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 98.227,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T3R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 98.227,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T3R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2020.924,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2020.924,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1925.806,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1925.806,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1831.509,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1831.509,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1737.212,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1737.212,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1644.149,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1644.149,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1548.747,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1548.747,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1451.861,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1451.861,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1354.975,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1354.975,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1259.195,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1259.195,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1162.92,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1162.92,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1065.372,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1065.372,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 967.824,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 967.824,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 871.64,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 871.64,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 774.962,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 774.962,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 678.566,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 678.566,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 582.17,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 582.17,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 485.893,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 485.893,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 389.213,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 389.213,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 291.457,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 291.457,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 193.701,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R5B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 193.701,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R10B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 96.978,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T4R10B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 96.978,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T4R10B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1444.129,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1444.129,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1350.707,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1350.707,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1255.033,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1255.033,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1159.359,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1159.359,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1063.686,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1063.686,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 967.713,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 967.713,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 870.571,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 870.571,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 773.429,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 773.429,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 677.847,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 677.847,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 581.799,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 581.799,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 484.494,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 484.494,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 387.189,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 387.189,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 291.501,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 291.501,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 195.484,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 195.484,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.742,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T5R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.742,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T5R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2139.78,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2139.78,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2044.101,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2044.101,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1948.468,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1948.468,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1852.835,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1852.835,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1764.769,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1764.769,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1669.916,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1669.916,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1587.05,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1587.05,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1504.184,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1504.184,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1408.032,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1408.032,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1311.983,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1311.983,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1215.619,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1215.619,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1119.255,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1119.255,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1022.884,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1022.884,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 926.32,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 926.32,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 829.246,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 829.246,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 732.172,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 732.172,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 635.372,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 635.372,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 538.193,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 538.193,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 440.448,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 440.448,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 342.703,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R5B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 342.703,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R6B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 292.464,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R6B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 292.464,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R6B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 195.0,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R6B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 195.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R6B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.5,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T6R6B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.5,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T6R6B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4465.055,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4465.055,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4372.36,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4372.36,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4277.915,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4277.915,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4183.47,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4183.47,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4087.524,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 4087.524,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3991.334,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3991.334,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3894.504,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3894.504,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3797.674,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3797.674,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3701.409,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3701.409,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3604.919,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3604.919,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3508.179,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3508.179,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3411.439,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3411.439,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3314.663,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3314.663,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3217.739,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3217.739,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3120.672,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3120.672,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3023.605,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3023.605,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2926.493,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2926.493,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2829.359,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2829.359,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2731.932,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2731.932,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2634.505,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R5B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2634.505,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R6B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2537.041,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R6B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2537.041,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R6B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2439.524,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R6B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2439.524,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R6B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2341.76,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R6B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2341.76,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R6B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2243.996,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R6B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2243.996,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R7B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2146.319,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R7B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2146.319,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R7B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2048.551,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R7B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2048.551,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R7B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1950.499,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R7B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1950.499,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R7B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1852.447,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R7B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1852.447,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R8B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1754.68,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R8B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1754.68,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R8B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1656.848,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R8B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1656.848,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R8B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1558.925,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R8B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1558.925,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R8B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1461.002,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R8B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1461.002,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R9B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1363.134,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R9B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1363.134,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R9B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1265.91,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R9B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1265.91,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R9B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1168.795,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R9B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1168.795,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R9B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1071.68,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R9B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1071.68,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R10B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 973.958,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R10B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 973.958,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R10B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 876.342,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R10B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 876.342,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R10B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 778.147,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R10B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 778.147,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R10B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 679.952,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R10B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 679.952,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R11B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 582.545,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R11B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 582.545,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R11B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 485.29,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R11B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 485.29,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R11B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 388.137,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R11B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 388.137,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R11B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 290.984,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R11B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 290.984,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R12B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 193.798,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R12B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 193.798,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R12B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.027,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T7R12B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 97.027,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T7R12B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2523.902,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2523.902,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2427.838,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2427.838,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2331.202,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2331.202,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2234.566,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2234.566,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2138.602,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2138.602,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2042.342,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2042.342,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1945.993,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1945.993,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1849.644,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1849.644,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1753.292,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1753.292,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1656.732,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1656.732,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1560.115,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1560.115,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1463.498,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1463.498,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1366.728,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1366.728,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1269.836,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1269.836,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1172.437,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1172.437,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1075.038,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1075.038,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 978.03,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 978.03,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 880.767,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 880.767,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 782.977,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 782.977,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 685.187,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R5B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 685.187,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R6B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 587.756,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R6B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 587.756,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R6B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 490.119,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R6B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 490.119,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R6B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 392.013,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R6B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 392.013,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R6B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 293.907,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R6B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 293.907,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R7B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 196.119,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R7B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 196.119,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R7B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 98.224,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T8R7B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 98.224,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T8R7B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R1B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3760.161,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R1B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3760.161,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R1B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3645.206,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R1B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3645.206,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R1B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3526.446,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R1B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3526.446,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R1B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3407.686,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R1B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3407.686,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R2B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3287.649,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R2B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3287.649,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R2B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3166.143,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R2B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3166.143,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R2B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3043.199,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R2B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 3043.199,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R2B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2920.255,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R2B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2920.255,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R3B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2840.207,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R3B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2840.207,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R3B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2759.968,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R3B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2759.968,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R3B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2679.087,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R3B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2679.087,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R3B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2598.206,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R3B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2598.206,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R4B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2517.727,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R4B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2517.727,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R4B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2437.231,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R4B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2437.231,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R4B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2356.404,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R4B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2356.404,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R4B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2275.577,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R4B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2275.577,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R5B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2194.901,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R5B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2194.901,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R5B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2114.059,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R5B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2114.059,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R5B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2032.901,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R5B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 2032.901,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R5B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1951.743,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R5B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1951.743,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R6B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1870.873,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R6B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1870.873,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R6B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1789.871,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R6B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1789.871,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R6B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1708.053,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R6B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1708.053,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R6B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1626.235,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R6B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1626.235,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R7B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1545.181,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R7B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1545.181,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R7B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1464.0,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R7B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1464.0,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R7B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1382.23,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R7B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1382.23,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R7B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1300.46,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R7B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1300.46,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R8B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1219.276,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R8B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1219.276,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R8B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1138.043,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R8B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1138.043,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R8B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1056.171,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R8B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 1056.171,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R8B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 974.299,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R8B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 974.299,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R9B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 893.082,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R9B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 893.082,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R9B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 811.833,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R9B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 811.833,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R9B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 730.097,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R9B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 730.097,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R9B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 648.361,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R9B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 648.361,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R10B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 567.187,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R10B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 567.187,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R10B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 486.004,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R10B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 486.004,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R10B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 404.862,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R10B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 404.862,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R10B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 323.72,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R10B4/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 323.72,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R11B1/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 242.752,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R11B1/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 242.752,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R11B2/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 161.896,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R11B2/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 161.896,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R11B3/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 80.948,
+    "rul_valid": true
+   },
+   {
+    "event_id": "T9R11B3/image",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 80.948,
+    "rul_valid": false
+   },
+   {
+    "event_id": "T9R11B4/end",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "rul_s": 0.0,
+    "rul_valid": false
+   }
+  ],
+  "tails": [
+   {
+    "dataset": "nonastreda",
+    "tool": "T1",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T1R9B2/image",
+    "endpoint_event_id": "T1R9B3/end/declaration",
+    "declaration_after_event_id": "T1R9B3/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 2999.744,
+    "endpoint_gap_s": 97.255,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T10",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T10R11B1/image",
+    "endpoint_event_id": "T10R11B2/end/declaration",
+    "declaration_after_event_id": "T10R11B2/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 5121.458,
+    "endpoint_gap_s": 121.625,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T2",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T2R11B3/image",
+    "endpoint_event_id": "T2R11B4/end/declaration",
+    "declaration_after_event_id": "T2R11B4/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 3818.211,
+    "endpoint_gap_s": 97.313,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T3",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T3R5B3/image",
+    "endpoint_event_id": "T3R5B4/end/declaration",
+    "declaration_after_event_id": "T3R5B4/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 1915.944,
+    "endpoint_gap_s": 98.227,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T4",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T4R10B1/image",
+    "endpoint_event_id": "T4R10B2/end/declaration",
+    "declaration_after_event_id": "T4R10B2/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 2115.85,
+    "endpoint_gap_s": 96.978,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T5",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T5R4B3/image",
+    "endpoint_event_id": "T5R4B4/end/declaration",
+    "declaration_after_event_id": "T5R4B4/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 1537.585,
+    "endpoint_gap_s": 97.742,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T6",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T6R6B3/image",
+    "endpoint_event_id": "T6R6B4/end/declaration",
+    "declaration_after_event_id": "T6R6B4/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 2235.377,
+    "endpoint_gap_s": 97.5,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T7",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T7R12B2/image",
+    "endpoint_event_id": "T7R12B3/end/declaration",
+    "declaration_after_event_id": "T7R12B3/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 4542.823,
+    "endpoint_gap_s": 97.027,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T8",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T8R7B2/image",
+    "endpoint_event_id": "T8R7B3/end/declaration",
+    "declaration_after_event_id": "T8R7B3/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 2617.509,
+    "endpoint_gap_s": 98.224,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   },
+   {
+    "dataset": "nonastreda",
+    "tool": "T9",
+    "target_kind": "time_to_observed_dulling",
+    "endpoint_rule": "first_recorded_image_label_dulled_v1",
+    "clock_version": "non-recorded-v1",
+    "endpoint_kind": "exact",
+    "final_prefix_event_id": "T9R11B3/image",
+    "endpoint_event_id": "T9R11B4/end/declaration",
+    "declaration_after_event_id": "T9R11B4/end",
+    "declaration_basis": "first_dulled_inspection_after_pass",
+    "endpoint_s": 3837.056,
+    "endpoint_gap_s": 80.948,
+    "censor_gap_s": null,
+    "closure_output_s": 0
+   }
+  ]
+ }
+}

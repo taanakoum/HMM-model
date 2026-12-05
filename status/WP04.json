@@ -1,0 +1,104 @@
+{
+ "package": "WP04",
+ "status": "PASSED",
+ "requirement_ids": [
+  "weights",
+  "cache",
+  "adapters"
+ ],
+ "config_sha256": "89808599244ace7d7738c55c3b9084510b84f61aea35f51f791463d7676fd4c8",
+ "code_artifact_sha256": {
+  "wp04/adapters.py": "fbaebd7effd37dd4a1262075696518a1f80e44e88f61cce46670e9f737054eda",
+  "wp04/cache.py": "1a4067ac8a8aaa87606514c5c95a020b9356c49e6537c5586d30005f65896746",
+  "wp04/encoders.py": "725ae8712fafbc79ff67b3f328c1557e78a8f78b83c7a5fcfcf82b1d388d7927",
+  "wp04/run.py": "680a3784ae52f53fb12a61e744fca0a20725c5c43f77fc2ce6ff827b59257c84",
+  "wp04/__init__.py": "6d3b00d9d4f5968ed7bd8e4d324778f1a3ff94f507402700aee7e539f8d45abd",
+  "configs/wp04.json": "89808599244ace7d7738c55c3b9084510b84f61aea35f51f791463d7676fd4c8",
+  "tests/test_wp04.py": "e8d18620c5ef715f93ca9ab9b195dfa0e1e278a8ff3136e4a74bd069b450cbdd",
+  "tests/acceptance/test_wp04_real.py": "e29aefce2611fadb7ff96ff56debbef9e015c41f69aae0dc1bee2136397fba88",
+  "ENCODER_CONTRACTS.md": "436579974b16739779c584883ca2b136b5b3e3ea010c7829fb386468c6952e35",
+  "EXPERIMENT_REGISTRY.yaml": "ce2919d8d089f758d5fd9c9a1836bb2e45bc5a3904773c8b450773e5b0d2add9",
+  "DECISIONS.md": "6a139622154ce88a8edc34bac1bf273f2010b0479935cb1fb97b1832f22ae0c3",
+  "REQUIREMENT_TEST_MATRIX.csv": "432ae1fad86988a98eb3084262adc7104521fbb5acc7d1f77667c70ee89af40f",
+  "artifacts/wp04/acceptance.json": "476d4d6c52b7af17f65b61162cc09d28ed5eae99be3521be140f611d2867c5f6"
+ },
+ "record_sha256": {
+  "artifacts/wp04/cache/06ad765542d8cf93ac8478a00a49bbb23462a85026f7753dc48a4799f9726117.npz": "72bf691370838056aadd14678f94ded0d6c4d72eefa503394979e6c4c3a9a355",
+  "artifacts/wp04/cache/4b5eca493c02638b3c1bbde06cf92040b8ff93d814473e75b0f9765d48952cfe.npz": "9ff2fb61f38412679dd431decb3af0747105584ef1eb8ed0f354e6d9b1fec2f9",
+  "artifacts/wp04/cache/86dc7981112ad732c4be29d091ef690d10f4e4df610901346034bf06659182f3.npz": "b45fa8fa686c26c515fad3c92124a5c4c8ad984998ad3b8c65330ced083b2355",
+  "artifacts/wp04/cache/42f09ab4bef4f69452cbb4ad1a8d780f8f4bd0c2f30214ac480fe575eecd08f4.npz": "eff1528aeb14f075fd65013aac3a471aa2700ea37751b0748089fe52d0018f15",
+  "artifacts/wp04/cache/e792839b0c2d7e3a02d583821d19d9450c0d9b9b73b4e68bdc2ae30e9878f272.npz": "90cefcf703859f722d672da01dddf5b8b70db259aa83e3eba51ffa78ee40415a",
+  "artifacts/wp04/cache/f0d93adc7e89331143b52f6fcd13e88b9546f4e4c9b62360e5dc426094e4b907.npz": "87181fa6e2f43fbe85ed1ef784f0ee22934673315d592ff02427aadc181bfe50",
+  "artifacts/wp04/cache/c15b3714129ca3b6f1fad7c4c6dae7f77717afe170df54837a290502354108b8.npz": "40c66c958fae1179380740372ee33e584d7d56a88b41ccf850695f3126dcaff7",
+  "artifacts/wp04/cache/8a99f5eb0eb58a47857fd48e74dd8d9199a06a3a972919156ececcb8080b31b5.npz": "01f0b7e3fa53b3b9821b95061f009f16a7dc5752860c461a0afcc061de087d25",
+  "artifacts/wp04/cache/8acc0b84ccceda5e9b711d49f999cda63a3006b8c089c6bd8f4e2dea959c4f1a.npz": "3865d041b9359fe5d5181764e7db34a7ca2d144ac191c4e8062a718016f5dc46",
+  "artifacts/wp04/cache/7a357781ba5139c58eb21678a4f065ba46ab09ba3117856e40989d3c8a954a69.npz": "39747efda455620afa5014e907c10e934a284a9330364219dd0109e08ef0d23a",
+  "artifacts/wp04/cache/b924fbf05b549c4a23831dd497013ee09068a9f04ccca6f5e19ff3dc37b235c1.npz": "1371ae2b7668f15719b2f2b7556193895281a226003d9cb912a739bdd10265f1",
+  "artifacts/wp04/cache/b65c2ff428ff1dd82e9e9fd4615a7bece3549329f249ffae111d03c4a1a8e629.npz": "86934ca14c2336576f27c1060e54dadec94c1004c05c80f46116e1aaadd38f9d",
+  "artifacts/wp04/cache/aad2cb01adf45c226397c52681f33a1b425d414f141f0c3955a0e3b5e0171241.npz": "c323b52f9128913d8730239c113fef22826fd27606ab80ae6ec13accc850d117",
+  "artifacts/wp04/cache/f6ea268675a066c13dd163b5c700beb3d6612e9405858a58ee364b6cca6d8772.npz": "86ce29f1f0e64eb983011fed0e5d2cd1082dab3d4f936ef712b7b69616b0dd6a",
+  "artifacts/wp04/cache/83cc34a4e4082819250a48175fdb5dacc041665e5e603de024d24d72a1a202c0.npz": "2289a312bcc936d0a48b4670818461c3be4192e1baf49704197beab16759c9d5",
+  "artifacts/wp04/cache/e4575ca5be1ac3e5acb5c3c45ebbe0efaeab843afb16a651f22c729ed8efe8a6.npz": "ef35121e22a6e282377a4cbea18b048e8efeccdaefa821eaadb77fecc462941e",
+  "artifacts/wp04/cache/4c65386b37e8e3c8e5a65c28d81a67009628664e68fd2f6d0e50b72fd56cd545.npz": "3dcee8b82d6711307eb744366532d995de1a9ffc91dc01af701709ce2db27709",
+  "artifacts/wp04/cache/97a79d435511ca3a625ff2c3e0926d715e8e27dd0485ffea6c4dac0faa87acac.npz": "5895ce1712d07020a77a12f6f0da6f596cf0b28d30306ba42d20ea25182df2f3",
+  "artifacts/wp04/cache/54631549da4344597cc4e3a405dbbeb1e92842e6c73be6ee404bb8ae8495e056.npz": "af034f9beb7655fdb4572da9ba7ff3ea99e876671aa923affe5af7f3aa93ffef",
+  "artifacts/wp04/cache/784301cb3cae0403ffc2e84d909922bddf7117133ae35b8073905aa2b8cee490.npz": "10bc394b1de7aa8a759b5f7f1ed846b6ee51398c7dde3e323dc9dcf6146ae8b0",
+  "artifacts/wp04/cache/8790a3b6e4a9e3d54937e7f1abc6d29a81bba67ccf722714c1f5ff402d897696.npz": "ccb545ff7923a87753bf1f5572fc82d3acb3001e627ce25da4bf52b1681890b7",
+  "artifacts/wp04/cache/391e58c160e347867852f993a278607c09eb43539602bc0aa74c1ae786334c3a.npz": "c963e7945c78711eb57e014470b21c460cce77d56514b8af2bb7a21ec39c5155"
+ },
+ "fit_scope": [],
+ "support_scope": [],
+ "query_scope": [],
+ "score_unlock": false,
+ "review": "reviews/WP04-review-01.md",
+ "runtime": {
+  "cpu_s": 42.109375,
+  "wall_s": 26.984999999869615,
+  "gpu_s": 0,
+  "first_success_wall_s": 46.672,
+  "first_success_cpu_s": 45.015625
+ },
+ "commands": [
+  {
+   "command": "python -B -m wp04.run",
+   "exit_code": 1,
+   "finding": "Strict load exposed two missing deterministic scale buffers in old Mantis checkpoint"
+  },
+  {
+   "command": "python -B -m wp04.run",
+   "exit_code": 0,
+   "executions": 2
+  },
+  {
+   "command": "python -B -m unittest discover -s tests -v",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m unittest discover -s tests/acceptance -v",
+   "exit_code": 0
+  }
+ ],
+ "tests": {
+  "default": {
+   "passed": 34,
+   "failed": 0,
+   "skipped": 0
+  },
+  "acceptance": {
+   "passed": 13,
+   "failed": 0,
+   "skipped": 0
+  }
+ },
+ "findings": [
+  "22 verified cache records across two development specimens and three actual pinned backbones",
+  "8 force-axis masks per source, preserved retained output and correct native support",
+  "Image edge and report ancestry preserved on the fixtures"
+ ],
+ "unresolved": [
+  "Two source tools establish extraction mechanics; grouped predictive merit and broader image geometry remain for later evaluation."
+ ],
+ "next_action": "WP05 CPU missing-modality fusion and outage replay; real outer scores remain sealed.",
+ "review_sha256": "7f5d785ea3a63d12b69b640ec2a69486cf7c23d8b36c183f2ced1ca210c142fc",
+ "review_disposition": "PASS"
+}

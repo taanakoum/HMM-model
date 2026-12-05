@@ -1,0 +1,26 @@
+version: quality-v1
+fit_scope: []
+support_scope: []
+query_scope: []
+domain: Each field is a defect fraction in [0,1]; 0 means no measured defect. Compute on the visible acquisition prefix or delivered object only.
+unknown: Zero placeholder and false known flag when prerequisite, denominator or measurement is absent. Missing modality supplies no quality packet.
+model_scaling: For each field use known values from current source-training tools only; give each eligible tool equal weight, population SD floor 0.0001. Zero masked coordinates after scaling. Flags remain unscaled.
+summary: One minus arithmetic mean of the known unscaled defect fractions. Return -1 for zero known fields. Persist last observed summary on empty queries.
+force:
+  invalid_fraction: "Number of nonfinite or invalid axis samples / expected axis samples on acquired rows; requires a positive row count and axis validity."
+  clipped_fraction: "Fraction of finite observed axis samples at or beyond documented per-axis acquisition rails in newtons; unknown unless rails available for all observed axes."
+  flatline_fraction: "Fraction of adjacent finite contiguous same-axis pairs with exactly equal recorded values in newtons; require verified spacing and at least one pair."
+  missing_axis_fraction: "Number of Fx,Fy,Fz with no usable sample / 3; known when the channel manifest and validity are available."
+  timestamp_gap_fraction: "Sum max(0,round(dt/native_period)-1) over within-recording intervals above 1.5 periods, divided by inferred missing plus observed sample count; requires verified native rate and strictly increasing sample timestamps."
+image:
+  low_contrast_fraction: "Divide decoded ROI luminance into nonoverlapping 8x8 blocks; fraction of complete blocks with population SD below 2 on 0..255; require one block. Luminance = .299R+.587G+.114B."
+  dark_fraction: "Fraction of decoded ROI pixels with luminance <=5 on 0..255; require nonempty RGB ROI."
+  bright_fraction: "Fraction of decoded ROI pixels with luminance >=250 on 0..255; require nonempty RGB ROI."
+  roi_loss_fraction: "Fraction of intended geometric ROI area outside the acquired frame; require documented acquisition ROI and positive intended area."
+  resolution_deficit: "max(0,1-min(decoded ROI width,height)/224) in pixels before resizing; require positive ROI dimensions."
+text:
+  schema_error_fraction: "Count malformed required delivered fields / number of required fields in fixed template; require versioned schema."
+  truncation_fraction: "Discarded token count / original token count using pinned tokenizer and 256-token budget including special tokens; require positive original token count."
+  missing_field_fraction: "Count absent required observational values / required observational slots for legally available sources; unknown with zero expected slots."
+  missing_source_id_fraction: "Count observed rendered source fields lacking acquisition IDs / observed rendered source fields; require at least one such field."
+  invalid_time_fraction: "Fraction of timed source fields with dependency availability later than report delivery; require recorded times for every field. Reject causally invalid packets before assimilation."

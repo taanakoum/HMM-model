@@ -1,0 +1,9 @@
+﻿{
+ "scope":"Real-only force-descriptor experiment, outer fold 0 development tools, all four existing grouped rotations per dataset. No target support, no outer scoring. Synthetic data and pretrained WP05/06 artifacts forbidden in this path.",
+ "seed":607,"threads":2,"wall_cap_s":900,"fusion_epochs":2,"joint_epochs":4,"learning_rate":0.0003,
+ "budget":"8 real F0 direct fits; within each rotation 2 matched 3-regime factorial HMM and neural head fits. At most 2 direct and 4 joint epochs, one update per training tool per epoch; no tuning or best-fold refit.",
+ "distribution":"Fit equal-tool coordinate means and scales on real training tools only, report valid-coordinate mass and unseen-tool standardized tail rate. Whiten a rank-checked 16-dimensional PCA of source fusion observations. Initialize forecast location using equal-tool log positive RUL, dynamics using mean source lifetime.",
+ "lag":"7 readout covariates: previous observed log RMS of Fx,Fy,Fz in training-scale units, coordinate availability, and log1p(age in cutting seconds / 100). At pass i use strictly earlier completed passes from the same tool. Mask missing observations, reset per tool; preserve prior reference on empty events. Zero covariates in matched control.",
+ "evaluation":"Tool-balanced MAE, signed error, first-passage MAE, raw interval coverage and width, paired lag change and 2000 tool bootstrap draws. Compare with the already measured real-source elapsed-only control. No protocol promotion on this diagnostic.",
+ "verification":"All caps enforced, training weights change, source-only fit scopes, held-out raw prefixes and perturbed suffixes, missing and restart boundaries on actual files, independent score recomputation and fresh review."
+}

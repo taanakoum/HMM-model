@@ -1,0 +1,18 @@
+{
+ "package": "WP08",
+ "status": "GPU_TRAINING_BY_USER_INSTRUCTION",
+ "decision_date": "2026-11-26",
+ "contract": "section 12: justified GPU extraction/pilot only where needed; RUN_PLAN.md: initial GPU budget zero",
+ "evidence": {
+  "cpu_fit_speed": "WP09 trainer smoke on real fold-0 inner fits: about 0.9 s per epoch (Nonastreda) and 3.4 s per epoch (MATWI) including monitor validation, 2 CPU threads; at the 230-epoch contract ceiling without early stopping this is at most about 3.5 and 13 minutes per fit",
+  "workload": "90 fits (75 in 15 Nonastreda configurations + 15 learning-curve fits, single seed); about 20-40 min of training on 4 A100s",
+  "encoders": "frozen encoder features were extracted on CPU (wp09.extract); no fine-tuning or adaptation is registered"
+ },
+ "gpu_seconds": 0,
+ "fit_scope": [],
+ "support_scope": [],
+ "query_scope": [],
+ "review": "to be confirmed by the WP09 freeze reviewer",
+ "next_action": "None for WP08. Reopen only if a registered experiment needs encoder adaptation or a measured CPU bottleneck appears.",
+ "decision_update": "2026-11-28: the user asked for GPU training. Training runs on gpua100 with 8 fits per A100 (slurm/wp09_gpu.sbatch); extraction stays on CPU (reviewed encoder loaders map to CPU; Nonastreda takes minutes). Laptop measurement: one synthetic fit was 2.1x slower on a small laptop GPU than on one CPU thread (launch-bound event-by-event model), so a CPU mode remains available. GPU correctness and reproducibility: tests/unit/test_wp09_e2e.py Gpu."
+}

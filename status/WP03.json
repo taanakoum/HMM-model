@@ -1,0 +1,88 @@
+{
+ "package": "WP03",
+ "status": "PASSED_CONFIRMATION",
+ "requirement_ids": [
+  "numerics",
+  "synthetic-learning",
+  "prefix-confirmation"
+ ],
+ "original_boundary": "status/wp03-failed-snapshot/WP03.json",
+ "prior_reviews": [
+  "reviews/WP03-review-01.md",
+  "reviews/WP03-review-02.md"
+ ],
+ "artifact_sha256": {
+  "artifacts/wp03-confirm/freeze.json": "89d196f12630a0a6d38cc2ea249960020fd1eef79c9b812b09c6b7f8fda8b81c",
+  "artifacts/wp03-confirm/informative-0-original.pt": "b2a49d15392a2830f0041c74c5670b644b8321f36bc7efbd44b01daaf2e7e7a9",
+  "artifacts/wp03-confirm/informative-0-prefix.pt": "5447c729feaaf70573a99f061bfbade701aacdb44f67e67e66587770575abc2f",
+  "artifacts/wp03-confirm/informative-1-original.pt": "259fb274113407cfa54ffaa3916647482829943005ac0e2e195670a1cc93aab1",
+  "artifacts/wp03-confirm/informative-1-prefix.pt": "83ead6d5db0fb7a58a234b8639eafda43ae856f4b8078cc5d86a5baf2e341ed2",
+  "artifacts/wp03-confirm/informative-2-original.pt": "e57dcbf48b3c5ccba3facc73bd87939890f8c35b9d152d2072e45a9eb62131d9",
+  "artifacts/wp03-confirm/informative-2-prefix.pt": "63f1c58ae48b3d4be5ff52a81b07b550bf7f1fa09a8bdc716f2ceca889a07479",
+  "artifacts/wp03-confirm/noise-0-original.pt": "005efe0358963608bd69a2044c2902c54685af5e96905201b74e6e0989a86557",
+  "artifacts/wp03-confirm/noise-0-prefix.pt": "c4fb5ddf3e52413d20e3dd614db16fdb927eae99084b6ad224c6ea6c065a1d89",
+  "artifacts/wp03-confirm/noise-1-original.pt": "91f2368ee7e379220ca0a9419bfb588957c88f8f405ed6a322a89fbafc1bc5ab",
+  "artifacts/wp03-confirm/noise-1-prefix.pt": "04a0975b2f9fb52d344bf6fe0f4feeafb6d0178aea1392b693ba5df6deec0fcb",
+  "artifacts/wp03-confirm/noise-2-original.pt": "c10a726abc6c207fb764512d75eab28f1f56ea4964b67884f5d9148f384ffd15",
+  "artifacts/wp03-confirm/noise-2-prefix.pt": "9edbdbdfff8328ab23a56b3e12c3dce54e0935c0e4d2df0f77a4547d5af9ca20",
+  "artifacts/wp03-confirm/per-tool.csv": "d2ac0989ac6a38fe584b64becc4fb603fd969a0ae3fcb2e6dcec34ee30b686c3",
+  "artifacts/wp03-confirm/result.json": "8aafc87479769af7c8182cf37ffc57cfa260b8b4146cfffd9a475921bb44857f",
+  "configs/wp03-confirm.json": "6e209457eb5a9694590298e2448822282d69a0def8d6653ce0cd38e8e19492f2",
+  "scripts/confirm_wp03.py": "42e30f39273957e722734815300a261eee73b4f06bece6564b9444feececc9df",
+  "scripts/audit_wp03.py": "17e29539104d0e0e65af764e4c9fe132a8e8aeed9c7180ecc68d89d0fc39b63d",
+  "WP03_CONFIRMATION.md": "c1ac2d6cb71585156db0be3fd5ed650214da1491d6cb7168d55bb359c98f5cbd",
+  "tests/test_wp03_confirm.py": "2633a2c86a4f69bccb9d6729abc45beba0c313cdebe586e3eb5e4a5ca7b61ca8",
+  "tests/acceptance/test_wp03_confirm.py": "c1f1af38ef0efd85919c8b2bcd956f812ab4974a0a26ce6566baba40e2b0c0e1",
+  "DECISIONS.md": "c10b522c9ddea4bd7a947fdb033df63aa3ea408025753fcbd73ee66ea5e91cc1",
+  "EXPERIMENT_REGISTRY.yaml": "e153d9c273d524624da370d3b918dd0a76b4043cb80a9f468560ce00da9bce6d",
+  "REQUIREMENT_TEST_MATRIX.csv": "1ea77c16857891ede9b65d6e945ce6e8336553b1ef5d02111a265bf931962120",
+  "status/wp03-failed-snapshot/WP03.json": "07b5205c6caf8e6f49fef2f4bc724bd9eed6097e4359a7b1a8968b560be1f8f3"
+ },
+ "review": "reviews/WP03-review-03.md",
+ "fit_scope": "140311 synthetic training cohorts",
+ "support_scope": [],
+ "query_scope": "140311 synthetic validation and test tools",
+ "score_unlock": false,
+ "commands": [
+  {
+   "command": "python -B -m scripts.confirm_wp03",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m unittest discover -s tests -v",
+   "exit_code": 0
+  },
+  {
+   "command": "python -B -m unittest discover -s tests/acceptance -v",
+   "exit_code": 0
+  }
+ ],
+ "tests": {
+  "default": {
+   "passed": 30,
+   "skipped": 0,
+   "failed": 0
+  },
+  "acceptance": {
+   "passed": 11,
+   "skipped": 0,
+   "failed": 0
+  }
+ },
+ "runtime": {
+  "cpu_s": 111.5,
+  "wall_s": 69.2339999997057,
+  "gpu_s": 0
+ },
+ "findings": {
+  "objective": -1.5422667788100606,
+  "mae_s": -83.43784006312042,
+  "nll": -0.37912250668827774,
+  "nll_vs_original": -0.3363486516100096
+ },
+ "unresolved": [
+  "Synthetic evidence only. Real model requires source-only validation."
+ ],
+ "next_action": "WP04 bounded real-weight encoder, cache and adapter checks on CPU.",
+ "review_sha256": "e4627199fc0a307ea9aded7f2fa907aded1561033411c1bc9d19b557546a4574"
+}

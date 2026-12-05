@@ -1,0 +1,34 @@
+requirement,package,check,evidence,state,fit_scope,support_scope,query_scope
+contract,WP00,extracted Markdown digest and sections 0 through 22,test_contract_identity_and_coverage,passed,[],[],[]
+source-pins,WP00,compare immutable Git blob contents and remote default heads,test_pinned_bytes_independent_git_object_lookup,passed,[],[],[]
+legacy-caches,WP00,inspect array headers and reject incompatible historical stores,test_all_legacy_arrays_excluded_and_selected_weights_exist,passed,[],[],[]
+historical-checkpoints,WP00,compare checkpoint roots against quarantined paths and independently hash sample,test_historical_checkpoints_quarantined,passed,[],[],[]
+quality-suite,WP00,five quality fields per modality and fixed validation suite,test_quality_and_validation_suite,passed,[],[],[]
+exposure,WP00,distinct registry namespaces and locked score evaluation,test_strict_and_exposed_results_have_disjoint_namespaces,passed,[],[],[]
+resources,WP00,real CPU input and autograd smoke plus metadata reconciliation,test_real_preflight_includes_unpaired_rows,passed,[],[],[]
+lifecycle,WP01,independent endpoint arithmetic and copy/missing event clocks,tests/test_wp01.py and tests/acceptance/test_wp01_real.py [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed,[],[],[]
+physical-features,WP02,analytic tones and masking and causal first-four references,tests/test_wp02.py,passed,source_train,[],source_validation
+transfer,WP02,paired manifests and label access spies and frozen scalar replay,tests/acceptance/test_wp02_real.py [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed,source_train,diagnostic_support,source_validation
+numerics,WP03,path enumeration gradient checks and survival integrals,tests/test_wp03.py,passed,[],[],[]
+synthetic-learning,WP03,registered informative and noise learning controls and usage-matched label shuffles,artifacts/wp03/synthetic-pilot.json and artifacts/wp03/score-audit.json [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],failed_positive_gate,synthetic_train,[],synthetic_validation_and_test
+prefix-confirmation,WP03,paired first-passage ablation on fresh tools,artifacts/wp03-confirm/result.json and tests/acceptance/test_wp03_confirm.py [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed_synthetic_gate,synthetic_train,[],fresh_synthetic_holdout
+weights,WP04,three real-weight CPU extractions with native source timing and cache verification,tests/test_wp04.py and tests/acceptance/test_wp04_real.py [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed,[],[],[]
+fusion,WP05,causal source-aware views and single-modality learning and empty-evidence invariance,tests/test_wp05.py and tests/acceptance/test_wp05_fusion.py [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed_cpu_checks,synthetic_train,[],synthetic_validation_and_test
+outage-timing,WP05,query-only RNG invariance and asynchronous report delay with hidden or assimilated parent,tests/test_wp05.py,passed_cpu_checks,[],[],[]
+online,WP06,incremental versus batch mixed endpoints native toy fitting and fresh process resume,tests/test_wp06.py and tests/acceptance/test_wp06.py and artifacts/wp06/restart-audit.json [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],cpu_evidence,synthetic_train,[],synthetic_validation_and_test
+calibration,WP07,nested fixed-model calibration and three-candidate source selection with whole-tool exclusions,wp07/verify.py and tests/acceptance/test_wp07_nested.py [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],development_audit_outer_held,outer0_source_only,[],outer0_source_validation
+compute,WP08,bounded measured bottleneck and numerical parity,,conditional,[],[],[]
+delivery,WP09,locked per-tool scoring and independent recomputation,scripts/wp09_gate.py (exit 3),blocked_entry_gates,[],[],[]
+trend-causal,WP02X,hand-computed delta/trend/MAD/age/support; zero-exposure unknown; future-row and prefix invariance; leak control flagged,tests/unit/test_feature_extensions.py::Trends [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed,[],[],[]
+fourier-time,WP02X,zero/long/invalid exposure; periodic collision resolved by monotone log1p; torch/numpy parity; default disabled,tests/unit/test_feature_extensions.py::Fourier [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed,[],[],[]
+film,WP02X,exact identity at init; absent tokens untouched and isolated; finite gradients; default disabled,tests/unit/test_feature_extensions.py::FiLM [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed,[],[],[]
+spectral-extras,WP02X,known sinusoids; Nyquist band unknown; gap segments not concatenated (hand Welch); zero signal; coherence,tests/unit/test_feature_extensions.py::Spectral [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed,[],[],[]
+feature-sanity,WP02X,informative trend learns; no-signal no benefit; future leak wins but is gated,tests/sanity/test_feature_probe_sanity.py [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],passed,synthetic,[],synthetic
+feature-ablation-real,WP02X,registered E1-E4 grouped ridge probes on outer0 source rotations,tests/acceptance/test_feature_ablations_real.py [archived 2026-11-27: D:/Project14/archive/cleanup-2026-11-27.zip],blocked_sealed_release,outer0_source_only,[],outer0_source_validation
+missing-modality-fusion,WP05,all 7 subsets + all-missing invariance to poisoned absent content; zero gradient into absent inputs; partially masked tokens excluded from pooling; padding gives no evidence; stale image not fresh; F1 interaction off below 2 fresh; hidden Fz axis; 4 of 5 injected faults caught (1 equivalent: redundant adapter zeroing),tests/unit/test_missing_modality_fusion.py,passed,synthetic,[],synthetic
+encoders-ruche,WP09,pinned encoders fetched on the Ruche login node; audited checksums verified before use,tests/unit/test_wp09.py::RucheEncoders,passed,[],[],[]
+wp09-scopes,WP09,outer/inner/refit scopes disjoint; each training tool out-of-fold once; sealed refit,tests/unit/test_wp09.py::Scopes,passed,[],[],[]
+wp09-scheduling,WP09,per-config plan; refit after its 4 inner fits; failures propagate; locks; freeze-aware resume,"tests/unit/test_wp09.py::Packing,ReviewFixes",passed,[],[],[]
+wp09-refit-path,WP09,"refit on real data: median inner epochs, 88 sealed views, no labels, calibration",scratch smoke 2026-11-27 (see DECISIONS),passed_smoke,[],[],[]
+wp09-rebinding,WP09,all-tool cache rebinding,tests/unit/test_wp09_paths.py,runs_on_ruche_after_extraction,[],[],[]
+wp09-final,WP09,locked per-tool scoring and independent recomputation,"wp09/score.py, wp09/recompute.py",pending_ruche_run,[],[],[]

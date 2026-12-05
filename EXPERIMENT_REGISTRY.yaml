@@ -1,0 +1,153 @@
+version: 1
+fit_scope: []
+support_scope: []
+query_scope: []
+score_unlock: false
+WP00: {device: cpu, fits: 0, gpu_minutes: 0, experiment: bounded real resource and CPU environment preflight}
+WP01:
+  device: cpu
+  training_fits: 0
+  gpu_minutes: 0
+  experiment: full lifecycle conversion and scoped native-rate band diagnostics
+  source_scopes: outer training tools and each inner training rotation
+  query_scope: []
+  support_scope: []
+  result: artifacts/wp01/CURRENT.json
+WP02:
+  protocol: configs/wp02.json
+  device: cpu
+  real_ridge_fits: 216
+  synthetic_fits: 6
+  fit_scope: fold 0 source tools only, grouped tuning and refit within four inner rotations
+  support_scope: source pseudo-target labels only for G2 and G3
+  query_scope: source validation
+  score_unlock: false
+  result: artifacts/wp02/CURRENT.json
+WP03:
+  protocol: configs/wp03.json
+  device: cpu
+  synthetic_configurations: 6
+  fit_executions: 24
+  replay: three repetitions of the same six configurations for checkpoint persistence and numerical repairs
+  gpu_minutes: 0
+  fit_scope: synthetic training trajectories only
+  support_scope: []
+  query_scope: synthetic validation and test trajectories
+  result: artifacts/wp03/synthetic-pilot.json
+  original_result: artifacts/wp03/registered-v1/synthetic-pilot.json
+  outcome: failed_positive_gate
+  score_unlock: false
+WP03_confirmation:
+  protocol: configs/wp03-confirm.json
+  device: cpu
+  fits: 12
+  arms: [original, prefix]
+  gpu_minutes: 0
+  fit_scope: 96 synthetic training tools per scenario and seed
+  support_scope: []
+  query_scope: namespace 140311 synthetic holdout
+  result: artifacts/wp03-confirm/result.json
+  score_unlock: false
+WP04:
+  protocol: configs/wp04.json
+  device: cpu
+  model_fits: 0
+  gpu_minutes: 0
+  specimens: [T1, Set01]
+  fit_scope: []
+  support_scope: []
+  query_scope: []
+  result: artifacts/wp04/acceptance.json
+  score_unlock: false
+WP05:
+  protocol: configs/wp05.json
+  outages: configs/outages.yaml
+  device: cpu
+  synthetic_fusion_fits: 2
+  total_fusion_fit_executions: 4
+  rerun_reason: packet-mask and image-dependent report timing repair after review 01
+  prior_evidence: status/wp05-before-repair
+  synthetic_pca_maps: 2
+  fit_scope: synthetic training tools only
+  support_scope: []
+  query_scope: distinct synthetic validation and test cohorts
+  machine_tool_forward_fixtures: [T1, Set01]
+  result: artifacts/wp05/result.json
+  gpu_minutes: 0
+  score_unlock: false
+architectures:
+  A0: {force: Mantis, fusion: F0, operating_states: 1}
+  A1: {force: Mantis, fusion: F1, operating_states: 1}
+  A2: {force: Mantis, fusion: F1, operating_states: 3}
+  A1r: {force: Mantis, fusion: F1, operating_states: 1, embedding_reference: "contract 17.2 prefix reference applied to Mantis/DINOv2/Qwen embeddings (registered 2026-11-28)"}
+  bag: {members: "4 inner fits + refit", weights: equal, calibrated: false, role: secondary, registered: 2026-11-28}
+  A3: {force: Chronos-2, fusion: F1, operating_states: 3, admission: optional bounded CPU gate}
+result_namespaces:
+  strict: {path: strict/unseen_tool, fit: source_only, primary: true}
+  strict_matched: {path: diagnostic/strict_matched, arms: [G0-ABS,G0-REL], population: eligible_query_survivors}
+  exposed: {path: diagnostic/target_exposed, arms: [G2,G3_ORACLE], primary: false}
+real_target_diagnostics: Locked until main protocol freeze. Exploratory support/query episodes use source pseudo-targets.
+
+WP06:
+  protocol: configs/wp06.json
+  device: cpu
+  phase_epochs: [4, 8, 4]
+  fit_scope: synthetic training tools
+  support_scope: []
+  query_scope: synthetic test and validation only
+  real_forward_only: [T1, Set01]
+  report: WP06_INTEGRATION_REPORT.md
+  native_fixture: artifacts/wp06/native-e2e.json
+  metrics: artifacts/wp06/metrics.csv
+  score_unlock: false
+
+WP07_source_development:
+  protocol: configs/wp07.json
+  verification_dependencies: configs/wp07-dependency-lock.json
+  real_source_partition: outer_fold_0_development
+  development_seed: 607
+  selection: three fixed candidates with three complementary inner rotations per evaluation rotation
+  calibration: fixed multimodal candidate with whole-pipeline exclusions
+  target_support: []
+  gpu_seconds: 0
+  outer_unlock: false
+  report: WP07_STRICT_EVALUATION.md
+
+feature_ablations_E1_E4:
+  protocol: configs/feature_ablations.yaml
+  device: cpu
+  default_enabled: false
+  fit_ceiling: 1152
+  ridge_fits_executed: 1272
+  synthetic_sanity_fits: 56   # per sanity-suite run (24 informative + 24 no-signal + 8 leak)
+  gpu_minutes: 0
+  fit_scope: outer fold 0 source tools only (real); synthetic grouped tools (sanity)
+  support_scope: []
+  query_scope: inner validation tools
+  outer_unlock: false
+  status: real probe complete 2026-11-26 (337 s); E1/E3 rejected; E2/E4 eligible on MATWI only, not admitted (all MATWI arms worse than constant)
+  arms_frozen_registry_unchanged: [A0, A1, A2]
+  report: RESULTS.md
+
+exposure_learnability:
+  protocol: configs/exposure-learnability.json
+  namespace: diagnostic/target_exposed
+  device: cpu
+  fits: 32
+  wall_s: 571
+  seed: 607
+  fit_scope: outer fold 0 development rotations; exposed arm adds first-half prefixes of validation tools
+  support_scope: first half of each validation tool (exposed arm only)
+  query_scope: validation tools, prefix and suffix scored separately
+  outer_unlock: false
+  reproduction: strict/short equals archived real-force result exactly
+  report: EXPOSURE_LEARNABILITY.md
+
+wp09_final:  # single seed [0], 30 configurations, 150 fits (user instruction 2026-11-27)
+  protocol: configs/wp09.json
+  freeze: configs/wp09-freeze.json (pending: all-tool encoder caches not yet extracted)
+  device: cpu (Ruche CPU array), gpu_hours: 0
+  fits_planned: 150
+  fits_executed: 0 final; 6 tiny-ceiling smoke fits in a scratch folder (not results)
+  outer_unlock: false
+  runbook: RUCHE_RUNBOOK.md

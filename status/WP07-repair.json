@@ -1,0 +1,22 @@
+{
+  "package": "WP07-repair",
+  "status": "DEVELOPMENT_VALIDATED_OPERATIONAL_AND_FINAL_HELD",
+  "fits": 56,
+  "tests": {
+    "unit_passed": 49,
+    "acceptance_passed": 26
+  },
+  "review": "reviews/WP07-repair-review-02.md",
+  "support_scope": [],
+  "outer_unlock": false,
+  "gpu_unlock": false,
+  "operational_use": false,
+  "execution_lock": "f8fe6a47d5aaab530369e51b190f691b417e20e7ccd145df21b841c5d9876e97",
+  "files": {
+    "artifacts/wp07-repair/comparison.json": "5e841b880b2868044c0a75d908a49d5867db1f74c1be062cf5aee27da58271ef",
+    "WP07_REPAIR_REPORT.md": "6f3a1be839f72278d18e59885e377c4cbb3f381797a7f1d5a56598051d0ebdd1",
+    "reviews/WP07-repair-review-02.md": "9cd138edb910d207972a4fb9a83e65e7dcd989956536a2b96589fe495f927ad0",
+    "wp07_repair/evaluate.py": "110408eb292104f4a86f64d79b1159a3cbeb6e71729ebbc4b1492ffdb5a02de0",
+    "tests/acceptance/test_wp07_repair.py": "84c5b843c3cc3c77b223e41ad1648eda9da645aab67ef37834b737349ec355c2"
+  }
+}

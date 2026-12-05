@@ -1,0 +1,75 @@
+{
+ "package": "WP02X-feature-extensions",
+ "status": "REAL_PROBES_COMPLETE_E1_E3_REJECTED_E2_E4_ELIGIBLE_MATWI_NOT_ADMITTED",
+ "default_enabled": false,
+ "fit_scope": "synthetic grouped tools only (executed); outer0 source rotations (registered, not executed)",
+ "support_scope": [],
+ "query_scope": "synthetic validation tools",
+ "outer_unlock": false,
+ "gpu_seconds": 0,
+ "real_ridge_fits": 1272,
+ "synthetic_ridge_fits_per_sanity_run": 56,
+ "tests": {
+  "unit": {
+   "passed": 19,
+   "failed": 0,
+   "skipped": 0
+  },
+  "sanity": {
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0
+  },
+  "mutation": {
+   "injected": 5,
+   "detected": 5
+  },
+  "acceptance_feature": {
+   "passed": 0,
+   "failed": 1,
+   "reason": "BLOCKED sealed WP01 release"
+  },
+  "acceptance_existing": {
+   "collected": 17,
+   "passed": 7,
+   "errors": 9,
+   "failures": 1,
+   "note": "errors are PermissionError on sealed release.json"
+  },
+  "default_suite": {
+   "ran": 49,
+   "passed": 48,
+   "failed": 1,
+   "note": "external historical checkpoint drift"
+  }
+ },
+ "commands": {
+  "unit": "python -B -m unittest discover -s tests/unit -v (exit 0)",
+  "sanity": "python -B -m unittest discover -s tests/sanity -v (exit 0, 18.6 s)",
+  "probe": "python -B -m wp02x.run (exit 3 BLOCKED)",
+  "spectral_cache": "python -B -m wp02x.spectral_cache (exit 3 BLOCKED)"
+ },
+ "blocker": "artifacts/wp01/releases/* and artifacts/wp02/runs/34d8375... deny read access to the current user",
+ "next_action": "Restore read access, then run wp02x.spectral_cache, wp02x.run and the acceptance suite; request independent review of the real result before any eligibility claim.",
+ "review": "reviews/WP02X-review-01.md",
+ "artifact_sha256": {
+  "wp02x/__init__.py": "2a962e5dbe1fce3ac0b89c3ea757a3524e9edea70eb3403e2427d02123674ab5",
+  "wp02x/trends.py": "ecee8966a73d828e242e2354ff39e61fe83d6b651255b44a27d7212dbb0c3f69",
+  "wp02x/fourier.py": "e3be89dd5cb7db189f7b6ff35e30c5562ef50e520057a15a5dcd2650a57f730c",
+  "wp02x/film.py": "54b33eec3da590686e5255ceda03cb4bb686f8fd4ce00cca8816fe7b23526636",
+  "wp02x/spectral.py": "1f9932f4ab7c98af3a328615b74bb16e5cf71867ca7be7b5cd54dfe5a20b3276",
+  "wp02x/spectral_cache.py": "4f2a46d6e00094f236386b679e242fe5522a9db165fb56b8afcbdd2b4c5dd6bb",
+  "wp02x/run.py": "5bd5f1d0e8ce027f3df3fc71d4607a5b587f4a96d5f2800bd5f1cf61732ebe02",
+  "configs/feature_ablations.yaml": "5f671a7df9eec3ac97b91946bc12054b3395fd50477b12bf613c0553193bd44b",
+  "tests/unit/test_feature_extensions.py": "b1599dbf897842c05bd7f24bc3b341f8f0a714a09d9f07d42ea52a0cd7416085",
+  "tests/sanity/test_feature_probe_sanity.py": "1da8b06fa061d3998a0d0172327eb84859b187c9ace675ac197ea0da9bec5eb6",
+  "tests/acceptance/test_feature_ablations_real.py": "6f394cd46af63ce3a348e83c31f53fc64cf4ce43b1148d4b99d04d1c0bbf298d",
+  "RESULTS.md": "af65f8b9632338c90638d81d0a57e408845ff65ab3828daa849a1d58247654d9",
+  "LIMITATIONS.md": "0ef35e3d5cf9238cb2a89c85bcb84b1d21763f29f12ec03dbef23d143b821f86",
+  "DECISIONS.md": "53961c949fbfb2bb5cf7c5147cb0df670d8ab154c602a9d12b6fa8abaa4285dc",
+  "EXPERIMENT_REGISTRY.yaml": "20eea795bfa71c5c0a2af3a2b2b5a61020855c5bdd73996c6c449691c08e4455",
+  "REQUIREMENT_TEST_MATRIX.csv": "dcde72de34fda4564e276cbb4a694d1f01792210345112d48db8c666df3cd69b",
+  "RUN_PLAN.md": "b2aede22c9308dc6a43e7501da58ff486802496ad3d3cab6942b5f0dbfa54b78"
+ },
+ "review_fixes": "reviews/WP02X-review-01.md findings 1-11 addressed (fold-loop scope log + invariance tests, cross-tool control, E3 applicability, minor numerics)"
+}

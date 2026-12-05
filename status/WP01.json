@@ -1,0 +1,103 @@
+{
+  "package": "WP01",
+  "status": "PASSED",
+  "fit_scope": "native spectra restricted to the listed source folds",
+  "support_scope": [],
+  "query_scope": [],
+  "requirements": [
+    "native-source-integrity",
+    "lifecycle",
+    "ordered-availability",
+    "duplicate-provenance",
+    "nested-splits",
+    "physical-band"
+  ],
+  "commands": {
+    "full_acquisition": "D:/Project14/.venv/Scripts/python.exe -B -m wp01.build",
+    "fast_tests": "D:/Project14/.venv/Scripts/python.exe -B -m unittest discover -s tests -v",
+    "acceptance": "D:/Project14/.venv/Scripts/python.exe -B -m unittest discover -s tests/acceptance -p test_wp01_real.py -v",
+    "final_assembly": "python -B -m wp01.build --index-sha256 37fba4fe931f4c5b4840ffb3fee543f0809dfd56532598b45644b152d7a7e797"
+  },
+  "training_fits": 0,
+  "gpu_seconds": 0,
+  "score_unlock": false,
+  "review": "reviews/WP01-review-01.md",
+  "next_action": "WP02 CPU usage, physical-feature and source-only prefix probes on the locked WP01 release. Keep target-exposed arms sealed until protocol freeze.",
+  "release": "ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40",
+  "release_manifest_sha256": "c410805a543bec64bde635ce9b5b527dab95f43ba5c5b2ea394b42bcae01d8a3",
+  "acquisition_index_sha256": "37fba4fe931f4c5b4840ffb3fee543f0809dfd56532598b45644b152d7a7e797",
+  "superseded_development_releases": [
+    "34d480738a075e8100862b77b5c23e9c076c8ee2bbb39934bb0805c1a7390ca3",
+    "a51299a96be3b5485af114b1bb5c3889bc2f817883a247effb08c2f660be6750"
+  ],
+  "tests": {
+    "default_suite": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "final_wp01_unit": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real_acceptance": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "runtime": {
+    "full_verification_wall_s": 418.9296525,
+    "full_verification_process_cpu_s": 392.84375,
+    "final_assembly_wall_s": 7.7908261,
+    "final_assembly_process_cpu_s": 7.28125
+  },
+  "artifact_sha256": {
+    "wp01/acquire.py": "7e0bcd16f70d2d2c4d59f66a89b326ddfc3521114572cabf1bfeb7acb4d43567",
+    "wp01/build.py": "5451a04e6aa2a0a9e1a761fec660e173cc3b34caead152c418d7a350beb217f8",
+    "wp01/lifecycle.py": "059fb9ed70d9636d67714f43fad27b4bfd3001c23252aaea768842b4092112aa",
+    "wp01/spectra.py": "9be0f15317fdc854060361e0ea1ad7543aa7f18d406aa42fb32d69726b6861f6",
+    "wp01/splits.py": "f045c047bbd93f90aac1c352df358d78be0566e37a7b712477d06a8fb7116af8",
+    "wp01/__init__.py": "1df105e0648132eace2fd0235b44c77c1db466d37c55d50286107c646dc5f5d2",
+    "tests/test_wp01.py": "27ef09a58926abf4daeb5b6cd342d9add132de4d16392ac4f9f01091ee9a1389",
+    "tests/acceptance/test_wp01_real.py": "b4ba164f78ee56b231c40a4cfe96c026e39ab5675d51b508997174d404275b45",
+    "WP01_LIFECYCLE_AUDIT.md": "1949ba0299b816c65b4b28410db5b64b28e3c65919967d5093eb68e770534b08",
+    "artifacts/wp01/CURRENT.json": "86e0574e06582fb507089e08a70f524271475045e537b096d1c8fd67c5769877",
+    "REQUIREMENT_TEST_MATRIX.csv": "dbbb1bf90cc216164271a1058d42742f6b18062024a489f146a223c8ace58583",
+    "EXPERIMENT_REGISTRY.yaml": "9b6efb5511dd56b9cd8ef5572314f80f4c6ab64417ec65dec4b96f452f0a913e",
+    "DECISIONS.md": "5960cd0bc549c3778d0902e607a9f3d4499d671c85d02d4bc8d971da0db985a7"
+  },
+  "findings": [
+    "512 logical passes; 132 copied force groups; 20 estimated interior slots",
+    "MATWI: 1700 recordings, 1680 distinct photos, one repeated row and 17 photos after closure",
+    "No cross-unit content hashes within either dataset"
+  ],
+  "unresolved": [
+    "MATWI physical retirement and photo delivery latency undocumented",
+    "Nonastreda wall-clock availability unavailable; duplicated-record durations and missing-run estimates carry uncertainty",
+    "Matched encoder resampling awaits its separate acceptance gate."
+  ],
+  "command_exit_codes": {
+    "full_acquisition": 0,
+    "fast_tests": 0,
+    "acceptance": 0,
+    "final_assembly": 0
+  },
+  "reviewed_artifact_sha256": {
+    "wp01/acquire.py": "7e0bcd16f70d2d2c4d59f66a89b326ddfc3521114572cabf1bfeb7acb4d43567",
+    "wp01/build.py": "5451a04e6aa2a0a9e1a761fec660e173cc3b34caead152c418d7a350beb217f8",
+    "wp01/lifecycle.py": "059fb9ed70d9636d67714f43fad27b4bfd3001c23252aaea768842b4092112aa",
+    "wp01/spectra.py": "9be0f15317fdc854060361e0ea1ad7543aa7f18d406aa42fb32d69726b6861f6",
+    "wp01/splits.py": "f045c047bbd93f90aac1c352df358d78be0566e37a7b712477d06a8fb7116af8",
+    "wp01/__init__.py": "1df105e0648132eace2fd0235b44c77c1db466d37c55d50286107c646dc5f5d2",
+    "tests/test_wp01.py": "27ef09a58926abf4daeb5b6cd342d9add132de4d16392ac4f9f01091ee9a1389",
+    "tests/acceptance/test_wp01_real.py": "b4ba164f78ee56b231c40a4cfe96c026e39ab5675d51b508997174d404275b45",
+    "WP01_LIFECYCLE_AUDIT.md": "1949ba0299b816c65b4b28410db5b64b28e3c65919967d5093eb68e770534b08",
+    "artifacts/wp01/CURRENT.json": "86e0574e06582fb507089e08a70f524271475045e537b096d1c8fd67c5769877",
+    "REQUIREMENT_TEST_MATRIX.csv": "656d2aa9b0f8ca056c93b736003380531ea2e9a7b72fb932c190367896e13527",
+    "EXPERIMENT_REGISTRY.yaml": "9b6efb5511dd56b9cd8ef5572314f80f4c6ab64417ec65dec4b96f452f0a913e",
+    "DECISIONS.md": "5960cd0bc549c3778d0902e607a9f3d4499d671c85d02d4bc8d971da0db985a7"
+  },
+  "review_sha256": "23919cebb4a275fec44662f44a92602ab06a0cb2dee9eff7de4ad24bc6fdf58e"
+}

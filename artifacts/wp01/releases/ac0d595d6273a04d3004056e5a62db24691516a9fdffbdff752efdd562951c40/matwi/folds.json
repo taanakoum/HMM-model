@@ -1,0 +1,531 @@
+{
+ "fit_scope": [],
+ "support_scope": [],
+ "query_scope": [],
+ "preprocessing_hash": "9a91615b7af9e8f5d57eb28387bf848437c2fc2df61bd3f5f7c4e6b615c42723",
+ "acquisition_index_sha256": "37fba4fe931f4c5b4840ffb3fee543f0809dfd56532598b45644b152d7a7e797",
+ "content": [
+  {
+   "fold": 0,
+   "train": [
+    "Set01",
+    "Set03",
+    "Set04",
+    "Set05",
+    "Set06",
+    "Set09",
+    "Set10",
+    "Set11",
+    "Set12",
+    "Set13",
+    "Set15",
+    "Set16",
+    "Set17"
+   ],
+   "test": [
+    "Set02",
+    "Set07",
+    "Set08",
+    "Set14"
+   ],
+   "inner": [
+    {
+     "train": [
+      "Set04",
+      "Set05",
+      "Set06",
+      "Set09",
+      "Set11",
+      "Set12",
+      "Set15",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set01",
+      "Set03",
+      "Set10",
+      "Set13"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set03",
+      "Set04",
+      "Set09",
+      "Set10",
+      "Set11",
+      "Set12",
+      "Set13",
+      "Set15",
+      "Set17"
+     ],
+     "validation": [
+      "Set05",
+      "Set06",
+      "Set16"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set03",
+      "Set05",
+      "Set06",
+      "Set10",
+      "Set11",
+      "Set13",
+      "Set15",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set04",
+      "Set09",
+      "Set12"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set03",
+      "Set04",
+      "Set05",
+      "Set06",
+      "Set09",
+      "Set10",
+      "Set12",
+      "Set13",
+      "Set16"
+     ],
+     "validation": [
+      "Set11",
+      "Set15",
+      "Set17"
+     ]
+    }
+   ]
+  },
+  {
+   "fold": 1,
+   "train": [
+    "Set02",
+    "Set06",
+    "Set07",
+    "Set08",
+    "Set09",
+    "Set10",
+    "Set11",
+    "Set12",
+    "Set13",
+    "Set14",
+    "Set15",
+    "Set16",
+    "Set17"
+   ],
+   "test": [
+    "Set01",
+    "Set03",
+    "Set04",
+    "Set05"
+   ],
+   "inner": [
+    {
+     "train": [
+      "Set02",
+      "Set07",
+      "Set08",
+      "Set11",
+      "Set13",
+      "Set14",
+      "Set15",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set06",
+      "Set09",
+      "Set10",
+      "Set12"
+     ]
+    },
+    {
+     "train": [
+      "Set06",
+      "Set07",
+      "Set09",
+      "Set10",
+      "Set11",
+      "Set12",
+      "Set13",
+      "Set15",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set02",
+      "Set08",
+      "Set14"
+     ]
+    },
+    {
+     "train": [
+      "Set02",
+      "Set06",
+      "Set08",
+      "Set09",
+      "Set10",
+      "Set12",
+      "Set13",
+      "Set14",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set07",
+      "Set11",
+      "Set15"
+     ]
+    },
+    {
+     "train": [
+      "Set02",
+      "Set06",
+      "Set07",
+      "Set08",
+      "Set09",
+      "Set10",
+      "Set11",
+      "Set12",
+      "Set14",
+      "Set15"
+     ],
+     "validation": [
+      "Set13",
+      "Set16",
+      "Set17"
+     ]
+    }
+   ]
+  },
+  {
+   "fold": 2,
+   "train": [
+    "Set01",
+    "Set02",
+    "Set03",
+    "Set04",
+    "Set05",
+    "Set06",
+    "Set07",
+    "Set08",
+    "Set10",
+    "Set11",
+    "Set14",
+    "Set15",
+    "Set16",
+    "Set17"
+   ],
+   "test": [
+    "Set09",
+    "Set12",
+    "Set13"
+   ],
+   "inner": [
+    {
+     "train": [
+      "Set03",
+      "Set04",
+      "Set05",
+      "Set06",
+      "Set07",
+      "Set08",
+      "Set11",
+      "Set15",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set01",
+      "Set02",
+      "Set10",
+      "Set14"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set02",
+      "Set04",
+      "Set05",
+      "Set06",
+      "Set07",
+      "Set10",
+      "Set14",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set03",
+      "Set08",
+      "Set11",
+      "Set15"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set02",
+      "Set03",
+      "Set06",
+      "Set07",
+      "Set08",
+      "Set10",
+      "Set11",
+      "Set14",
+      "Set15",
+      "Set17"
+     ],
+     "validation": [
+      "Set04",
+      "Set05",
+      "Set16"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set02",
+      "Set03",
+      "Set04",
+      "Set05",
+      "Set08",
+      "Set10",
+      "Set11",
+      "Set14",
+      "Set15",
+      "Set16"
+     ],
+     "validation": [
+      "Set06",
+      "Set07",
+      "Set17"
+     ]
+    }
+   ]
+  },
+  {
+   "fold": 3,
+   "train": [
+    "Set01",
+    "Set02",
+    "Set03",
+    "Set04",
+    "Set05",
+    "Set06",
+    "Set07",
+    "Set08",
+    "Set09",
+    "Set12",
+    "Set13",
+    "Set14",
+    "Set16",
+    "Set17"
+   ],
+   "test": [
+    "Set10",
+    "Set11",
+    "Set15"
+   ],
+   "inner": [
+    {
+     "train": [
+      "Set02",
+      "Set03",
+      "Set04",
+      "Set05",
+      "Set06",
+      "Set08",
+      "Set09",
+      "Set13",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set01",
+      "Set07",
+      "Set12",
+      "Set14"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set05",
+      "Set07",
+      "Set08",
+      "Set09",
+      "Set12",
+      "Set13",
+      "Set14",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set02",
+      "Set03",
+      "Set04",
+      "Set06"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set02",
+      "Set03",
+      "Set04",
+      "Set05",
+      "Set06",
+      "Set07",
+      "Set12",
+      "Set14",
+      "Set16",
+      "Set17"
+     ],
+     "validation": [
+      "Set08",
+      "Set09",
+      "Set13"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set02",
+      "Set03",
+      "Set04",
+      "Set06",
+      "Set07",
+      "Set08",
+      "Set09",
+      "Set12",
+      "Set13",
+      "Set14"
+     ],
+     "validation": [
+      "Set05",
+      "Set16",
+      "Set17"
+     ]
+    }
+   ]
+  },
+  {
+   "fold": 4,
+   "train": [
+    "Set01",
+    "Set02",
+    "Set03",
+    "Set04",
+    "Set05",
+    "Set07",
+    "Set08",
+    "Set09",
+    "Set10",
+    "Set11",
+    "Set12",
+    "Set13",
+    "Set14",
+    "Set15"
+   ],
+   "test": [
+    "Set06",
+    "Set16",
+    "Set17"
+   ],
+   "inner": [
+    {
+     "train": [
+      "Set03",
+      "Set05",
+      "Set07",
+      "Set09",
+      "Set10",
+      "Set11",
+      "Set12",
+      "Set13",
+      "Set14",
+      "Set15"
+     ],
+     "validation": [
+      "Set01",
+      "Set02",
+      "Set04",
+      "Set08"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set02",
+      "Set03",
+      "Set04",
+      "Set08",
+      "Set09",
+      "Set10",
+      "Set11",
+      "Set12",
+      "Set15"
+     ],
+     "validation": [
+      "Set05",
+      "Set07",
+      "Set13",
+      "Set14"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set02",
+      "Set03",
+      "Set04",
+      "Set05",
+      "Set07",
+      "Set08",
+      "Set12",
+      "Set13",
+      "Set14",
+      "Set15"
+     ],
+     "validation": [
+      "Set09",
+      "Set10",
+      "Set11"
+     ]
+    },
+    {
+     "train": [
+      "Set01",
+      "Set02",
+      "Set04",
+      "Set05",
+      "Set07",
+      "Set08",
+      "Set09",
+      "Set10",
+      "Set11",
+      "Set13",
+      "Set14"
+     ],
+     "validation": [
+      "Set03",
+      "Set12",
+      "Set15"
+     ]
+    }
+   ]
+  }
+ ]
+}

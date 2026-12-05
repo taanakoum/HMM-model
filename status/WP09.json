@@ -1,0 +1,126 @@
+{
+ "package": {
+  "protocol": "configs/wp09.json",
+  "trainer": "wp09/train.py",
+  "jobs": "wp09/jobs.py",
+  "scorer": "wp09/score.py",
+  "recompute": "wp09/recompute.py",
+  "runbook": "RUCHE_RUNBOOK.md",
+  "slurm": "slurm/"
+ },
+ "status": "READY_FOR_RUCHE_SINGLE_SEED",
+ "requirement_ids": [
+  "delivery"
+ ],
+ "fit_scope": [],
+ "support_scope": [],
+ "query_scope": [],
+ "score_unlock": false,
+ "outer_scores_read": 0,
+ "training_fits": 0,
+ "gpu_seconds": 0,
+ "command": "python -B scripts/wp09_gate.py",
+ "exit_code": 3,
+ "entry_gates": [
+  {
+   "gate": "WP00 passed",
+   "result": "PASS",
+   "evidence": "PASSED"
+  },
+  {
+   "gate": "WP01 passed",
+   "result": "PASS",
+   "evidence": "PASSED"
+  },
+  {
+   "gate": "WP02 passed",
+   "result": "PASS",
+   "evidence": "PASSED"
+  },
+  {
+   "gate": "WP03 passed",
+   "result": "PASS",
+   "evidence": "PASSED_CONFIRMATION"
+  },
+  {
+   "gate": "WP04 passed",
+   "result": "PASS",
+   "evidence": "PASSED"
+  },
+  {
+   "gate": "WP05 passed",
+   "result": "PASS",
+   "evidence": "PASSED_AFTER_REPAIR"
+  },
+  {
+   "gate": "WP06 passed",
+   "result": "PASS",
+   "evidence": "PASSED_AFTER_REPAIR"
+  },
+  {
+   "gate": "WP07 outer score unlock granted by fresh review (\u00a712 'review before test unlock')",
+   "result": "BLOCKED",
+   "evidence": "WP07 score_unlock=False, WP07-repair outer_unlock=False, status=CURRENT_MODEL_DEVELOPMENT_GATE_PASSED_FINAL_READINESS_HELD"
+  },
+  {
+   "gate": "Frozen final protocol (labels, masks, metrics, seeds [0,1,2], calibration exclusions, budget, A0/A1/A2)",
+   "result": "BLOCKED",
+   "evidence": "configs\\wp09-freeze.json absent"
+  },
+  {
+   "gate": "Final shortlist trained at contract ceilings 50/100/50/30, patience 10, seeds [0,1,2]",
+   "result": "BLOCKED",
+   "evidence": "WP07-repair used 1 epoch/phase and seed 0 only (WP07_REPAIR_REPORT.md); no 3-seed full-epoch fits exist"
+  },
+  {
+   "gate": "Held-query outage suite, clock sensitivity and \u00a719 comparisons evaluated",
+   "result": "BLOCKED",
+   "evidence": "listed as pending in reviews/WP07-repair-review-02.md"
+  },
+  {
+   "gate": "WP08 resolved (GPU pilot run, or recorded as not justified)",
+   "result": "BLOCKED",
+   "evidence": "status/WP08.json absent"
+  },
+  {
+   "gate": "Locked WP01 release (outer folds and targets) readable",
+   "result": "BLOCKED",
+   "evidence": "artifacts\\wp01\\releases\\ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40\\release.json"
+  },
+  {
+   "gate": "No unresolved major review findings",
+   "result": "BLOCKED",
+   "evidence": "reviews/WP02X-review-01.md: 3 major findings open (scope logging, shuffled control, E3 applicability)"
+  }
+ ],
+ "reason": "Contract \u00a712 requires WP07 'review before test unlock' and a frozen protocol; \u00a79.1 requires final shortlist seeds [0,1,2] at ceilings 50/100/50/30. None exist. The WP01 release holding outer folds and targets is also unreadable (ACL). Executing outer scoring now would violate the score lock; it was not attempted.",
+ "next_actions": [
+  "Restore read access to artifacts/wp01/releases and artifacts/wp02/runs; rerun tests/acceptance (expect 26+ passing as recorded).",
+  "Fix the 3 major findings in reviews/WP02X-review-01.md or record E1-E4 as excluded from the final protocol.",
+  "Complete WP07: registered control suite, held-query outage suite, clock sensitivity, \u00a719 strict-vs-prefix comparison, A0/A1/A2 at contract epoch ceilings with seeds [0,1,2] on source folds; fresh review.",
+  "Record WP08 as GPU not justified (budget 0, no measured CPU bottleneck) or run its bounded pilot; fresh review.",
+  "Write configs/wp09-freeze.json (artifact IDs, label versions, masks, metrics, seeds, calibration exclusions, budget) and obtain a fresh reviewer's unlock.",
+  "Then run locked scoring on all five outer folds per dataset, independent metric recomputation and a fresh final reviewer."
+ ],
+ "planning_ceiling": "90 outer configurations x 25 fits = 2,250 full-pipeline fits (RUN_PLAN.md)",
+ "artifact_sha256": {
+  "scripts/wp09_gate.py": "6e7529ca6cac6380fdea2b176b087f07e582c5c0856409aadf82b75020b8f16c"
+ },
+ "review": "reviews/WP09-review-01.md (PASS WITH FINDINGS; all 12 findings fixed: reviews/WP09-review-01-disposition.md)",
+ "tests": {
+  "code_tests": 41,
+  "unit_tests_passed_locally": 28,
+  "unit_tests_needing_ruche_caches": 1
+ },
+ "remaining_steps": [
+  "laptop: pack_for_ruche.ps1 + wp09.pack_data; upload",
+  "Ruche login: environment, python -B -m wp09.prefetch",
+  "Ruche: bash slurm/run_all.sh (extract -> freeze+tests -> 30-element array -> collect)",
+  "laptop: download, fresh review, configs/wp09-unlock.json, wp09.score --scope test, wp09.recompute"
+ ],
+ "seeds": [
+  0
+ ],
+ "fits_planned": 150,
+ "encoders": "downloaded on Ruche only (configs/encoders.json); local cache deleted"
+}
