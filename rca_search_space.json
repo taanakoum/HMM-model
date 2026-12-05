@@ -1,0 +1,93 @@
+{
+ "_doc": "Human-approved AutoML search space: only these configs/wp09.json keys may be overlaid by stage.py/search.py. Ranges bracket the registered v6 values. Evaluation-defining keys are never searchable.",
+ "eta": 3,
+ "n": 9,
+ "p_change": 0.6,
+ "params": {
+  "learning_rates.hmm": {
+   "type": "log",
+   "low": 0.0003,
+   "high": 0.003,
+   "current": 0.001
+  },
+  "learning_rates.fusion": {
+   "type": "log",
+   "low": 0.0001,
+   "high": 0.001,
+   "current": 0.0003
+  },
+  "learning_rates.trunk": {
+   "type": "log",
+   "low": 0.0001,
+   "high": 0.001,
+   "current": 0.0003
+  },
+  "learning_rates.heads": {
+   "type": "log",
+   "low": 0.0001,
+   "high": 0.001,
+   "current": 0.0003
+  },
+  "learning_rates.condition": {
+   "type": "log",
+   "low": 0.0001,
+   "high": 0.001,
+   "current": 0.0003
+  },
+  "patience": {
+   "type": "int",
+   "low": 6,
+   "high": 20,
+   "current": 10
+  },
+  "warmup_fraction": {
+   "type": "uniform",
+   "low": 0.0,
+   "high": 0.15,
+   "current": 0.05
+  },
+  "tools_per_update": {
+   "type": "choice",
+   "values": [
+    1,
+    2,
+    3
+   ],
+   "current": 2
+  },
+  "phase_ceilings.hmm": {
+   "type": "choice",
+   "values": [
+    100,
+    150,
+    200
+   ],
+   "current": 100
+  },
+  "phase_ceilings.fusion": {
+   "type": "choice",
+   "values": [
+    50,
+    75
+   ],
+   "current": 50
+  },
+  "phase_ceilings.expert": {
+   "type": "choice",
+   "values": [
+    50,
+    75
+   ],
+   "current": 50
+  },
+  "phase_ceilings.joint": {
+   "type": "choice",
+   "values": [
+    30,
+    45,
+    60
+   ],
+   "current": 30
+  }
+ }
+}

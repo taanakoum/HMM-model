@@ -1,0 +1,226 @@
+{
+ "_doc": "RCA loop settings for taanakoum/HMM-model (Project 14, WP09). Read by tools/rca/* and .claude/hooks/*. Humans edit this file; the agent may only change fields listed in agent_editable, and only inside an open iteration.",
+ "agent_editable": [
+  "metrics.mde_s",
+  "ruche.workers_per_gpu",
+  "ruche.proxy_time",
+  "monitor"
+ ],
+ "project": {
+  "goal": "Forecast remaining useful life (cutting seconds) of unseen tools on Nonastreda (later MATWI) with frozen-encoder multimodal fusion + factorial continuous-time HMM, beating the elapsed-life and constant controls on equal-tool MAE with honest uncertainty.",
+  "contract": "Project14_Implementation_Prompt.md",
+  "pipeline_doc": "PIPELINE.md",
+  "playbook": "RUCHE_RUNBOOK.md",
+  "protocol": "configs/wp09.json",
+  "exposure_ledger": "DECISIONS.md",
+  "invariants": [
+   "Factorial continuous-time HMM core (wp03): forward-only transient degradation stages + absorbing failure state, filtered on true cutting-time intervals; float64.",
+   "Two forecasts from the filtered state: neural lognormal mixture and first-passage time.",
+   "Frozen encoders Mantis-8M / DINOv2-small / Qwen3-Embedding-0.6B at the pinned revisions in configs/encoders.json; no fine-tuning, no LoRA.",
+   "Causal, label-free inputs (wp05.replay); no future information; reports withdrawn when their force source is hidden.",
+   "Tool-level splits from the locked WP01 release: no tool on two sides; outer test tools never read during training.",
+   "Equal-tool metrics per dataset; datasets never pooled; elapsed-life and constant controls always reported.",
+   "Scoring code (wp09/score.py, wp09/recompute.py) and the release (artifacts/wp01/**) are never edited by the agent.",
+   "The baseline (registered v6 protocol) result is preserved untouched as the confirmatory result."
+  ],
+  "datasets_in_scope": [
+   "nonastreda"
+  ]
+ },
+ "ruche": {
+  "runs_root": "$WORKDIR/p14-rca/runs",
+  "cache_source_run": null,
+  "account": "",
+  "proxy_partition": "gpua100",
+  "proxy_device": "cuda",
+  "workers_per_gpu": 8,
+  "max_gpus_per_proxy": 4,
+  "proxy_time": "01:30:00",
+  "full_partition": "gpua100",
+  "full_time": "04:00:00",
+  "prepare_time": "00:45:00",
+  "extract_time": "02:00:00",
+  "job_prefix": "rca-"
+ },
+ "proxy": {
+  "_doc": "Defaults until tools/rca/calibrate.py writes .rca/calibration.json, which overrides these.",
+  "archs": [
+   "A1"
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ],
+  "dataset": "nonastreda"
+ },
+ "metrics": {
+  "primary": "mae_s",
+  "decision_scope": "inner out-of-fold (validation tools of each inner rotation); outer test only at milestones",
+  "mde_s": 25.0,
+  "min_tools_improved_frac": 0.6,
+  "guardrails": {
+   "passage_mae_s": 0.05,
+   "near_end_mae_s": 0.1,
+   "nll": 0.05,
+   "generalization_ratio": 0.15,
+   "coverage90_abs_drop": 0.05,
+   "view_mae_mean_s": 0.05,
+   "worst_view_mae_s": 0.1
+  },
+  "bootstrap": 2000
+ },
+ "budget": {
+  "gpu_hours_per_day": 12.0,
+  "gpu_hours_per_proxy": 1.0,
+  "full_runs_need_justification": true,
+  "full_run_after_n_accepted": 3,
+  "max_iterations_without_progress": 6
+ },
+ "monitor": {
+  "poll_seconds": 60,
+  "watch_minutes": 9,
+  "stall_minutes": 25,
+  "queue_warn_minutes": 60
+ },
+ "paths": {
+  "guarded_globs": [
+   "wp01/**",
+   "wp02/**",
+   "wp03/**",
+   "wp04/**",
+   "wp05/**",
+   "wp06/**",
+   "wp07/**",
+   "wp07_repair/**",
+   "wp09/**",
+   "configs/**",
+   "slurm/**",
+   "scripts/**",
+   "tests/**",
+   "requirements-ruche.txt",
+   "FEATURE_SCHEMA.json"
+  ],
+  "free_globs": [
+   "notes/**",
+   "rca_analysis/**",
+   "reviews/RCA-*.md",
+   "PIPELINE.md",
+   "RUCHE_RUNBOOK.md",
+   "LIMITATIONS.md"
+  ],
+  "protected_globs": [
+   ".claude/hooks/**",
+   ".claude/settings.json",
+   "rca.config.json",
+   "tools/rca/**",
+   "wp09/score.py",
+   "wp09/recompute.py",
+   "artifacts/wp01/**",
+   "configs/wp09-freeze.json",
+   "configs/wp09-unlock.json",
+   "status/**",
+   "Project14_Implementation_Prompt.md",
+   "REQUIREMENT_TEST_MATRIX.csv",
+   "rca_search_space.json",
+   ".claude/skills/rca-loop/**",
+   ".claude/skills/hmm-rca-triage/**",
+   ".claude/skills/ruche-runs/**",
+   ".claude/skills/run-monitoring/**",
+   ".claude/skills/proxy-calibration/**",
+   ".claude/skills/rul-metrics/**",
+   ".claude/skills/integrity-guard/**",
+   ".claude/skills/modality-robustness/**",
+   ".claude/skills/automl-search/**",
+   ".claude/skills/publish-and-prune/**",
+   ".claude/skills/codebase-map/**",
+   ".claude/skills/skill-forge/**",
+   ".claude/skills/literature-scout/**",
+   ".claude/skills/ask-the-user/**",
+   ".claude/agents/**",
+   ".claude/commands/**",
+   "CLAUDE.md"
+  ],
+  "ledger_managed_globs": [
+   "RCA_LOG.md",
+   ".rca/**",
+   "CODEMAP.md"
+  ],
+  "append_only_globs": [
+   "DECISIONS.md",
+   "RESULTS.md",
+   "EXPERIMENT_REGISTRY.yaml",
+   "reviews/WP*.md"
+  ],
+  "sensitive_globs": [
+   "tests/**",
+   "wp09/diagnose.py",
+   "wp05/pilot.py",
+   "configs/wp09.json",
+   "configs/outages.yaml"
+  ],
+  "label_bearing_globs": [
+   "**/artifacts/wp09/fits/**/refit.json",
+   "**/artifacts/wp09/score/test.json",
+   "**/artifacts/wp09/score/recompute.json",
+   "**/artifacts/wp09/score/studies.json",
+   "**/artifacts/wp09/score/adaptation.json",
+   "**/artifacts/wp09/studies/**",
+   "**/rca_test_metrics.json",
+   ".rca/runs/*/test_metrics.json",
+   "**/artifacts/wp09/score/diagnostics.*",
+   ".rca/runs/*/keep/diagnostics.*"
+  ],
+  "extraction_sensitive_globs": [
+   "wp09/extract.py",
+   "wp09/paths.py",
+   "wp09/prefetch.py",
+   "wp01/**",
+   "wp02/data.py",
+   "wp02/features.py",
+   "wp04/**",
+   "wp06/multimodal_features.py",
+   "wp07_repair/features.py",
+   "configs/encoders.json",
+   "configs/quality.yaml",
+   "configs/wp04.json",
+   "configs/real-multimodal-history.json"
+  ]
+ },
+ "login_node_blocked_patterns": [
+  "python3?\\s+(-\\w+\\s+)*-m\\s+wp09\\.(train|extract|fewshot\\s+run|ensemble|reforecast|freeze|score|recompute|diagnose|pack_data)\\b",
+  "python3?\\s+(-\\w+\\s+)*-m\\s+wp09\\.jobs\\s+(run|pilot)\\b",
+  "python3?\\s+(-\\w+\\s+)*-m\\s+(unittest|pytest)\\b",
+  "\\bpytest\\b",
+  "\\btorchrun\\b",
+  "\\bbash\\s+slurm/(run_all|submit_wp09|collect_wp09)\\.sh\\b",
+  "\\bsrun\\b",
+  "\\bsalloc\\b"
+ ],
+ "git": {
+  "remote": "origin",
+  "publish_branch": "rca-loop",
+  "base_branch": "main",
+  "_doc": "publish.py pushes one clean commit per accepted iteration to remote/publish_branch (created from base_branch). Set publish_branch to main only if you want the loop to write main directly."
+ },
+ "objective": {
+  "_doc": "metrics.py OBJECTIVE weights mirror these; J = MAE + w_view_mean*(mean outage-view MAE - MAE)+ + w_worst_view*(worst view - MAE)+ + w_gen*MAE*(gen_ratio - gen_target)+ + w_cov*MAE*|cov90-0.9| + w_passage*(first-passage MAE - elapsed MAE)+",
+  "w_view_mean": 0.5,
+  "w_worst_view": 0.25,
+  "gen_target": 1.5,
+  "w_gen": 0.1,
+  "w_cov": 0.5,
+  "w_passage": 0.25
+ }
+}

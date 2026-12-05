@@ -1,0 +1,14 @@
+# --- RCA loop (append to .gitignore) ---
+.rca/runtime.json
+.rca/*.tmp
+.rca/**/*.tmp
+.claude/settings.local.json
+graphify-out/
+notes/scratch/
+rca_analysis/out/
+artifacts/wp09/
+artifacts/wp09-*/
+artifacts/wp09-*.json
+artifacts/wp09-results.tar.gz*
+**/__pycache__/
+*.pyc
