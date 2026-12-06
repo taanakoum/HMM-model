@@ -1,10 +1,11 @@
 # Project 14 on Ruche: runbook (Nonastreda first, all three modalities, GPU)
 
-This runbook takes you from the laptop to results you can open freely. It is built on the RUL-Fuse runbook (`RUL Model/docs/RUCHE_RUNBOOK.md`) and reuses what you already set up on Ruche for RUL-Fuse: the conda environment, the Nonastreda raw data and the weights cache.
+This runbook takes you from the laptop to results you can open freely. It uses its own setup on Ruche: its own `p14` conda environment, a git clone of the repository, our own Nonastreda upload and our own weights cache (nothing from RUL-Fuse is required).
 
-- **Part A** sets up once (about 20 minutes if RUL-Fuse's setup is still there).
-- **Part B** runs everything with one command.
+- **Part A** sets up once (about 30–40 minutes).
+- **Part B** runs everything by hand with one command.
 - **Part C** covers watching, recovering, downloading and troubleshooting.
+- **Part D** runs the Claude Code RCA loop, which replaces Part B: Claude stages, monitors and analyses the runs itself.
 
 Blocks marked `bash` are typed **on Ruche** (SSH session). Blocks marked `powershell` are typed **on the laptop**, in the project folder. `PIPELINE.md` explains what each step computes.
 
@@ -25,9 +26,9 @@ Blocks marked `bash` are typed **on Ruche** (SSH session). Blocks marked `powers
 ### The path at a glance
 
 ```text
-laptop: tests → pack code (3 MB) [→ pack data (0.3 GB) only if RUL-Fuse's copy is gone]
-Ruche once: connect → clone the rulfuse env as p14 → unpack code → point at the data → download encoders
-Ruche run:  bash slurm/run_all.sh gpu
+laptop: tests → push to GitHub; upload the data (0.3 GB)
+Ruche once: connect → create the p14 env → git clone the code → unpack the data → download encoders
+Ruche run:  bash slurm/run_all.sh gpu          (by hand, Part B)   or   claude → /rca-bootstrap   (Part D)
    extract (cpu_med) ─┬→ prepare (cpu_short: freeze + tests) ─┬→ train (gpua100 array, 4 GPUs) → collect (cpu_short)
    gpucheck (gpu_test)┘                                        │
 laptop: download results → status → score (inner, test, studies, adaptation) → recompute
@@ -39,8 +40,8 @@ laptop: download results → status → score (inner, test, studies, adaptation)
 |---|---|
 | `conda init` / `conda activate` edit `~/.bashrc`, which Ruche forbids | `slurm/env.sh`: `module load` + `source activate` |
 | `--export=NONE` jobs start without the `module` command | `env.sh` sources `/etc/profile` |
-| A PyTorch environment fills the 50 GB home quota | §4: `~/.conda` is a link into `$WORKDIR` (done for RUL-Fuse already) |
-| pip's default torch has no V100 kernels; the `cu126` build runs on V100 and A100 | §5: the clone keeps RUL-Fuse's `torch 2.14.1+cu126` |
+| A PyTorch environment can fill the 50 GB home quota | §4: check the quota; optionally link `~/.conda` into `$WORKDIR` |
+| pip's default torch has no V100 kernels; the `cu126` build runs on V100 and A100 | §5: torch is installed from the `cu126` index |
 | A job whose log folder is missing dies without a log | `run_all.sh` and `submit_wp09.sh` create `artifacts/wp09/logs` |
 | Compute nodes are offline; a missing checkpoint fails hours later | §7: encoders downloaded on the login node and checked against audited SHA-256 values; jobs run with `HF_HUB_OFFLINE=1`; `run_all.sh` refuses to submit without them |
 | One small fit leaves a GPU mostly idle | 8 fits run side by side on each GPU (`slurm/wp09_gpu.sbatch`) |
@@ -75,11 +76,20 @@ $py = 'D:\Project14\.venv\Scripts\python.exe'
 powershell -ExecutionPolicy Bypass -File scripts\pack_for_ruche.ps1   # -> D:\Project14\transfer\p14-code.tar.gz (+ .sha256)
 ```
 
-Only if RUL-Fuse's Nonastreda copy is no longer on Ruche (§6):
+The data archive (already built: `D:\Project14\transfer\p14-data.tar.gz`; rebuild only if it is missing):
 
 ```powershell
 & $py -B -m wp09.pack_data      # -> D:\Project14\transfer\p14-data.tar.gz, 304 files, about 0.3 GB
 ```
+
+The code goes to Ruche through GitHub (§6), because the RCA loop (Part D) needs a git clone. Commit and push first:
+
+```powershell
+git status                      # must be clean, or commit first
+git push origin main
+```
+
+`p14-code.tar.gz` remains a fallback for running Part B without git.
 
 ## 3. Connect
 
@@ -89,80 +99,91 @@ $Ruche = "$RucheLogin@ruche.mesocentre.universite-paris-saclay.fr"
 ssh $Ruche
 ```
 
-Define both variables in every new PowerShell window: `scp` reuses them. Your SSH key from RUL-Fuse still works.
+Define both variables in every new PowerShell window: `scp` reuses them.
 
 ## 4. Storage
 
 | Path | Holds |
 |---|---|
-| `/workdir/<login>/p14` | This project's code; logs in `artifacts/wp09/logs/` |
-| `/workdir/<login>/rul_data/raw/nonastreda` | RUL-Fuse's raw Nonastreda copy, **reused** (§6) |
-| `/workdir/<login>/p14_data/raw/nonastreda` | Our own upload, only if the line above is missing |
-| `/workdir/<login>/hf_cache` | Weights cache **shared with RUL-Fuse**; this project adds DINOv2-small and Qwen3-Embedding (about 1.3 GB) |
-| `/workdir/<login>/.conda` | The `rulfuse` and `p14` environments |
+| `/workdir/<login>/p14` | This project's code (a git clone); logs in `artifacts/wp09/logs/` |
+| `/workdir/<login>/p14_data/raw/nonastreda` | Our raw Nonastreda upload (§6) |
+| `/workdir/<login>/hf_cache` | Weights cache: Mantis-8M, DINOv2-small, Qwen3-Embedding-0.6B (about 1.3 GB) |
+| `/workdir/<login>/p14-rca/runs` | The RCA loop's run snapshots and results (Part D) |
+| `~/.conda/envs/p14` | The `p14` environment (about 7–8 GB) |
 
-Check that the conda link from RUL-Fuse is still there (it must show `.conda -> /workdir/<login>/.conda`):
+The environment lives in your home folder unless `~/.conda` is a link into `$WORKDIR`. Check the quota:
 
 ```bash
-ls -ld "$HOME/.conda"
+ls -ld "$HOME/.conda"           # a folder: the env is in $HOME; ".conda -> /workdir/<login>/.conda": it is in $WORKDIR
+ruche-quota 2>/dev/null || quota -s   # your own quotas (df shows the whole shared GPFS, not your quota)
 ```
 
-If it is a normal folder instead, run the four lines of RUL-Fuse runbook §4 before §5.
-
-## 5. Python environment: clone RUL-Fuse's
-
-**Recommended: clone `rulfuse` into `p14`.** The clone has the CUDA 12.6 torch build (`2.14.1+cu126`, the same torch version this project pins) and transformers. Conda hard-links the files, so the clone takes a few minutes and little space. Installing this project's exact pins then touches `p14` only: RUL-Fuse keeps working.
+If the home folder is close to its 50 GB limit, move the environments to `$WORKDIR` once (no conda job may be running):
 
 ```bash
-module load anaconda3/2023.09-0/none-none     # the module RUL-Fuse uses (module avail anaconda miniconda)
-conda env list                                 # must list rulfuse
-conda create -n p14 --clone rulfuse -y
-source activate p14
-mkdir -p "$WORKDIR/p14" && cd "$WORKDIR/p14"   # unpack the code first (§6) if this folder is empty
+mv "$HOME/.conda" "$WORKDIR/.conda" && ln -s "$WORKDIR/.conda" "$HOME/.conda"
+```
+
+## 5. Python environment: `p14`
+
+You have already run `conda create -n p14 python=3.11 -y`. The remaining steps install torch from the CUDA 12.6 index, then this project's pins. **pip must run inside the code folder** (it reads `requirements-ruche.txt` from there), so §6 comes first if `$WORKDIR/p14` does not exist yet.
+
+```bash
+module load anaconda3/2023.09-0/none-none     # check the name with: module avail anaconda miniconda
+source activate p14                            # never conda init/activate (they edit ~/.bashrc)
+python -m pip install --no-cache-dir torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126   # skip if already done
+cd "$WORKDIR/p14"                              # the git clone from §6; ls requirements-ruche.txt must find it
 python -m pip install --no-cache-dir -r requirements-ruche.txt
 python -c "import torch, transformers, mantis, scipy, pandas; print(torch.__version__, torch.version.cuda, transformers.__version__)"
 ```
 
-- The last line must print `2.14.1+cu126 12.6 5.20.2`.
+- The last line must print `2.14.1+cu126 12.6 5.20.2`. On the login node `torch.cuda.is_available()` may be `False`: that is normal there.
 - If pip tries to replace torch, stop. Run `python -m pip install --no-cache-dir --no-deps -r requirements-ruche.txt` instead, then repeat the check.
 
-**If `rulfuse` no longer exists**, create `p14` fresh (15–20 minutes):
+| Message | Meaning and fix |
+|---|---|
+| `ERROR: Could not open requirements file: ... 'requirements-ruche.txt'` | pip ran outside the code folder (for example in `~`). `cd "$WORKDIR/p14"` and repeat |
+| `Error processing line 4 of .../_cuda_bindings_redirector.pth ... No module named '_cuda_bindings_redirector'` | A warning only: a leftover start-up file of the `cuda-bindings` package whose module is missing. Run `python -m pip show cuda-bindings`. If it is installed, reinstall it at the shown version: `python -m pip install --no-deps --force-reinstall cuda-bindings==<version>`. If it is not installed, the file is an orphan: `mkdir -p ~/p14-orphans && mv "$CONDA_PREFIX/lib/python3.11/site-packages/_cuda_bindings_redirector.pth" ~/p14-orphans/` |
+| `PackagesNotFoundError` during `conda create` | add `-c conda-forge` |
+| `Cannot uninstall <package> None ... no RECORD file`, or `No module named 'typing_extensions'` when importing torch | The env is half-installed (an interrupted or mixed install). Do not repair it package by package: `source deactivate; mv ~/.conda/envs/p14 ~/.conda/envs/p14-broken-$(date +%Y%m%d)`, then `export PYTHONNOUSERSITE=1`, create the env again and repeat this section. Delete the `-broken` copy once the check passes. Also check `ls ~/.local/lib/python3.11/site-packages`: packages installed there with `--user` leak into every env |
 
-```bash
-conda create -n p14 python=3.11 -y          # add -c conda-forge on PackagesNotFoundError
-source activate p14
-python -m pip install --no-cache-dir torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
-python -m pip install --no-cache-dir -r requirements-ruche.txt
-```
-
-`slurm/env.sh` already names `CONDA_MODULE="anaconda3/2023.09-0/none-none"` and `CONDA_ENV="p14"`. Edit it with `nano slurm/env.sh` only if your module name differs.
+`slurm/env.sh` already names `CONDA_MODULE="anaconda3/2023.09-0/none-none"` and `CONDA_ENV="p14"`. Edit it with `nano slurm/env.sh` only if your module name differs (in Part D, Claude may not edit it: change it yourself and commit).
 
 ## 6. Code and data
 
-Upload and unpack the code (laptop, then Ruche):
-
-```powershell
-scp D:\Project14\transfer\p14-code.tar.gz D:\Project14\transfer\p14-code.tar.gz.sha256 "${Ruche}:/workdir/$RucheLogin/"
-```
+**Code: a git clone.** The RCA loop commits, reverts and publishes, so it needs a real clone, not the unpacked archive. If you already unpacked `p14-code.tar.gz` into `$WORKDIR/p14`, move that folder aside first (nothing is deleted):
 
 ```bash
-cd "$WORKDIR" && sha256sum -c p14-code.tar.gz.sha256     # must print: p14-code.tar.gz: OK
-mkdir -p p14 && tar -xzf p14-code.tar.gz -C p14 && cd p14
-ls "$WORKDIR/rul_data/raw/nonastreda"                    # RUL-Fuse's copy: forces_xyz_raw.mat, tool/, labels.csv, ...
+cd "$WORKDIR"
+[ -d p14 ] && [ ! -d p14/.git ] && mv p14 "p14-tar-$(date +%Y%m%d)"
+git clone https://github.com/taanakoum/HMM-model.git p14      # full clone, not shallow
+cd p14 && git log --oneline | head -3                         # the latest commit must match the laptop's (git log on the laptop)
+git config user.name "taanakoum"                              # the identity of your published commits
+git config user.email "<the email of your GitHub account>"
 ```
 
-- **If that `ls` lists `forces_xyz_raw.mat` and `tool`**, nothing more is needed. `slurm/env.sh` uses `$WORKDIR/rul_data` automatically when `$WORKDIR/p14_data` does not exist. The extraction job checks every file it reads against the release's SHA-256 and stops on any mismatch.
-- **Otherwise**, upload our copy:
+Pushing from Ruche (the RCA loop publishes accepted changes to the `rca-loop` branch) needs GitHub credentials on Ruche. Choose one:
 
-  ```powershell
-  scp D:\Project14\transfer\p14-data.tar.gz D:\Project14\transfer\p14-data.tar.gz.sha256 "${Ruche}:/workdir/$RucheLogin/"
-  ```
+- **SSH key** (recommended): `ssh-keygen -t ed25519 -C ruche` (press Enter for the defaults), add `~/.ssh/id_ed25519.pub` to GitHub → Settings → SSH keys, then `git remote set-url origin git@github.com:taanakoum/HMM-model.git` and `ssh -T git@github.com`.
+- **Token over HTTPS**: create a fine-grained personal access token with *Contents: read and write* on this repository only; git asks for it at the first push (`git config credential.helper store` keeps it in `~/.git-credentials`, readable only by you).
 
-  ```bash
-  cd "$WORKDIR" && sha256sum -c p14-data.tar.gz.sha256 && mkdir -p p14_data && tar -xzf p14-data.tar.gz -C p14_data
-  ```
+Check: `git ls-remote origin` lists `refs/heads/main`. A push is tested later by the loop's first publish.
 
-Check which copy the jobs will use:
+**Data: our own upload.** Laptop:
+
+```powershell
+scp D:\Project14\transfer\p14-data.tar.gz D:\Project14\transfer\p14-data.tar.gz.sha256 "${Ruche}:/workdir/$RucheLogin/"
+```
+
+Ruche:
+
+```bash
+cd "$WORKDIR" && sha256sum -c p14-data.tar.gz.sha256     # must print: p14-data.tar.gz: OK
+mkdir -p p14_data && tar -xzf p14-data.tar.gz -C p14_data
+ls p14_data/raw/nonastreda                               # forces_xyz_raw.mat, tool/, labels.csv, ...
+```
+
+The extraction job checks every file it reads against the release's SHA-256 and stops on any mismatch. Check which copy the jobs will use (it must print `/workdir/<login>/p14_data`):
 
 ```bash
 cd "$WORKDIR/p14" && source slurm/env.sh && echo "$P14_DATA"
@@ -176,7 +197,7 @@ python -B -m wp09.prefetch
 ```
 
 - Expected: three lines `force|image|text: <repo>@<revision> verified (...)`, then `all encoders present and verified`.
-- The pinned files are Mantis-8M (31 MB; possibly already in the shared cache from RUL-Fuse, at another revision), DINOv2-small (85 MB) and Qwen3-Embedding-0.6B (1.2 GB).
+- The pinned files are Mantis-8M (31 MB), DINOv2-small (85 MB) and Qwen3-Embedding-0.6B (1.2 GB).
 - A checksum mismatch stops here: do not continue with different weights.
 
 ## 8. Check the code on Ruche (5 minutes, once per new code archive)
@@ -295,7 +316,7 @@ Each fit's log is a timestamped trace: start (device, fit/monitor/prediction too
 | An element `TIMEOUT` or `FAILED <task>` | A fit crashed or hit the limit | Read `artifacts/wp09/jobs/logs/<task>.log`. When no p14 job is left: `bash slurm/submit_wp09.sh gpu` (only missing fits; stale locks cleared) |
 | `was trained on cpu; this refit runs on cuda` | Mixed devices | Resubmit in the original mode |
 | `Frozen files changed` | Code changed on Ruche | Do not edit on Ruche. Re-pack on the laptop; `run_all.sh` starts clean |
-| `QOSMaxGRESPerUser` in squeue | Your 4 GPUs are busy (for example with RUL-Fuse jobs) | Wait, or use CPU mode |
+| `QOSMaxGRESPerUser` in squeue | Your 4 GPUs are busy (for example with other jobs of yours) | Wait, or use CPU mode |
 | `CUDA out of memory` | Unlikely (8 small fits use a few GB of 40) | `bash slurm/submit_wp09.sh gpu -- --cpus-per-task=4` (4 fits per GPU) |
 | `Disk quota exceeded` | Home full | `ruche-quota`; check the `~/.conda` link; `rm -rf ~/.cache/pip` |
 | Collect lists `bag failed` or `bag ... missing or incomplete` | The refit is saved; only its secondary bag failed or was interrupted | Run the command the message names, `python -B -m wp09.ensemble <ds> <fold> <arch> 0 --write` (CPU, a minute; no re-fit), then `sbatch slurm/cpu.sbatch bash slurm/collect_wp09.sh` |
@@ -343,3 +364,56 @@ Set `"run_datasets": ["nonastreda", "matwi"]` in `configs/wp09.json` on the lapt
 - Use `cpu_short` and `gpu_test` only for jobs under 1 h, and request only what you use.
 - Never edit `~/.bashrc` or run `conda init`.
 - Help: <ruche.support@universite-paris-saclay.fr>, with your login, the job ID, the log and the command.
+
+---
+
+# Part D: Run the Claude Code RCA loop (instead of Part B)
+
+The loop (`CLAUDE.md`, `README.md`) runs Claude Code **on a Ruche login node**, inside the git clone. Claude submits only through `tools/rca/stage.py` (never `run_all.sh`), monitors every job, reads the results and records everything in `RCA_LOG.md`. Prerequisites: §3–§7 done (env, clone, data, encoders). §8 is optional: the loop's prepare step runs the same tests.
+
+## 16. Install Claude Code (once)
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash      # native installer into ~/.local; never into the p14 env
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bash_profile && source ~/.bash_profile
+claude --version
+```
+
+The first `claude` start asks you to log in: open the printed link in the laptop's browser and paste the code back.
+
+## 17. Start a loop session
+
+Use `tmux`, so the loop survives a dropped SSH connection:
+
+```bash
+tmux new -s rca                                     # later: tmux attach -t rca  (detach: Ctrl-b then d)
+cd "$WORKDIR/p14" && source slurm/env.sh            # the loop's tools need the p14 env and $P14_DATA
+git pull --ff-only                                  # take changes pushed from the laptop
+claude --model opus
+```
+
+In Claude Code, the first time:
+
+```text
+/rca-bootstrap
+```
+
+It checks the environment, creates the ledger (`.rca/`) and the code map, opens IT-000, and stages the **baseline full run** (the registered v6 protocol, 115 fits, about 2–6 GPU-hours, 1–2 h wall time plus queue). It then reads the results, calibrates the cheaper proxy run, and continues with `/rca-iterate`. It asks you before any change to an invariant (`rca.config.json`).
+
+Later sessions: `tmux attach -t rca`, or start again as above and type `/rca-status`. To pause cleanly: `/rca-pause`.
+
+## 18. Where to look
+
+| What | Where |
+|---|---|
+| Every change, hypothesis, result and decision | `RCA_LOG.md` (rendered from `.rca/ledger.json`) |
+| Runs and their results | `$WORKDIR/p14-rca/runs/<run>/` (`metrics.json`, logs, `diagnostics.md`) |
+| Your jobs | `squeue -u $USER` (RCA jobs start with `rca-`) |
+| Accepted changes | the `rca-loop` branch on GitHub (`publish_branch` in `rca.config.json`) |
+
+| Problem | Fix |
+|---|---|
+| A hook refuses a command (`RCA GUARD: ...`) | Intended: the rules forbid it (raw `sbatch`, installs into `p14`, reading credentials, ...). Claude adapts; do not disable the hooks |
+| `sbatch not found` from `stage.py` | Claude is not on a Ruche login node (for example on the laptop). Start it on Ruche |
+| `git push` fails at the first publish | Credentials missing (§6): add an SSH key or a token, then tell Claude to retry the publish |
+| `claude: command not found` in a new shell | `source ~/.bash_profile`, or check `~/.local/bin` is on `PATH` |
