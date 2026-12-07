@@ -297,3 +297,25 @@ and its results are never pooled with it.
 
 **Tests:** `tests/unit/test_wp09_inspection.py` 6/6 (causality, release by inspection, prior-only start,
 known answer, fit-only prior, life-third metrics).
+
+## 2026-12-07: LoRA-fine-tuned DINOv2 wear sensor, a separate model (owner's approval, IT-004)
+
+**Decision.** The owner approved fine-tuning the image encoder inside a separate wear sensor
+(`wp09/wear_sensor.py`). The main WP09 model keeps its frozen, pinned encoders.
+- **Model:** the pinned DINOv2-S with rank-8 LoRA on the attention query and value projections. The
+  layers are found by name across transformers versions; 24 are wrapped. A head on [CLS, mean patch]
+  regresses raw measured flank wear with a tool-balanced Huber loss.
+- **Scopes:** as the neural fits. Each inner role trains on its fit tools' photos and early-stops on its
+  monitor tool; the refit uses the median inner best epoch.
+- **Output:** the estimates feed the sensor-informed first passage (`wp09.inspection` mode `sensor`),
+  which is label-free at test time and reported separately.
+- **Ruche:** a separate 1-GPU job (`slurm/wear_sensor.sbatch`), submitted by `run_all.sh` after the
+  prepare step.
+
+**Validation on the laptop.**
+- Unit tests: 5/5 (LoRA exact at initialisation, gradients only in the adapters, both transformers
+  layouts, training lowers the loss, fit-only targets).
+- A real-data smoke run: fold 0 inner0, 2 CPU epochs, the pinned checkpoint, all 10 tools' photos
+  hash-verified, estimates written and the sensor-informed forecast produced.
+- The smoke run's accuracy is not a result: 2 epochs give a monitor MAE of 50 µm. Whether the sensor
+  reaches the about 10 µm per-tool bar is decided by the full GPU run.

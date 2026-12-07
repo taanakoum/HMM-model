@@ -177,6 +177,9 @@
   "enabled": true,
   "draws": 400
  },
+ "wear_sensor": {
+  "_decision": "Owner's approval 2026-12-07 (IT-004) to fine-tune the image encoder in a SEPARATE wear sensor; the main WP09 model keeps its frozen, pinned encoders. wp09/wear_sensor.py: pinned DINOv2-S + LoRA (plain PyTorch) on the attention query/value projections, head on [CLS, mean patch], tool-balanced Huber regression of raw measured flank wear, trained on each role's fit tools' photos, early stopping on the monitor tool, refit at the median inner best epoch; estimates feed the sensor-informed first passage (wp09.inspection mode sensor, reported separately; label-free at test time). Registered settings (fixed, not tuned): rank 8, alpha 16, lr LoRA 1e-4 / head 1e-3, weight decay 0.01, batch 16, max 30 epochs, patience 5, jitter 8 px, seed 0. Run by slurm/wear_sensor.sbatch (submitted by run_all.sh after prepare)."
+ },
  "wear_auxiliary": {
   "_decision": "Owner's instruction 2026-12-07 (IT-002). Arm A1rw = A1r + a training-only wear target: a linear head on the fusion state h predicts raw measured flank wear (um/100) of the FIT tools in the fusion phase, Huber loss, weight 0.2 (fixed, not tuned; the same weight as the existing auxiliary RUL loss). Monitor and prediction tools' readings are never used; no wear reading is ever an input of a forecast, so the label-free-input invariant holds. A1r is its exact control; inner out-of-fold selection decides. For MATWI add a readings file in the same schema (trajectories: tool -> [{event_id, wear_um}]).",
   "readings": {

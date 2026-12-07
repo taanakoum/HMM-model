@@ -135,7 +135,10 @@ def threshold(targets):
     return float(ws.pop())
 
 
-def run(ds, k, role, readings=None, mode="measured"):
+def run(ds, k, role, readings=None, mode="measured", predict_readings=None, extra_noise_um=None):
+    """predict_readings (mode 'sensor', IT-004): the predicted tools' readings replaced by estimates (e.g. the
+    LoRA wear sensor's photo estimates); extra_noise_um widens the reading noise by the estimator's error.
+    Training tools always contribute their measured readings to the prior."""
     rel = Release()
     fold = rel.read(f"{ds}/folds.json")[k]
     events = rel.read(f"{ds}/{CLOCK[ds]}/inputs.json")
@@ -160,8 +163,10 @@ def run(ds, k, role, readings=None, mode="measured"):
     lab = {r_["event_id"]: r_["rul_s"] for r_ in targets["landmarks"] if r_["rul_valid"]}
     unsealed = not bool(json.loads((ROOT / "configs/wp09.json").read_bytes()).get("seal_test", True))
     preds = {}
+    noise = None if extra_noise_um is None else float(np.sqrt(prior.s_obs ** 2 + extra_noise_um ** 2))
     for u in predict:
-        rows = forecast_tool(prior, by_tool[u], readings.get(u, {}), W, seed=k * 10 + (ROLES.index(role)))
+        own = predict_readings.get(u, {}) if predict_readings is not None else readings.get(u, {})
+        rows = forecast_tool(prior, by_tool[u], own, W, noise=noise, seed=k * 10 + (ROLES.index(role)))
         keep = [x for x in rows if x[0] in lab]  # scored pass ends only
         rec = dict(events=[x[0] for x in keep], tau_s=[x[1] for x in keep], median=[x[2] for x in keep],
                    lo=[x[3] for x in keep], hi=[x[4] for x in keep])
@@ -169,6 +174,7 @@ def run(ds, k, role, readings=None, mode="measured"):
             rec["y"] = [lab[e] for e in rec["events"]]
         preds[u] = rec
     out = dict(dataset=ds, fold=k, role=role, mode=mode, threshold_um=W, train_scope=train, predict_scope=predict,
+               reading_noise_um=noise if noise is not None else prior.s_obs,
                life_s=life, prior=dict(c=prior.c, m0=prior.m0.tolist(), s_obs=prior.s_obs, sigma_b2=prior.sigma_b2),
                predictions=preds, note="inspection-informed setting: reported separately from the label-free model")
     dest = OUT / mode / ds / f"fold{k}" / f"{role}.json"

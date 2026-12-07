@@ -9,6 +9,8 @@
 #   3. train     gpua100 array (gpu mode: one element per GPU, 8 fits per GPU)
 #                cpu_med array (cpu mode: one configuration per element, 4 fits per element)
 #   4. collect   cpu_short  integrity checks and the results archive
+#   5. sensor    gpua100    (gpu mode, when wear readings are configured) LoRA wear sensor + sensor-informed
+#                           first passage (IT-004), a separate model on its own GPU job, after prepare
 # Usage:  bash slurm/run_all.sh [gpu|cpu] [-- extra sbatch options for the training array]
 #   gpu (default): GPUS=4 elements (Ruche allows 4 GPUs per user), 8 fits side by side on each
 #   cpu:           one configuration per element, 4 workers x 2 threads, 30 elements at a time
@@ -72,6 +74,12 @@ else
         slurm/wp09.sbatch "$name")
 fi
 array=${array%%;*}
+sensor=""
+if [ "$mode" = gpu ] && python -B -c "import json,sys; sys.exit(0 if json.load(open('configs/wp09.json')).get('wear_auxiliary',{}).get('readings') else 1)"; then
+    # IT-004: the LoRA wear sensor is a separate model on its own GPU job (never mixed with the training fits)
+    sensor=$(sbatch --parsable --kill-on-invalid-dep=yes --dependency="afterok:$prepare" slurm/wear_sensor.sbatch)
+    sensor=${sensor%%;*}
+fi
 collect=$(sbatch --parsable --kill-on-invalid-dep=yes --dependency=afterany:"$array" --job-name=p14-wp09-collect \
     slurm/cpu.sbatch bash slurm/collect_wp09.sh)
 collect=${collect%%;*}
@@ -82,5 +90,6 @@ submitted ($mode mode, plan $name, $n training elements):
   2  prepare   $prepare   (after extract succeeds)
   3  train     $array     (after prepare${gpucheck:+ and gpucheck} succeed)
   4  collect   $collect   (after every training element ends)
-watch: bash slurm/status.sh      cancel all: scancel $extract ${gpucheck} $prepare $array $collect
+  5  sensor    ${sensor:-not used}   (LoRA wear sensor, 1 GPU, after prepare succeeds)
+watch: bash slurm/status.sh      cancel all: scancel $extract ${gpucheck} $prepare $array $collect ${sensor}
 EOF
