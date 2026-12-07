@@ -319,3 +319,22 @@ known answer, fit-only prior, life-third metrics).
   hash-verified, estimates written and the sensor-informed forecast produced.
 - The smoke run's accuracy is not a result: 2 epochs give a monitor MAE of 50 µm. Whether the sensor
   reaches the about 10 µm per-tool bar is decided by the full GPU run.
+
+## 2026-12-07: Life-third reporting; forward-only HMM transitions locked by a test (owner's instruction, IT-005)
+
+**Life-third report.** `wp09/life_thirds.py` gives the equal-tool MAE overall and by life third
+(tau / endpoint) for every arm's neural mean, HMM first passage and elapsed control, plus the inspection
+and sensor settings.
+- It reads inner out-of-fold results by default. `--outer` reads refit results, inside a milestone only.
+- `slurm/collect_wp09.sh` runs the inspection setting and this report after training. These steps are
+  non-fatal, and their outputs are archived.
+
+**Forward-only HMM.** By construction, the CT-HMM rates exist only from a state to the next stage (or to
+failure from the last stage) and between regimes of the same stage. The failure row is zero.
+- `tests/unit/test_wp03_forward_only.py` locks this for random parameters and conditions, checking both Q
+  and exp(Q dt). A mutation check (an injected stage-1-to-stage-0 rate) makes both tests fail.
+- The filtered posterior's expected stage can still dip when evidence says the tool is less worn than
+  believed. That is belief revision, not a backward state transition. `fit_diagnostics` already warns
+  when it is systematic (a negative stage-time correlation).
+
+**Tests:** forward-only 2/2, life-third report 4/4.
