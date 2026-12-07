@@ -1,0 +1,37 @@
+{
+ "brief_sha": "642c95c01c49d1b370f9d747b0c9d4e4f389cfe831e4c6acac41b941e36309e5",
+ "edits": {
+  "IT-000": [
+   "tests/unit/test_slurm_scripts.py",
+   "slurm/cpu.sbatch"
+  ],
+  "IT-001": [
+   "tests/unit/test_wp09.py"
+  ],
+  "IT-002": [],
+  "IT-003": [
+   "wp06/model.py",
+   "tests/unit/test_hmm_timing.py"
+  ],
+  "IT-004": [
+   "tests/unit/test_point_weight.py"
+  ],
+  "IT-005": [
+   "wp09/diagnose.py",
+   "wp09/trend_probe.py"
+  ],
+  "IT-006": [],
+  "IT-007": [
+   "tests/test_linear_path.py"
+  ],
+  "IT-008": [
+   "wp09/diagnose.py",
+   "tests/unit/test_encoder_probe.py"
+  ],
+  "IT-009": [
+   "tests/unit/test_modality_dropout.py"
+  ]
+ },
+ "stop_blocks": 0,
+ "brief_at": "2026-12-06T15:38:50+01:00"
+}

@@ -267,14 +267,16 @@ def main():
                                   "python -B -m unittest discover -s tests/unit && python -B -m unittest discover -s tests"],
                                  cwd=run_dir)
     train_dep = after_prep
+    gpu_exclude = ([f"--exclude={','.join(rc['exclude_nodes'])}"] if rc.get("exclude_nodes") else [])
     if a.mode == "full":
-        jobs["gpucheck"] = C.sbatch([*acct, f"--job-name={prefix}-gpucheck", "slurm/gpu_check.sbatch"], cwd=run_dir)
+        jobs["gpucheck"] = C.sbatch([*acct, *gpu_exclude, f"--job-name={prefix}-gpucheck", "slurm/gpu_check.sbatch"], cwd=run_dir)
         train_dep += f":{jobs['gpucheck']}"
         jobs["train"] = C.sbatch([*acct, f"--dependency={train_dep}", "--kill-on-invalid-dep=yes",
-                                  f"--job-name={prefix}-full", f"--partition={part}", f"--time={tlimit}",
+                                  f"--job-name={prefix}-full", f"--partition={part}", f"--time={tlimit}", *gpu_exclude,
                                   "--array=0-3%4", "slurm/wp09_gpu.sbatch", "rca-plan.json"], cwd=run_dir)
     else:
-        res = ([f"--partition={part}", "--gres=gpu:1", "--cpus-per-task=8", "--mem-per-cpu=4G"] if device == "cuda"
+        res = ([f"--partition={part}", "--gres=gpu:1", "--cpus-per-task=8", "--mem-per-cpu=4G", *gpu_exclude]
+               if device == "cuda"
                else ["--partition=cpu_med", "--cpus-per-task=8", "--mem-per-cpu=4G"])
         jobs["train"] = C.sbatch([*acct, f"--dependency={train_dep}", "--kill-on-invalid-dep=yes",
                                   f"--job-name={prefix}-{a.mode}", f"--time={tlimit}", *res,

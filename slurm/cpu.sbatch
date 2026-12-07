@@ -8,7 +8,9 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
-#SBATCH --mem-per-cpu=4G
+#SBATCH --mem=16G
+# Memory per job, not per CPU (4 CPUs x 4G as before): callers override it with --mem (the extract job asks
+# for --mem=32G), and sbatch refuses a --mem option next to a --mem-per-cpu directive.
 #SBATCH --time=01:00:00
 #SBATCH --export=NONE
 #SBATCH --propagate=NONE

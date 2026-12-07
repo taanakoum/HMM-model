@@ -1,0 +1,147 @@
+{
+ "run_id": "IT-009-proxy-cb60d87-1206-155221",
+ "iteration": "IT-009",
+ "mode": "proxy",
+ "commit": "cb60d8704094d1f64b7508c2440c82d3f8591a73",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-009-proxy-cb60d87-1206-155221",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1"
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 20,
+ "elements": 2,
+ "workers": 8,
+ "est_gpu_hours": 1.42,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-9f9e2a4-1206-002730",
+ "justify": "user-chosen proxy scope (IT-002/calibration.json: A1, 5 folds, seed 0); user choice Q-007; measured cost 0.82 GPU-h vs stage.py estimate 1.42",
+ "jobs": {
+  "prepare": "3002721",
+  "tests": "3002722",
+  "train": "3002723",
+  "harvest": "3002724"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-06T15:52:25+01:00",
+ "submitted_epoch": 1796568745.6684685,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [
+  {
+   "t": "2026-12-06T15:54:31+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-009-proxy-3002723_1.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"<string>\", line 1, in <module> |   File \"/gpfs/users/alakoummo/.conda/envs/p14/lib/python3.11/site-packages/torch/cuda/__init__.py\", line 591, in _lazy_init |     torch._C._cuda_init() | RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. | BAD GPU NODE: ruche-gpu16.cluster"
+  },
+  {
+   "t": "2026-12-06T15:54:31+01:00",
+   "kind": "bad GPU node",
+   "log": "rca-it-009-proxy-3002723_1.out",
+   "line": "BAD GPU NODE: ruche-gpu16.cluster",
+   "context": ""
+  },
+  {
+   "t": "2026-12-06T15:54:31+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-009-tests-3002722.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.413,
+ "wall_minutes": 29.9,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "COMPLETED",
+  "train": "FAILED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [
+  "b20fd9aead24",
+  "d24537883fb6",
+  "fba875926832"
+ ],
+ "last_monitor": "2026-12-06T16:23:02+01:00 IT-009-proxy-cb60d87-1206-155221 [harvested] prepare:COMPLETED, tests:COMPLETED, train:FAILED, harvest:COMPLETED | fits 31/20 failed 1 | median fit 1046s | errors 3",
+ "progress": {
+  "done": 31,
+  "total": 20,
+  "failed": 1,
+  "started": 10,
+  "fit_wall_median_s": 1045.5,
+  "fit_wall_max_s": 1336,
+  "last_activity_epoch": 1796570536.0128486,
+  "eta_minutes": 0.0
+ },
+ "train_queue_minutes": 0.9,
+ "harvest": {
+  "mode": "proxy",
+  "finished": "2026-12-06T16:22:16+01:00",
+  "fits_ok_lines": 33,
+  "fits_failed": 1,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": "COMPLETED",
+ "finished_at": "2026-12-06T16:23:02+01:00",
+ "pruned": {
+  "t": "2026-12-06T16:52:12+01:00",
+  "bytes": 32884514,
+  "kept": [
+   "diagnostics.json",
+   "diagnostics.md",
+   "inner.json",
+   "rca_harvest.json",
+   "rca_leakage.json"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "inventory": {
+  "fits": 2,
+  "study_fits": 0,
+  "other_freeze": 0,
+  "per_architecture": {
+   "A1": {
+    "inner0": 1,
+    "inner1": 1,
+    "inner2": 0,
+    "inner3": 0,
+    "refit": 0
+   }
+  },
+  "devices": [
+   "cpu"
+  ],
+  "wall_s": {
+   "median": 115.94509014347568,
+   "max": 130.47910913010128
+  },
+  "slowest": [
+   {
+    "task": "nonastreda/fold0/A1/seed0/inner1",
+    "wall_s": 130
+   },
+   {
+    "task": "nonastreda/fold0/A1/seed0/inner0",
+    "wall_s": 101
+   }
+  ],
+  "bag_wall_s": null,
+  "bag_errors": {}
+ },
+ "warnings": {
+  "total": 3,
+  "fits_with_warnings": 2,
+  "by_kind": {
+   "joint: monitor rose # above its best after epoch #": 1,
+   "hmm: tool * posterior stage moves backwards in time": 1,
+   "fusion: monitor rose # above its best after epoch #": 1
+  },
+  "per_fit": {
+   "nonastreda/fold0/A1/seed0/inner0": [
+    "joint: monitor rose 32% above its best after epoch 4 (overfitting after the restored best state)",
+    "hmm: tool T2 posterior stage moves backwards in time (corr -0.21)"
+   ],
+   "nonastreda/fold0/A1/seed0/inner1": [
+    "fusion: monitor rose 25% above its best after epoch 10 (overfitting after the restored best state)"
+   ]
+  }
+ },
+ "convergence": {
+  "A1": {
+   "fusion": {
+    "inner_fits": 2,
+    "hit_ceiling": 0.0,
+    "best_epoch_median": 8.0,
+    "epochs_run_median": 18.0,
+    "inner_best_epoch_spread_median": 4.0
+   },
+   "hmm": {
+    "inner_fits": 2,
+    "hit_ceiling": 0.0,
+    "best_epoch_median": 40.0,
+    "epochs_run_median": 50.0,
+    "inner_best_epoch_spread_median": 4.0
+   },
+   "expert": {
+    "inner_fits": 2,
+    "hit_ceiling": 0.0,
+    "best_epoch_median": 20.0,
+    "epochs_run_median": 30.0,
+    "inner_best_epoch_spread_median": 2.0
+   },
+   "joint": {
+    "inner_fits": 2,
+    "hit_ceiling": 0.0,
+    "best_epoch_median": 7.5,
+    "epochs_run_median": 17.5,
+    "inner_best_epoch_spread_median": 7.0
+   }
+  }
+ },
+ "gradients": {
+  "A1": {
+   "fusion": {
+    "median_norm": 5.583027521769206,
+    "max_norm": 9.52035903930664,
+    "clipped_share": 1.0
+   },
+   "hmm": {
+    "median_norm": 21.021621122571894,
+    "max_norm": 66.58146110844505,
+    "clipped_share": 1.0
+   },
+   "expert": {
+    "median_norm": 3.7075374014782323,
+    "max_norm": 7.264721196659511,
+    "clipped_share": 1.0
+   },
+   "joint": {
+    "median_norm": 32.36996426661082,
+    "max_norm": 93.49876039435047,
+    "clipped_share": 1.0
+   }
+  }
+ },
+ "overfitting": {
+  "A1": {
+   "inner": {
+    "fits": 2,
+    "train_tool_mae_s": 699.3270979568283,
+    "predict_tool_mae_s": 973.5315386854232,
+    "generalization_ratio_median": 1.4149324762099993,
+    "generalization_ratio_max": 1.7631814298492134
+   },
+   "monitor_rise_after_best_median": 0.09165559920425359
+  }
+ },
+ "forecasts": {},
+ "fusion": {
+  "A1": {
+   "interaction": 0.0,
+   "multi": 0.43618221564064596,
+   "fresh_force": 0.43618221564064596,
+   "fresh_image": 0.563817784359354,
+   "fresh_text": 0.43618221564064596,
+   "gate_force": 0.5468107204003365,
+   "gate_image": null,
+   "gate_text": 0.4531892797625931
+  }
+ },
+ "bag": {},
+ "tools": {
+  "worst_relative_to_elapsed": [],
+  "per_tool": {}
+ },
+ "freeze_sha256": "dec03c21ead74bde9cfdbc574953ea6a2717ec09f767cc9b5ba1c82b0a275e94"
+}

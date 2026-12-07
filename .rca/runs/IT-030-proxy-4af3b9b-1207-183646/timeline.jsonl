@@ -1,0 +1,14 @@
+{"t": "2026-12-07T18:36:51+01:00", "event": "submitted", "jobs": {"prepare": "3021011", "tests": "3021012", "train": "3021013", "harvest": "3021014"}}
+{"t": "2026-12-07T18:37:17+01:00", "event": "state", "job": "prepare", "frm": null, "to": "RUNNING", "tasks": {"3021011": "RUNNING"}}
+{"t": "2026-12-07T18:37:17+01:00", "event": "state", "job": "tests", "frm": null, "to": "PENDING", "tasks": {"3021012": "PENDING"}}
+{"t": "2026-12-07T18:37:17+01:00", "event": "state", "job": "train", "frm": null, "to": "PENDING", "tasks": {"3021013_[0-1]": "PENDING"}}
+{"t": "2026-12-07T18:37:17+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3021014": "PENDING"}}
+{"t": "2026-12-07T18:38:17+01:00", "event": "state", "job": "prepare", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3021011": "COMPLETED"}}
+{"t": "2026-12-07T18:38:17+01:00", "event": "state", "job": "tests", "frm": "PENDING", "to": "RUNNING", "tasks": {"3021012": "RUNNING"}}
+{"event": "error", "t": "2026-12-07T18:39:19+01:00", "kind": "fit failed", "log": "rca-it-030-tests-3021012.out", "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)", "context": ""}
+{"t": "2026-12-07T18:48:10+01:00", "event": "state", "job": "tests", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3021012": "COMPLETED"}}
+{"t": "2026-12-07T21:47:36+01:00", "event": "state", "job": "train", "frm": "PENDING", "to": "RUNNING", "tasks": {"3021013_0": "RUNNING", "3021013_1": "PENDING"}}
+{"t": "2026-12-07T22:28:07+01:00", "event": "state", "job": "train", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3021013_0": "COMPLETED", "3021013_1": "COMPLETED"}}
+{"t": "2026-12-07T22:28:07+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "RUNNING", "tasks": {"3021014": "RUNNING"}}
+{"t": "2026-12-07T22:33:49+01:00", "event": "state", "job": "harvest", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3021014": "COMPLETED"}}
+{"t": "2026-12-07T22:33:50+01:00", "event": "finished", "status": "harvested", "gpu_hours": 0.661, "wall_minutes": 235.3}

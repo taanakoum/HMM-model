@@ -1,0 +1,16 @@
+{"t": "2026-12-06T13:21:00+01:00", "event": "submitted", "jobs": {"prepare": "3002275", "tests": "3002276", "train": "3002277", "harvest": "3002278"}}
+{"t": "2026-12-06T13:21:06+01:00", "event": "state", "job": "prepare", "frm": null, "to": "RUNNING", "tasks": {"3002275": "RUNNING"}}
+{"t": "2026-12-06T13:21:06+01:00", "event": "state", "job": "tests", "frm": null, "to": "PENDING", "tasks": {"3002276": "PENDING"}}
+{"t": "2026-12-06T13:21:06+01:00", "event": "state", "job": "train", "frm": null, "to": "PENDING", "tasks": {"3002277_[0]": "PENDING"}}
+{"t": "2026-12-06T13:21:06+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3002278": "PENDING"}}
+{"t": "2026-12-06T13:23:06+01:00", "event": "state", "job": "prepare", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002275": "COMPLETED"}}
+{"t": "2026-12-06T13:23:06+01:00", "event": "state", "job": "tests", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002276": "RUNNING"}}
+{"t": "2026-12-06T13:23:06+01:00", "event": "state", "job": "train", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002277_0": "RUNNING"}}
+{"event": "error", "t": "2026-12-06T13:25:07+01:00", "kind": "fit failed", "log": "rca-it-005-tests-3002276.out", "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)", "context": ""}
+{"t": "2026-12-06T13:26:07+01:00", "event": "state", "job": "train", "frm": "RUNNING", "to": "COMPLETING", "tasks": {"3002277_0": "COMPLETING"}}
+{"t": "2026-12-06T13:27:08+01:00", "event": "state", "job": "train", "frm": "COMPLETING", "to": "COMPLETED", "tasks": {"3002277_0": "COMPLETED"}}
+{"t": "2026-12-06T13:33:19+01:00", "event": "state", "job": "tests", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002276": "COMPLETED"}}
+{"t": "2026-12-06T13:33:19+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002278": "RUNNING"}}
+{"t": "2026-12-06T13:37:20+01:00", "event": "state", "job": "harvest", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002278": "COMPLETED"}}
+{"t": "2026-12-06T13:37:21+01:00", "event": "finished", "status": "harvested", "gpu_hours": 0.0, "wall_minutes": 16.0}
+{"t": "2026-12-06T13:57:44+01:00", "event": "pruned", "bytes": 17710423}

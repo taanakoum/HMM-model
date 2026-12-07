@@ -9,7 +9,7 @@ from wp01.acquire import sha, write_json
 from wp02.data import ROOT
 from . import paths
 
-PACKAGES = ("wp01", "wp02", "wp03", "wp04", "wp05", "wp06", "wp07", "wp07_repair", "wp09")
+PACKAGES = ("wp01", "wp02", "wp03", "wp04", "wp05", "wp06", "wp07", "wp07_repair", "wp09", "wp10")
 CONFIGS = ("configs/wp09.json", "configs/encoders.json", "configs/real-multimodal-history.json",
            "configs/real-force-training.json", "configs/wp02.json", "configs/wp04.json", "configs/wp05.json",
            "configs/wp06.json", "configs/quality.yaml", "configs/outages.yaml", "configs/baseline.yaml")

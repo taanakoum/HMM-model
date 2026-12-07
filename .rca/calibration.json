@@ -1,0 +1,76 @@
+{
+ "calibrated_at": "2026-12-06T11:52:05+01:00",
+ "full_run": "IT-000-full-9f9e2a4-1206-002730",
+ "seed_runs": [
+  "IT-002-calib-seeds-5539e71-1206-104058"
+ ],
+ "replay": "IT-002-replay-5539e71-1206-104101",
+ "archs": [
+  "A1"
+ ],
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "seeds": [
+  0
+ ],
+ "mde_s": 105.6,
+ "config_mde_s": 25.0,
+ "seed_sd_s": 37.32483686389918,
+ "per_seed_equal_tool_mae_s": {
+  "0": 1004.9071307770762,
+  "1": 1014.1339919663664,
+  "2": 945.3677818902737
+ },
+ "fold_fidelity": {
+  "1": {
+   "sign_agreement": 0.7,
+   "pairs": 2,
+   "sd_of_subset_delta_error": 102.446289896986
+  },
+  "2": {
+   "sign_agreement": 0.9,
+   "pairs": 2,
+   "sd_of_subset_delta_error": 68.46829751455167
+  },
+  "3": {
+   "sign_agreement": 0.9,
+   "pairs": 2,
+   "sd_of_subset_delta_error": 44.19676619864665
+  },
+  "4": {
+   "sign_agreement": 1.0,
+   "pairs": 2,
+   "sd_of_subset_delta_error": 26.762618536993614
+  },
+  "5": {
+   "sign_agreement": 1.0,
+   "pairs": 2,
+   "sd_of_subset_delta_error": 0.0
+  }
+ },
+ "architecture_maes": {
+  "A0": 926.3831890823889,
+  "A1": 1004.9071307770762,
+  "A1r": 1070.5492966683435,
+  "A2": 992.1718066289941
+ },
+ "fit_minutes": 16.36,
+ "n_fits": 20,
+ "elements": 1,
+ "wall_minutes": 61,
+ "gpu_hours_per_proxy": 0.82,
+ "proxy_time_limit": "01:30:00",
+ "harness": {
+  "compared": 40,
+  "max_abs_diff_s": 0.0,
+  "status": "ok"
+ },
+ "status": "ok",
+ "notes": "noise needs 18 seeds for MDE 25.0; capped at 1, MDE raised to 105.6 s",
+ "user_choice": "2026-12-06: user chose GPU proxy, all 5 folds x 1 seed (A1 inner, 20 fits), over CPU 5x3 and GPU folds[2,3]x3; calibrate.py's fold pick [2,3] overridden; cost/wall from replay IT-002-replay-5539e71-1206-104101 (0.821 GPU-h, 60.8 min)"
+}

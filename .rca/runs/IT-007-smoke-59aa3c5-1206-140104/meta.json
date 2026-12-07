@@ -1,0 +1,125 @@
+{
+ "run_id": "IT-007-smoke-59aa3c5-1206-140104",
+ "iteration": "IT-007",
+ "mode": "smoke",
+ "commit": "59aa3c5293215e24066a19e0f64e123c42ed4390",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-007-smoke-59aa3c5-1206-140104",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1"
+  ],
+  "folds": [
+   0
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1"
+  ]
+ },
+ "device": "cpu",
+ "partition": "cpu_med",
+ "time_limit": "00:30:00",
+ "n_fits": 2,
+ "elements": 1,
+ "workers": 4,
+ "est_gpu_hours": 0.0,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-9f9e2a4-1206-002730",
+ "justify": "",
+ "jobs": {
+  "prepare": "3002436",
+  "tests": "3002437",
+  "train": "3002438",
+  "harvest": "3002439"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-06T14:01:08+01:00",
+ "submitted_epoch": 1796562068.4194243,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "IT-007:smoke",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [
+  {
+   "t": "2026-12-06T14:04:14+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-007-tests-3002437.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.0,
+ "wall_minutes": 12.8,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "COMPLETED",
+  "train": "COMPLETED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [
+  "dae1597329bf"
+ ],
+ "last_monitor": "2026-12-06T14:14:31+01:00 IT-007-smoke-59aa3c5-1206-140104 [harvested] prepare:COMPLETED, tests:COMPLETED, train:COMPLETED, harvest:COMPLETED | fits 23/2 failed 1 | median fit 166s | errors 1",
+ "progress": {
+  "done": 23,
+  "total": 2,
+  "failed": 1,
+  "started": 2,
+  "fit_wall_median_s": 166.0,
+  "fit_wall_max_s": 167,
+  "last_activity_epoch": 1796562834.8847811,
+  "eta_minutes": 0.0
+ },
+ "train_queue_minutes": 1.1,
+ "harvest": {
+  "mode": "smoke",
+  "finished": "2026-12-06T14:13:54+01:00",
+  "fits_ok_lines": 25,
+  "fits_failed": 1,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": "COMPLETED",
+ "finished_at": "2026-12-06T14:14:31+01:00",
+ "pruned": {
+  "t": "2026-12-06T15:17:45+01:00",
+  "bytes": 17933666,
+  "kept": [
+   "diagnostics.json",
+   "diagnostics.md",
+   "inner.json",
+   "rca_harvest.json",
+   "rca_leakage.json"
+  ]
+ }
+}

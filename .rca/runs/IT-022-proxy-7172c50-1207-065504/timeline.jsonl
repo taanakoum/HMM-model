@@ -1,0 +1,16 @@
+{"t": "2026-12-07T06:55:09+01:00", "event": "submitted", "jobs": {"prepare": "3013510", "tests": "3013511", "train": "3013512", "harvest": "3013513"}}
+{"t": "2026-12-07T06:55:14+01:00", "event": "state", "job": "prepare", "frm": null, "to": "RUNNING", "tasks": {"3013510": "RUNNING"}}
+{"t": "2026-12-07T06:55:14+01:00", "event": "state", "job": "tests", "frm": null, "to": "PENDING", "tasks": {"3013511": "PENDING"}}
+{"t": "2026-12-07T06:55:14+01:00", "event": "state", "job": "train", "frm": null, "to": "PENDING", "tasks": {"3013512_[0-2]": "PENDING"}}
+{"t": "2026-12-07T06:55:14+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3013513": "PENDING"}}
+{"t": "2026-12-07T06:56:14+01:00", "event": "state", "job": "prepare", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3013510": "COMPLETED"}}
+{"t": "2026-12-07T06:56:14+01:00", "event": "state", "job": "tests", "frm": "PENDING", "to": "RUNNING", "tasks": {"3013511": "RUNNING"}}
+{"t": "2026-12-07T06:56:14+01:00", "event": "state", "job": "train", "frm": "PENDING", "to": "RUNNING", "tasks": {"3013512_0": "RUNNING", "3013512_1": "RUNNING", "3013512_2": "RUNNING"}}
+{"event": "error", "t": "2026-12-07T06:57:14+01:00", "kind": "fit failed", "log": "rca-it-022-tests-3013511.out", "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)", "context": ""}
+{"t": "2026-12-07T07:03:16+01:00", "event": "state", "job": "tests", "frm": "RUNNING", "to": "FAILED", "tasks": {"3013511": "FAILED"}}
+{"event": "error", "t": "2026-12-07T07:03:16+01:00", "kind": "python traceback", "log": "rca-it-022-tests-3013511.out", "line": "Traceback (most recent call last):", "context": "Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-022-proxy-7172c50-1207-065504/tests/unit/test_f2_fusion.py\", line 102, in test_event_outputs_do_not_depend_on_batch_size |     self.assertTrue(torch.equal(h[0, :k], full[0, :k])) | AssertionError: False is not true |  | ---------------------------------------------------------------------- | Ran 174 tests in 366.271s |  | FAILED (failures=1, skipped=4)"}
+{"event": "error", "t": "2026-12-07T07:03:16+01:00", "kind": "fit failed", "log": "rca-it-022-tests-3013511.out", "line": "FAILED (failures=1, skipped=4)", "context": ""}
+{"t": "2026-12-07T07:24:37+01:00", "event": "state", "job": "train", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3013512_0": "COMPLETED", "3013512_1": "COMPLETED", "3013512_2": "COMPLETED"}}
+{"t": "2026-12-07T07:24:37+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "RUNNING", "tasks": {"3013513": "RUNNING"}}
+{"t": "2026-12-07T07:33:48+01:00", "event": "state", "job": "harvest", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3013513": "COMPLETED"}}
+{"t": "2026-12-07T07:33:48+01:00", "event": "finished", "status": "harvested", "gpu_hours": 1.333, "wall_minutes": 38.4}

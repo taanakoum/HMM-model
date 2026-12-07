@@ -1,0 +1,119 @@
+{
+ "run_id": "IT-007-proxy-59aa3c5-1206-144524",
+ "iteration": "IT-007",
+ "mode": "proxy",
+ "commit": "59aa3c5293215e24066a19e0f64e123c42ed4390",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-007-proxy-59aa3c5-1206-144524",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1"
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   1
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 20,
+ "elements": 2,
+ "workers": 8,
+ "est_gpu_hours": 1.42,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-9f9e2a4-1206-002730",
+ "justify": "seed replication of IT-007 (A1, 5 folds, seed 1) vs reference seed 1 in IT-002-calib-seeds-5539e71-1206-104058; tests passed on 59aa3c5 in IT-007-proxy; measured cost 0.8 GPU-h",
+ "jobs": {
+  "prepare": "3002497",
+  "train": "3002498",
+  "harvest": "3002499"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-06T14:45:28+01:00",
+ "submitted_epoch": 1796564728.0246112,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    1
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "IT-007:seed1",
+ "tests_skipped": true,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [],
+ "gpu_hours": 0.835,
+ "wall_minutes": 30.5,
+ "_states": {
+  "prepare": "COMPLETED",
+  "train": "COMPLETED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [],
+ "last_monitor": "2026-12-06T15:16:23+01:00 IT-007-proxy-59aa3c5-1206-144524 [harvested] prepare:COMPLETED, train:COMPLETED, harvest:COMPLETED | fits 20/20 failed 0 | median fit 998s",
+ "progress": {
+  "done": 20,
+  "total": 20,
+  "failed": 0,
+  "started": 20,
+  "fit_wall_median_s": 997.5,
+  "fit_wall_max_s": 1428,
+  "last_activity_epoch": 1796566558.0621915,
+  "eta_minutes": 0.0
+ },
+ "train_queue_minutes": 0.8,
+ "harvest": {
+  "mode": "proxy",
+  "finished": "2026-12-06T15:15:58+01:00",
+  "fits_ok_lines": 20,
+  "fits_failed": 0,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": null,
+ "finished_at": "2026-12-06T15:16:23+01:00",
+ "pruned": {
+  "t": "2026-12-06T15:17:40+01:00",
+  "bytes": 50604344,
+  "kept": [
+   "diagnostics.json",
+   "diagnostics.md",
+   "inner.json",
+   "rca_harvest.json",
+   "rca_leakage.json"
+  ]
+ }
+}

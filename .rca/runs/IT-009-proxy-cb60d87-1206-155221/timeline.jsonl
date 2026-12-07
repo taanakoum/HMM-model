@@ -1,0 +1,17 @@
+{"t": "2026-12-06T15:52:25+01:00", "event": "submitted", "jobs": {"prepare": "3002721", "tests": "3002722", "train": "3002723", "harvest": "3002724"}}
+{"t": "2026-12-06T15:52:30+01:00", "event": "state", "job": "prepare", "frm": null, "to": "RUNNING", "tasks": {"3002721": "RUNNING"}}
+{"t": "2026-12-06T15:52:30+01:00", "event": "state", "job": "tests", "frm": null, "to": "PENDING", "tasks": {"3002722": "PENDING"}}
+{"t": "2026-12-06T15:52:30+01:00", "event": "state", "job": "train", "frm": null, "to": "PENDING", "tasks": {"3002723_[0-1]": "PENDING"}}
+{"t": "2026-12-06T15:52:30+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3002724": "PENDING"}}
+{"t": "2026-12-06T15:53:31+01:00", "event": "state", "job": "prepare", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002721": "COMPLETED"}}
+{"t": "2026-12-06T15:53:31+01:00", "event": "state", "job": "tests", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002722": "RUNNING"}}
+{"t": "2026-12-06T15:53:31+01:00", "event": "state", "job": "train", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002723_0": "RUNNING", "3002723_1": "RUNNING"}}
+{"event": "error", "t": "2026-12-06T15:54:31+01:00", "kind": "python traceback", "log": "rca-it-009-proxy-3002723_1.out", "line": "Traceback (most recent call last):", "context": "Traceback (most recent call last): |   File \"<string>\", line 1, in <module> |   File \"/gpfs/users/alakoummo/.conda/envs/p14/lib/python3.11/site-packages/torch/cuda/__init__.py\", line 591, in _lazy_init |     torch._C._cuda_init() | RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. | BAD GPU NODE: ruche-gpu16.cluster"}
+{"event": "error", "t": "2026-12-06T15:54:31+01:00", "kind": "bad GPU node", "log": "rca-it-009-proxy-3002723_1.out", "line": "BAD GPU NODE: ruche-gpu16.cluster", "context": ""}
+{"event": "error", "t": "2026-12-06T15:54:31+01:00", "kind": "fit failed", "log": "rca-it-009-tests-3002722.out", "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)", "context": ""}
+{"t": "2026-12-06T16:01:04+01:00", "event": "state", "job": "tests", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002722": "COMPLETED"}}
+{"t": "2026-12-06T16:17:40+01:00", "event": "state", "job": "train", "frm": "RUNNING", "to": "FAILED", "tasks": {"3002723_0": "COMPLETED", "3002723_1": "FAILED"}}
+{"t": "2026-12-06T16:17:40+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002724": "RUNNING"}}
+{"t": "2026-12-06T16:23:01+01:00", "event": "state", "job": "harvest", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002724": "COMPLETED"}}
+{"t": "2026-12-06T16:23:02+01:00", "event": "finished", "status": "harvested", "gpu_hours": 0.413, "wall_minutes": 29.9}
+{"t": "2026-12-06T16:52:12+01:00", "event": "pruned", "bytes": 32884514}

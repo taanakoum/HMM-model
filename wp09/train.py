@@ -26,16 +26,23 @@ from wp05.replay import View, replay, training_view
 from wp06.model import Integrated, objective, quantiles
 from . import paths
 from .reference import RefFusion, fallback as embedding_fallback, make_fusion, pack_for
+from .stack import RidgeStack, apply as stack_apply, force_visible, stack_weight
 
 CONFIG = ROOT / "configs/wp09.json"
 P = json.loads(CONFIG.read_bytes())
 OUT = ROOT / "artifacts/wp09/fits"
 ROLES = ("inner0", "inner1", "inner2", "inner3", "refit")
+# RCA IT-021 diagnostic roles (never part of the registered plan, never scored as out-of-fold):
+#   cap{r}       capacity: fit = all outer-training tools, no monitor, fixed epochs = phase ceilings, no prediction tools;
+#                the in-sample per-tool MAE is diagnostics.generalization.train_tools (inner split r only names it).
+#   curve{r}n{m} learning curve: inner split r with only the first m of its fit tools (fixed sha256 order), same monitor,
+#                forecasts on the same inner validation tools (out-of-fold).
+DIAGNOSTIC_ROLES = tuple(f"cap{r}" for r in range(4)) + tuple(f"curve{r}n{m}" for r in range(4) for m in (2, 3, 4))
 
 
 def arch_spec(arch):
     """(fusion arm, regimes, options) of a registered architecture; options may restrict datasets."""
-    v = P["architectures"][arch]
+    v = P["architectures"][arch] if arch in P["architectures"] else P.get("vlt_architectures", {})[arch]
     return v[0], v[1], (v[2] if len(v) > 2 else {})
 
 
@@ -130,6 +137,15 @@ def load_outer(ds, k):
 
 
 def roles_split(ds, k, fold, role):
+    if role.startswith("cap"):
+        return dict(fit=sorted(fold["train"]), monitor=[], predict=[], sealed=False)
+    if role.startswith("curve"):
+        r, m = int(role[5]), int(role.split("n")[1])
+        base = roles_split(ds, k, fold, f"inner{r}")
+        order = sorted(base["fit"], key=lambda u: hashlib.sha256(f"wp09-curve-inner|{ds}|{k}|{r}|{u}".encode()).digest())
+        if not 1 <= m <= len(order):
+            raise ValueError(f"{role}: {m} fit tools requested, {len(order)} available")
+        return dict(base, fit=sorted(order[:m]))
     if role == "refit":
         return dict(fit=sorted(fold["train"]), monitor=[], predict=sorted(fold["test"]),
                     sealed=bool(P.get("seal_test", True)))
@@ -207,7 +223,7 @@ WARN = dict(vanishing_grad=1e-8, overfit_rise=0.2, generalization_ratio=2.0, fla
 
 
 @torch.no_grad()
-def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, warn, tid):
+def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, warn, tid, stack=None, series=None):
     """Per-fit health record, read by wp09.diagnose after the run. Natural views only.
 
     generalization: equal-tool MAE on the fit/monitor tools (their own training labels) versus the
@@ -233,6 +249,8 @@ def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, wa
             y = np.array([labels[tr[j].event] for j in i])
             tau = np.array([tr[j].time for j in i])
             m = o["mean"][0, i].double().cpu().numpy()
+            if stack is not None:  # RCA IT-026: the scored point forecast, as on the prediction tools
+                m = stack_apply(stack, series[u], [tr[j].event for j in i], force_visible(tr, i), m)[0]
             gen["train_tools"][u] = dict(mae_s=float(np.mean(abs(m - y))), n=len(i),
                                          elapsed_mae_s=float(np.mean(abs(np.maximum(0.0, life - tau) - y))))
         fresh = f["fresh"][0].cpu().numpy()
@@ -545,7 +563,8 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         basis = fit_map(groups, fit)
     cond.requires_grad_(False)
     life = float(np.mean([tails[u]["endpoint_s"] for u in fit]))
-    core = Integrated(life, fb, arm=arm, regimes=regimes, source_components=(fusion, basis)).to(dev)
+    core = Integrated(life, fb, arm=arm, regimes=regimes, source_components=(fusion, basis),
+                      temper=float(options.get("evidence_temper", 1.0))).to(dev)
     core.__dict__["condition_module"] = cond  # saved with the weights; not a registered submodule
     if core.hmm.config.states != 4 * regimes:
         raise AssertionError("Unexpected factorial state count")
@@ -566,6 +585,10 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
                   ["hmm", "trunk", "heads"])
     core.eval()
 
+    w_stack = stack_weight(options)  # RCA IT-026: ridge control fitted on the fit tools only, after training
+    stack = RidgeStack.fit(s, labels, fit, w_stack) if w_stack is not None else None
+    core.__dict__["stack"] = stack  # RCA IT-030: the live refit enters the bag stacked (as reforecast.rebuild does)
+
     @torch.no_grad()
     def forecast(u, view, full):
         tr = get(u, view)
@@ -577,6 +600,9 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
                    mean=o["mean"][0, i].tolist(), passage=o["passage_mean"][0, i].tolist(),
                    lo=q[:, 0].tolist(), median=q[:, 1].tolist(), hi=q[:, 2].tolist(),
                    realized=["".join(tr[j].readings) for j in i])
+        if stack is not None:  # RCA IT-026: stacked point forecast; the mixture's expected value is kept
+            point, r = stack_apply(stack, s[u], rec["events"], force_visible(tr, i), rec["mean"])
+            rec.update(neural_mean=rec["mean"], ridge=r.tolist(), mean=point.tolist())
         if full:
             rec.update(ctmc=risk300(o)[0, i].tolist(), neural=neural_risk300(o)[0, i].tolist(),
                        gamma=o["gamma"][0, i].tolist(), mu=o["mu"][0, i].tolist(), sd=o["sd"][0, i].tolist())
@@ -625,7 +651,8 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         return out
 
     inner = role.startswith("inner")
-    views = list(suites(False)) if inner else list(suites(large=True))  # refit/study: the full 88-view suite
+    small = role.startswith(("inner", "cap", "curve"))
+    views = list(suites(False)) if small else list(suites(large=True))  # refit/study: the full 88-view suite
     predictions = {u: {"physical/natural": forecast(u, View("physical"), True),
                        **{n: forecast(u, v, False) for n, v in views if n != "physical/natural"}}
                    for u in sp["predict"]}
@@ -633,9 +660,10 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     # the run is unsealed; never for study fits
     do_adapt = not sp["sealed"] and (inner or role == "refit")
     adaptation = {u: adapt(u, predictions[u]["physical/natural"]) for u in sp["predict"]} if do_adapt else None
-    diagnostics = fit_diagnostics(core, batch, get, fit + monitor, labels, predictions, life, warn, tid)
+    diagnostics = fit_diagnostics(core, batch, get, fit + monitor, labels, predictions, life, warn, tid, stack, s)
     trace(tid, f"done in {time.monotonic() - start:.0f}s with {len(warnings)} warning(s)")
-    return dict(
+    extra = {"stack": stack.params()} if stack is not None else {}
+    return dict(**extra,
         adaptation=adaptation, diagnostics=diagnostics, warnings=warnings,
         task=task_id(ds, k, arch, seed, role), dataset=ds, fold=k, architecture=arch, seed=seed, role=role,
         fit_scope=fit, monitor_scope=monitor, query_scope=sp["predict"], support_scope=[],
@@ -797,6 +825,8 @@ def _run_locked(ds, k, arch, seed, role, ceilings, freeze, dest):
     fold, s, tails, labels = load_outer(ds, k)
     events = events_for(ds, s)
     epochs = refit_epochs(ds, k, arch, seed, freeze) if role == "refit" else None
+    if role.startswith("cap"):  # capacity: train every phase to its ceiling, no early stopping
+        epochs = dict(ceilings or P["phase_ceilings"])
     report = report_labels_for(ds, fold["test"], s) if role == "refit" else None
     result, core = fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, epochs, ceilings,
                                     report_labels=report)
@@ -844,9 +874,9 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("dataset", choices=P["datasets"])
     a.add_argument("fold", type=int, choices=P["outer_folds"])
-    a.add_argument("arch", choices=list(P["architectures"]))
+    a.add_argument("arch", choices=list(P["architectures"]) + list(P.get("vlt_architectures", {})))
     a.add_argument("seed", type=int, choices=P["seeds"])
-    a.add_argument("role", choices=ROLES)
+    a.add_argument("role", choices=ROLES + DIAGNOSTIC_ROLES)
     x = a.parse_args()
     print(task_id(x.dataset, x.fold, x.arch, x.seed, x.role), run_task(x.dataset, x.fold, x.arch, x.seed, x.role),
           flush=True)

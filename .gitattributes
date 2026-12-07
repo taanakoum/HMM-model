@@ -2,3 +2,4 @@
 *.sh text eol=lf
 *.sbatch text eol=lf
 *.py text eol=lf
+/artifacts/wp01/releases/** -text

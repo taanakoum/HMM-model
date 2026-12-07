@@ -98,7 +98,7 @@ def scan_logs(run_dir, prefix, seen):
                     continue
                 seen.add(h)
                 ctx = ""
-                fm = re.match(r"FAILED (\S+)", line)
+                fm = re.match(r"FAILED (\S+/\S+/\S+/\S+/\S+) ", line)
                 if fm:  # pull the tail of that fit's own log
                     ds, fold, arch, seed, role = fm.group(1).split("/")
                     flog = run_dir / f"artifacts/wp09/jobs/logs/{ds}-{fold}-{arch}-{seed}-{role}.log"

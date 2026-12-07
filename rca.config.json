@@ -16,7 +16,7 @@
   "invariants": [
    "Factorial continuous-time HMM core (wp03): forward-only transient degradation stages + absorbing failure state, filtered on true cutting-time intervals; float64.",
    "Two forecasts from the filtered state: neural lognormal mixture and first-passage time.",
-   "Frozen encoders Mantis-8M / DINOv2-small / Qwen3-Embedding-0.6B at the pinned revisions in configs/encoders.json; no fine-tuning, no LoRA.",
+   "Pinned frozen encoders (Mantis-8M, DINOv2-small, Qwen3-Embedding-0.6B at the revisions in configs/encoders.json) are the default and the baseline. New temporal encoders (PatchTST, PatchTST-MoE) may be trained per fit on fit tools only. Selective last-block fine-tuning and LoRA (r = 4) are allowed only as Milestone 8 ablations, one encoder at a time, never in a configuration selected before M8. (VLT spec \u00a747.9, user decision Q-009, 2026-12-06.)",
    "Causal, label-free inputs (wp05.replay); no future information; reports withdrawn when their force source is hidden.",
    "Tool-level splits from the locked WP01 release: no tool on two sides; outer test tools never read during training.",
    "Equal-tool metrics per dataset; datasets never pooled; elapsed-life and constant controls always reported.",
@@ -40,7 +40,10 @@
   "full_time": "04:00:00",
   "prepare_time": "00:45:00",
   "extract_time": "02:00:00",
-  "job_prefix": "rca-"
+  "job_prefix": "rca-",
+  "exclude_nodes": [
+   "ruche-gpu16"
+  ]
  },
  "proxy": {
   "_doc": "Defaults until tools/rca/calibrate.py writes .rca/calibration.json, which overrides these.",
@@ -82,8 +85,8 @@
   "bootstrap": 2000
  },
  "budget": {
-  "gpu_hours_per_day": 12.0,
-  "gpu_hours_per_proxy": 1.0,
+  "gpu_hours_per_day": 24.0,
+  "gpu_hours_per_proxy": 3.0,
   "full_runs_need_justification": true,
   "full_run_after_n_accepted": 3,
   "max_iterations_without_progress": 6
@@ -105,6 +108,7 @@
    "wp07/**",
    "wp07_repair/**",
    "wp09/**",
+   "wp10/**",
    "configs/**",
    "slurm/**",
    "scripts/**",

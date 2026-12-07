@@ -202,9 +202,19 @@ class RefFusion(Fusion):
 
 
 def make_fusion(arm, options):
+    if options.get("temporal"):  # VLT-HMM M2: trained temporal encoder in place of the frozen Mantis embeddings
+        if options.get("embedding_reference"):
+            raise ValueError("temporal encoders are not combined with embedding references")
+        from wp10.temporal.encoders import temporal_fusion
+        return temporal_fusion(Fusion, options)(arm)
     return RefFusion(arm) if options.get("embedding_reference") else Fusion(arm)
 
 
 def pack_for(fusion):
-    """The packing function a fusion module needs (references only for A1r)."""
+    """The packing function a fusion module needs (references only for A1r; raw force windows for PatchTST)."""
+    if getattr(fusion, "uses_raw_force", False):
+        from functools import partial
+
+        from wp10.temporal.encoders import pack_raw
+        return partial(pack_raw, pack)
     return pack_ref if isinstance(fusion, RefFusion) else pack

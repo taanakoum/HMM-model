@@ -1,0 +1,17 @@
+{
+ "scope": "inner out-of-fold",
+ "mae_s": {
+  "nonastreda/fold0/A1": 910.8867909444693,
+  "nonastreda/fold1/A1": 1210.0069458124315,
+  "nonastreda/fold2/A1": 915.2141792517463,
+  "nonastreda/fold3/A1": 831.5315512108803,
+  "nonastreda/fold4/A1": 1149.2531058135512
+ },
+ "selected": {
+  "nonastreda/fold0": "A1",
+  "nonastreda/fold1": "A1",
+  "nonastreda/fold2": "A1",
+  "nonastreda/fold3": "A1",
+  "nonastreda/fold4": "A1"
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "run_id": "IT-018-proxy-630517e-1206-205254",
+ "iteration": "IT-018",
+ "mode": "proxy",
+ "commit": "630517e8566d674a6dbf060f580e798cf889bd77",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-018-proxy-630517e-1206-205254",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1t1",
+   "A1t1nc"
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 40,
+ "elements": 3,
+ "workers": 8,
+ "est_gpu_hours": 2.13,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-9f9e2a4-1206-002730",
+ "justify": "",
+ "jobs": {
+  "prepare": "3012183",
+  "tests": "3012184",
+  "train": "3012185",
+  "harvest": "3012186"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-06T20:53:03+01:00",
+ "submitted_epoch": 1796586783.809505,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [
+  {
+   "t": "2026-12-06T20:55:23+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-018-proxy-3012185_0.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"<string>\", line 1, in <module> |   File \"/gpfs/users/alakoummo/.conda/envs/p14/lib/python3.11/site-packages/torch/cuda/__init__.py\", line 591, in _lazy_init |     torch._C._cuda_init() | RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. | BAD GPU NODE: ruche-gpu16.cluster"
+  },
+  {
+   "t": "2026-12-06T20:55:23+01:00",
+   "kind": "bad GPU node",
+   "log": "rca-it-018-proxy-3012185_0.out",
+   "line": "BAD GPU NODE: ruche-gpu16.cluster",
+   "context": ""
+  },
+  {
+   "t": "2026-12-06T20:55:23+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-018-proxy-3012185_1.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"<string>\", line 1, in <module> |   File \"/gpfs/users/alakoummo/.conda/envs/p14/lib/python3.11/site-packages/torch/cuda/__init__.py\", line 591, in _lazy_init |     torch._C._cuda_init() | RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. | BAD GPU NODE: ruche-gpu16.cluster"
+  },
+  {
+   "t": "2026-12-06T20:55:23+01:00",
+   "kind": "bad GPU node",
+   "log": "rca-it-018-proxy-3012185_1.out",
+   "line": "BAD GPU NODE: ruche-gpu16.cluster",
+   "context": ""
+  },
+  {
+   "t": "2026-12-06T20:55:23+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-018-tests-3012184.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.622,
+ "wall_minutes": 43.6,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "COMPLETED",
+  "train": "FAILED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [
+  "2cf768c1864f",
+  "9ee6987f2782",
+  "ca5055cfc46e",
+  "df1f9245a3d6",
+  "ed9b6a91ad57"
+ ],
+ "last_monitor": "2026-12-06T22:45:04+01:00 IT-018-proxy-630517e-1206-205254 [harvested] prepare:COMPLETED, tests:COMPLETED, train:FAILED, harvest:COMPLETED | fits 36/40 failed 1 | median fit 959s | errors 5",
+ "progress": {
+  "done": 36,
+  "total": 40,
+  "failed": 1,
+  "started": 13,
+  "fit_wall_median_s": 959,
+  "fit_wall_max_s": 1559,
+  "last_activity_epoch": 1796589397.2805943,
+  "eta_minutes": 6.0
+ },
+ "train_queue_minutes": 0.7,
+ "harvest": {
+  "mode": "proxy",
+  "finished": "2026-12-06T21:36:37+01:00",
+  "fits_ok_lines": 36,
+  "fits_failed": 1,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": "COMPLETED",
+ "finished_at": "2026-12-06T22:45:04+01:00"
+}

@@ -45,7 +45,7 @@ class Stream:
 
 class Integrated(nn.Module):
     def __init__(
-        self, mean_lifetime, fallback, arm="F1", regimes=3, *, source_components=None
+        self, mean_lifetime, fallback, arm="F1", regimes=3, *, source_components=None, temper=1.0
     ):
         super().__init__()
         self.fallback = fallback
@@ -68,6 +68,9 @@ class Integrated(nn.Module):
             self.fusion, self.map = source_components
         self.fusion.requires_grad_(False).eval()
         self.hmm = FactorialHMM(CoreConfig(regimes=regimes), mean_lifetime)
+        if not 0.0 <= float(temper) <= 1.0:
+            raise ValueError("evidence temper must lie in [0, 1]")
+        self.hmm.temper = float(temper)
         self.trunk = nn.Sequential(
             nn.Linear(139, 64), nn.GELU(), nn.Dropout(0.1)
         ).double()

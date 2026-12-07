@@ -1,0 +1,13 @@
+{
+ "status": "LEAK",
+ "checked": 4,
+ "failures": [
+  "nonastreda/fold0/A1/seed0/inner1 tool T1 prefix 0.25: lo at T1R3B2/end differs by 0.000427 s (future information reaches the past)"
+ ],
+ "max_abs_diff_s": 0.002028407143370714,
+ "scales_checked": 14,
+ "fits": [
+  "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner0.json",
+  "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner1.json"
+ ]
+}

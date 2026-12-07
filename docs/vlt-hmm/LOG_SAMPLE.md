@@ -1,0 +1,54 @@
+# Synthetic maintenance logs (simulated), nonastreda, K-full, maintlog-1 e648f5a39b1e8102
+
+Tool names are shown here for review only; they never appear in the text.
+
+- T1 event 0 (written at 0): [process] ~2 min cut so far, pass 1. [data] Duplicate recording noted.
+- T1 event 11 (written at 11): [process] Tool has roughly 10 min of cutting. [process] Inspection 1 passes back. [process] Tool inspected and photographed.
+- T1 event 23 (written at 23): [process] Tool has roughly 19 min of cutting. [process] Insp. done, picture stored.
+- T1 event 35 (written at 35): [process] Tool has roughly 29 min of cutting. [process] Inspection round, photo ok to file.
+- T1 event 49 (written at 49): [process] ~40 min cut so far, pass 25. [process] Routine check, image captured.
+- T1 event 60 (written at 60): [process] approx. 50 min of cutting on this tool so far. [data] duplicate recording noted.
+- T10 event 11 (written at 11): [process] Running total about 12 min cutting. [process] 1 passes since the tool was looked at. [process] Tool inspected and photographed.
+- T10 event 24 (written at 24): [process] Pass 13 done, about 26 min on the clock. [process] 1 passes since previous inspection. [force] Very quiet cut.
+- T10 event 37 (written at 37): [process] approx. 38 min of cutting on this tool so far. [process] Routine check, image captured.
+- T10 event 49 (written at 49): [process] Pass 25 done, about 51 min on the clock. [process] Insp. done, picture stored.
+- T10 event 59 (written at 59): [process] Pass 30 done, about 61 min on the clock. [process] Routine check, image captured.
+- T10 event 72 (written at 72): [process] approx. 75 min of cutting on this tool so far. [force] Load seems a little lower.
+- T2 event 1 (written at 1): [process] ~1 min cut so far, pass 1. [process] Insp. done, picture stored.
+- T2 event 13 (written at 13): [process] approx. 11 min of cutting on this tool so far. [process] Scheduled inspection, photo taken.
+- T2 event 29 (written at 29): [process] Tool has roughly 23 min of cutting. [process] Last check was 1 passes ago. [process] Scheduled inspection, photo taken.
+- T2 event 42 (written at 42): [process] ~35 min cut so far, pass 22.
+- T2 event 54 (written at 54): [process] ~44 min cut so far, pass 28. [maint] Spindle warm-up before next pass. [force] Feed a touch heavier.
+- T2 event 66 (written at 66): [process] Running total about 54 min cutting. [process] Inspection 1 passes back. [force] Load clearly higher than early on.
+- T2 event 78 (written at 78): [process] Tool has roughly 70 min of cutting.
+- T3 event 14 (written at 14): [process] Running total about 13 min cutting. [process] 1 passes since last insp. [force] Chatter on exit, louder cut.
+- T3 event 25 (written at 25): [process] Running total about 21 min cutting. [process] No check for 1 passes. [process] Routine check, image captured.
+- T3 event 37 (written at 37): [process] approx. 30 min of cutting on this tool so far. [process] Last check was 1 passes ago. [process] Planned check: photo logged.
+- T4 event 11 (written at 11): [process] approx. 9 min of cutting on this tool so far. [process] 1 passes since the tool was looked at. [process] Routine check, image captured.
+- T4 event 25 (written at 25): [process] approx. 21 min of cutting on this tool so far. [process] Planned check: photo logged.
+- T4 event 40 (written at 40): [process] Tool has roughly 59 min of cutting. [process] 1 passes since previous inspection. [maint] Checked coolant concentration. [force] Chatter on exit, louder cut.
+- T5 event 11 (written at 11): [process] cut time so far ~9 min (pass 6). [process] Scheduled inspection, photo taken.
+- T5 event 20 (written at 23): [process] cut time so far ~18 min (pass 11). [process] 1 passes since last insp. [data] Possible copied force file.
+- T6 event 4 (written at 4): [process] cut time so far ~5 min (pass 3). [process] 1 passes since previous inspection. [data] Possible copied force file.
+- T6 event 15 (written at 15): [process] cut time so far ~12 min (pass 8). [process] Insp. done, picture stored.
+- T6 event 26 (written at 26): [process] Running total about 22 min cutting. [force] Noticeably more effort.
+- T6 event 37 (written at 37): [process] Tool has roughly 30 min of cutting. [process] Insp. done, picture stored.
+- T7 event 2 (written at 2): [process] ~3 min cut so far, pass 2. [process] 1 passes since the tool was looked at. [maint] Filter on coolant line changed. [force] Cut sounds a bit rougher.
+- T7 event 15 (written at 15): [process] Tool has roughly 12 min of cutting. [process] Inspection round, photo ok to file.
+- T7 event 29 (written at 29): [process] ~24 min cut so far, pass 15. [process] 1 passes since last insp. [process] Scheduled inspection, photo taken.
+- T7 event 42 (written at 44): [process] Tool has roughly 35 min of cutting.
+- T7 event 58 (written at 58): [process] approx. 48 min of cutting on this tool so far. [process] Last check was 1 passes ago. [force] Load clearly higher than early on.
+- T7 event 71 (written at 71): [process] Pass 36 done, about 58 min on the clock. [process] 1 passes since previous inspection. [process] Scheduled inspection, photo taken.
+- T7 event 83 (written at 83): [process] approx. 68 min of cutting on this tool so far. [process] 1 passes since the tool was looked at. [process] Planned check: photo logged.
+- T8 event 3 (written at 3): [process] approx. 3 min of cutting on this tool so far. [process] Inspection 1 passes back. [process] Routine check, image captured.
+- T8 event 15 (written at 15): [process] Tool has roughly 13 min of cutting. [process] 1 passes since last insp. [process] Insp. done, picture stored.
+- T8 event 28 (written at 28): [process] Pass 15 done, about 24 min on the clock. [process] inspection 1 passes back. [maint] Checked coolant concentration. [data] Same recording as last pass, flagged.
+- T8 event 41 (written at 41): [process] Pass 21 done, about 34 min on the clock. [process] 1 passes since last insp. [process] Scheduled inspection, photo taken.
+- T9 event 1 (written at 1): [process] Pass 1 done, about 1 min on the clock. [process] Tool inspected and photographed.
+- T9 event 12 (written at 12): [process] cut time so far ~13 min (pass 7). [process] Inspection 1 passes back. [data] Duplicate recording noted.
+- T9 event 24 (written at 24): [process] approx. 22 min of cutting on this tool so far.
+- T9 event 36 (written at 36): [process] Running total about 30 min cutting. [process] 1 passes since previous inspection. [data] Duplicate recording noted.
+- T9 event 48 (written at 48): [process] cut time so far ~38 min (pass 25).
+- T9 event 61 (written at 61): [process] cut time so far ~46 min (pass 31). [process] Planned check: photo logged.
+- T9 event 72 (written at 72): [process] Tool has roughly 54 min of cutting. [force] Normal cutting noise.
+- T9 event 86 (written at 86): [process] cut time so far ~64 min (pass 44). [process] 1 passes since previous inspection. [force] Load clearly higher than early on.

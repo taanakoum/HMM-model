@@ -1,0 +1,9 @@
+{
+ "scope": "inner out-of-fold",
+ "mae_s": {
+  "nonastreda/fold0/A1": 783.8138188599403
+ },
+ "selected": {
+  "nonastreda/fold0": "A1"
+ }
+}

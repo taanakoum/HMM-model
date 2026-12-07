@@ -96,6 +96,9 @@ class FactorialHMM(nn.Module):
     def __init__(self, config, training_mean_life_s):
         super().__init__()
         self.config = config
+        # Fresh-evidence tempering (VLT spec §21.3 with a fixed reliability, RCA IT-020): every fresh log-emission is
+        # multiplied by `temper` in the filter and in the HMM objective. 1.0 is the untempered registered model.
+        self.temper = 1.0
         k, o, s = config.stages, config.regimes, config.states
         if not math.isfinite(training_mean_life_s) or training_mean_life_s <= 0:
             raise ValueError(
@@ -204,7 +207,7 @@ class FactorialHMM(nn.Module):
             if not torch.isfinite(x).all():
                 raise ValueError("Nonfinite fresh observation")
             logs = sigma.log()
-            log_b[active] = -0.5 * (
+            log_b[active] = -0.5 * self.temper * (
                 math.log(2 * math.pi) + 2 * logs + ((x - mu) / sigma) ** 2
             ).sum(-1)
             reg = logs.square().mean()

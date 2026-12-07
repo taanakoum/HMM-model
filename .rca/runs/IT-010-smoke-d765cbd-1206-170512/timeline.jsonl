@@ -1,0 +1,10 @@
+{"t": "2026-12-06T17:05:17+01:00", "event": "submitted", "jobs": {"prepare": "3003084", "tests": "3003085", "train": "3003086", "harvest": "3003087"}}
+{"t": "2026-12-06T17:13:51+01:00", "event": "state", "job": "prepare", "frm": null, "to": "COMPLETED", "tasks": {"3003084": "COMPLETED"}}
+{"t": "2026-12-06T17:13:51+01:00", "event": "state", "job": "tests", "frm": null, "to": "RUNNING", "tasks": {"3003085": "RUNNING"}}
+{"t": "2026-12-06T17:13:51+01:00", "event": "state", "job": "train", "frm": null, "to": "COMPLETED", "tasks": {"3003086_0": "COMPLETED"}}
+{"t": "2026-12-06T17:13:51+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3003087": "PENDING"}}
+{"event": "error", "t": "2026-12-06T17:13:51+01:00", "kind": "fit failed", "log": "rca-it-010-tests-3003085.out", "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)", "context": ""}
+{"t": "2026-12-06T17:15:52+01:00", "event": "state", "job": "tests", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3003085": "COMPLETED"}}
+{"t": "2026-12-06T17:15:52+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "RUNNING", "tasks": {"3003087": "RUNNING"}}
+{"t": "2026-12-06T17:19:54+01:00", "event": "state", "job": "harvest", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3003087": "COMPLETED"}}
+{"t": "2026-12-06T17:19:55+01:00", "event": "finished", "status": "harvested", "gpu_hours": 0.0, "wall_minutes": 13.9}

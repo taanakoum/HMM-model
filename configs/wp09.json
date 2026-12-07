@@ -1,5 +1,5 @@
 {
- "version": "wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref",
+ "version": "wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref-vlt-t1",
  "registered": "2026-11-26",
  "contract": "Project14_Implementation_Prompt.md sections 9, 9.1, 12, 14, 18.4, 19, 20 stage H/J",
  "datasets": [
@@ -40,6 +40,91 @@
     "condition_dropout": 0.3,
     "datasets": [
      "matwi"
+    ]
+   }
+  ]
+ },
+ "vlt_architectures": {
+  "A1t1": [
+   "F1",
+   1,
+   {
+    "temporal": "patchtst",
+    "cross_channel": true,
+    "datasets": [
+     "nonastreda"
+    ]
+   }
+  ],
+  "A1t1nc": [
+   "F1",
+   1,
+   {
+    "temporal": "patchtst",
+    "cross_channel": false,
+    "datasets": [
+     "nonastreda"
+    ]
+   }
+  ],
+  "A1x": [
+   "F1",
+   1,
+   {
+    "temporal": "mantis_cross",
+    "datasets": [
+     "nonastreda"
+    ]
+   }
+  ],
+  "A1w16": [
+   "F1",
+   1,
+   {
+    "evidence_temper": 0.0625,
+    "datasets": [
+     "nonastreda"
+    ]
+   }
+  ],
+  "A1w4": [
+   "F1",
+   1,
+   {
+    "evidence_temper": 0.25,
+    "datasets": [
+     "nonastreda"
+    ]
+   }
+  ],
+  "F2w16": [
+   "F2",
+   1,
+   {
+    "evidence_temper": 0.0625,
+    "datasets": [
+     "nonastreda"
+    ]
+   }
+  ],
+  "F2rw16": [
+   "F2r",
+   1,
+   {
+    "evidence_temper": 0.0625,
+    "datasets": [
+     "nonastreda"
+    ]
+   }
+  ],
+  "F2w16s": [
+   "F2",
+   1,
+   {
+    "evidence_temper": 0.0625,
+    "stack_ridge": 0.5,
+    "datasets": [
+     "nonastreda"
     ]
    }
   ]
@@ -187,5 +272,6 @@
   "rule": "contract 17.2 applied to encoder embeddings: componentwise median per token position of the tool's visible readings delivered at operations <= 4 and before the current event; frozen after operation 4; tool-balanced training fallback from the fit tools where none exists",
   "model": "one relative token per absolute token: W clip(scale(x) - scale(ref), +-10 training sd) + kind/status embeddings, W = the absolute token's input-projection weight (shared, no bias or LayerNorm on the difference; +384 parameters); exactly invariant to tool-constant embedding offsets; the clip bounds tokens on coordinates with near-zero training variance (audit M6)",
   "deviation": "Registered extension 2026-11-28 (user instruction): contract 17.2 references only the 60 hand-crafted force statistics. Checked before the run without any label: Nonastreda photographs exist at every pass from the first run (4 passes per run), so the 4-operation photo reference is the tool's first run."
- }
+ },
+ "vlt_architectures_note": "VLT-HMM architectures (docs/vlt-hmm): resolved by wp09.train.arch_spec for staged runs only; never part of the registered WP09 plan, scoring or inner selection."
 }

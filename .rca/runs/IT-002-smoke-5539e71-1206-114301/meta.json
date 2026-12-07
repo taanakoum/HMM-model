@@ -1,0 +1,113 @@
+{
+ "run_id": "IT-002-smoke-5539e71-1206-114301",
+ "iteration": "IT-002",
+ "mode": "smoke",
+ "commit": "5539e71f150cca487a5c9786b02e4dbc73a1c8ce",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-002-smoke-5539e71-1206-114301",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1"
+  ],
+  "folds": [
+   0
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1"
+  ]
+ },
+ "device": "cpu",
+ "partition": "cpu_med",
+ "time_limit": "00:30:00",
+ "n_fits": 2,
+ "elements": 1,
+ "workers": 4,
+ "est_gpu_hours": 0.0,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-9f9e2a4-1206-002730",
+ "justify": "",
+ "jobs": {
+  "prepare": "3002049",
+  "train": "3002050",
+  "harvest": "3002051"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-06T11:43:03+01:00",
+ "submitted_epoch": 1796553783.6456017,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": true,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [],
+ "gpu_hours": 0.0,
+ "wall_minutes": 7.1,
+ "_states": {
+  "prepare": "COMPLETED",
+  "train": "COMPLETED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [],
+ "last_monitor": "2026-12-06T11:50:16+01:00 IT-002-smoke-5539e71-1206-114301 [harvested] prepare:COMPLETED, train:COMPLETED, harvest:COMPLETED | fits 2/2 failed 0 | median fit 159s",
+ "progress": {
+  "done": 2,
+  "total": 2,
+  "failed": 0,
+  "started": 2,
+  "fit_wall_median_s": 159.0,
+  "fit_wall_max_s": 161,
+  "last_activity_epoch": 1796554207.8880315,
+  "eta_minutes": 0.0
+ },
+ "train_queue_minutes": 0.6,
+ "harvest": {
+  "mode": "smoke",
+  "finished": "2026-12-06T11:50:07+01:00",
+  "fits_ok_lines": 2,
+  "fits_failed": 0,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": null,
+ "finished_at": "2026-12-06T11:50:16+01:00",
+ "pruned": {
+  "t": "2026-12-06T12:43:21+01:00",
+  "bytes": 16940426,
+  "kept": [
+   "diagnostics.json",
+   "diagnostics.md",
+   "inner.json",
+   "rca_harvest.json",
+   "rca_leakage.json"
+  ]
+ }
+}

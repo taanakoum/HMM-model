@@ -1,0 +1,9 @@
+{"t": "2026-12-06T16:23:46+01:00", "event": "submitted", "jobs": {"prepare": "3002894", "train": "3002895", "harvest": "3002896"}}
+{"t": "2026-12-06T16:25:34+01:00", "event": "state", "job": "prepare", "frm": null, "to": "COMPLETED", "tasks": {"3002894": "COMPLETED"}}
+{"t": "2026-12-06T16:25:34+01:00", "event": "state", "job": "train", "frm": null, "to": "RUNNING", "tasks": {"3002895_0": "RUNNING"}}
+{"t": "2026-12-06T16:25:34+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3002896": "PENDING"}}
+{"t": "2026-12-06T16:47:00+01:00", "event": "state", "job": "train", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002895_0": "COMPLETED"}}
+{"t": "2026-12-06T16:47:00+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002896": "RUNNING"}}
+{"t": "2026-12-06T16:51:25+01:00", "event": "state", "job": "harvest", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002896": "COMPLETED"}}
+{"t": "2026-12-06T16:51:25+01:00", "event": "finished", "status": "harvested", "gpu_hours": 0.366, "wall_minutes": 27.4}
+{"t": "2026-12-06T16:52:15+01:00", "event": "pruned", "bytes": 32576542}

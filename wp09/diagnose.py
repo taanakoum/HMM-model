@@ -263,6 +263,43 @@ def main():
           f"{REPORT / 'diagnostics.md'}")
     for k, v in list(w["by_kind"].items())[:8]:
         print(f"  {v:4d} x {k}")
+    # RCA IT-005 discriminator (trend features vs the model's inner residuals); diagnostic only, never fails the run
+    try:
+        from . import trend_probe
+        if trend_probe.REFERENCE.exists():
+            trend_probe.main_from_diagnose()
+    except Exception as e:  # noqa: BLE001
+        print(f"trend_probe failed: {type(e).__name__}: {e}")
+    # RCA IT-008 encoder probe (frozen Mantis embeddings vs descriptors); diagnostic only, never fails the run
+    try:
+        from . import encoder_probe, trend_probe
+        if trend_probe.REFERENCE.exists():
+            encoder_probe.main_from_diagnose()
+    except Exception as e:  # noqa: BLE001
+        print(f"encoder_probe failed: {type(e).__name__}: {e}")
+    # RCA IT-025 stacking probe (neural forecast blended with the ridge control); diagnostic only, never fails the run
+    try:
+        from . import stack_probe
+        if stack_probe.REFERENCES:
+            stack_probe.main_from_diagnose()
+    except Exception as e:  # noqa: BLE001
+        print(f"stack_probe failed: {type(e).__name__}: {e}")
+    # VLT-HMM M1 (RCA IT-010): read-only dataset audit; diagnostic only, never fails the run
+    try:
+        from wp10 import audit
+        audit.main()
+    except Exception as e:  # noqa: BLE001
+        print(f"wp10 audit failed: {type(e).__name__}: {e}")
+    # VLT-HMM M1b (RCA IT-011): synthetic maintenance logs from label-free inputs; never fails the run
+    try:
+        from wp10.text import build as logs_build
+        logs_build.main()
+        from wp10.text import diagnostics as logs_diag
+        from wp10.text import embed as logs_embed
+        logs_embed.main()
+        logs_diag.main()
+    except Exception as e:  # noqa: BLE001
+        print(f"wp10 logs failed: {type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+{
+ "status": "ok",
+ "checked": 8,
+ "failures": [],
+ "max_abs_diff_s": 0.0030351449895533733,
+ "scales_checked": 28,
+ "fits": [
+  "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner0.json",
+  "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner1.json",
+  "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner2.json",
+  "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner3.json"
+ ]
+}

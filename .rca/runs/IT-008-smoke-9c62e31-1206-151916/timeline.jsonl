@@ -1,0 +1,15 @@
+{"t": "2026-12-06T15:19:21+01:00", "event": "submitted", "jobs": {"prepare": "3002588", "tests": "3002589", "train": "3002590", "harvest": "3002591"}}
+{"t": "2026-12-06T15:19:26+01:00", "event": "state", "job": "prepare", "frm": null, "to": "RUNNING", "tasks": {"3002588": "RUNNING"}}
+{"t": "2026-12-06T15:19:26+01:00", "event": "state", "job": "tests", "frm": null, "to": "PENDING", "tasks": {"3002589": "PENDING"}}
+{"t": "2026-12-06T15:19:26+01:00", "event": "state", "job": "train", "frm": null, "to": "PENDING", "tasks": {"3002590_[0]": "PENDING"}}
+{"t": "2026-12-06T15:19:26+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3002591": "PENDING"}}
+{"t": "2026-12-06T15:20:26+01:00", "event": "state", "job": "prepare", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002588": "COMPLETED"}}
+{"t": "2026-12-06T15:20:26+01:00", "event": "state", "job": "tests", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002589": "RUNNING"}}
+{"t": "2026-12-06T15:20:26+01:00", "event": "state", "job": "train", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002590_0": "RUNNING"}}
+{"event": "error", "t": "2026-12-06T15:21:26+01:00", "kind": "fit failed", "log": "rca-it-008-tests-3002589.out", "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)", "context": ""}
+{"t": "2026-12-06T15:23:26+01:00", "event": "state", "job": "train", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002590_0": "COMPLETED"}}
+{"t": "2026-12-06T15:28:38+01:00", "event": "state", "job": "tests", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002589": "COMPLETED"}}
+{"t": "2026-12-06T15:28:38+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "RUNNING", "tasks": {"3002591": "RUNNING"}}
+{"t": "2026-12-06T15:31:39+01:00", "event": "state", "job": "harvest", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3002591": "COMPLETED"}}
+{"t": "2026-12-06T15:31:39+01:00", "event": "finished", "status": "harvested", "gpu_hours": 0.0, "wall_minutes": 12.0}
+{"t": "2026-12-06T16:52:06+01:00", "event": "pruned", "bytes": 18270778}

@@ -1,0 +1,1484 @@
+{
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-003-smoke-a6b56e5-1206-115638",
+ "t": "2026-12-06T12:43:32+01:00",
+ "files": [
+  {
+   "path": "CLAUDE.md",
+   "bytes": 5521
+  },
+  {
+   "path": "PROMPT.md",
+   "bytes": 4097
+  },
+  {
+   "path": "rca.config.json",
+   "bytes": 6946
+  },
+  {
+   "path": "RUCHE_RUNBOOK.md",
+   "bytes": 23100
+  },
+  {
+   "path": "DECISIONS.md",
+   "bytes": 28265
+  },
+  {
+   "path": "rca_search_space.json",
+   "bytes": 1548
+  },
+  {
+   "path": "requirements-ruche.txt",
+   "bytes": 741
+  },
+  {
+   "path": "REQUIREMENT_TEST_MATRIX.csv",
+   "bytes": 6758
+  },
+  {
+   "path": ".gitattributes",
+   "bytes": 169
+  },
+  {
+   "path": "FEATURE_SCHEMA.json",
+   "bytes": 2513
+  },
+  {
+   "path": "EXPERIMENT_REGISTRY.yaml",
+   "bytes": 5824
+  },
+  {
+   "path": "CODEMAP.md",
+   "bytes": 124644
+  },
+  {
+   "path": "RCA_LOG.md",
+   "bytes": 49047
+  },
+  {
+   "path": "install_rca_kit.sh",
+   "bytes": 1407
+  },
+  {
+   "path": "rca_tasks.json",
+   "bytes": 292
+  },
+  {
+   "path": "gitignore.rca",
+   "bytes": 269
+  },
+  {
+   "path": "PIPELINE.md",
+   "bytes": 22404
+  },
+  {
+   "path": "rca_leakage.json",
+   "bytes": 394
+  },
+  {
+   "path": "rca_harvest.json",
+   "bytes": 160
+  },
+  {
+   "path": "rca_metrics.json",
+   "bytes": 14028
+  },
+  {
+   "path": "Project14_Implementation_Prompt.md",
+   "bytes": 122032
+  },
+  {
+   "path": "README.md",
+   "bytes": 6060
+  },
+  {
+   "path": "RESULTS.md",
+   "bytes": 8128
+  },
+  {
+   "path": "LIMITATIONS.md",
+   "bytes": 1524
+  },
+  {
+   "path": "slurm/status.sh",
+   "bytes": 961
+  },
+  {
+   "path": "slurm/submit_wp09.sh",
+   "bytes": 2552
+  },
+  {
+   "path": "slurm/gpu_check.sbatch",
+   "bytes": 1117
+  },
+  {
+   "path": "slurm/run_all.sh",
+   "bytes": 4743
+  },
+  {
+   "path": "slurm/wp09_gpu.sbatch",
+   "bytes": 2026
+  },
+  {
+   "path": "slurm/env.sh",
+   "bytes": 1940
+  },
+  {
+   "path": "slurm/collect_wp09.sh",
+   "bytes": 4124
+  },
+  {
+   "path": "slurm/cpu.sbatch",
+   "bytes": 1118
+  },
+  {
+   "path": "slurm/wp09.sbatch",
+   "bytes": 1279
+  },
+  {
+   "path": "tests/test_wp06.py",
+   "bytes": 5926
+  },
+  {
+   "path": "tests/test_real_readout.py",
+   "bytes": 1269
+  },
+  {
+   "path": "tests/test_wp03.py",
+   "bytes": 12963
+  },
+  {
+   "path": "tests/test_wp05.py",
+   "bytes": 10380
+  },
+  {
+   "path": "tests/test_wp02.py",
+   "bytes": 5660
+  },
+  {
+   "path": "tests/test_wp04.py",
+   "bytes": 7138
+  },
+  {
+   "path": "tests/test_wp01.py",
+   "bytes": 6506
+  },
+  {
+   "path": "tests/__pycache__/test_wp01.cpython-311.pyc",
+   "bytes": 14350
+  },
+  {
+   "path": "tests/__pycache__/test_wp03.cpython-311.pyc",
+   "bytes": 29475
+  },
+  {
+   "path": "tests/__pycache__/test_wp02.cpython-311.pyc",
+   "bytes": 15413
+  },
+  {
+   "path": "tests/__pycache__/test_wp06.cpython-311.pyc",
+   "bytes": 13859
+  },
+  {
+   "path": "tests/__pycache__/test_wp04.cpython-311.pyc",
+   "bytes": 17410
+  },
+  {
+   "path": "tests/__pycache__/test_wp05.cpython-311.pyc",
+   "bytes": 26164
+  },
+  {
+   "path": "tests/__pycache__/test_real_readout.cpython-311.pyc",
+   "bytes": 3366
+  },
+  {
+   "path": "tests/unit/test_missing_modality_fusion.py",
+   "bytes": 8066
+  },
+  {
+   "path": "tests/unit/synthetic_wp09.py",
+   "bytes": 3730
+  },
+  {
+   "path": "tests/unit/test_wp09_e2e.py",
+   "bytes": 21823
+  },
+  {
+   "path": "tests/unit/test_wp09.py",
+   "bytes": 18325
+  },
+  {
+   "path": "tests/unit/test_hmm_timing.py",
+   "bytes": 3604
+  },
+  {
+   "path": "tests/unit/test_wp09_fewshot.py",
+   "bytes": 18783
+  },
+  {
+   "path": "tests/unit/test_wp09_paths.py",
+   "bytes": 1510
+  },
+  {
+   "path": "tests/unit/test_slurm_scripts.py",
+   "bytes": 2693
+  },
+  {
+   "path": "tests/unit/test_wp09_diagnostics.py",
+   "bytes": 2124
+  },
+  {
+   "path": "tests/unit/test_wp09_ideas.py",
+   "bytes": 11713
+  },
+  {
+   "path": "tests/unit/__pycache__/test_wp09_e2e.cpython-311.pyc",
+   "bytes": 52556
+  },
+  {
+   "path": "tests/unit/__pycache__/test_wp09_paths.cpython-311.pyc",
+   "bytes": 3523
+  },
+  {
+   "path": "tests/unit/__pycache__/test_wp09_fewshot.cpython-311.pyc",
+   "bytes": 47519
+  },
+  {
+   "path": "tests/unit/__pycache__/test_wp09_ideas.cpython-311.pyc",
+   "bytes": 31522
+  },
+  {
+   "path": "tests/unit/__pycache__/test_wp09_diagnostics.cpython-311.pyc",
+   "bytes": 4776
+  },
+  {
+   "path": "tests/unit/__pycache__/synthetic_wp09.cpython-311.pyc",
+   "bytes": 7171
+  },
+  {
+   "path": "tests/unit/__pycache__/test_wp09.cpython-311.pyc",
+   "bytes": 49829
+  },
+  {
+   "path": "tests/unit/__pycache__/test_missing_modality_fusion.cpython-311.pyc",
+   "bytes": 22111
+  },
+  {
+   "path": "wp09/diagnose.py",
+   "bytes": 14523
+  },
+  {
+   "path": "wp09/reforecast.py",
+   "bytes": 3725
+  },
+  {
+   "path": "wp09/__init__.py",
+   "bytes": 101
+  },
+  {
+   "path": "wp09/paths.py",
+   "bytes": 4983
+  },
+  {
+   "path": "wp09/extract.py",
+   "bytes": 4022
+  },
+  {
+   "path": "wp09/freeze.py",
+   "bytes": 3068
+  },
+  {
+   "path": "wp09/recompute.py",
+   "bytes": 7362
+  },
+  {
+   "path": "wp09/fewshot.py",
+   "bytes": 11125
+  },
+  {
+   "path": "wp09/score.py",
+   "bytes": 15653
+  },
+  {
+   "path": "wp09/train.py",
+   "bytes": 42894
+  },
+  {
+   "path": "wp09/reference.py",
+   "bytes": 10045
+  },
+  {
+   "path": "wp09/pack_data.py",
+   "bytes": 2308
+  },
+  {
+   "path": "wp09/prefetch.py",
+   "bytes": 1238
+  },
+  {
+   "path": "wp09/jobs.py",
+   "bytes": 13558
+  },
+  {
+   "path": "wp09/ensemble.py",
+   "bytes": 9148
+  },
+  {
+   "path": "wp09/__pycache__/train.cpython-311.pyc",
+   "bytes": 95609
+  },
+  {
+   "path": "wp09/__pycache__/recompute.cpython-311.pyc",
+   "bytes": 17407
+  },
+  {
+   "path": "wp09/__pycache__/__init__.cpython-311.pyc",
+   "bytes": 275
+  },
+  {
+   "path": "wp09/__pycache__/paths.cpython-311.pyc",
+   "bytes": 9795
+  },
+  {
+   "path": "wp09/__pycache__/diagnose.cpython-311.pyc",
+   "bytes": 37136
+  },
+  {
+   "path": "wp09/__pycache__/fewshot.cpython-311.pyc",
+   "bytes": 27729
+  },
+  {
+   "path": "wp09/__pycache__/ensemble.cpython-311.pyc",
+   "bytes": 20130
+  },
+  {
+   "path": "wp09/__pycache__/reforecast.cpython-311.pyc",
+   "bytes": 8911
+  },
+  {
+   "path": "wp09/__pycache__/score.cpython-311.pyc",
+   "bytes": 43747
+  },
+  {
+   "path": "wp09/__pycache__/reference.cpython-311.pyc",
+   "bytes": 18542
+  },
+  {
+   "path": "wp09/__pycache__/prefetch.cpython-311.pyc",
+   "bytes": 2376
+  },
+  {
+   "path": "wp09/__pycache__/jobs.cpython-311.pyc",
+   "bytes": 27987
+  },
+  {
+   "path": "notes/codemap_notes.md",
+   "bytes": 45228
+  },
+  {
+   "path": "reviews/WP05-review-01.md",
+   "bytes": 3679
+  },
+  {
+   "path": "reviews/WP09-hmm-learning-rate-evidence.md",
+   "bytes": 2524
+  },
+  {
+   "path": "reviews/WP09-review-02-disposition.md",
+   "bytes": 2091
+  },
+  {
+   "path": "reviews/WP07-repair-review-01.md",
+   "bytes": 1563
+  },
+  {
+   "path": "reviews/RCA-IT-000-proof.md",
+   "bytes": 4000
+  },
+  {
+   "path": "reviews/WP04-review-01.md",
+   "bytes": 3700
+  },
+  {
+   "path": "reviews/WP02-review-01.md",
+   "bytes": 3248
+  },
+  {
+   "path": "reviews/WP07-repair-review-02.md",
+   "bytes": 5149
+  },
+  {
+   "path": "reviews/WP01-review-01.md",
+   "bytes": 3540
+  },
+  {
+   "path": "reviews/WP09-review-01.md",
+   "bytes": 13300
+  },
+  {
+   "path": "reviews/RCA-IT-000-review.md",
+   "bytes": 12961
+  },
+  {
+   "path": "reviews/WP06-review-01.md",
+   "bytes": 3668
+  },
+  {
+   "path": "reviews/WP05-review-02.md",
+   "bytes": 2992
+  },
+  {
+   "path": "reviews/WP07-review-01.md",
+   "bytes": 4768
+  },
+  {
+   "path": "reviews/WP09-rulfuse-data-audit.md",
+   "bytes": 8233
+  },
+  {
+   "path": "reviews/WP09-review-01-disposition.md",
+   "bytes": 2445
+  },
+  {
+   "path": "reviews/WP09-review-02.md",
+   "bytes": 15024
+  },
+  {
+   "path": "reviews/WP00-review-01.md",
+   "bytes": 3499
+  },
+  {
+   "path": "reviews/WP03-review-03.md",
+   "bytes": 4403
+  },
+  {
+   "path": "reviews/WP03-review-01.md",
+   "bytes": 4379
+  },
+  {
+   "path": "reviews/WP06-review-02.md",
+   "bytes": 4030
+  },
+  {
+   "path": "reviews/WP00-review-02.md",
+   "bytes": 3694
+  },
+  {
+   "path": "reviews/RCA-IT-001-proof.md",
+   "bytes": 2085
+  },
+  {
+   "path": "reviews/WP09-review-03-disposition.md",
+   "bytes": 3593
+  },
+  {
+   "path": "reviews/RCA-IT-002-proof.md",
+   "bytes": 1811
+  },
+  {
+   "path": "reviews/WP03-review-02.md",
+   "bytes": 3639
+  },
+  {
+   "path": "wp04/encoders.py",
+   "bytes": 9326
+  },
+  {
+   "path": "wp04/cache.py",
+   "bytes": 3172
+  },
+  {
+   "path": "wp04/run.py",
+   "bytes": 11115
+  },
+  {
+   "path": "wp04/adapters.py",
+   "bytes": 6448
+  },
+  {
+   "path": "wp04/__init__.py",
+   "bytes": 64
+  },
+  {
+   "path": "wp04/__pycache__/adapters.cpython-311.pyc",
+   "bytes": 13046
+  },
+  {
+   "path": "wp04/__pycache__/run.cpython-311.pyc",
+   "bytes": 20734
+  },
+  {
+   "path": "wp04/__pycache__/encoders.cpython-311.pyc",
+   "bytes": 20544
+  },
+  {
+   "path": "wp04/__pycache__/__init__.cpython-311.pyc",
+   "bytes": 238
+  },
+  {
+   "path": "wp04/__pycache__/cache.cpython-311.pyc",
+   "bytes": 5952
+  },
+  {
+   "path": "tools/install_external_skills.sh",
+   "bytes": 1637
+  },
+  {
+   "path": "tools/rca/run_fits.py",
+   "bytes": 3915
+  },
+  {
+   "path": "tools/rca/rca_common.py",
+   "bytes": 9238
+  },
+  {
+   "path": "tools/rca/search.py",
+   "bytes": 8093
+  },
+  {
+   "path": "tools/rca/leakage_probe.py",
+   "bytes": 4919
+  },
+  {
+   "path": "tools/rca/guard_tests.py",
+   "bytes": 8396
+  },
+  {
+   "path": "tools/rca/monitor.py",
+   "bytes": 16101
+  },
+  {
+   "path": "tools/rca/stage.py",
+   "bytes": 15998
+  },
+  {
+   "path": "tools/rca/publish.py",
+   "bytes": 7719
+  },
+  {
+   "path": "tools/rca/prune.py",
+   "bytes": 6059
+  },
+  {
+   "path": "tools/rca/ledger.py",
+   "bytes": 32349
+  },
+  {
+   "path": "tools/rca/calibrate.py",
+   "bytes": 7047
+  },
+  {
+   "path": "tools/rca/codemap.py",
+   "bytes": 13081
+  },
+  {
+   "path": "tools/rca/compare.py",
+   "bytes": 10220
+  },
+  {
+   "path": "tools/rca/metrics.py",
+   "bytes": 16695
+  },
+  {
+   "path": "tools/rca/harvest_job.sh",
+   "bytes": 1532
+  },
+  {
+   "path": "tools/rca/rca_fits.sbatch",
+   "bytes": 1733
+  },
+  {
+   "path": "tools/rca/__pycache__/rca_common.cpython-314.pyc",
+   "bytes": 17626
+  },
+  {
+   "path": "wp05/pilot.py",
+   "bytes": 16529
+  },
+  {
+   "path": "wp05/observation.py",
+   "bytes": 4450
+  },
+  {
+   "path": "wp05/replay.py",
+   "bytes": 9307
+  },
+  {
+   "path": "wp05/quality.py",
+   "bytes": 3308
+  },
+  {
+   "path": "wp05/__init__.py",
+   "bytes": 58
+  },
+  {
+   "path": "wp05/batch.py",
+   "bytes": 2654
+  },
+  {
+   "path": "wp05/fusion.py",
+   "bytes": 13182
+  },
+  {
+   "path": "wp05/audit.py",
+   "bytes": 6582
+  },
+  {
+   "path": "wp05/__pycache__/batch.cpython-311.pyc",
+   "bytes": 5864
+  },
+  {
+   "path": "wp05/__pycache__/fusion.cpython-311.pyc",
+   "bytes": 24228
+  },
+  {
+   "path": "wp05/__pycache__/observation.cpython-311.pyc",
+   "bytes": 11126
+  },
+  {
+   "path": "wp05/__pycache__/quality.cpython-311.pyc",
+   "bytes": 8449
+  },
+  {
+   "path": "wp05/__pycache__/replay.cpython-311.pyc",
+   "bytes": 17982
+  },
+  {
+   "path": "wp05/__pycache__/__init__.cpython-311.pyc",
+   "bytes": 232
+  },
+  {
+   "path": "wp05/__pycache__/pilot.cpython-311.pyc",
+   "bytes": 32017
+  },
+  {
+   "path": "wp06/train_multimodal_history.py",
+   "bytes": 6735
+  },
+  {
+   "path": "wp06/restart.py",
+   "bytes": 2285
+  },
+  {
+   "path": "wp06/model.py",
+   "bytes": 11967
+  },
+  {
+   "path": "wp06/forecast_real_force.py",
+   "bytes": 3023
+  },
+  {
+   "path": "wp06/summarize_multimodal_seeds.py",
+   "bytes": 3021
+  },
+  {
+   "path": "wp06/run.py",
+   "bytes": 10722
+  },
+  {
+   "path": "wp06/forecast_development.py",
+   "bytes": 2809
+  },
+  {
+   "path": "wp06/repair_development.py",
+   "bytes": 6452
+  },
+  {
+   "path": "wp06/native.py",
+   "bytes": 9364
+  },
+  {
+   "path": "wp06/lifetime_readout.py",
+   "bytes": 5011
+  },
+  {
+   "path": "wp06/forecast_multimodal_history.py",
+   "bytes": 3051
+  },
+  {
+   "path": "wp06/train_real_force.py",
+   "bytes": 13512
+  },
+  {
+   "path": "wp06/audit.py",
+   "bytes": 5492
+  },
+  {
+   "path": "wp06/multimodal_features.py",
+   "bytes": 4775
+  },
+  {
+   "path": "wp06/audit_multimodal_history.py",
+   "bytes": 4951
+  },
+  {
+   "path": "wp06/real_development.py",
+   "bytes": 6580
+  },
+  {
+   "path": "wp06/__pycache__/run.cpython-311.pyc",
+   "bytes": 19233
+  },
+  {
+   "path": "wp06/__pycache__/train_multimodal_history.cpython-311.pyc",
+   "bytes": 12394
+  },
+  {
+   "path": "wp06/__pycache__/train_real_force.cpython-311.pyc",
+   "bytes": 31219
+  },
+  {
+   "path": "wp06/__pycache__/multimodal_features.cpython-311.pyc",
+   "bytes": 10305
+  },
+  {
+   "path": "wp06/__pycache__/model.cpython-311.pyc",
+   "bytes": 22033
+  },
+  {
+   "path": "wp06/__pycache__/lifetime_readout.cpython-311.pyc",
+   "bytes": 11198
+  },
+  {
+   "path": "wp06/__pycache__/repair_development.cpython-311.pyc",
+   "bytes": 16850
+  },
+  {
+   "path": "wp06/__pycache__/real_development.cpython-311.pyc",
+   "bytes": 13149
+  },
+  {
+   "path": "wp07/verify.py",
+   "bytes": 584
+  },
+  {
+   "path": "wp07/nested.py",
+   "bytes": 8482
+  },
+  {
+   "path": "wp07/audit.py",
+   "bytes": 10109
+  },
+  {
+   "path": "wp07/__pycache__/nested.cpython-311.pyc",
+   "bytes": 18412
+  },
+  {
+   "path": "wp01/splits.py",
+   "bytes": 913
+  },
+  {
+   "path": "wp01/build.py",
+   "bytes": 11658
+  },
+  {
+   "path": "wp01/__init__.py",
+   "bytes": 71
+  },
+  {
+   "path": "wp01/lifecycle.py",
+   "bytes": 14091
+  },
+  {
+   "path": "wp01/spectra.py",
+   "bytes": 3535
+  },
+  {
+   "path": "wp01/acquire.py",
+   "bytes": 8437
+  },
+  {
+   "path": "wp01/__pycache__/acquire.cpython-311.pyc",
+   "bytes": 17550
+  },
+  {
+   "path": "wp01/__pycache__/splits.cpython-311.pyc",
+   "bytes": 2503
+  },
+  {
+   "path": "wp01/__pycache__/__init__.cpython-311.pyc",
+   "bytes": 245
+  },
+  {
+   "path": "wp01/__pycache__/build.cpython-311.pyc",
+   "bytes": 19599
+  },
+  {
+   "path": "wp01/__pycache__/lifecycle.cpython-311.pyc",
+   "bytes": 19136
+  },
+  {
+   "path": "wp01/__pycache__/spectra.cpython-311.pyc",
+   "bytes": 5665
+  },
+  {
+   "path": "configs/encoders.json",
+   "bytes": 1886
+  },
+  {
+   "path": "configs/wp06.json",
+   "bytes": 631
+  },
+  {
+   "path": "configs/wp04.json",
+   "bytes": 2018
+  },
+  {
+   "path": "configs/wp03.json",
+   "bytes": 1656
+  },
+  {
+   "path": "configs/quality.yaml",
+   "bytes": 3203
+  },
+  {
+   "path": "configs/outages.yaml",
+   "bytes": 1517
+  },
+  {
+   "path": "configs/wp09-freeze.json",
+   "bytes": 13022
+  },
+  {
+   "path": "configs/wp05.json",
+   "bytes": 1527
+  },
+  {
+   "path": "configs/baseline.yaml",
+   "bytes": 4507
+  },
+  {
+   "path": "configs/real-multimodal-history.json",
+   "bytes": 1587
+  },
+  {
+   "path": "configs/wp09.json",
+   "bytes": 12657
+  },
+  {
+   "path": "configs/wp02.json",
+   "bytes": 1842
+  },
+  {
+   "path": "configs/real-force-training.json",
+   "bytes": 1741
+  },
+  {
+   "path": "wp02/data.py",
+   "bytes": 6869
+  },
+  {
+   "path": "wp02/run.py",
+   "bytes": 20525
+  },
+  {
+   "path": "wp02/__init__.py",
+   "bytes": 52
+  },
+  {
+   "path": "wp02/controls.py",
+   "bytes": 3172
+  },
+  {
+   "path": "wp02/features.py",
+   "bytes": 4887
+  },
+  {
+   "path": "wp02/probes.py",
+   "bytes": 6038
+  },
+  {
+   "path": "wp02/__pycache__/run.cpython-311.pyc",
+   "bytes": 35191
+  },
+  {
+   "path": "wp02/__pycache__/features.cpython-311.pyc",
+   "bytes": 10826
+  },
+  {
+   "path": "wp02/__pycache__/probes.cpython-311.pyc",
+   "bytes": 13467
+  },
+  {
+   "path": "wp02/__pycache__/__init__.cpython-311.pyc",
+   "bytes": 226
+  },
+  {
+   "path": "wp02/__pycache__/data.cpython-311.pyc",
+   "bytes": 15231
+  },
+  {
+   "path": "wp02/__pycache__/controls.cpython-311.pyc",
+   "bytes": 5757
+  },
+  {
+   "path": "wp03/pilot.py",
+   "bytes": 9759
+  },
+  {
+   "path": "wp03/passage.py",
+   "bytes": 3024
+  },
+  {
+   "path": "wp03/model.py",
+   "bytes": 7729
+  },
+  {
+   "path": "wp03/__init__.py",
+   "bytes": 86
+  },
+  {
+   "path": "wp03/core.py",
+   "bytes": 11007
+  },
+  {
+   "path": "wp03/__pycache__/core.cpython-311.pyc",
+   "bytes": 19586
+  },
+  {
+   "path": "wp03/__pycache__/__init__.cpython-311.pyc",
+   "bytes": 260
+  },
+  {
+   "path": "wp03/__pycache__/passage.cpython-311.pyc",
+   "bytes": 5777
+  },
+  {
+   "path": "wp03/__pycache__/model.cpython-311.pyc",
+   "bytes": 15629
+  },
+  {
+   "path": "wp03/__pycache__/pilot.cpython-311.pyc",
+   "bytes": 20532
+  },
+  {
+   "path": "artifacts/wp09/smoke.json",
+   "bytes": 1215
+  },
+  {
+   "path": "artifacts/wp09/logs/rca-it-003-smoke-3002058_0.out",
+   "bytes": 501
+  },
+  {
+   "path": "artifacts/wp09/logs/rca-it-003-prepare-3002056.out",
+   "bytes": 312
+  },
+  {
+   "path": "artifacts/wp09/logs/rca-it-003-tests-3002057.out",
+   "bytes": 96428
+  },
+  {
+   "path": "artifacts/wp09/logs/gpu-name-0.txt",
+   "bytes": 22
+  },
+  {
+   "path": "artifacts/wp09/logs/rca-it-003-harvest-3002059.out",
+   "bytes": 1353
+  },
+  {
+   "path": "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner1.json",
+   "bytes": 295777,
+   "sha256": "db553a12bd694e07527b41ddaaeca1fcffa19dc5fb3a648076285806478f0a70"
+  },
+  {
+   "path": "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner0.json",
+   "bytes": 333644,
+   "sha256": "8bca0133cb8c6f967a4abc7dd0001fda8757630deedc0356c84b0a47bce261bc"
+  },
+  {
+   "path": "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner0.pt",
+   "bytes": 1562462
+  },
+  {
+   "path": "artifacts/wp09/fits/nonastreda/fold0/A1/seed0/inner1.pt",
+   "bytes": 1562462
+  },
+  {
+   "path": "artifacts/wp09/jobs/logs/nonastreda-fold0-A1-seed0-inner0.log",
+   "bytes": 4994
+  },
+  {
+   "path": "artifacts/wp09/jobs/logs/nonastreda-fold0-A1-seed0-inner1.log",
+   "bytes": 5328
+  },
+  {
+   "path": "artifacts/wp09/score/diagnostics.json",
+   "bytes": 2988
+  },
+  {
+   "path": "artifacts/wp09/score/diagnostics.md",
+   "bytes": 1159
+  },
+  {
+   "path": "artifacts/wp09/score/inner.json",
+   "bytes": 139
+  },
+  {
+   "path": "artifacts/wp05/F0-observation.pt",
+   "bytes": 50464
+  },
+  {
+   "path": "artifacts/wp05/F0.pt",
+   "bytes": 1180157
+  },
+  {
+   "path": "artifacts/wp05/F1.pt",
+   "bytes": 1320319
+  },
+  {
+   "path": "artifacts/wp05/F1-observation.pt",
+   "bytes": 50464
+  },
+  {
+   "path": "artifacts/wp01/CURRENT.json",
+   "bytes": 231
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/release.json",
+   "bytes": 3171
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/acquisition-provenance.json",
+   "bytes": 3678
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/source-band-audit.json",
+   "bytes": 121339
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/image-disposition.json",
+   "bytes": 311593
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/native-source-index.json",
+   "bytes": 1148068
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/folds.json",
+   "bytes": 7634
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/physical-context.json",
+   "bytes": 5926
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/set-metadata.json",
+   "bytes": 4058
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/duplicate-decisions.json",
+   "bytes": 309
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/matwi-inclusive-ns-v1/source-audit.json",
+   "bytes": 1066004
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/matwi-inclusive-ns-v1/inputs.json",
+   "bytes": 1980914
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/matwi/matwi-inclusive-ns-v1/targets.json",
+   "bytes": 1029624
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/source-band-audit.json",
+   "bytes": 61627
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/native-source-index.json",
+   "bytes": 236072
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/folds.json",
+   "bytes": 4743
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/physical-context.json",
+   "bytes": 3049
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/duplicate-decisions.json",
+   "bytes": 29170
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/non-recorded-v1/source-audit.json",
+   "bytes": 142177
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/non-recorded-v1/inputs.json",
+   "bytes": 261872
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/non-recorded-v1/targets.json",
+   "bytes": 155815
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/non-gap-v1/source-audit.json",
+   "bytes": 144665
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/non-gap-v1/inputs.json",
+   "bytes": 258791
+  },
+  {
+   "path": "artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/nonastreda/non-gap-v1/targets.json",
+   "bytes": 152708
+  },
+  {
+   "path": ".rca/ledger.json",
+   "bytes": 64543
+  },
+  {
+   "path": ".rca/tests_ok.json",
+   "bytes": 166
+  },
+  {
+   "path": ".rca/cache_source.json",
+   "bytes": 429
+  },
+  {
+   "path": ".rca/codemap.json",
+   "bytes": 218846
+  },
+  {
+   "path": ".rca/audit.jsonl",
+   "bytes": 5839
+  },
+  {
+   "path": ".rca/calibration.json",
+   "bytes": 1715
+  },
+  {
+   "path": ".rca/runtime.json",
+   "bytes": 379
+  },
+  {
+   "path": ".rca/runs/IT-002-calib-seeds-5539e71-1206-104058/meta.json",
+   "bytes": 4127
+  },
+  {
+   "path": ".rca/runs/IT-002-calib-seeds-5539e71-1206-104058/timeline.jsonl",
+   "bytes": 3672
+  },
+  {
+   "path": ".rca/runs/IT-002-calib-seeds-5539e71-1206-104058/metrics.json",
+   "bytes": 122782
+  },
+  {
+   "path": ".rca/runs/IT-001-smoke-9a470fe-1206-102436/meta.json",
+   "bytes": 2429
+  },
+  {
+   "path": ".rca/runs/IT-001-smoke-9a470fe-1206-102436/timeline.jsonl",
+   "bytes": 2011
+  },
+  {
+   "path": ".rca/runs/IT-001-smoke-9a470fe-1206-102436/metrics.json",
+   "bytes": 14306
+  },
+  {
+   "path": ".rca/runs/IT-002-replay-5539e71-1206-104101/meta.json",
+   "bytes": 2490
+  },
+  {
+   "path": ".rca/runs/IT-002-replay-5539e71-1206-104101/timeline.jsonl",
+   "bytes": 2202
+  },
+  {
+   "path": ".rca/runs/IT-002-replay-5539e71-1206-104101/metrics.json",
+   "bytes": 70136
+  },
+  {
+   "path": ".rca/runs/IT-000-full-3536002-1206-002019/meta.json",
+   "bytes": 4578
+  },
+  {
+   "path": ".rca/runs/IT-000-full-3536002-1206-002019/timeline.jsonl",
+   "bytes": 4742
+  },
+  {
+   "path": ".rca/runs/IT-000-full-3536002-1206-002019/metrics.json",
+   "bytes": 944
+  },
+  {
+   "path": ".rca/runs/IT-000-full-9f9e2a4-1206-002730/meta.json",
+   "bytes": 4598
+  },
+  {
+   "path": ".rca/runs/IT-000-full-9f9e2a4-1206-002730/test_metrics.json",
+   "bytes": 21305
+  },
+  {
+   "path": ".rca/runs/IT-000-full-9f9e2a4-1206-002730/timeline.jsonl",
+   "bytes": 5589
+  },
+  {
+   "path": ".rca/runs/IT-000-full-9f9e2a4-1206-002730/metrics.json",
+   "bytes": 275357
+  },
+  {
+   "path": ".rca/runs/IT-002-smoke-5539e71-1206-114301/meta.json",
+   "bytes": 2097
+  },
+  {
+   "path": ".rca/runs/IT-002-smoke-5539e71-1206-114301/timeline.jsonl",
+   "bytes": 1360
+  },
+  {
+   "path": ".rca/runs/IT-002-smoke-5539e71-1206-114301/metrics.json",
+   "bytes": 14518
+  },
+  {
+   "path": ".claude/settings.json",
+   "bytes": 2297
+  },
+  {
+   "path": ".claude/hooks/pre_tool.py",
+   "bytes": 12546
+  },
+  {
+   "path": ".claude/hooks/stop_gate.py",
+   "bytes": 4917
+  },
+  {
+   "path": ".claude/hooks/_lib.py",
+   "bytes": 1440
+  },
+  {
+   "path": ".claude/hooks/run.sh",
+   "bytes": 535
+  },
+  {
+   "path": ".claude/hooks/post_tool.py",
+   "bytes": 2184
+  },
+  {
+   "path": ".claude/hooks/session_start.py",
+   "bytes": 3864
+  },
+  {
+   "path": ".claude/hooks/__pycache__/_lib.cpython-314.pyc",
+   "bytes": 3904
+  },
+  {
+   "path": ".claude/agents/code-cartographer.md",
+   "bytes": 1467
+  },
+  {
+   "path": ".claude/agents/run-monitor.md",
+   "bytes": 1417
+  },
+  {
+   "path": ".claude/agents/paper-scout.md",
+   "bytes": 1449
+  },
+  {
+   "path": ".claude/agents/run-stager.md",
+   "bytes": 995
+  },
+  {
+   "path": ".claude/agents/ledger-scribe.md",
+   "bytes": 1010
+  },
+  {
+   "path": ".claude/agents/rca-reviewer.md",
+   "bytes": 2437
+  },
+  {
+   "path": ".claude/commands/rca-lesson.md",
+   "bytes": 400
+  },
+  {
+   "path": ".claude/commands/rca-pause.md",
+   "bytes": 374
+  },
+  {
+   "path": ".claude/commands/rca-iterate.md",
+   "bytes": 754
+  },
+  {
+   "path": ".claude/commands/rca-bootstrap.md",
+   "bytes": 2765
+  },
+  {
+   "path": ".claude/commands/rca-milestone.md",
+   "bytes": 1003
+  },
+  {
+   "path": ".claude/commands/rca-status.md",
+   "bytes": 507
+  },
+  {
+   "path": ".claude/skills/ask-the-user/SKILL.md",
+   "bytes": 1501
+  },
+  {
+   "path": ".claude/skills/publish-and-prune/SKILL.md",
+   "bytes": 1983
+  },
+  {
+   "path": ".claude/skills/modality-robustness/SKILL.md",
+   "bytes": 1966
+  },
+  {
+   "path": ".claude/skills/integrity-guard/SKILL.md",
+   "bytes": 3764
+  },
+  {
+   "path": ".claude/skills/automl-search/SKILL.md",
+   "bytes": 2074
+  },
+  {
+   "path": ".claude/skills/rul-metrics/SKILL.md",
+   "bytes": 2670
+  },
+  {
+   "path": ".claude/skills/rca-loop/SKILL.md",
+   "bytes": 4425
+  },
+  {
+   "path": ".claude/skills/proxy-calibration/SKILL.md",
+   "bytes": 2254
+  },
+  {
+   "path": ".claude/skills/literature-scout/SKILL.md",
+   "bytes": 1512
+  },
+  {
+   "path": ".claude/skills/run-monitoring/SKILL.md",
+   "bytes": 2185
+  },
+  {
+   "path": ".claude/skills/ruche-runs/SKILL.md",
+   "bytes": 3585
+  },
+  {
+   "path": ".claude/skills/codebase-map/SKILL.md",
+   "bytes": 1906
+  },
+  {
+   "path": ".claude/skills/skill-forge/SKILL.md",
+   "bytes": 1999
+  },
+  {
+   "path": ".claude/skills/skill-forge/template.md",
+   "bytes": 636
+  },
+  {
+   "path": ".claude/skills/hmm-rca-triage/SKILL.md",
+   "bytes": 2858
+  },
+  {
+   "path": ".claude/skills/hmm-rca-triage/references/code_lookup.md",
+   "bytes": 2430
+  },
+  {
+   "path": ".claude/skills/hmm-rca-triage/references/taxonomy.md",
+   "bytes": 6716
+  },
+  {
+   "path": ".claude/skills/hmm-rca-triage/references/evidence_fields.md",
+   "bytes": 2291
+  },
+  {
+   "path": "status/WP06.json",
+   "bytes": 4667
+  },
+  {
+   "path": "status/WP04.json",
+   "bytes": 6583
+  },
+  {
+   "path": "status/WP03.json",
+   "bytes": 4190
+  },
+  {
+   "path": "status/WP02X.json",
+   "bytes": 3491
+  },
+  {
+   "path": "status/WP00.json",
+   "bytes": 4548
+  },
+  {
+   "path": "status/WP07-repair.json",
+   "bytes": 958
+  },
+  {
+   "path": "status/WP01.json",
+   "bytes": 5312
+  },
+  {
+   "path": "status/WP05.json",
+   "bytes": 4965
+  },
+  {
+   "path": "status/WP07.json",
+   "bytes": 2380
+  },
+  {
+   "path": "status/WP09.json",
+   "bytes": 4781
+  },
+  {
+   "path": "status/environment-lock.txt",
+   "bytes": 1883
+  },
+  {
+   "path": "status/WP08.json",
+   "bytes": 1519
+  },
+  {
+   "path": "status/WP02.json",
+   "bytes": 3588
+  },
+  {
+   "path": "wp07_repair/warning.py",
+   "bytes": 6643
+  },
+  {
+   "path": "wp07_repair/geometry.py",
+   "bytes": 3751
+  },
+  {
+   "path": "wp07_repair/inputs.py",
+   "bytes": 3867
+  },
+  {
+   "path": "wp07_repair/guard.py",
+   "bytes": 680
+  },
+  {
+   "path": "wp07_repair/evaluate.py",
+   "bytes": 7317
+  },
+  {
+   "path": "wp07_repair/features.py",
+   "bytes": 4790
+  },
+  {
+   "path": "wp07_repair/train.py",
+   "bytes": 13480
+  },
+  {
+   "path": "wp07_repair/forecast.py",
+   "bytes": 3699
+  },
+  {
+   "path": "wp07_repair/__pycache__/inputs.cpython-311.pyc",
+   "bytes": 8817
+  },
+  {
+   "path": "wp07_repair/__pycache__/warning.cpython-311.pyc",
+   "bytes": 15782
+  },
+  {
+   "path": "scripts/wp09_gate.py",
+   "bytes": 2866
+  },
+  {
+   "path": "scripts/pack_for_ruche.ps1",
+   "bytes": 1819
+  }
+ ]
+}

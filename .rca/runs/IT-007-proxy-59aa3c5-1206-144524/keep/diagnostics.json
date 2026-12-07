@@ -1,0 +1,203 @@
+{
+ "inventory": {
+  "fits": 20,
+  "study_fits": 0,
+  "other_freeze": 0,
+  "per_architecture": {
+   "A1": {
+    "inner0": 5,
+    "inner1": 5,
+    "inner2": 5,
+    "inner3": 5,
+    "refit": 0
+   }
+  },
+  "devices": [
+   "cuda"
+  ],
+  "wall_s": {
+   "median": 944.7872420600615,
+   "max": 1362.3007148879115
+  },
+  "slowest": [
+   {
+    "task": "nonastreda/fold0/A1/seed1/inner2",
+    "wall_s": 1362
+   },
+   {
+    "task": "nonastreda/fold2/A1/seed1/inner0",
+    "wall_s": 1325
+   },
+   {
+    "task": "nonastreda/fold3/A1/seed1/inner0",
+    "wall_s": 1184
+   },
+   {
+    "task": "nonastreda/fold0/A1/seed1/inner1",
+    "wall_s": 1095
+   },
+   {
+    "task": "nonastreda/fold1/A1/seed1/inner2",
+    "wall_s": 1066
+   }
+  ],
+  "bag_wall_s": null,
+  "bag_errors": {}
+ },
+ "warnings": {
+  "total": 27,
+  "fits_with_warnings": 13,
+  "by_kind": {
+   "generalization: prediction-tool * # s is #x the training-tool * # s": 7,
+   "joint: monitor rose # above its best after epoch #": 6,
+   "fusion: monitor rose # above its best after epoch #": 6,
+   "expert: best epoch is the #-epoch ceiling": 3,
+   "hmm: tool * posterior stage moves backwards in time": 2,
+   "hmm: best epoch is the #-epoch ceiling": 1,
+   "expert: monitor rose # above its best after epoch #": 1,
+   "hmm: monitor rose # above its best after epoch #": 1
+  },
+  "per_fit": {
+   "nonastreda/fold0/A1/seed1/inner2": [
+    "hmm: best epoch is the 100-epoch ceiling (still improving: not converged)",
+    "expert: best epoch is the 50-epoch ceiling (still improving: not converged)",
+    "joint: monitor rose 31% above its best after epoch 9 (overfitting after the restored best state)",
+    "generalization: prediction-tool MAE 1415 s is 2.8x the training-tool MAE 500 s (memorising the training tools)"
+   ],
+   "nonastreda/fold0/A1/seed1/inner3": [
+    "fusion: monitor rose 49% above its best after epoch 4 (overfitting after the restored best state)"
+   ],
+   "nonastreda/fold1/A1/seed1/inner0": [
+    "fusion: monitor rose 38% above its best after epoch 10 (overfitting after the restored best state)",
+    "joint: monitor rose 30% above its best after epoch 3 (overfitting after the restored best state)"
+   ],
+   "nonastreda/fold1/A1/seed1/inner1": [
+    "fusion: monitor rose 62% above its best after epoch 5 (overfitting after the restored best state)",
+    "joint: monitor rose 30% above its best after epoch 1 (overfitting after the restored best state)"
+   ],
+   "nonastreda/fold1/A1/seed1/inner3": [
+    "fusion: monitor rose 57% above its best after epoch 6 (overfitting after the restored best state)",
+    "hmm: tool T5 posterior stage moves backwards in time (corr -0.31)"
+   ],
+   "nonastreda/fold2/A1/seed1/inner1": [
+    "generalization: prediction-tool MAE 782 s is 2.2x the training-tool MAE 353 s (memorising the training tools)"
+   ],
+   "nonastreda/fold2/A1/seed1/inner2": [
+    "joint: monitor rose 59% above its best after epoch 5 (overfitting after the restored best state)",
+    "generalization: prediction-tool MAE 878 s is 2.6x the training-tool MAE 340 s (memorising the training tools)"
+   ],
+   "nonastreda/fold3/A1/seed1/inner1": [
+    "fusion: monitor rose 56% above its best after epoch 1 (overfitting after the restored best state)",
+    "expert: monitor rose 34% above its best after epoch 3 (overfitting after the restored best state)",
+    "joint: monitor rose 30% above its best after epoch 1 (overfitting after the restored best state)"
+   ],
+   "nonastreda/fold3/A1/seed1/inner2": [
+    "expert: best epoch is the 50-epoch ceiling (still improving: not converged)",
+    "hmm: tool T1 posterior stage moves backwards in time (corr -0.01)"
+   ],
+   "nonastreda/fold3/A1/seed1/inner3": [
+    "hmm: monitor rose 67% above its best after epoch 6 (overfitting after the restored best state)",
+    "joint: monitor rose 81% above its best after epoch 1 (overfitting after the restored best state)",
+    "generalization: prediction-tool MAE 855 s is 2.4x the training-tool MAE 361 s (memorising the training tools)"
+   ],
+   "nonastreda/fold4/A1/seed1/inner0": [
+    "fusion: monitor rose 26% above its best after epoch 30 (overfitting after the restored best state)",
+    "generalization: prediction-tool MAE 1276 s is 2.3x the training-tool MAE 555 s (memorising the training tools)"
+   ],
+   "nonastreda/fold4/A1/seed1/inner1": [
+    "generalization: prediction-tool MAE 2501 s is 4.3x the training-tool MAE 578 s (memorising the training tools)"
+   ],
+   "nonastreda/fold4/A1/seed1/inner3": [
+    "expert: best epoch is the 50-epoch ceiling (still improving: not converged)",
+    "generalization: prediction-tool MAE 677 s is 2.0x the training-tool MAE 336 s (memorising the training tools)"
+   ]
+  }
+ },
+ "convergence": {
+  "A1": {
+   "fusion": {
+    "inner_fits": 20,
+    "hit_ceiling": 0.0,
+    "best_epoch_median": 7.0,
+    "epochs_run_median": 17.0,
+    "inner_best_epoch_spread_median": 27.0
+   },
+   "hmm": {
+    "inner_fits": 20,
+    "hit_ceiling": 0.05,
+    "best_epoch_median": 59.0,
+    "epochs_run_median": 69.0,
+    "inner_best_epoch_spread_median": 52.0
+   },
+   "expert": {
+    "inner_fits": 20,
+    "hit_ceiling": 0.15,
+    "best_epoch_median": 21.0,
+    "epochs_run_median": 31.0,
+    "inner_best_epoch_spread_median": 38.0
+   },
+   "joint": {
+    "inner_fits": 20,
+    "hit_ceiling": 0.0,
+    "best_epoch_median": 3.5,
+    "epochs_run_median": 13.5,
+    "inner_best_epoch_spread_median": 8.0
+   }
+  }
+ },
+ "gradients": {
+  "A1": {
+   "fusion": {
+    "median_norm": 5.029918511708577,
+    "max_norm": 18.60740041732788,
+    "clipped_share": 0.9986310746064341
+   },
+   "hmm": {
+    "median_norm": 18.688193862641867,
+    "max_norm": 207.39935665514597,
+    "clipped_share": 0.9979612640163098
+   },
+   "expert": {
+    "median_norm": 4.870860281706892,
+    "max_norm": 12.975988182944304,
+    "clipped_share": 0.9978177850518277
+   },
+   "joint": {
+    "median_norm": 27.889622970846364,
+    "max_norm": 108.4214823479867,
+    "clipped_share": 1.0
+   }
+  }
+ },
+ "overfitting": {
+  "A1": {
+   "inner": {
+    "fits": 20,
+    "train_tool_mae_s": 581.546838133185,
+    "predict_tool_mae_s": 847.624866353291,
+    "generalization_ratio_median": 1.7859685175745426,
+    "generalization_ratio_max": 4.323463954750914
+   },
+   "monitor_rise_after_best_median": 0.0464961937605568
+  }
+ },
+ "forecasts": {},
+ "fusion": {
+  "A1": {
+   "interaction": 0.0,
+   "multi": 0.4358358324069266,
+   "fresh_force": 0.4358358324069266,
+   "fresh_image": 0.5641641675930734,
+   "fresh_text": 0.4358358324069266,
+   "gate_force": 0.5243717883700911,
+   "gate_image": null,
+   "gate_text": 0.4756282103349493
+  }
+ },
+ "bag": {},
+ "tools": {
+  "worst_relative_to_elapsed": [],
+  "per_tool": {}
+ },
+ "freeze_sha256": "0111a42478d37e365738892c6e0d7941f0c7f50351a457a0aba472684f1651ec"
+}

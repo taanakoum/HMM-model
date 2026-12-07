@@ -1,0 +1,120 @@
+{
+ "run_id": "IT-023-proxy-93d06bf-1207-073430",
+ "iteration": "IT-023",
+ "mode": "proxy",
+ "commit": "93d06bfa6dd76b7275c3e9d72104a38cda3ab7d6",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-023-proxy-93d06bf-1207-073430",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "F2w16"
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 20,
+ "elements": 2,
+ "workers": 8,
+ "est_gpu_hours": 1.42,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-9f9e2a4-1206-002730",
+ "justify": "",
+ "jobs": {
+  "prepare": "3013578",
+  "tests": "3013579",
+  "train": "3013580",
+  "harvest": "3013581"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-07T07:34:35+01:00",
+ "submitted_epoch": 1796625275.096703,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [
+  {
+   "t": "2026-12-07T07:36:23+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-023-tests-3013579.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.681,
+ "wall_minutes": 32.0,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "COMPLETED",
+  "train": "COMPLETED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [
+  "5b5fbd1feade"
+ ],
+ "last_monitor": "2026-12-07T08:06:55+01:00 IT-023-proxy-93d06bf-1207-073430 [harvested] prepare:COMPLETED, tests:COMPLETED, train:COMPLETED, harvest:COMPLETED | fits 43/20 failed 1 | median fit 816s | errors 1",
+ "progress": {
+  "done": 43,
+  "total": 20,
+  "failed": 1,
+  "started": 20,
+  "fit_wall_median_s": 816.5,
+  "fit_wall_max_s": 1235,
+  "last_activity_epoch": 1796627194.51021,
+  "eta_minutes": 0.0
+ },
+ "train_queue_minutes": 0.6,
+ "harvest": {
+  "mode": "proxy",
+  "finished": "2026-12-07T08:06:34+01:00",
+  "fits_ok_lines": 43,
+  "fits_failed": 1,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": "COMPLETED",
+ "finished_at": "2026-12-07T08:06:55+01:00"
+}

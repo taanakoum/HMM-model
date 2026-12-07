@@ -1,0 +1,147 @@
+{
+ "run_id": "IT-016-smoke-b78666e-1206-193826",
+ "iteration": "IT-016",
+ "mode": "smoke",
+ "commit": "b78666ef7ec2e3cd1f4f2246a49357da1c37f9b1",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-016-smoke-b78666e-1206-193826",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1t1",
+   "A1t1nc"
+  ],
+  "folds": [
+   0
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1"
+  ]
+ },
+ "device": "cpu",
+ "partition": "cpu_med",
+ "time_limit": "00:30:00",
+ "n_fits": 4,
+ "elements": 1,
+ "workers": 4,
+ "est_gpu_hours": 0.0,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-9f9e2a4-1206-002730",
+ "justify": "",
+ "jobs": {
+  "prepare": "3006887",
+  "tests": "3006888",
+  "train": "3006889",
+  "harvest": "3006890"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-06T19:38:35+01:00",
+ "submitted_epoch": 1796582315.398164,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [
+  {
+   "t": "2026-12-06T19:42:09+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-016-smoke-3006889_0.out",
+   "line": "FAILED nonastreda/fold0/A1t1nc/seed0/inner0 exit 2 (log artifacts/wp09/jobs/logs)",
+   "context": "usage: train.py [-h] ||                 {nonastreda,matwi} {0,1,2,3,4} {A0,A1,A1r,A2,A1c} {0} ||                 {inner0,inner1,inner2,inner3,refit} || train.py: error: argument arch: invalid choice: 'A1t1nc' (choose from 'A0', 'A1', 'A1r', 'A2', 'A1c')"
+  },
+  {
+   "t": "2026-12-06T19:42:09+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-016-smoke-3006889_0.out",
+   "line": "FAILED nonastreda/fold0/A1t1nc/seed0/inner1 exit 2 (log artifacts/wp09/jobs/logs)",
+   "context": "usage: train.py [-h] ||                 {nonastreda,matwi} {0,1,2,3,4} {A0,A1,A1r,A2,A1c} {0} ||                 {inner0,inner1,inner2,inner3,refit} || train.py: error: argument arch: invalid choice: 'A1t1nc' (choose from 'A0', 'A1', 'A1r', 'A2', 'A1c')"
+  },
+  {
+   "t": "2026-12-06T19:42:09+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-016-smoke-3006889_0.out",
+   "line": "FAILED nonastreda/fold0/A1t1/seed0/inner0 exit 2 (log artifacts/wp09/jobs/logs)",
+   "context": "usage: train.py [-h] ||                 {nonastreda,matwi} {0,1,2,3,4} {A0,A1,A1r,A2,A1c} {0} ||                 {inner0,inner1,inner2,inner3,refit} || train.py: error: argument arch: invalid choice: 'A1t1' (choose from 'A0', 'A1', 'A1r', 'A2', 'A1c')"
+  },
+  {
+   "t": "2026-12-06T19:42:09+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-016-smoke-3006889_0.out",
+   "line": "FAILED nonastreda/fold0/A1t1/seed0/inner1 exit 2 (log artifacts/wp09/jobs/logs)",
+   "context": "usage: train.py [-h] ||                 {nonastreda,matwi} {0,1,2,3,4} {A0,A1,A1r,A2,A1c} {0} ||                 {inner0,inner1,inner2,inner3,refit} || train.py: error: argument arch: invalid choice: 'A1t1' (choose from 'A0', 'A1', 'A1r', 'A2', 'A1c')"
+  },
+  {
+   "t": "2026-12-06T19:42:09+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-016-tests-3006888.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.0,
+ "wall_minutes": 23.7,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "COMPLETED",
+  "train": "FAILED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [
+  "13822fc28f13",
+  "28e8681be666",
+  "3ac0af7757c7",
+  "c5477ce8eeda",
+  "f803f850f1fd"
+ ],
+ "last_monitor": "2026-12-06T20:02:47+01:00 IT-016-smoke-b78666e-1206-193826 [harvested] prepare:COMPLETED, tests:COMPLETED, train:FAILED, harvest:COMPLETED | fits 23/4 failed 5 | errors 5",
+ "progress": {
+  "done": 23,
+  "total": 4,
+  "failed": 5,
+  "started": 4,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796583737.1652062,
+  "eta_minutes": null
+ },
+ "train_queue_minutes": 1.1,
+ "harvest": {
+  "mode": "smoke",
+  "finished": "2026-12-06T20:02:17+01:00",
+  "fits_ok_lines": 23,
+  "fits_failed": 5,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": "COMPLETED",
+ "finished_at": "2026-12-06T20:02:47+01:00"
+}
