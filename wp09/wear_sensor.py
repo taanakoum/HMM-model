@@ -14,7 +14,12 @@ and the sensor-informed first passage (wp09.inspection with the predicted tools'
 estimates, reading noise inflated by the sensor's monitor error) in artifacts/wp09/inspection/sensor/.
 That forecast is label-free at test time (photos in, wear out) and reported separately.
 
+Since IT-007 the sensor is trained INSIDE every A1rw fit (wp09.train.maybe_run_sensor, same dataset/fold/role and
+scopes), so both slurm/run_all.sh and the RCA loop's run chain include it; the collect step builds the
+sensor-informed forecasts from the outputs. The standalone command stays for reruns:
+
     python -B -m wp09.wear_sensor run [--datasets nonastreda] [--folds 0 1 2 3 4] [--max-epochs 30]
+    python -B -m wp09.wear_sensor forecasts      # collect step
     python -B -m wp09.inspection summary --mode sensor
 """
 
@@ -250,6 +255,30 @@ def sensor_forecasts(ds, k, results, readings):
                        extra_noise_um=err * math.sqrt(math.pi / 2) if err is not None else None)
 
 
+def refit_epochs(ds, k):
+    """Median best epoch of the fold's inner sensors (as the neural refit uses the median inner best epoch)."""
+    import json
+
+    eps = [json.loads(f.read_bytes())["best_epoch"] for f in sorted((OUT / ds / f"fold{k}").glob("inner*.json"))]
+    return max(int(np.median(eps)), 1) if eps else CFG["max_epochs"]
+
+
+def forecasts_from_outputs(datasets=None, log=print):
+    """Sensor-informed first passage for every (dataset, fold) whose sensor outputs exist (IT-007: the sensors are
+    trained inside the A1rw fits; this runs in the collect step)."""
+    import json
+
+    for ds in datasets or paths.run_datasets():
+        readings = paths.wear_readings(ds)
+        if not readings:
+            continue
+        for d in sorted((OUT / ds).glob("fold*")):
+            results = [json.loads(f.read_bytes()) for f in sorted(d.glob("*.json"))]
+            if results:
+                sensor_forecasts(ds, int(d.name[4:]), results, readings)
+                log(f"sensor forecasts {ds} {d.name}: {len(results)} roles")
+
+
 def run(ds, folds, max_epochs, log=print):
     readings = paths.wear_readings(ds)
     if not readings:
@@ -271,7 +300,12 @@ def main():
     r.add_argument("--datasets", nargs="+", default=None)
     r.add_argument("--folds", nargs="+", type=int, default=None)
     r.add_argument("--max-epochs", type=int, default=CFG["max_epochs"])
+    f = sub.add_parser("forecasts")
+    f.add_argument("--datasets", nargs="+", default=None)
     a = ap.parse_args()
+    if a.cmd == "forecasts":
+        forecasts_from_outputs(a.datasets, log=lambda s: print(s, flush=True))
+        return
     for ds in a.datasets or paths.run_datasets():
         folds = a.folds if a.folds is not None else list(range(len(Release().read(f"{ds}/folds.json"))))
         run(ds, folds, a.max_epochs, log=lambda s: print(s, flush=True))

@@ -430,6 +430,8 @@ Branch `labels/nonastreda-wear-v1` carries IT-000 to IT-005:
 | IT-003 | inspection-informed setting |
 | IT-004 | LoRA wear sensor |
 | IT-005 | life-third report and the forward-only HMM test |
+| IT-006 | maintenance-log text carrying chip and workpiece photo information |
+| IT-007 | the wear sensor trained inside the A1rw fits (no manual job) |
 
 Run it in its **own folder**, so it never touches the earlier run.
 
@@ -462,11 +464,13 @@ bash slurm/status.sh             # progress
 
 What runs, in order:
 
-1. **Extraction** of all 1,024 events (CPU), plus a fresh freeze that includes the label and input files.
+1. **Extraction** of all 1,024 events (CPU), including the maintenance-log text (IT-006), plus a fresh
+   freeze that includes the label and input files.
 2. **The unit tests.** The chain stops here if one fails.
-3. **25 configurations × 5 fits** on 4 GPUs: A0, A1, A1r, A1rw and A2, over 5 folds.
-4. **The sensor job** on one GPU (`p14-wear-sensor`): LoRA sensor plus sensor-informed forecast.
-5. **Collect:** integrity checks, diagnostics, the inspection setting and the life-third report.
+3. **25 configurations × 5 fits** on 4 GPUs: A0, A1, A1r, A1rw and A2, over 5 folds. Each A1rw fit also
+   trains its LoRA wear sensor (IT-007).
+4. **Collect:** integrity checks, diagnostics, the inspection setting, the sensor-informed forecasts and
+   the life-third report.
 
 The next morning, look at:
 
@@ -492,12 +496,13 @@ claude --model opus
 #                    continues on its own
 ```
 
-The loop's run chain doesn't include the sensor job. Submit it once yourself, from a second shell; it
-needs no extraction:
+Nothing else to submit. The LoRA wear sensor trains **inside every A1rw fit** (IT-007), so the loop's
+chain includes it automatically, and its full-run harvest (`collect_wp09.sh`) builds:
+- the sensor-informed forecasts;
+- the inspection-informed setting;
+- the life-third report.
 
-```bash
-cd $WORKDIR/p14-wear && source slurm/env.sh && sbatch slurm/wear_sensor.sbatch
-```
+`slurm/wear_sensor.sbatch` remains only for a standalone rerun of the sensor.
 
 How the loop behaves:
 - **Budgets:** its limits are in `rca.config.json`, 12 GPU-h/day by default.
@@ -521,4 +526,5 @@ How the loop behaves:
 | "Overlay ... differs from its pinned SHA-256" | The checkout altered bytes. `.gitattributes` marks `labelsets/**` binary; re-clone. |
 | "Descriptor cache ... built from other inputs" | Stale caches. Re-extract (`run_all.sh` always does; `stage.py` does when extraction-sensitive files changed). |
 | A unit test fails in prepare | Read `artifacts/wp09/logs/p14-prepare-*.out`. Do not skip tests. |
-| The sensor job fails on a transformers layout | The error names it. `wp09/wear_sensor.py` `TARGETS` lists the accepted projection names. |
+| The sensor fails on a transformers layout | A1rw fits record it as a warning (`wear_sensor.error` in the fit result) and still finish. `wp09/wear_sensor.py` `TARGETS` lists the accepted projection names. |
+| Extraction stops at "a log contains a forbidden word" or "reports do not match" | A maintenance-log safety check fired (IT-006). Read the message. Never disable the check. |

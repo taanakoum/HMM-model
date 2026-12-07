@@ -53,6 +53,7 @@ class WearAuxiliary(unittest.TestCase):
         self.assertEqual(r["wear_auxiliary"]["readings"], expected)
         self.assertEqual(r["wear_auxiliary"]["fit_tools"], len(fit))
         self.assertEqual(r["wear_auxiliary"]["weight"], 0.2)
+        self.assertIn("skipped", r["wear_sensor"])  # IT-007: on CPU the in-fit sensor is skipped, the fit completes
 
     def test_monitor_and_prediction_tools_readings_are_never_read(self):
         """Direct access audit (CPU fits are not bit-reproducible across calls, so weights cannot be compared):

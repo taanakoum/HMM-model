@@ -311,6 +311,34 @@ def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, wa
     return out
 
 
+def maybe_run_sensor(ds, k, role, dev, options, warn, log=print):
+    """IT-007: train the LoRA wear sensor (wp09.wear_sensor, a separate model) for this fit's own (dataset, fold, role)
+    and scopes when the architecture asks for it (A1rw: options wear_sensor). Runs after the fit's forecasts, so it
+    cannot change them; skipped on CPU unless P14_SENSOR_CPU=1 (LoRA training is GPU work); never fatal to the fit.
+    The refit sensor trains for the median inner sensor epoch. Returns a summary stored in the fit result."""
+    if not options.get("wear_sensor"):
+        return None
+    if dev.type != "cuda" and os.environ.get("P14_SENSOR_CPU") != "1":
+        return dict(skipped="cpu device (set P14_SENSOR_CPU=1 to train the sensor on CPU)")
+    from . import wear_sensor as WS
+
+    readings = paths.wear_readings(ds)
+    if not readings:
+        return dict(skipped="no wear readings configured")
+    try:
+        pics = WS.photos(ds)
+        fit_tools, _, _ = WS.role_scopes(ds, k, role)
+        if not any(pics.get(u) for u in fit_tools):
+            return dict(skipped="no tool photos for the fit tools")
+        fixed = WS.refit_epochs(ds, k) if role == "refit" else None
+        r = WS.run_role(ds, k, role, readings, pics, dev, WS.CFG["max_epochs"], fixed_epochs=fixed, log=log)
+    except Exception as err:  # the sensor is a separate model: its failure must not discard the RUL fit
+        warn(f"wear sensor failed (non-fatal): {type(err).__name__}: {err}")
+        return dict(error=f"{type(err).__name__}: {err}")
+    return dict(best_epoch=r["best_epoch"], monitor_mae_um=r["monitor_mae_um"],
+                validation_errors=r["validation_errors"], wall_s=r["wall_s"])
+
+
 def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, epochs=None, ceilings=None,
                      split=None, report_labels=None):
     """Train on `labels` (fit and monitor tools only) and forecast the prediction tools.
@@ -696,9 +724,10 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     do_adapt = not sp["sealed"] and (inner or role == "refit")
     adaptation = {u: adapt(u, predictions[u]["physical/natural"]) for u in sp["predict"]} if do_adapt else None
     diagnostics = fit_diagnostics(core, batch, get, fit + monitor, labels, predictions, life, warn, tid)
+    sensor = maybe_run_sensor(ds, k, role, dev, options, warn, log=lambda m: trace(tid, m))  # after the forecasts
     trace(tid, f"done in {time.monotonic() - start:.0f}s with {len(warnings)} warning(s)")
     return dict(
-        adaptation=adaptation, diagnostics=diagnostics, warnings=warnings, wear_auxiliary=wear_info,
+        adaptation=adaptation, diagnostics=diagnostics, warnings=warnings, wear_auxiliary=wear_info, wear_sensor=sensor,
         task=task_id(ds, k, arch, seed, role), dataset=ds, fold=k, architecture=arch, seed=seed, role=role,
         fit_scope=fit, monitor_scope=monitor, query_scope=sp["predict"], support_scope=[],
         sealed=sp["sealed"], label_scope=sorted(fold["train"]), history=history, life_s=life,

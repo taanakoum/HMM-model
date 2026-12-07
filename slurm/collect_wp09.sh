@@ -61,6 +61,9 @@ integrity=$?
 # and accuracy by life third (inner out-of-fold). Non-fatal: reporting never masks the integrity result above.
 python -B -m wp09.inspection run || echo "inspection-informed setting failed (non-fatal)"
 python -B -m wp09.inspection summary > /dev/null || echo "inspection summary failed (non-fatal)"
+# IT-007: sensor-informed first passage from the sensors trained inside the A1rw fits
+python -B -m wp09.wear_sensor forecasts || echo "sensor forecasts failed (non-fatal)"
+python -B -m wp09.inspection summary --mode sensor > /dev/null || echo "sensor summary failed (non-fatal)"
 python -B -m wp09.life_thirds || echo "life-third report failed (non-fatal)"
 set -e
 pilot=""
