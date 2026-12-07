@@ -338,3 +338,44 @@ failure from the last stage) and between regimes of the same stage. The failure 
   when it is systematic (a negative stage-time correlation).
 
 **Tests:** forward-only 2/2, life-third report 4/4.
+
+## 2026-12-08: Maintenance-log report text with new information (owner's instruction, IT-006)
+
+**Decision.** The text modality becomes a maintenance-log entry (`wp09/maintenance_log.py`, written by the
+new extraction stage `maintenance` and re-embedded with the pinned Qwen). It contains:
+- the reviewed force sentence;
+- pass count and cumulative cutting time;
+- the **previous** pass's chip and workpiece photo statistics, relative to the tool's first passes.
+
+Chip and workpiece photos were never used by the model, and the labels never use them: flank wear is graded
+on the tool photos.
+
+**Causality and leakage.**
+- A photo is released only by its own inspection event, so an entry sees passes before its own.
+- The reference uses released early passes only.
+- No tool or run identifier, wear value, label or endpoint word can appear in a log. Extraction aborts if
+  one does.
+- Reports must equal the reviewed force sentences before they are replaced.
+- `text_quality` validates the force sentence of the new grammar.
+
+**Evidence** (lab, fold-0 inner rotations, real data, lagged one pass):
+
+| | wear MAE | RUL MAE |
+|---|---:|---:|
+| force bank alone | 18.8 µm (R² 0.62) | 763 s |
+| + raw lagged photo statistics | 14.4 µm (R² 0.75), better on 8 of 8 tools | 554 s (-210 [-418, -16]) |
+
+- Relative features alone still help.
+- Permuting the statistics across tools removes the RUL gain (+7 s), so the information is tool-specific.
+
+**Through the text channel** (pinned Qwen embedding, linear probe), much less is kept:
+- old force-only reports add nothing (+0.2 µm, +16 s);
+- new logs add -1.2 µm on wear (5 of 8 tools), and RUL is unchanged.
+- The style was chosen by a rule fixed before comparing (lower wear MAE): numbers 17.6 µm against graded
+  words 18.2 µm. Graded words did better on RUL (726 s), which is not the decision metric.
+- The neural text adapter may extract more than a linear probe. Feeding the 7 statistics as numbers is a
+  stronger channel and is a candidate next step.
+
+**Tests:** `tests/unit/test_wp09_maintenance_log.py` 10/10 (causality, release by inspection, no
+identifiers, labels or wear words, the force grammar kept, report coverage, the photo-free fallback,
+determinism, and the extraction stage including abort on mismatch). guard_tests INTEGRITY OK.

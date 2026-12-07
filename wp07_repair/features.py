@@ -17,8 +17,11 @@ from .warning import OUT
 
 def text_quality(phrase,axes,token_count):
     # Validate the actual binned Qwen report grammar, not the older decimal-RMS fixture grammar.
+    # IT-006: a maintenance-log report keeps the force sentence first and appends " Maintenance log: ..."; the
+    # force-field checks apply to that first sentence (the token-budget check still sees the whole report).
     pat=r"(F[xyz]) (?:below 0\.001|from [0-9.e+-]+ to below [0-9.e+-]+) N"
     prefix="Measured trailing-window force RMS: "
+    phrase=phrase.split(" Maintenance log: ",1)[0]
     fields=phrase.removeprefix(prefix).removesuffix(".").split(", ")
     matches=[re.fullmatch(pat,x) for x in fields]
     valid=[m[1] for m in matches if m]
