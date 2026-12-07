@@ -417,3 +417,108 @@ Later sessions: `tmux attach -t rca`, or start again as above and type `/rca-sta
 | `sbatch not found` from `stage.py` | Claude is not on a Ruche login node (for example on the laptop). Start it on Ruche |
 | `git push` fails at the first publish | Credentials missing (§6): add an SSH key or a token, then tell Claude to retry the publish |
 | `claude: command not found` in a new shell | `source ~/.bash_profile`, or check `~/.local/bin` is on `PATH` |
+
+# Part E: Overnight run of the wear-label branch, then a continuous RCA loop
+
+Branch `labels/nonastreda-wear-v1` carries IT-000 to IT-005:
+
+| iteration | change |
+|---|---|
+| IT-000 | wear-threshold labels |
+| IT-001 | inputs extended past the old "dulled" call |
+| IT-002 | arm A1rw, a training-only wear target |
+| IT-003 | inspection-informed setting |
+| IT-004 | LoRA wear sensor |
+| IT-005 | life-third report and the forward-only HMM test |
+
+Run it in its **own folder**, so it never touches the earlier run.
+
+## 19. Before you start
+
+1. Wait until the earlier run's jobs are gone: `squeue -u $USER` shows no `p14-*` jobs. Ruche allows 4
+   GPUs per user, and `run_all.sh` refuses to start while `p14-*` jobs exist.
+2. On the laptop, push the branch: `git push origin labels/nonastreda-wear-v1`.
+3. On Ruche, on the login node:
+   ```bash
+   cd $WORKDIR
+   git clone -b labels/nonastreda-wear-v1 git@github.com:taanakoum/HMM-model.git p14-wear
+   cd p14-wear && source slurm/env.sh
+   sha256sum labelsets/nonastreda-wear-v1/overlay/inputs.non-gap-v1.json \
+             labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.json \
+             labelsets/nonastreda-wear-v1/wear.json
+   # expect c8579ae4..., c22b510d..., 70dbccbe... (configs/wp09.json pins them; a fit refuses any other bytes)
+   ```
+   No new data upload is needed. The labels and the input overlay are in the repo, and the raw data in
+   `$P14_DATA` is unchanged. The encoders are already in `$HF_HOME`.
+
+## 20. Option A: one command, simplest overnight
+
+```bash
+tmux new -s wear                 # detach: Ctrl-b d ; reattach: tmux attach -t wear
+cd $WORKDIR/p14-wear && source slurm/env.sh
+bash slurm/run_all.sh gpu        # extract -> prepare (freeze + all tests) -> 4-GPU training array -> collect
+bash slurm/status.sh             # progress
+```
+
+What runs, in order:
+
+1. **Extraction** of all 1,024 events (CPU), plus a fresh freeze that includes the label and input files.
+2. **The unit tests.** The chain stops here if one fails.
+3. **25 configurations × 5 fits** on 4 GPUs: A0, A1, A1r, A1rw and A2, over 5 folds.
+4. **The sensor job** on one GPU (`p14-wear-sensor`): LoRA sensor plus sensor-informed forecast.
+5. **Collect:** integrity checks, diagnostics, the inspection setting and the life-third report.
+
+The next morning, look at:
+
+| file | what it is |
+|---|---|
+| `artifacts/wp09/score/diagnostics.md` | run health |
+| `artifacts/wp09/score/life_thirds_inner.md` | each arm vs elapsed time, early / mid / late |
+| `artifacts/wp09/inspection/measured/summary_inner.json` | inspection-informed setting |
+| `artifacts/wp09/inspection/sensor/summary_inner.json` and `artifacts/wp09/wear_sensor/<ds>/fold*/inner*.json` | sensor setting; `validation_errors` hold the per-tool bias (bar: about 10 µm) |
+| inner selection | `python -B -m wp09.score --scope inner`, in a CPU job, as in §13 |
+
+## 21. Option B: baseline through the RCA loop, then continuous improvement
+
+Use this when the loop should own the baseline and keep improving the model afterwards.
+
+```bash
+tmux new -s rca-wear
+cd $WORKDIR/p14-wear && source slurm/env.sh
+claude --model opus
+#   /rca-bootstrap   environment checks, code map, ledger (its own, in this folder), then the FULL baseline
+#                    through tools/rca/stage.py (its harvest runs slurm/collect_wp09.sh: inspection setting +
+#                    life-third report), monitored to completion, recorded, proxy calibrated, then /rca-iterate
+#                    continues on its own
+```
+
+The loop's run chain doesn't include the sensor job. Submit it once yourself, from a second shell; it
+needs no extraction:
+
+```bash
+cd $WORKDIR/p14-wear && source slurm/env.sh && sbatch slurm/wear_sensor.sbatch
+```
+
+How the loop behaves:
+- **Budgets:** its limits are in `rca.config.json`, 12 GPU-h/day by default.
+- **What it does:** each iteration is one change, a proxy run, an inner out-of-fold decision and a
+  review. It never reads outer-test results outside a milestone.
+- **Pause:** type `/rca-pause`, or press Ctrl-b d to detach and leave it running.
+- **Status:** `/rca-status`, or `RCA_LOG.md` in the folder.
+
+**What the loop should look at first.** The backlog is in DECISIONS.md, IT-000 to IT-005:
+1. A1rw vs A1r, from inner selection and `life_thirds_inner.md`.
+2. Whether the sensor clears the about 10 µm per-tool bar. If it does, feeding its estimate into the
+   model is the next registered change.
+3. The isotonic label variant as a sensitivity run: switch `release_overlay` targets to
+   `overlay/targets.non-gap-v1.iso.json` and pin its SHA-256.
+4. MATWI: a readings file in the same schema, plus a threshold.
+
+## 22. If something fails
+
+| symptom | fix |
+|---|---|
+| "Overlay ... differs from its pinned SHA-256" | The checkout altered bytes. `.gitattributes` marks `labelsets/**` binary; re-clone. |
+| "Descriptor cache ... built from other inputs" | Stale caches. Re-extract (`run_all.sh` always does; `stage.py` does when extraction-sensitive files changed). |
+| A unit test fails in prepare | Read `artifacts/wp09/logs/p14-prepare-*.out`. Do not skip tests. |
+| The sensor job fails on a transformers layout | The error names it. `wp09/wear_sensor.py` `TARGETS` lists the accepted projection names. |

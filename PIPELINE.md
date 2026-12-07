@@ -39,6 +39,17 @@ inputs, folds, features and scoring code are unchanged.
 - **Details:** `labelsets/nonastreda-wear-v1/LABEL_CARD.md` and
   `rca_analysis/tool_lab/LABEL_REGISTRATION.md`.
 
+**Added on the same branch (IT-002 to IT-005).**
+- **Arm A1rw:** A1r plus a training-only wear target. The fusion state learns to predict the fit tools'
+  measured flank wear, and no reading is ever an input.
+- **Two separately reported settings, never pooled with the label-free model:**
+  - *inspection-informed* first passage from the tool's own past wear readings (`wp09/inspection.py`);
+  - *sensor-informed* first passage from a LoRA-fine-tuned DINOv2 wear sensor (`wp09/wear_sensor.py`).
+    The sensor is a separate model; the main model's encoders stay frozen.
+- **Accuracy by life third** for every arm and setting (`wp09/life_thirds.py`).
+- **A property test** proving that CT-HMM stages only move forward and that failure is absorbing.
+- **Overnight run and RCA loop:** `RUCHE_RUNBOOK.md` Part E.
+
 ## 2. Inputs at each event (all label-free, all causal)
 
 A tool's life is a timeline of two event types, ordered by cutting exposure. A pass-end event happens when a cut finishes. An inspection event happens when a photo of the tool is taken after a pass.
