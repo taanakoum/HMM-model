@@ -379,3 +379,21 @@ on the tool photos.
 **Tests:** `tests/unit/test_wp09_maintenance_log.py` 10/10 (causality, release by inspection, no
 identifiers, labels or wear words, the force grammar kept, report coverage, the photo-free fallback,
 determinism, and the extraction stage including abort on mismatch). guard_tests INTEGRITY OK.
+
+## 2026-12-08: The wear sensor trains inside the A1rw fits (owner's instruction, IT-007)
+
+**Decision.** The RCA loop's run chain (`tools/rca/stage.py`, protected) has no slot for a separate job,
+so the LoRA wear sensor (IT-004) now trains **inside every A1rw fit**, through
+`wp09.train.maybe_run_sensor`. It uses that fit's own dataset, fold, role and scopes; the refit uses the
+median inner sensor epoch. `slurm/run_all.sh` and the loop therefore both include it with no manual step.
+The collect step (`collect_wp09.sh`, also run by the loop's full-run harvest) builds the sensor-informed
+forecasts.
+
+**Safety.**
+- The sensor runs after the fit's forecasts are final, so it cannot change them.
+- It is skipped on CPU unless `P14_SENSOR_CPU=1`.
+- A sensor failure is a warning recorded in the fit result, never a failed fit.
+- `run_all.sh` no longer submits the separate sensor job, which would train it twice.
+
+**Tests:** `tests/unit/test_wp09_sensor_in_fit.py` 6/6. `test_wp09_wear_aux` gains an assertion that the
+CPU fit records the skip (6/6).

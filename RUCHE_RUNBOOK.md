@@ -420,7 +420,7 @@ Later sessions: `tmux attach -t rca`, or start again as above and type `/rca-sta
 
 # Part E: Overnight run of the wear-label branch, then a continuous RCA loop
 
-Branch `labels/nonastreda-wear-v1` carries IT-000 to IT-005:
+Branch `labels/nonastreda-wear-v1` carries IT-000 to IT-007:
 
 | iteration | change |
 |---|---|
@@ -511,7 +511,7 @@ How the loop behaves:
 - **Pause:** type `/rca-pause`, or press Ctrl-b d to detach and leave it running.
 - **Status:** `/rca-status`, or `RCA_LOG.md` in the folder.
 
-**What the loop should look at first.** The backlog is in DECISIONS.md, IT-000 to IT-005:
+**What the loop should look at first.** The backlog is in DECISIONS.md, IT-000 to IT-007:
 1. A1rw vs A1r, from inner selection and `life_thirds_inner.md`.
 2. Whether the sensor clears the about 10 µm per-tool bar. If it does, feeding its estimate into the
    model is the next registered change.
