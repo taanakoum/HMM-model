@@ -267,3 +267,33 @@ wear-aligned state gives the HMM the physical degradation that defines the endpo
 - `test_report_labels_cannot_change_any_forecast` also fails on commit 07de0dc on the laptop: CPU torch
   2.15 is not bit-reproducible between fits. Ruche pins torch 2.14.1+cu126.
 - `test_training_rebinding` needs the Ruche feature caches.
+
+## 2026-12-07: Inspection-informed first passage, reported separately (owner's instruction, IT-003)
+
+**What it is.** `wp09/inspection.py` is a separate forecaster. It is never part of the label-free model,
+and its results are never pooled with it.
+- It uses a Bayesian random-drift degradation model: priors from the role's training tools' raw
+  readings, then a per-tool update from that tool's own readings, released by inspections strictly
+  before each pass end.
+- RUL is the inverse-Gaussian first passage to the label set's threshold.
+- This is also the "few-shot on wear readings" setting. A wear reading reveals the current state, never
+  the lifetime, unlike an exact RUL label.
+- It applies to MATWI once a readings file and a threshold exist.
+
+**Laptop check** (inner out-of-fold, all 5 folds, inner roles only, no outer-test label read):
+
+| | inspection-informed | elapsed control |
+|---|---:|---:|
+| equal-tool MAE | 645 s | 709 s |
+| early life | 747 s | 754 s |
+| mid life | 790 s | 753 s |
+| late life | **348 s** | 616 s |
+
+- Per fold: 478 vs 576, 652 vs 774, 695 vs 653, 630 vs 632, 768 vs 909.
+- The gain is real but modest, and concentrated late in life. The lab figure (363 vs 609) was fold 0
+  only.
+- The strict causality costs little: on fold 0, 478 s, against 468 s when the current pass's reading is
+  allowed.
+
+**Tests:** `tests/unit/test_wp09_inspection.py` 6/6 (causality, release by inspection, prior-only start,
+known answer, fit-only prior, life-third metrics).

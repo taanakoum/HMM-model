@@ -172,6 +172,11 @@
  ],
  "run_scope": "User instruction 2026-11-28: train and evaluate Nonastreda alone first, with all three modalities (force/Mantis-8M + descriptors, tool images/DINOv2-S, report text/Qwen3-Embedding). MATWI code, the A1c arm and the cross-material study stay registered and run when matwi is added to run_datasets (a new extraction and freeze).",
  "seal_test": false,
+ "inspection_informed": {
+  "_decision": "Owner's instruction 2026-12-07 (IT-003). Separately reported setting, never pooled with the label-free model: wp09/inspection.py forecasts the wear-threshold RUL from the tool's own past raw readings (released by inspections strictly before each pass end) with a Bayesian random-drift degradation prior from the role's training tools; inverse-Gaussian first passage. Run after the fits: python -B -m wp09.inspection run; summary (inner OOF) with python -B -m wp09.inspection summary.",
+  "enabled": true,
+  "draws": 400
+ },
  "wear_auxiliary": {
   "_decision": "Owner's instruction 2026-12-07 (IT-002). Arm A1rw = A1r + a training-only wear target: a linear head on the fusion state h predicts raw measured flank wear (um/100) of the FIT tools in the fusion phase, Huber loss, weight 0.2 (fixed, not tuned; the same weight as the existing auxiliary RUL loss). Monitor and prediction tools' readings are never used; no wear reading is ever an input of a forecast, so the label-free-input invariant holds. A1r is its exact control; inner out-of-fold selection decides. For MATWI add a readings file in the same schema (trajectories: tool -> [{event_id, wear_um}]).",
   "readings": {
