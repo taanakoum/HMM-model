@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "created": "2026-12-08T00:36:42+01:00",
+ "project": "Forecast remaining useful life (cutting seconds) of unseen tools on Nonastreda (later MATWI) with frozen-encoder multimodal fusion + factorial continuous-time HMM, beating the elapsed-life and constant controls on equal-tool MAE with honest uncertainty.",
+ "loop": {
+  "status": "running",
+  "reason": "initialised",
+  "since": "2026-12-08T00:36:42+01:00"
+ },
+ "baseline": {
+  "commit": "437202036b5070d181cad813c4cf3e5d23a8d505",
+  "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"
+ },
+ "reference": {
+  "proxy": null,
+  "full": null
+ },
+ "hypotheses": [],
+ "suggestions": [],
+ "iterations": [
+  {
+   "id": "IT-000",
+   "title": "Baseline: registered v6 protocol, unchanged",
+   "class": "BASELINE",
+   "hypothesis": "The current model's behaviour is unknown; measure it exactly as registered",
+   "evidence": "No WP09 fit exists (RESULTS.md, status/WP09.json). Owner's instruction: the baseline is the branch head labels/nonastreda-wear-v1 4372020 (protocol wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref), which carries laptop IT-000..IT-007 (DECISIONS.md)",
+   "prediction": "Full run completes 115 fits; inner and outer metrics recorded; this is the confirmatory result",
+   "plan": "stage.py --mode full; monitor; milestone open; record; set references",
+   "hypothesis_ids": [],
+   "suggestion": null,
+   "status": "patching",
+   "opened": "2026-12-08T00:40:17+01:00",
+   "commit_open": "437202036b5070d181cad813c4cf3e5d23a8d505",
+   "commits": [],
+   "runs": [],
+   "notes": [
+    {
+     "t": "2026-12-08T00:40:17+01:00",
+     "text": "Owner's standing instructions for unattended work (2026-12-08, before bootstrap): (1) Baseline = branch head labels/nonastreda-wear-v1 4372020; laptop iterations IT-000..IT-007 are recorded in DECISIONS.md (headings dated 2026-12-07/08) and are NOT this ledger's IT ids: this ledger restarts at IT-000; cite laptop work as 'laptop IT-00x (DECISIONS.md)'. Backlog carried over: A1rw vs A1r, wear-sensor bias, isotonic label sensitivity (MATWI excluded tonight). (2) No blocking questions overnight; work autonomously. (3) Bad GPU nodes: export SBATCH_EXCLUDE=<list> when calling stage.py; list in notes/bad_gpu_nodes.md. (4) Faulty runs are cancelled and fixed, never left running. (5) Invariant changes: queue as ledger questions with evidence, keep working within invariants. (6) publish.py may push validated iterations to origin/rca-loop unattended. (7) MATWI: leave alone tonight. Known risk: stage.py assumes 115 fits for full mode; the registered protocol now has 25 Nonastreda configurations and the LoRA sensor trains inside every A1rw fit, so the GPU-h estimate and 04:00:00 limit may be low."
+    }
+   ],
+   "files_changed": [],
+   "wide": false
+  }
+ ],
+ "milestones": [],
+ "test_peeks": 0,
+ "fidelity": [],
+ "questions": [],
+ "events": [
+  {
+   "t": "2026-12-08T00:36:42+01:00",
+   "cmd": "init"
+  },
+  {
+   "t": "2026-12-08T00:40:17+01:00",
+   "cmd": "open",
+   "iteration": "IT-000"
+  },
+  {
+   "t": "2026-12-08T00:40:17+01:00",
+   "cmd": "note",
+   "iteration": "IT-000"
+  }
+ ]
+}
