@@ -327,6 +327,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     if ds not in options.get("datasets", P["datasets"]):
         raise ValueError(f"{arch} is not registered for {ds}")
     drop_p = float(options.get("condition_dropout", 0.0))
+    wear_w = float(options.get("wear_auxiliary", 0.0))  # IT-002: weight of the training-only wear target
     sp = split or roles_split(ds, k, fold, role)
     fit, monitor = sp["fit"], sp["monitor"]
     tid = task_id(ds, k, arch, seed, role)
@@ -529,13 +530,67 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     positive = [np.mean([np.log(labels[e] / 100) for e in s[u].ids if e in labels]) for u in fit]
     fusion.direct[-1].bias.data[0] = float(np.mean(positive))
 
-    def fusion_step(opt, sched, units, trs, b, y):
-        return upd(opt, sched, losses(fusion(b, b["c_event"]), y.float(), b["query"]))
+    # IT-002 wear-auxiliary target: raw measured flank wear of the FIT tools only (never monitor or prediction
+    # tools, never an input). A linear head on the fusion state h predicts wear/100 um in the fusion phase, so
+    # the representation the HMM reuses (via the PCA map) is aligned with the physical degradation.
+    wear_fit, wear_head, wear_info = {}, None, None
+    if wear_w > 0:
+        readings = paths.wear_readings(ds)
+        for u in fit:
+            own = {str(e) for e in s[u].ids}
+            wear_fit.update({e: w for e, w in readings.get(u, {}).items() if e in own})
+        if not wear_fit:
+            raise ValueError(f"{tid}: wear_auxiliary arm but no wear readings for the fit tools")
+        with torch.no_grad():
+            probe = batch([fit[0]], [get(fit[0], View("physical"), train=True)])
+            d_h = fusion(probe, probe["c_event"])["h"].shape[-1]
+        wear_head = torch.nn.Linear(d_h, 1).to(dev)
+        wear_head.bias.data[0] = float(np.mean(list(wear_fit.values())) / 100)
 
-    run_phase("fusion", [(fusion, P["learning_rates"]["fusion"]), (cond, P["learning_rates"]["condition"])],
-              [fusion, cond], fusion_step, ["fusion", "condition"])
+    def wear_targets(traces, b):
+        y = torch.full(b["times"].shape, float("nan"), device=b["times"].device)
+        for i, tr in enumerate(traces):
+            y[i, : len(tr)] = torch.tensor([wear_fit.get(p.event, float("nan")) for p in tr], device=y.device)
+        return y / 100
+
+    def wear_loss(o, traces, b):
+        wy = wear_targets(traces, b)
+        m = wy.isfinite() & o["active"]
+        if not m.any():
+            return o["h"].sum() * 0
+        return torch.nn.functional.huber_loss(wear_head(o["h"]).squeeze(-1)[m], wy[m])
+
+    def fusion_step(opt, sched, units, trs, b, y):
+        o = fusion(b, b["c_event"])
+        v = losses(o, y.float(), b["query"])
+        if wear_head is not None:
+            v = v + wear_w * wear_loss(o, trs, b)
+        return upd(opt, sched, v)
+
+    fusion_modules = [(fusion, P["learning_rates"]["fusion"]), (cond, P["learning_rates"]["condition"])]
+    fusion_trained, fusion_names = [fusion, cond], ["fusion", "condition"]
+    if wear_head is not None:
+        fusion_modules.append((wear_head, P["learning_rates"]["fusion"]))
+        fusion_trained.append(wear_head)
+        fusion_names.append("wear_head")
+    run_phase("fusion", fusion_modules, fusion_trained, fusion_step, fusion_names)
     fusion.eval()
     cond.eval()
+    if wear_head is not None:
+        wear_head.eval()
+        with torch.no_grad():
+            errs = []
+            for u in fit:
+                tr = get(u, View("physical"), train=True)
+                b = batch([u], [tr])
+                o = fusion(b, b["c_event"])
+                wy = wear_targets([tr], b)[0]
+                m = wy.isfinite() & o["active"][0]
+                if m.any():
+                    errs.append(float((wear_head(o["h"][0][m]).squeeze(-1) - wy[m]).abs().mean() * 100))
+        wear_info = dict(weight=wear_w, readings=len(wear_fit), fit_tools=len(fit),
+                         fit_wear_mae_um=float(np.mean(errs)) if errs else None)
+        trace(tid, f"wear auxiliary: {len(wear_fit)} fit readings, fit-tool wear MAE {wear_info['fit_wear_mae_um']} um")
     with torch.no_grad():
         groups = {}
         for u in fit:
@@ -643,7 +698,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     diagnostics = fit_diagnostics(core, batch, get, fit + monitor, labels, predictions, life, warn, tid)
     trace(tid, f"done in {time.monotonic() - start:.0f}s with {len(warnings)} warning(s)")
     return dict(
-        adaptation=adaptation, diagnostics=diagnostics, warnings=warnings,
+        adaptation=adaptation, diagnostics=diagnostics, warnings=warnings, wear_auxiliary=wear_info,
         task=task_id(ds, k, arch, seed, role), dataset=ds, fold=k, architecture=arch, seed=seed, role=role,
         fit_scope=fit, monitor_scope=monitor, query_scope=sp["predict"], support_scope=[],
         sealed=sp["sealed"], label_scope=sorted(fold["train"]), history=history, life_s=life,

@@ -64,6 +64,23 @@ def _read_with_overlay(self, name):
     return content
 
 
+def wear_readings(ds):
+    """{tool: {pass-end event_id: raw measured flank wear (um)}} from configs/wp09.json wear_auxiliary.readings[ds]
+    (SHA-256 pinned). Raw expert readings only, never smoothed values or endpoints. Training-only target
+    (IT-002): callers must restrict it to their fit tools; it is never an input of a forecast."""
+    from wp01.acquire import sha
+
+    spec = json.loads((ROOT / "configs/wp09.json").read_bytes()).get("wear_auxiliary", {}).get("readings", {})
+    if ds not in spec:
+        return {}
+    path, digest = ROOT / spec[ds]["file"], spec[ds]["sha256"]
+    if sha(path) != digest:
+        raise ValueError(f"Wear readings {path} differ from their pinned SHA-256 in configs/wp09.json")
+    traj = json.loads(path.read_bytes())["trajectories"]
+    return {u: {r["event_id"]: float(r["wear_um"]) for r in rows if r.get("wear_um") is not None}
+            for u, rows in traj.items()}
+
+
 RELEASE_OVERLAY = release_overlay()
 LABEL_OVERLAY = RELEASE_OVERLAY  # name used by wp09.freeze and tests (IT-000)
 if RELEASE_OVERLAY:  # every wp09 entry point (train, score, recompute, fewshot, diagnose, ...) imports this module

@@ -33,6 +33,14 @@
    "F1",
    3
   ],
+  "A1rw": [
+   "F1",
+   1,
+   {
+    "embedding_reference": true,
+    "wear_auxiliary": 0.2
+   }
+  ],
   "A1c": [
    "F1",
    1,
@@ -164,6 +172,15 @@
  ],
  "run_scope": "User instruction 2026-11-28: train and evaluate Nonastreda alone first, with all three modalities (force/Mantis-8M + descriptors, tool images/DINOv2-S, report text/Qwen3-Embedding). MATWI code, the A1c arm and the cross-material study stay registered and run when matwi is added to run_datasets (a new extraction and freeze).",
  "seal_test": false,
+ "wear_auxiliary": {
+  "_decision": "Owner's instruction 2026-12-07 (IT-002). Arm A1rw = A1r + a training-only wear target: a linear head on the fusion state h predicts raw measured flank wear (um/100) of the FIT tools in the fusion phase, Huber loss, weight 0.2 (fixed, not tuned; the same weight as the existing auxiliary RUL loss). Monitor and prediction tools' readings are never used; no wear reading is ever an input of a forecast, so the label-free-input invariant holds. A1r is its exact control; inner out-of-fold selection decides. For MATWI add a readings file in the same schema (trajectories: tool -> [{event_id, wear_um}]).",
+  "readings": {
+   "nonastreda": {
+    "file": "labelsets/nonastreda-wear-v1/wear.json",
+    "sha256": "70dbccbeafc803cc216fa2b8687370bd07a233587128c8e33ed7bd09b71d0232"
+   }
+  }
+ },
  "release_overlay": {
   "_decision": "Owner's instructions 2026-12-07. IT-000: train and test Nonastreda on wear-threshold labels (first passage of expert-graded flank wear through 110 um, the median wear at the dataset's own 'dulled' declarations over the outer-fold-0 training tools; per-tool power-law smoothing chosen by a registered label-only reliability criterion). IT-001: inputs extended past the release's old 'dulled' closure with the passes the tools actually cut (every release event byte-identical; the withheld closure photo and the run/block-contiguous later passes added from the native index, force and photo hashes verified). wp09.paths checks both files at every read. Registration and verification: rca_analysis/tool_lab/LABEL_REGISTRATION.md s10, labelsets/nonastreda-wear-v1/LABEL_CARD.md and VERIFY.json. Isotonic label variant (sensitivity): overlay/targets.non-gap-v1.iso.json sha256 b7df9c228f2f3f685b8340c3814eefd967247c6f4291d495fd2da7913924beb6. Remove this key to return to the release as is.",
   "nonastreda": {

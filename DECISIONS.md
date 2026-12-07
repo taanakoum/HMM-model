@@ -237,3 +237,33 @@ are not edited.
 **Effect on labels.** Labelled pass ends rise from 303 to 357. Late-endpoint tools (T3, T5, T6, T8, T10)
 now have inputs up to and past their wear endpoint. Events at or after the endpoint are never trained on
 (train.py filters by endpoint) and never scored (rul_valid false).
+
+## 2026-12-07: Wear readings as a training-only auxiliary target, arm A1rw (owner's instruction, IT-002)
+
+**Decision.** A new registered arm, **A1rw**, is A1r plus a linear head on the fusion state `h`.
+- The head predicts the raw measured flank wear (µm / 100) of the **fit tools** in the fusion phase.
+- The loss is Huber with weight 0.2: fixed, not tuned, and the same weight as the existing auxiliary RUL
+  loss.
+- A1r is its exact control. Inner out-of-fold selection decides between them, and A1rw runs only as an
+  additional arm: Nonastreda goes from 20 to 25 configurations.
+
+**Integrity.**
+- Monitor and prediction tools' readings are never read. A direct access-audit test proves this.
+- No reading is ever an input of a forecast, so the label-free-input invariant holds.
+- Readings come from a SHA-pinned file (`wear_auxiliary.readings`) and are raw only, never smoothed.
+
+**Why.** It addresses the objective mismatch: the HMM reuses the fusion state through the PCA map, so a
+wear-aligned state gives the HMM the physical degradation that defines the endpoint.
+
+**MATWI.** Adding a readings file in the same schema enables it there.
+
+**Tests.**
+- `tests/unit/test_wp09_wear_aux.py`: 5/5.
+- The existing end-to-end lifecycle tests pass (35/35, 4 GPU-only skips).
+- The two plan-count tests are updated to the registered 25 configurations, with an extra assertion that
+  A1rw is planned. `guard_tests.py`: INTEGRITY OK.
+
+**Two laptop-only test outcomes, both pre-existing and unrelated to this change:**
+- `test_report_labels_cannot_change_any_forecast` also fails on commit 07de0dc on the laptop: CPU torch
+  2.15 is not bit-reproducible between fits. Ruche pins torch 2.14.1+cu126.
+- `test_training_rebinding` needs the Ruche feature caches.
