@@ -1,13 +1,12 @@
 # Label card: nonastreda-wear-v1
 
 **Status:** the label set WP09 uses for Nonastreda.
-- **Where it is set:** `configs/wp09.json` `label_set`, IT-000.
+- **Where it is set:** `configs/wp09.json` `release_overlay` (labels IT-000, inputs IT-001).
 - **Recorded in:** DECISIONS.md (2026-12-07) and EXPERIMENT_REGISTRY.yaml (`wp09_wear_labels_nonastreda`).
 - **Built and registered in:** `rca_analysis/tool_lab/LABEL_REGISTRATION.md` (sections 1, 10).
-- **How WP09 reads it:** through `overlay/targets.non-gap-v1.json`, served by `wp09/paths.py` with the
-  release's landmark rows.
-- **Not yet included:** adding the passes after dulling as model inputs needs a WP01 release extension.
-  They are used here only for the wear endpoint.
+- **How WP09 reads it:** through `overlay/targets.non-gap-v1.json`, served by `wp09/paths.py` with
+  one landmark row per input event.
+- **Inputs:** the passes after dulling are model inputs too (`overlay/inputs.non-gap-v1.json`, IT-001).
 
 ## What a label means
 

@@ -32,10 +32,10 @@ inputs, folds, features and scoring code are unchanged.
 - **Mechanism:** `wp09/paths.py` serves the SHA-pinned file in place of
   `nonastreda/non-gap-v1/targets.json`. It keeps the release's landmark rows, and `wp09/freeze.py`
   freezes the file. Removing the `label_set` key restores the release labels.
-- **Effect on inputs.** Inputs still end at the old dulling declaration, so for tools whose wear
-  endpoint is later (T3, T5, T6, T8, T10) the CT-HMM sees an unobserved gap before failure. Its terminal
-  transition is already gap-aware.
-- **Not yet included.** Adding the passes after dulling as inputs needs a WP01 release extension.
+- **Inputs extended (IT-001).** The inputs continue past the old dulling declaration, with the passes
+  the tools actually cut: 1,024 events against 616. Every release event is byte-identical.
+  - Late-endpoint tools (T3, T5, T6, T8, T10) now have observations up to failure.
+  - Events after the wear endpoint are neither trained on nor scored.
 - **Details:** `labelsets/nonastreda-wear-v1/LABEL_CARD.md` and
   `rca_analysis/tool_lab/LABEL_REGISTRATION.md`.
 

@@ -223,12 +223,75 @@ def local_bias(t, y, W, method, k=4):
     return float(np.mean(y[sl] - fit[sl]))
 
 
-def overlay(release, targets, variant="primary"):
-    """Release-format targets for nonastreda/non-gap-v1: same landmark rows (ids, order) as the release, labels
+def inputs_overlay(release, verify_raw=True):
+    """Release inputs extended past the old 'dulled' closure (IT-001, owner's permission 2026-12-07).
+
+    Per tool: every release event is kept byte-identical. The release ends with the declared-dulled pass end
+    and withholds the photo after it; that photo is added, then each run/block-contiguous later native pass
+    becomes a pass_end (force = native recording unless the release's duplicate rule drops it) followed by
+    its inspection (the tool photo), on the release's clock continued with native durations."""
+    from scipy.io import loadmat
+
+    from wp01.acquire import wave_hash
+
+    events = release.read("nonastreda/non-gap-v1/inputs.json")
+    native = sorted(release.read("nonastreda/native-source-index.json"), key=lambda r: (r["tool"], _key(r)))
+    dropped = {m for g in release.read("nonastreda/duplicate-decisions.json")["force"] for m in g["members"]
+               if m != g["retained"]}
+    mat = None
+    if verify_raw:
+        rows = loadmat(common.raw_root() / "raw/nonastreda/forces_xyz_raw.mat", variable_names=["baseDatastore"],
+                       simplify_cells=True)["baseDatastore"]
+        mat = {Path(str(r[0])).stem: r[3] for r in rows}
+    out, added = [], {}
+    tools = list(dict.fromkeys(e["tool"] for e in events))  # the release's own tool order
+    for u in tools:
+        ev = [e for e in events if e["tool"] == u]
+        closure = ev[-1]  # the declared pass: its force is kept (duplicate rule aside), its photo withheld
+        rid_c = closure["event_id"].split("/")[0]
+        if closure["kind"] != "pass_end" or (closure["source_id"] is None) != (rid_c in dropped):
+            raise AssertionError(f"{u}: release does not end with the declared pass (force per duplicate rule)")
+        by = {r["rid"]: r for r in native if r["tool"] == u}
+        rid0 = closure["event_id"].split("/")[0]
+        keep = ev[:-1]
+        out.extend(keep)
+        k, op, tau = _key(by[rid0]), int(closure["operation"]), float(closure["tau_s"])
+        seq = [by[rid0]]
+        for r in (r for r in native if r["tool"] == u and _key(r) > k):
+            if _key(r) != _next(_key(seq[-1])):
+                break
+            seq.append(r)
+        for i, r in enumerate(seq):
+            if i:
+                op += 1
+                tau += r["duration_s"]
+            force = r["rid"] not in dropped
+            if force and verify_raw and wave_hash(mat[r["rid"]].T) != r["hash"]:
+                raise AssertionError(f"{u}: force hash mismatch {r['rid']}")
+            if verify_raw and sha(common.raw_root() / "raw/nonastreda" / r["image"]) != r["image_hash"]:
+                raise AssertionError(f"{u}: photo hash mismatch {r['image']}")
+            out.append(dict(dataset="nonastreda", tool=u, event_id=f"{r['rid']}/end", kind="pass_end", operation=op,
+                            tau_s=tau if i else float(closure["tau_s"]), dt_s=float(closure["dt_s"]) if i == 0 else r["duration_s"],
+                            source_id=r["rid"] if force else None, source_hash=r["hash"] if force else None,
+                            capture_ns=None, availability_ns=None, availability_basis="completed_pass",
+                            clock_version="non-gap-v1"))
+            out.append(dict(dataset="nonastreda", tool=u, event_id=f"{r['rid']}/image", kind="inspection", operation=op,
+                            tau_s=tau if i else float(closure["tau_s"]), dt_s=0.0, source_id=r["image"],
+                            source_hash=r["image_hash"], capture_ns=None, availability_ns=None,
+                            availability_basis="ordinal_after_pass", clock_version="non-gap-v1"))
+        added[u] = dict(release_events=len(ev), passes_completed_or_added=len(seq))
+    return out, added
+
+
+def overlay(release, targets, variant="primary", inputs=None):
+    """Release-format targets for nonastreda/non-gap-v1, one landmark row per input event (release order), labels
     from the wear endpoint. Pass ends before the endpoint are valid; inspection rows stay invalid (as in the
-    release); rows at/after the endpoint are invalid with rul_s 0."""
-    rel_t = release.read("nonastreda/non-gap-v1/targets.json")
-    ev = {e["event_id"]: e for e in release.read("nonastreda/non-gap-v1/inputs.json")}
+    release); rows at/after the endpoint are invalid with rul_s 0. `inputs`: the (extended) event list."""
+    if inputs is None:
+        inputs = release.read("nonastreda/non-gap-v1/inputs.json")
+    rel_t = dict(landmarks=[dict(event_id=e["event_id"]) for e in inputs],
+                 tails=release.read("nonastreda/non-gap-v1/targets.json")["tails"])
+    ev = {e["event_id"]: e for e in inputs}
     tails = {t["tool"]: t for t in targets["tails"] if t["primary"]}
     key = "endpoint_s" if variant == "primary" else "endpoint_iso_s"
     rule = (f"first_passage_{targets['method']}_flank_wear_{PRIMARY:.0f}um_v1" if variant == "primary"
@@ -256,9 +319,29 @@ def overlay(release, targets, variant="primary"):
     return dict(landmarks=lm, tails=out_tails)
 
 
-def verify_overlay(ov, release):
-    rel_t = release.read("nonastreda/non-gap-v1/targets.json")
-    ev = {e["event_id"]: e for e in release.read("nonastreda/non-gap-v1/inputs.json")}
+def verify_inputs_overlay(inputs, release):
+    rel = release.read("nonastreda/non-gap-v1/inputs.json")
+    ids = [e["event_id"] for e in inputs]
+    out_by = {e["event_id"]: e for e in inputs}
+    same = all(out_by.get(e["event_id"]) == e for e in rel)  # every release event, the closure included
+    order = True
+    for u in {e["tool"] for e in inputs}:
+        evs = [e for e in inputs if e["tool"] == u]
+        order &= all(b["tau_s"] >= a["tau_s"] and b["operation"] >= a["operation"] for a, b in zip(evs, evs[1:]))
+        order &= all(evs[i]["kind"] == "pass_end" and evs[i + 1]["kind"] == "inspection"
+                     and evs[i + 1]["event_id"].split("/")[0] == evs[i]["event_id"].split("/")[0]
+                     for i in range(len([e for e in rel if e["tool"] == u]) - 1, len(evs) - 1, 2))
+    return dict(inputs_release_events_unchanged=same, inputs_ids_unique=len(ids) == len(set(ids)),
+                inputs_release_ids_kept=set(e["event_id"] for e in rel) <= set(ids), inputs_order_ok=bool(order),
+                inputs_events=len(inputs), release_events=len(rel))
+
+
+def verify_overlay(ov, release, inputs=None):
+    if inputs is None:
+        inputs = release.read("nonastreda/non-gap-v1/inputs.json")
+    rel_t = dict(landmarks=[dict(event_id=e["event_id"]) for e in inputs],
+                 tails=release.read("nonastreda/non-gap-v1/targets.json")["tails"])
+    ev = {e["event_id"]: e for e in inputs}
     T = {t["tool"]: t["endpoint_s"] for t in ov["tails"]}
     rows_ok = [a["event_id"] for a in rel_t["landmarks"]] == [b["event_id"] for b in ov["landmarks"]]
     logic = all((x["rul_valid"] == (ev[x["event_id"]]["kind"] == "pass_end" and ev[x["event_id"]]["tau_s"] < T[ev[x["event_id"]]["tool"]]))
@@ -268,7 +351,7 @@ def verify_overlay(ov, release):
     gaps_ok = all(t["endpoint_gap_s"] >= 0 for t in ov["tails"])
     return dict(overlay_rows_match_release=rows_ok, overlay_label_logic_ok=bool(logic), overlay_tools_ok=tools_ok,
                 overlay_gaps_ok=gaps_ok, overlay_valid_rows=sum(x["rul_valid"] for x in ov["landmarks"]),
-                release_valid_rows=sum(x["rul_valid"] for x in rel_t["landmarks"]))
+                release_valid_rows=sum(x["rul_valid"] for x in release.read("nonastreda/non-gap-v1/targets.json")["landmarks"]))
 
 
 def main():
@@ -330,13 +413,17 @@ def main():
                                                   endpoint_sd_s=prim[u]["endpoint_sd_s"]) for u in prim}
     # release-format overlay consumed by wp09.paths (primary + isotonic alternative)
     (OUT / "overlay").mkdir(exist_ok=True)
+    ext, added = inputs_overlay(release)  # IT-001: inputs past the old closure, raw hashes verified
+    V.update(verify_inputs_overlay(ext, release))
+    V["inputs_added_per_tool"] = added
+    (OUT / "overlay" / "inputs.non-gap-v1.json").write_bytes(_dump(dict(content=ext)))
     for variant, fname in (("primary", "targets.non-gap-v1.json"), ("iso", "targets.non-gap-v1.iso.json")):
-        ov = overlay(release, targets, variant)
-        V.update({f"{k}[{variant}]": v for k, v in verify_overlay(ov, release).items()})
+        ov = overlay(release, targets, variant, inputs=ext)
+        V.update({f"{k}[{variant}]": v for k, v in verify_overlay(ov, release, inputs=ext).items()})
         (OUT / "overlay" / fname).write_bytes(_dump(dict(content=ov)))
     V["all_pass"] = all(v for k, v in V.items()
                         if k.split("[")[0].endswith(("_ok", "_exact", "deterministic", "present", "unique", "format", "no_nan",
-                                                     "match_release")))
+                                                     "match_release", "unchanged", "kept")))
     (OUT / "VERIFY.json").write_bytes(_dump(V))
     manifest = {str(p.relative_to(OUT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in sorted(OUT.rglob("*")) if p.is_file() and p.name != "MANIFEST.json"}

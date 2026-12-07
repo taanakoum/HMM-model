@@ -164,11 +164,17 @@
  ],
  "run_scope": "User instruction 2026-11-28: train and evaluate Nonastreda alone first, with all three modalities (force/Mantis-8M + descriptors, tool images/DINOv2-S, report text/Qwen3-Embedding). MATWI code, the A1c arm and the cross-material study stay registered and run when matwi is added to run_datasets (a new extraction and freeze).",
  "seal_test": false,
- "label_set": {
-  "_decision": "User instruction 2026-12-07 (IT-000): train and test Nonastreda on wear-threshold labels. Endpoint = first passage of expert-graded flank wear through 110 um (median wear at the dataset's own 'dulled' declarations over the outer-fold-0 training tools), per-tool monotone power-law smoothing chosen by a registered label-only reliability criterion. Release inputs, folds, features and scoring code are unchanged; only nonastreda/non-gap-v1/targets.json is served from the pinned file. Registration and verification: rca_analysis/tool_lab/LABEL_REGISTRATION.md s10, labelsets/nonastreda-wear-v1/LABEL_CARD.md and VERIFY.json. Isotonic sensitivity variant: labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.iso.json (sha256 283cbf2dc2be92b4d84389167b886dbe154ba99c49f9ba2b1734dbabbd3a374f). Remove this key to return to the release labels.",
+ "release_overlay": {
+  "_decision": "Owner's instructions 2026-12-07. IT-000: train and test Nonastreda on wear-threshold labels (first passage of expert-graded flank wear through 110 um, the median wear at the dataset's own 'dulled' declarations over the outer-fold-0 training tools; per-tool power-law smoothing chosen by a registered label-only reliability criterion). IT-001: inputs extended past the release's old 'dulled' closure with the passes the tools actually cut (every release event byte-identical; the withheld closure photo and the run/block-contiguous later passes added from the native index, force and photo hashes verified). wp09.paths checks both files at every read. Registration and verification: rca_analysis/tool_lab/LABEL_REGISTRATION.md s10, labelsets/nonastreda-wear-v1/LABEL_CARD.md and VERIFY.json. Isotonic label variant (sensitivity): overlay/targets.non-gap-v1.iso.json sha256 b7df9c228f2f3f685b8340c3814eefd967247c6f4291d495fd2da7913924beb6. Remove this key to return to the release as is.",
   "nonastreda": {
-   "file": "labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.json",
-   "sha256": "a71d7bc5e205f8ce4b4af6569f9f0ae3cc1dd235c9fb4067f6e6642ca8d8ac66"
+   "inputs.json": {
+    "file": "labelsets/nonastreda-wear-v1/overlay/inputs.non-gap-v1.json",
+    "sha256": "c8579ae479c87f837533933e03dcb543dbd255d2a60b40bdff5c1f6bbf1b69e4"
+   },
+   "targets.json": {
+    "file": "labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.json",
+    "sha256": "c22b510d2de1b316727cc4976928c07530658cc129720a508a32dfba023e001b"
+   }
   }
  },
  "device": {

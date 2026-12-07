@@ -118,6 +118,13 @@ def load_outer(ds, k):
         if sha(cache / f"{u}.npz") != manifest["sha256"][u]:
             raise ValueError(f"Changed descriptor cache {ds} {u}")
     series = load_series(cache, units)
+    # the descriptor cache must have been built from the inputs in force (release or release_overlay, IT-001)
+    events = rel.read(f"{ds}/{CLOCK[ds]}/inputs.json")
+    for u in units:
+        want = [e["event_id"] for e in events if e["tool"] == u and e["kind"] != "inspection"]
+        if [str(e) for e in series[u].ids] != want:
+            raise ValueError(f"Descriptor cache {ds} {u} was built from other inputs than the ones in force "
+                             f"({len(series[u].ids)} vs {len(want)} events): re-extract (python -B -m wp09.extract)")
     raw = rel.read(f"{ds}/{CLOCK[ds]}/targets.json")
     train = set(fold["train"])
     tails = {r["tool"]: r for r in raw["tails"] if r["tool"] in train}

@@ -84,6 +84,53 @@
  "independent_pav_vs_sklearn_iso_max_diff_s": 0.0,
  "independent_power_max_diff_s": 2.7284841053187847e-12,
  "independent_power_ok": true,
+ "inputs_added_per_tool": {
+  "T1": {
+   "passes_completed_or_added": 10,
+   "release_events": 61
+  },
+  "T10": {
+   "passes_completed_or_added": 15,
+   "release_events": 83
+  },
+  "T2": {
+   "passes_completed_or_added": 17,
+   "release_events": 79
+  },
+  "T3": {
+   "passes_completed_or_added": 33,
+   "release_events": 39
+  },
+  "T4": {
+   "passes_completed_or_added": 19,
+   "release_events": 43
+  },
+  "T5": {
+   "passes_completed_or_added": 33,
+   "release_events": 31
+  },
+  "T6": {
+   "passes_completed_or_added": 37,
+   "release_events": 47
+  },
+  "T7": {
+   "passes_completed_or_added": 10,
+   "release_events": 93
+  },
+  "T8": {
+   "passes_completed_or_added": 26,
+   "release_events": 53
+  },
+  "T9": {
+   "passes_completed_or_added": 9,
+   "release_events": 87
+  }
+ },
+ "inputs_events": 1024,
+ "inputs_ids_unique": true,
+ "inputs_order_ok": true,
+ "inputs_release_events_unchanged": true,
+ "inputs_release_ids_kept": true,
  "invariants_ok": true,
  "lab_reproduction_iso_max_diff_s": 0.0,
  "lab_reproduction_ok": true,
@@ -142,8 +189,9 @@
  "overlay_rows_match_release[primary]": true,
  "overlay_tools_ok[iso]": true,
  "overlay_tools_ok[primary]": true,
- "overlay_valid_rows[iso]": 309,
- "overlay_valid_rows[primary]": 303,
+ "overlay_valid_rows[iso]": 366,
+ "overlay_valid_rows[primary]": 357,
+ "release_events": 616,
  "release_events_all_present": true,
  "release_valid_rows[iso]": 303,
  "release_valid_rows[primary]": 303,

@@ -210,3 +210,30 @@ outer-test label read.
 **Known effect.** Inputs end at the old dulling declaration, so 5 tools have an unobserved gap before
 their wear endpoint. Adding the later passes as inputs needs a WP01 release extension, owned by the
 owner.
+
+## 2026-12-07: Nonastreda inputs extended past the old closure (owner's explicit permission, IT-001)
+
+**Decision.** The owner explicitly permitted extending the release. Nonastreda's inputs now include the
+passes the tools actually cut after the old "dulled" declaration.
+- Every release event stays byte-identical.
+- The photo withheld after each tool's declared pass is added.
+- Then every run/block-contiguous later native pass is added: its pass end (force from the native
+  recording, unless the release's duplicate rule drops it) and its tool photo.
+- The clock continues with native durations. The rule "contiguous step = native duration" holds on all
+  267 contiguous release pairs.
+- Result: 1,024 events (512 passes) against the release's 616.
+
+**Mechanism.** It is served through `release_overlay` in `configs/wp09.json` (SHA-pinned). WP01's files
+are not edited.
+- `wp09/paths.py` refuses an inputs file that changes or drops a release event.
+- It refuses a targets file whose rows are not one per input event.
+- `wp09/train.py` refuses a descriptor cache built from other inputs.
+
+**Validation.**
+- The pipeline's own descriptor extraction runs on all 10 tools with the extended inputs (512 pass ends,
+  every force and photo hash re-verified).
+- Overlay unit tests: 8/8.
+
+**Effect on labels.** Labelled pass ends rise from 303 to 357. Late-endpoint tools (T3, T5, T6, T8, T10)
+now have inputs up to and past their wear endpoint. Events at or after the endpoint are never trained on
+(train.py filters by endpoint) and never scored (rul_valid false).

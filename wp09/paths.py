@@ -5,8 +5,9 @@ them, WP09 rebinds their module-level paths and scope functions. Every rebinding
 checked by tests/unit/test_wp09_paths.py. Folder depth is preserved (ROOT/artifacts/<name>) because
 wp07_repair.inputs derives ROOT from OUT.parents[1].
 
-Label sets (configs/wp09.json "label_set", user decision 2026-12-07): when set, Release.read serves the
-pinned label-set targets file for that dataset instead of the release's; nothing else is overlaid.
+Release overlay (configs/wp09.json "release_overlay", owner's decisions 2026-12-07): when set, Release.read
+serves pinned replacements for a dataset's inputs.json (events extended past the old closure, IT-001) and
+targets.json (wear-threshold labels, IT-000), with integrity checks; nothing else is overlaid.
 """
 
 import json
@@ -17,41 +18,56 @@ LABELSETS = ROOT / "labelsets"
 _RELEASE_READ = Release.read  # the reviewed, hash-locked reader (kept for everything not overlaid)
 
 
-def label_overlay():
-    """{"<ds>/<clock>/targets.json": (path, sha256)} from configs/wp09.json "label_set" ({} = release labels).
+OVERLAY_FILES = ("inputs.json", "targets.json")
 
-    A label set replaces ONLY the targets file of the listed dataset: the same landmark rows (event ids, order) as
-    the release, with labels from another, registered endpoint definition. Inputs, folds, features and scoring
-    code are untouched. The file is SHA-256 pinned in the config and frozen by wp09.freeze."""
-    spec = json.loads((ROOT / "configs/wp09.json").read_bytes()).get("label_set") or {}
+
+def release_overlay():
+    """{"<ds>/<clock>/<file>": (path, sha256)} from configs/wp09.json "release_overlay" ({} = the release as is).
+
+    An overlay replaces ONLY the listed per-dataset files (inputs.json: events; targets.json: labels), each
+    SHA-256 pinned in the config and frozen by wp09.freeze. Integrity is checked at every read:
+      inputs  - every release event is present and byte-identical; only later events of the same tools are added;
+      targets - one landmark row per (overlaid) input event, in order, and the release's tools.
+    Folds, native index, features and scoring code are untouched."""
+    spec = json.loads((ROOT / "configs/wp09.json").read_bytes()).get("release_overlay") or {}
     out = {}
-    for ds, s in spec.items():
+    for ds, files in spec.items():
         if ds.startswith("_"):
             continue
-        out[f"{ds}/{CLOCK[ds]}/targets.json"] = (ROOT / s["file"], s["sha256"])
+        for fname, s in files.items():
+            if fname not in OVERLAY_FILES:
+                raise ValueError(f"release_overlay may only replace {OVERLAY_FILES}, not {fname}")
+            out[f"{ds}/{CLOCK[ds]}/{fname}"] = (ROOT / s["file"], s["sha256"])
     return out
 
 
-def _read_with_labels(self, name):
-    entry = LABEL_OVERLAY.get(name)
+def _read_with_overlay(self, name):
+    entry = RELEASE_OVERLAY.get(name)
     if entry is None:
         return _RELEASE_READ(self, name)
     from wp01.acquire import sha
 
     path, digest = entry
     if sha(path) != digest:
-        raise ValueError(f"Label set {path} differs from its pinned SHA-256 in configs/wp09.json")
+        raise ValueError(f"Overlay {path} differs from its pinned SHA-256 in configs/wp09.json")
     content = json.loads(path.read_bytes())["content"]
     release = _RELEASE_READ(self, name)
-    if [r["event_id"] for r in content["landmarks"]] != [r["event_id"] for r in release["landmarks"]] \
-            or sorted(t["tool"] for t in content["tails"]) != sorted(t["tool"] for t in release["tails"]):
-        raise ValueError(f"Label set {path} does not cover exactly the release's landmark rows and tools")
+    if name.endswith("inputs.json"):
+        mine = {e["event_id"]: e for e in content}
+        if any(mine.get(e["event_id"]) != e for e in release) or {e["tool"] for e in content} != {e["tool"] for e in release}:
+            raise ValueError(f"Overlay {path} changes or drops release events (only later events may be added)")
+    else:
+        inputs = self.read(name.rsplit("/", 1)[0] + "/inputs.json")  # overlaid inputs when active
+        if [r["event_id"] for r in content["landmarks"]] != [e["event_id"] for e in inputs] \
+                or sorted(t["tool"] for t in content["tails"]) != sorted(t["tool"] for t in release["tails"]):
+            raise ValueError(f"Overlay {path} does not give one landmark per input event for the release's tools")
     return content
 
 
-LABEL_OVERLAY = label_overlay()
-if LABEL_OVERLAY:  # every wp09 entry point (train, score, recompute, fewshot, diagnose, ...) imports this module
-    Release.read = _read_with_labels
+RELEASE_OVERLAY = release_overlay()
+LABEL_OVERLAY = RELEASE_OVERLAY  # name used by wp09.freeze and tests (IT-000)
+if RELEASE_OVERLAY:  # every wp09 entry point (train, score, recompute, fewshot, diagnose, ...) imports this module
+    Release.read = _read_with_overlay
 
 DESCRIPTORS = ROOT / "artifacts/wp09-descriptors"  # replaces wp02.data.OUT
 MULTIMODAL = ROOT / "artifacts/wp09-multimodal"  # replaces wp06.multimodal_features.OUT

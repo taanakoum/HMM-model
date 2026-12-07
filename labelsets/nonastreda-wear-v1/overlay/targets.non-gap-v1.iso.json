@@ -492,6 +492,158 @@
    {
     "clock_version": "non-gap-v1",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R9B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R9B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R9B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R10B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R10B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R10B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R10B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R10B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R10B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R10B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R10B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R11B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R11B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R11B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R11B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R11B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R11B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R11B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T1R11B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "event_id": "T10R1B1/end",
     "rul_s": 5210.094655757575,
     "rul_valid": true,
@@ -1156,6 +1308,238 @@
    {
     "clock_version": "non-gap-v1",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R11B2/image",
+    "rul_s": 208.50865575757598,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R11B3/end",
+    "rul_s": 85.54965575757615,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R11B3/image",
+    "rul_s": 85.54965575757615,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R11B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R11B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R12B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R12B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R12B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R12B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R12B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R12B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R12B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R12B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R13B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R13B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R13B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R13B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R13B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R13B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R13B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R13B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R14B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R14B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R14B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R14B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R14B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R14B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R14B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T10R14B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "event_id": "T2R1B1/end",
     "rul_s": 4084.0802571606478,
     "rul_valid": true,
@@ -1788,6 +2172,270 @@
    {
     "clock_version": "non-gap-v1",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R11B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R12B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R12B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R12B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R12B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R12B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R12B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R12B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R12B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R13B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R13B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R13B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R13B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R13B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R13B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R13B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R13B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R14B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R14B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R14B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R14B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R14B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R14B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R14B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R14B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R15B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R15B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R15B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R15B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R15B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R15B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R15B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T2R15B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "event_id": "T3R1B1/end",
     "rul_s": 2529.791463907603,
     "rul_valid": true,
@@ -2095,6 +2743,526 @@
     "event_id": "T3R5B4/end",
     "rul_s": 708.7084639076029,
     "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R5B4/image",
+    "rul_s": 708.7084639076029,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R6B1/end",
+    "rul_s": 612.523463907603,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R6B1/image",
+    "rul_s": 612.523463907603,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R6B2/end",
+    "rul_s": 516.280463907603,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R6B2/image",
+    "rul_s": 516.280463907603,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R6B3/end",
+    "rul_s": 418.92846390760315,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R6B3/image",
+    "rul_s": 418.92846390760315,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R6B4/end",
+    "rul_s": 321.5764639076033,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R6B4/image",
+    "rul_s": 321.5764639076033,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R7B1/end",
+    "rul_s": 225.22746390760312,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R7B1/image",
+    "rul_s": 225.22746390760312,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R7B2/end",
+    "rul_s": 128.9224639076033,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R7B2/image",
+    "rul_s": 128.9224639076033,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R7B3/end",
+    "rul_s": 32.13746390760343,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R7B3/image",
+    "rul_s": 32.13746390760343,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R7B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R7B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R8B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R8B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R8B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R8B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R8B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R8B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R8B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R8B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R9B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R9B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R9B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R9B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R9B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R9B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R9B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R9B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R10B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R10B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R10B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R10B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R10B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R10B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R10B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R10B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R11B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R11B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R11B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R11B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R11B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R11B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R11B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R11B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R12B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R12B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R12B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R12B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R12B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R12B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R12B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R12B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R13B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R13B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R13B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R13B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R13B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R13B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R13B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T3R13B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
     "target_kind": "time_to_wear_threshold"
    },
    {
@@ -2444,6 +3612,302 @@
    {
     "clock_version": "non-gap-v1",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R10B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R10B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R10B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R10B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R10B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R11B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R11B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R11B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R11B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R11B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R11B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R11B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R11B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R12B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R12B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R12B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R12B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R12B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R12B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R12B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R12B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R13B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R13B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R13B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R13B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R13B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R13B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R13B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R13B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R14B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R14B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R14B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R14B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R14B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R14B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R14B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T4R14B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "event_id": "T5R1B1/end",
     "rul_s": 2032.4589302325587,
     "rul_valid": true,
@@ -2687,6 +4151,526 @@
     "event_id": "T5R4B4/end",
     "rul_s": 588.3299302325586,
     "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R4B4/image",
+    "rul_s": 588.3299302325586,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R5B1/end",
+    "rul_s": 492.4009302325585,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R5B1/image",
+    "rul_s": 492.4009302325585,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R5B2/end",
+    "rul_s": 396.2609302325584,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R5B2/image",
+    "rul_s": 396.2609302325584,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R5B3/end",
+    "rul_s": 298.8949302325584,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R5B3/image",
+    "rul_s": 298.8949302325584,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R5B4/end",
+    "rul_s": 201.52893023255842,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R5B4/image",
+    "rul_s": 201.52893023255842,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R6B1/end",
+    "rul_s": 105.38693023255837,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R6B1/image",
+    "rul_s": 105.38693023255837,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R6B2/end",
+    "rul_s": 8.795930232558476,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R6B2/image",
+    "rul_s": 8.795930232558476,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R6B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R6B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R6B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R6B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R7B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R7B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R7B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R7B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R7B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R7B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R7B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R7B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R8B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R8B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R8B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R8B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R8B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R8B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R8B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R8B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R9B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R9B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R9B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R9B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R9B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R9B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R9B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R9B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R10B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R10B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R10B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R10B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R10B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R10B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R10B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R10B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R11B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R11B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R11B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R11B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R11B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R11B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R11B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R11B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R12B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R12B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R12B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R12B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R12B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R12B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R12B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T5R12B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
     "target_kind": "time_to_wear_threshold"
    },
    {
@@ -3063,6 +5047,590 @@
     "event_id": "T6R6B4/end",
     "rul_s": 2448.167589915967,
     "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R6B4/image",
+    "rul_s": 2448.167589915967,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R7B1/end",
+    "rul_s": 2350.5265899159667,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R7B1/image",
+    "rul_s": 2350.5265899159667,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R7B2/end",
+    "rul_s": 2253.234589915967,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R7B2/image",
+    "rul_s": 2253.234589915967,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R7B3/end",
+    "rul_s": 2155.4285899159668,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R7B3/image",
+    "rul_s": 2155.4285899159668,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R7B4/end",
+    "rul_s": 2057.6225899159667,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R7B4/image",
+    "rul_s": 2057.6225899159667,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R8B1/end",
+    "rul_s": 1968.3325899159668,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R8B1/image",
+    "rul_s": 1968.3325899159668,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R8B2/end",
+    "rul_s": 1870.5695899159668,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R8B2/image",
+    "rul_s": 1870.5695899159668,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R8B3/end",
+    "rul_s": 1772.7125899159669,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R8B3/image",
+    "rul_s": 1772.7125899159669,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R8B4/end",
+    "rul_s": 1674.855589915967,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R8B4/image",
+    "rul_s": 1674.855589915967,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R9B1/end",
+    "rul_s": 1577.2125899159669,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R9B1/image",
+    "rul_s": 1577.2125899159669,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R9B2/end",
+    "rul_s": 1479.579589915967,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R9B2/image",
+    "rul_s": 1479.579589915967,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R9B3/end",
+    "rul_s": 1381.7115899159671,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R9B3/image",
+    "rul_s": 1381.7115899159671,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R9B4/end",
+    "rul_s": 1283.8435899159672,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R9B4/image",
+    "rul_s": 1283.8435899159672,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R10B1/end",
+    "rul_s": 1186.1855899159673,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R10B1/image",
+    "rul_s": 1186.1855899159673,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R10B2/end",
+    "rul_s": 1088.5235899159675,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R10B2/image",
+    "rul_s": 1088.5235899159675,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R10B3/end",
+    "rul_s": 990.7555899159674,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R10B3/image",
+    "rul_s": 990.7555899159674,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R10B4/end",
+    "rul_s": 892.9875899159674,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R10B4/image",
+    "rul_s": 892.9875899159674,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R11B1/end",
+    "rul_s": 795.5835899159674,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R11B1/image",
+    "rul_s": 795.5835899159674,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R11B2/end",
+    "rul_s": 698.1935899159676,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R11B2/image",
+    "rul_s": 698.1935899159676,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R11B3/end",
+    "rul_s": 600.7495899159676,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R11B3/image",
+    "rul_s": 600.7495899159676,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R11B4/end",
+    "rul_s": 503.3055899159672,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R11B4/image",
+    "rul_s": 503.3055899159672,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R12B1/end",
+    "rul_s": 406.0585899159669,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R12B1/image",
+    "rul_s": 406.0585899159669,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R12B2/end",
+    "rul_s": 308.8875899159666,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R12B2/image",
+    "rul_s": 308.8875899159666,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R12B3/end",
+    "rul_s": 211.74958991596668,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R12B3/image",
+    "rul_s": 211.74958991596668,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R12B4/end",
+    "rul_s": 114.61158991596676,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R12B4/image",
+    "rul_s": 114.61158991596676,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R13B1/end",
+    "rul_s": 17.73658991596676,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R13B1/image",
+    "rul_s": 17.73658991596676,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R13B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R13B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R13B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R13B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R13B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R13B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R14B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R14B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R14B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R14B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R14B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R14B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R14B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R14B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R15B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R15B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R15B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R15B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R15B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R15B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R15B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T6R15B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
     "target_kind": "time_to_wear_threshold"
    },
    {
@@ -3812,6 +6380,158 @@
    {
     "clock_version": "non-gap-v1",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R12B3/image",
+    "rul_s": 101.46385865724369,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R12B4/end",
+    "rul_s": 4.436858657243647,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R12B4/image",
+    "rul_s": 4.436858657243647,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R13B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R13B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R13B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R13B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R13B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R13B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R13B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R13B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R14B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R14B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R14B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R14B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R14B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R14B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R14B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T7R14B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "event_id": "T8R1B1/end",
     "rul_s": 4222.687117219446,
     "rul_valid": true,
@@ -4231,6 +6951,414 @@
     "event_id": "T8R7B3/end",
     "rul_s": 1698.785117219446,
     "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R7B3/image",
+    "rul_s": 1698.785117219446,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R7B4/end",
+    "rul_s": 1600.5611172194458,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R7B4/image",
+    "rul_s": 1600.5611172194458,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R8B1/end",
+    "rul_s": 1502.5921172194458,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R8B1/image",
+    "rul_s": 1502.5921172194458,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R8B2/end",
+    "rul_s": 1404.5911172194456,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R8B2/image",
+    "rul_s": 1404.5911172194456,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R8B3/end",
+    "rul_s": 1306.5011172194454,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R8B3/image",
+    "rul_s": 1306.5011172194454,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R8B4/end",
+    "rul_s": 1208.4111172194453,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R8B4/image",
+    "rul_s": 1208.4111172194453,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R9B1/end",
+    "rul_s": 1110.5311172194452,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R9B1/image",
+    "rul_s": 1110.5311172194452,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R9B2/end",
+    "rul_s": 1012.6191172194453,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R9B2/image",
+    "rul_s": 1012.6191172194453,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R9B3/end",
+    "rul_s": 914.6901172194453,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R9B3/image",
+    "rul_s": 914.6901172194453,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R9B4/end",
+    "rul_s": 816.7611172194452,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R9B4/image",
+    "rul_s": 816.7611172194452,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R10B1/end",
+    "rul_s": 718.910117219445,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R10B1/image",
+    "rul_s": 718.910117219445,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R10B2/end",
+    "rul_s": 621.2731172194449,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R10B2/image",
+    "rul_s": 621.2731172194449,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R10B3/end",
+    "rul_s": 523.722117219445,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R10B3/image",
+    "rul_s": 523.722117219445,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R10B4/end",
+    "rul_s": 426.171117219445,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R10B4/image",
+    "rul_s": 426.171117219445,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R11B1/end",
+    "rul_s": 328.6481172194449,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R11B1/image",
+    "rul_s": 328.6481172194449,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R11B2/end",
+    "rul_s": 230.99211721944494,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R11B2/image",
+    "rul_s": 230.99211721944494,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R11B3/end",
+    "rul_s": 133.84211721944484,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R11B3/image",
+    "rul_s": 133.84211721944484,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R11B4/end",
+    "rul_s": 36.69211721944521,
+    "rul_valid": true,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R11B4/image",
+    "rul_s": 36.69211721944521,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R12B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R12B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R12B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R12B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R12B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R12B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R12B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R12B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R13B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R13B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R13B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R13B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R13B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R13B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R13B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T8R13B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
     "target_kind": "time_to_wear_threshold"
    },
    {
@@ -4928,6 +8056,142 @@
     "rul_s": 0.0,
     "rul_valid": false,
     "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R11B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R12B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R12B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R12B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R12B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R12B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R12B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R12B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R12B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R13B1/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R13B1/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R13B2/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R13B2/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R13B3/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R13B3/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R13B4/end",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
+   },
+   {
+    "clock_version": "non-gap-v1",
+    "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
+    "event_id": "T9R13B4/image",
+    "rul_s": 0.0,
+    "rul_valid": false,
+    "target_kind": "time_to_wear_threshold"
    }
   ],
   "tails": [
@@ -4959,12 +8223,12 @@
     "declaration_after_event_id": null,
     "declaration_basis": "first_passage_of_measured_flank_wear",
     "endpoint_event_id": "T10/flank_wear_110um",
-    "endpoint_gap_s": 208.50865575757598,
+    "endpoint_gap_s": 85.54965575757615,
     "endpoint_kind": "exact",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "endpoint_s": 5329.966655757576,
     "endpoint_sd_s": 31.68323460121829,
-    "final_prefix_event_id": "T10R11B2/end",
+    "final_prefix_event_id": "T10R11B3/image",
     "label_set": "nonastreda-wear-v1",
     "target_kind": "time_to_wear_threshold",
     "threshold_um": 110.0,
@@ -4999,12 +8263,12 @@
     "declaration_after_event_id": null,
     "declaration_basis": "first_passage_of_measured_flank_wear",
     "endpoint_event_id": "T3/flank_wear_110um",
-    "endpoint_gap_s": 708.7084639076029,
+    "endpoint_gap_s": 32.13746390760343,
     "endpoint_kind": "exact",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "endpoint_s": 2624.652463907603,
     "endpoint_sd_s": 55.36781855958342,
-    "final_prefix_event_id": "T3R5B4/end",
+    "final_prefix_event_id": "T3R7B3/image",
     "label_set": "nonastreda-wear-v1",
     "target_kind": "time_to_wear_threshold",
     "threshold_um": 110.0,
@@ -5039,12 +8303,12 @@
     "declaration_after_event_id": null,
     "declaration_basis": "first_passage_of_measured_flank_wear",
     "endpoint_event_id": "T5/flank_wear_110um",
-    "endpoint_gap_s": 588.3299302325586,
+    "endpoint_gap_s": 8.795930232558476,
     "endpoint_kind": "exact",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "endpoint_s": 2125.9149302325586,
     "endpoint_sd_s": 56.7556159447331,
-    "final_prefix_event_id": "T5R4B4/end",
+    "final_prefix_event_id": "T5R6B2/image",
     "label_set": "nonastreda-wear-v1",
     "target_kind": "time_to_wear_threshold",
     "threshold_um": 110.0,
@@ -5059,12 +8323,12 @@
     "declaration_after_event_id": null,
     "declaration_basis": "first_passage_of_measured_flank_wear",
     "endpoint_event_id": "T6/flank_wear_110um",
-    "endpoint_gap_s": 2448.167589915967,
+    "endpoint_gap_s": 17.73658991596676,
     "endpoint_kind": "exact",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "endpoint_s": 4683.544589915967,
     "endpoint_sd_s": 45.430200545836634,
-    "final_prefix_event_id": "T6R6B4/end",
+    "final_prefix_event_id": "T6R13B1/image",
     "label_set": "nonastreda-wear-v1",
     "target_kind": "time_to_wear_threshold",
     "threshold_um": 110.0,
@@ -5079,12 +8343,12 @@
     "declaration_after_event_id": null,
     "declaration_basis": "first_passage_of_measured_flank_wear",
     "endpoint_event_id": "T7/flank_wear_110um",
-    "endpoint_gap_s": 101.46385865724369,
+    "endpoint_gap_s": 4.436858657243647,
     "endpoint_kind": "exact",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "endpoint_s": 4644.286858657244,
     "endpoint_sd_s": 26.822318781894616,
-    "final_prefix_event_id": "T7R12B3/end",
+    "final_prefix_event_id": "T7R12B4/image",
     "label_set": "nonastreda-wear-v1",
     "target_kind": "time_to_wear_threshold",
     "threshold_um": 110.0,
@@ -5099,12 +8363,12 @@
     "declaration_after_event_id": null,
     "declaration_basis": "first_passage_of_measured_flank_wear",
     "endpoint_event_id": "T8/flank_wear_110um",
-    "endpoint_gap_s": 1698.785117219446,
+    "endpoint_gap_s": 36.69211721944521,
     "endpoint_kind": "exact",
     "endpoint_rule": "first_passage_iso_flank_wear_110um_v1",
     "endpoint_s": 4316.294117219446,
     "endpoint_sd_s": 39.525042145202576,
-    "final_prefix_event_id": "T8R7B3/end",
+    "final_prefix_event_id": "T8R11B4/image",
     "label_set": "nonastreda-wear-v1",
     "target_kind": "time_to_wear_threshold",
     "threshold_um": 110.0,
