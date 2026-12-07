@@ -1,0 +1,8 @@
+{
+ "code_sha256": {
+  "labels_build.py": "e2153f9515c2ad7f263acb72b0e20b05488381d620fce96b9c03688f10b617fb",
+  "smoothing.py": "2ff78ab9c9bbf3d933901db9c32c887208d4237edc87a3db6e87ba8273cdb2bf"
+ },
+ "labels_reg_sha256": "b1b4a8316ecf5380c8778fc51e2b26f002ec61b05043fcbf2a9ebaaa6d65b261",
+ "release": "ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40"
+}

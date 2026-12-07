@@ -1,4 +1,2 @@
-# Shell scripts must keep LF line endings on Linux (CRLF breaks bash on Ruche).
-*.sh text eol=lf
-*.sbatch text eol=lf
-*.py text eol=lf
+# pinned by SHA-256 in configs/wp09.json: never convert line endings
+labelsets/** -text

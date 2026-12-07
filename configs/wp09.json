@@ -1,5 +1,5 @@
 {
- "version": "wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref",
+ "version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref",
  "registered": "2026-11-26",
  "contract": "Project14_Implementation_Prompt.md sections 9, 9.1, 12, 14, 18.4, 19, 20 stage H/J",
  "datasets": [
@@ -164,6 +164,13 @@
  ],
  "run_scope": "User instruction 2026-11-28: train and evaluate Nonastreda alone first, with all three modalities (force/Mantis-8M + descriptors, tool images/DINOv2-S, report text/Qwen3-Embedding). MATWI code, the A1c arm and the cross-material study stay registered and run when matwi is added to run_datasets (a new extraction and freeze).",
  "seal_test": false,
+ "label_set": {
+  "_decision": "User instruction 2026-12-07 (IT-000): train and test Nonastreda on wear-threshold labels. Endpoint = first passage of expert-graded flank wear through 110 um (median wear at the dataset's own 'dulled' declarations over the outer-fold-0 training tools), per-tool monotone power-law smoothing chosen by a registered label-only reliability criterion. Release inputs, folds, features and scoring code are unchanged; only nonastreda/non-gap-v1/targets.json is served from the pinned file. Registration and verification: rca_analysis/tool_lab/LABEL_REGISTRATION.md s10, labelsets/nonastreda-wear-v1/LABEL_CARD.md and VERIFY.json. Isotonic sensitivity variant: labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.iso.json (sha256 283cbf2dc2be92b4d84389167b886dbe154ba99c49f9ba2b1734dbabbd3a374f). Remove this key to return to the release labels.",
+  "nonastreda": {
+   "file": "labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.json",
+   "sha256": "a71d7bc5e205f8ce4b4af6569f9f0ae3cc1dd235c9fb4067f6e6642ca8d8ac66"
+  }
+ },
  "device": {
   "training": "P14_DEVICE (cuda on gpua100, cpu otherwise); float64 HMM; several fits share one GPU (one process per fit, 1 CPU thread each)",
   "extraction": "CPU (reviewed encoder loaders map weights to CPU; Nonastreda-only extraction takes minutes)",

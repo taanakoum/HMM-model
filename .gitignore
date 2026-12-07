@@ -1,0 +1,6 @@
+# local caches and byte code (never commit)
+__pycache__/
+*.pyc
+artifacts/tool_lab/
+artifacts/wp02/
+rca_analysis/tool_lab/results/*.json

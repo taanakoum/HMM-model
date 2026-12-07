@@ -27,6 +27,8 @@ def collect():
     rel = json.loads((ROOT / "artifacts/wp01/CURRENT.json").read_bytes())["release"]
     for name in ("artifacts/wp01/CURRENT.json", f"artifacts/wp01/releases/{rel}/release.json"):
         art[name] = sha(ROOT / name)
+    for path, digest in paths.LABEL_OVERLAY.values():  # an active label set is a frozen input like the release
+        art[str(path.relative_to(ROOT)).replace("\\", "/")] = digest
     cache = paths.descriptor_cache()
     for ds in paths.run_datasets():
         m = cache / ds / "manifest.json"

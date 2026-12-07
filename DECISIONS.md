@@ -167,3 +167,46 @@ A fresh audit agent reviewed every WP09 module, script and test. It found no blo
 - **Run report.** `wp09.diagnose` writes `artifacts/wp09/score/diagnostics.md`. The collect job runs it before the integrity checks.
 
 **Synthetic check of A1r with tool-constant offsets** (contract ceilings, 5 folds × 2 held-out tools): neural MAE 410.6 s for A1 vs 400.7 s for A1r; A1r beats elapsed on 8/10 tools vs 6/10 for A1. The difference is within noise on 10 tools, but A1r learns at least as well.
+
+## 2026-12-07: Nonastreda labels become wear-threshold labels (owner's instruction, IT-000)
+
+**Decision.** By the owner's explicit instruction, WP09 trains and scores Nonastreda on
+`labelsets/nonastreda-wear-v1`. The new endpoint is the first passage of expert-graded flank wear
+through 110 µm on the release's gap-aware cutting clock.
+
+**This changes the evaluation target**, the invariant "evaluation keys / labels". The decision is the
+owner's, and the results on the release labels stay valid and archived.
+- The scoring code and the WP01 release are unchanged.
+- `wp09/paths.py` serves the SHA-pinned targets file for `nonastreda/non-gap-v1` only, with the same
+  landmark rows as the release.
+- `wp09/freeze.py` freezes the file.
+
+**Why.**
+- The release endpoint, "first image labelled dulled", is a noisy wear threshold:
+  - experts declared "dulled" between 65 and 347 µm of flank wear (median 131 µm over all passes);
+  - T6 and T8 were declared at 76 and 65 µm, then cut on to 143 and 179 µm.
+- On the 8 outer-fold-0 training tools, the measured endpoint cuts lifetime spread (CV 0.25 to 0.17).
+  The lab elapsed-control MAE falls from 942 to 609 s.
+
+**How it was chosen.** Lab study `rca_analysis/tool_lab`, inner rotations of outer fold 0 only, with no
+outer-test label read.
+- **Threshold:** 110 µm, the median wear at the dataset's own "dulled" declarations over the training
+  tools, fixed before scoring.
+- **Smoothing:** a power law, chosen by a pre-registered label-only reliability criterion (endpoint SD
+  under subsampling: 36 s against 93 s for isotonic).
+- **Sensitivity:** an isotonic variant ships with it.
+- **Verification:** every check in `labelsets/nonastreda-wear-v1/VERIFY.json` passes:
+  - clock exactness;
+  - two independent re-derivations;
+  - determinism;
+  - overlay row alignment;
+  - property tests.
+
+**What this does not change.**
+- Model, inputs, folds, features and outage views.
+- MATWI labels.
+- The label-free input invariant: wear readings are labels, never inputs.
+
+**Known effect.** Inputs end at the old dulling declaration, so 5 tools have an unobserved gap before
+their wear endpoint. Adding the later passes as inputs needs a WP01 release extension, owned by the
+owner.

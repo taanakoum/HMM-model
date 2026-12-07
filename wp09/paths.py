@@ -4,11 +4,54 @@ The locked modules hard-wire outer fold 0 source tools and their artifact folder
 them, WP09 rebinds their module-level paths and scope functions. Every rebinding is listed here and
 checked by tests/unit/test_wp09_paths.py. Folder depth is preserved (ROOT/artifacts/<name>) because
 wp07_repair.inputs derives ROOT from OUT.parents[1].
+
+Label sets (configs/wp09.json "label_set", user decision 2026-12-07): when set, Release.read serves the
+pinned label-set targets file for that dataset instead of the release's; nothing else is overlaid.
 """
 
 import json
 
 from wp02.data import CLOCK, ROOT, Release
+
+LABELSETS = ROOT / "labelsets"
+_RELEASE_READ = Release.read  # the reviewed, hash-locked reader (kept for everything not overlaid)
+
+
+def label_overlay():
+    """{"<ds>/<clock>/targets.json": (path, sha256)} from configs/wp09.json "label_set" ({} = release labels).
+
+    A label set replaces ONLY the targets file of the listed dataset: the same landmark rows (event ids, order) as
+    the release, with labels from another, registered endpoint definition. Inputs, folds, features and scoring
+    code are untouched. The file is SHA-256 pinned in the config and frozen by wp09.freeze."""
+    spec = json.loads((ROOT / "configs/wp09.json").read_bytes()).get("label_set") or {}
+    out = {}
+    for ds, s in spec.items():
+        if ds.startswith("_"):
+            continue
+        out[f"{ds}/{CLOCK[ds]}/targets.json"] = (ROOT / s["file"], s["sha256"])
+    return out
+
+
+def _read_with_labels(self, name):
+    entry = LABEL_OVERLAY.get(name)
+    if entry is None:
+        return _RELEASE_READ(self, name)
+    from wp01.acquire import sha
+
+    path, digest = entry
+    if sha(path) != digest:
+        raise ValueError(f"Label set {path} differs from its pinned SHA-256 in configs/wp09.json")
+    content = json.loads(path.read_bytes())["content"]
+    release = _RELEASE_READ(self, name)
+    if [r["event_id"] for r in content["landmarks"]] != [r["event_id"] for r in release["landmarks"]] \
+            or sorted(t["tool"] for t in content["tails"]) != sorted(t["tool"] for t in release["tails"]):
+        raise ValueError(f"Label set {path} does not cover exactly the release's landmark rows and tools")
+    return content
+
+
+LABEL_OVERLAY = label_overlay()
+if LABEL_OVERLAY:  # every wp09 entry point (train, score, recompute, fewshot, diagnose, ...) imports this module
+    Release.read = _read_with_labels
 
 DESCRIPTORS = ROOT / "artifacts/wp09-descriptors"  # replaces wp02.data.OUT
 MULTIMODAL = ROOT / "artifacts/wp09-multimodal"  # replaces wp06.multimodal_features.OUT

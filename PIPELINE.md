@@ -18,6 +18,27 @@ The model forecasts **remaining useful life (RUL) in cutting seconds** at the en
 
 The two datasets are never pooled. Every metric is reported separately for each.
 
+**Label set in force (since 2026-12-07; `configs/wp09.json` `label_set`).** Nonastreda is trained and
+scored on `labelsets/nonastreda-wear-v1`, not on the release's "first dulled image" endpoint. The model,
+inputs, folds, features and scoring code are unchanged.
+- **Endpoint:** the first passage of expert-graded flank wear through **110 µm**, on the same gap-aware
+  cutting clock.
+  - 110 µm is the median wear at which the dataset's experts declared "dulled".
+  - The experts' "dulled" calls ranged from 65 to 347 µm, so the old endpoint was a noisy wear
+    threshold.
+- **Target name:** `time_to_wear_threshold`.
+- **Smoothing:** a per-tool monotone power law, chosen by a registered label-only reliability
+  criterion. An isotonic variant ships for sensitivity analysis.
+- **Mechanism:** `wp09/paths.py` serves the SHA-pinned file in place of
+  `nonastreda/non-gap-v1/targets.json`. It keeps the release's landmark rows, and `wp09/freeze.py`
+  freezes the file. Removing the `label_set` key restores the release labels.
+- **Effect on inputs.** Inputs still end at the old dulling declaration, so for tools whose wear
+  endpoint is later (T3, T5, T6, T8, T10) the CT-HMM sees an unobserved gap before failure. Its terminal
+  transition is already gap-aware.
+- **Not yet included.** Adding the passes after dulling as inputs needs a WP01 release extension.
+- **Details:** `labelsets/nonastreda-wear-v1/LABEL_CARD.md` and
+  `rca_analysis/tool_lab/LABEL_REGISTRATION.md`.
+
 ## 2. Inputs at each event (all label-free, all causal)
 
 A tool's life is a timeline of two event types, ordered by cutting exposure. A pass-end event happens when a cut finishes. An inspection event happens when a photo of the tool is taken after a pass.

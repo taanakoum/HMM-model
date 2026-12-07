@@ -151,3 +151,16 @@ wp09_final:  # single seed [0], 30 configurations, 150 fits (user instruction 20
   fits_executed: 0 final; 6 tiny-ceiling smoke fits in a scratch folder (not results)
   outer_unlock: false
   runbook: RUCHE_RUNBOOK.md
+
+wp09_wear_labels_nonastreda:  # owner instruction 2026-12-07, IT-000; registered before any WP09 score on these labels
+  protocol: configs/wp09.json (version wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref)
+  labels: labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.json (sha256 a71d7bc5e205f8ce4b4af6569f9f0ae3cc1dd235c9fb4067f6e6642ca8d8ac66)
+  sensitivity_labels: labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.iso.json (sha256 283cbf2dc2be92b4d84389167b886dbe154ba99c49f9ba2b1734dbabbd3a374f)
+  target_kind: time_to_wear_threshold (first passage of flank wear through 110 um, power-law smoothing)
+  label_study: rca_analysis/tool_lab/LABEL_REGISTRATION.md (sections 1, 7-10); results in rca_analysis/tool_lab/results/
+  datasets: [nonastreda]
+  fit_scope: as wp09_final (inner fits on outer-training tools; refit without monitor)
+  outer_unlock: false (unsealed reporting as in v6; decisions on inner out-of-fold only)
+  primary_comparison: skill vs the elapsed-life control fitted on the same fit tools (the control is much stronger under these labels; lab probe 583-609 s)
+  lab_expectation: label-free probes did not beat elapsed time under these labels (force bank 821 s, MiniRocket 676 s vs elapsed 583 s, release inputs); inspection-informed first passage did (363 s); WP09 fusion + HMM is the test of whether the full model does
+  status: code and labels committed on branch labels/nonastreda-wear-v1; no WP09 fit yet
