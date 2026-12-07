@@ -16,7 +16,53 @@
   "full": null
  },
  "hypotheses": [],
- "suggestions": [],
+ "suggestions": [
+  {
+   "id": "S-001",
+   "class": "ARCHITECTURE",
+   "title": "A1rw vs A1r: does the wear-auxiliary head improve inner OOF RUL?",
+   "rationale": "Laptop IT-002 (DECISIONS.md) added A1rw (A1r + Huber wear head on fusion state h, weight 0.2) so the HMM's PCA observation map sees a wear-aligned state; never measured on GPU. The baseline full run fits both arms on Nonastreda; compare paired per tool/fold on inner OOF.",
+   "expected": "A1rw MAE below A1r by >= MDE (25 s) on >= 60% of tools, first-passage MAE also lower; else drop the head",
+   "cost_gpu_h": 0.1,
+   "p_success": 0.4,
+   "gain_s": 60.0,
+   "risk": "Free from the baseline; a weight of 0.2 untuned may under/over-regularise",
+   "status": "open",
+   "created": "2026-12-08T00:45:03+01:00",
+   "priority": 240.0,
+   "sources": []
+  },
+  {
+   "id": "S-002",
+   "class": "CALIBRATION_UNCERTAINTY",
+   "title": "Wear-sensor bias: check LoRA sensor estimates against raw readings per tool and life third",
+   "rationale": "Laptop IT-004/IT-007: the LoRA DINOv2 sensor trains inside A1rw fits; smoke gave 50 \u00b5m monitor MAE (2 CPU epochs); the 10 \u00b5m per-tool bar is decided by the GPU run. A systematic bias shifts the sensor-informed first passage (threshold 110 \u00b5m) early or late.",
+   "expected": "Per-tool mean signed error |bias| < 10 \u00b5m; if larger and consistent in sign, a fit-only bias correction lowers sensor-informed first-passage MAE",
+   "cost_gpu_h": 0.1,
+   "p_success": 0.35,
+   "gain_s": 80.0,
+   "risk": "Sensor setting is reported separately from the label-free model; does not move primary MAE",
+   "status": "open",
+   "created": "2026-12-08T00:45:03+01:00",
+   "priority": 280.0,
+   "sources": []
+  },
+  {
+   "id": "S-003",
+   "class": "EVALUATION",
+   "title": "Isotonic label sensitivity: rescore with the isotonic wear-threshold variant",
+   "rationale": "Laptop IT-000 chose power-law smoothing of the wear readings (endpoint SD 36 s against 93 s for isotonic) and ships an isotonic variant. Conclusions must not hinge on the smoother: score the same fits against isotonic endpoints on inner OOF.",
+   "expected": "Ranking against elapsed and constant controls unchanged and MAE shift below the MDE; otherwise label smoothing is a confound to report",
+   "cost_gpu_h": 0.05,
+   "p_success": 0.6,
+   "gain_s": 10.0,
+   "risk": "Sensitivity report only; scoring stays on the registered labels (invariant)",
+   "status": "open",
+   "created": "2026-12-08T00:45:22+01:00",
+   "priority": 60.0,
+   "sources": []
+  }
+ ],
  "iterations": [
   {
    "id": "IT-000",
@@ -28,15 +74,25 @@
    "plan": "stage.py --mode full; monitor; milestone open; record; set references",
    "hypothesis_ids": [],
    "suggestion": null,
-   "status": "patching",
+   "status": "running",
    "opened": "2026-12-08T00:40:17+01:00",
    "commit_open": "437202036b5070d181cad813c4cf3e5d23a8d505",
    "commits": [],
-   "runs": [],
+   "runs": [
+    "IT-000-full-54bbd31-1208-004311"
+   ],
    "notes": [
     {
      "t": "2026-12-08T00:40:17+01:00",
      "text": "Owner's standing instructions for unattended work (2026-12-08, before bootstrap): (1) Baseline = branch head labels/nonastreda-wear-v1 4372020; laptop iterations IT-000..IT-007 are recorded in DECISIONS.md (headings dated 2026-12-07/08) and are NOT this ledger's IT ids: this ledger restarts at IT-000; cite laptop work as 'laptop IT-00x (DECISIONS.md)'. Backlog carried over: A1rw vs A1r, wear-sensor bias, isotonic label sensitivity (MATWI excluded tonight). (2) No blocking questions overnight; work autonomously. (3) Bad GPU nodes: export SBATCH_EXCLUDE=<list> when calling stage.py; list in notes/bad_gpu_nodes.md. (4) Faulty runs are cancelled and fixed, never left running. (5) Invariant changes: queue as ledger questions with evidence, keep working within invariants. (6) publish.py may push validated iterations to origin/rca-loop unattended. (7) MATWI: leave alone tonight. Known risk: stage.py assumes 115 fits for full mode; the registered protocol now has 25 Nonastreda configurations and the LoRA sensor trains inside every A1rw fit, so the GPU-h estimate and 04:00:00 limit may be low."
+    },
+    {
+     "t": "2026-12-08T00:43:10+01:00",
+     "text": "Infrastructure fix inside IT-000 (no model or protocol change): the first full staging failed at submission (SLURM: '--mem, --mem-per-cpu, and --mem-per-gpu are mutually exclusive'): stage.py submits the extraction with '--mem=32G slurm/cpu.sbatch' while cpu.sbatch declared '#SBATCH --mem-per-cpu=4G'. Commit 54bbd31 sets '#SBATCH --mem=16G' (same 4 CPU x 4G per job) and adds tests/unit/test_slurm_memory.py (fails on 4372020/b145ed2 because cpu.sbatch carries --mem-per-cpu; passes after). The previous loop's clone had the same fix, which never reached this branch. The aborted submission left an orphan snapshot without meta: $WORKDIR/p14-rca/runs/IT-000-full-b145ed2-1208-004131 (no job ran). $WORKDIR/p14-rca/runs also holds ~30 run snapshots of an earlier, separate loop (IT-000..IT-030, 2026-12-06/07) whose ledger is not this one; never prune them from here."
+    },
+    {
+     "t": "2026-12-08T00:43:12+01:00",
+     "text": "staged IT-000-full-54bbd31-1208-004311 (full, 115 fits, est 1.74 GPU-h, jobs {'extract': '3024716', 'prepare': '3024717', 'tests': '3024718', 'gpucheck': '3024719', 'train': '3024720', 'harvest': '3024721'}; caches: no cache-source run yet (the baseline extracts))"
     }
    ],
    "files_changed": [],
@@ -61,6 +117,32 @@
    "t": "2026-12-08T00:40:17+01:00",
    "cmd": "note",
    "iteration": "IT-000"
+  },
+  {
+   "t": "2026-12-08T00:43:10+01:00",
+   "cmd": "note",
+   "iteration": "IT-000"
+  },
+  {
+   "t": "2026-12-08T00:43:12+01:00",
+   "cmd": "stage",
+   "run": "IT-000-full-54bbd31-1208-004311",
+   "mode": "full"
+  },
+  {
+   "t": "2026-12-08T00:45:03+01:00",
+   "cmd": "suggest add",
+   "id": "S-001"
+  },
+  {
+   "t": "2026-12-08T00:45:03+01:00",
+   "cmd": "suggest add",
+   "id": "S-002"
+  },
+  {
+   "t": "2026-12-08T00:45:22+01:00",
+   "cmd": "suggest add",
+   "id": "S-003"
   }
  ]
 }

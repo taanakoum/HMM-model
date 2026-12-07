@@ -4,16 +4,57 @@
 
 ## Curated overview
 
-WP09 data flow for one fit (PIPELINE.md §3): locked release (wp01: folds, targets, inputs) -> descriptor series
-(wp02.data.load_series, 60-value bank in wp02.features) + frozen encoder caches (wp09.extract: Mantis force tokens,
-DINOv2 photo tokens, Qwen report vectors; paths redirected by wp09.paths) -> events per tool
-(wp07_repair.inputs.events_for) -> causal replay with outage views (wp05.replay: replay, training_view, View; SUBSETS)
--> token adapters with fold-local scaling (wp04.adapters) [+ A1r references, wp09.reference] -> fusion F0/F1
-(wp05.fusion) -> whitened 16-d observation map (wp05.observation; fitted on fit tools) -> factorial CT-HMM (wp03.model)
--> neural lognormal mixture + first passage (wp06.model.Integrated, objective, quantiles, passage_summary).
-Training/eval orchestration: wp09.train (phases fusion/hmm/expert/joint with monitor early stopping, refit at median
-inner best epochs, calibration from inner OOF, diagnostics, warnings, bag) -> wp09.jobs (plans, elements) ->
-slurm/*.sbatch. Scoring: wp09.score / wp09.recompute (protected); run report: wp09.diagnose. RCA tooling: tools/rca.
+Data flow for one WP09 fit (PIPELINE.md §3; protocol `configs/wp09.json`, version `wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref`).
+
+1. Release and label set. Locked WP01 release (`artifacts/wp01`, protected): events (`inputs.json`), targets, outer/inner folds
+   (5 outer folds, 8 train / 2 test tools on Nonastreda; 4 inner rotations each). `wp09.paths` patches `wp02.data.Release.read` so that
+   `configs/wp09.json` `release_overlay` serves SHA-pinned replacements for `inputs.json` and `targets.json` of Nonastreda only:
+   `labelsets/nonastreda-wear-v1/overlay/*` = wear-threshold labels (endpoint = first passage of expert-graded flank wear through
+   110 um on the gap-aware clock, target `time_to_wear_threshold`, 357 labelled pass ends, tails carry `threshold_um`) and inputs
+   extended past the old closure (1,024 events = 512 pass_end + 512 inspection against the release's 616). Release events must stay
+   byte-identical; targets must have one landmark per input event. Folds, scoring code and the release files are untouched.
+   There is NO `label_set` key in the current config; the mechanism is `release_overlay`.
+2. Extraction (`wp09.extract`, CPU, label-free, all tools; stages descriptors -> multimodal -> maintenance -> mantis, each in its own
+   subprocess): 60-value physical descriptor bank (wp02.features), DINOv2-S photo tokens 9x384, Qwen3-Embedding report vectors 1,024,
+   Mantis-8M force tokens 3x4x256 + quality fractions (wp05.quality). Text = maintenance-log entry since IT-006 (`wp09.maintenance_log`;
+   `maintenance_log.enabled=true`, `style="numbers"`): reviewed force sentence + pass count/cumulative cutting time + the PREVIOUS pass's
+   chip and workpiece photo statistics relative to the tool's first 4 operations; photos released by their own inspection event.
+   Encoders are frozen and pinned (`configs/encoders.json`, `wp09.paths.hub_snapshot`).
+3. Event construction: `wp07_repair.inputs.events_for` (+ `wp06.train_multimodal_history.multimodal_events`) builds per-tool `Event`s with
+   `Reading`/`Report` payloads from the caches that `wp09.paths.use_all_tool_caches` rebinds. Operating conditions are all "unknown" on Nonastreda.
+4. Causal replay (`wp05.replay.replay`, `training_view`; views = `View(policy in feed/physical, mode, subset in F,I,T,FI,FT,IT,FIT)`),
+   packing (`wp05.batch.pack`; A1r/A1rw: `wp09.reference.pack_ref`). Training views are deterministic random outage curricula per
+   (seed, outer, fit-set, epoch, tool). Inner fits forecast `wp05.pilot.suites(False)` (16 views), refits `suites(large=True)` (88 views).
+5. Model (`wp06.model.Integrated`): TokenAdapters (wp04.adapters, fold-local `CoordinateScale` fitted on fit tools) -> Fusion F0/F1 (wp05.fusion;
+   `RefFusion` for A1r/A1rw) -> whitened 16-d PCA observation map (`wp05.observation.fit_map`, fit tools x all 16 views) -> FactorialHMM
+   (wp03.model: 4 forward-only transient stages + absorbing failure, K_O = 1 for A0/A1/A1r/A1rw, 3 for A2; float64 log-domain CTMC) ->
+   RUL trunk + 4 expert heads (neural lognormal mixture) and CTMC first passage (`passage`).
+6. Training (`wp09.train.fit_and_forecast`): phases fusion(50) -> hmm(100) -> expert(50) -> joint(30 epochs ceilings), AdamW (lr 3e-4; hmm 1e-3),
+   5% warmup + cosine over the ceiling, clip 1, 2 tools/update, patience 10 on the monitor tool's outage-suite criterion
+   (`wp05.pilot.criterion`), best-state restore. Fusion is frozen after its phase (Integrated sets `fusion.requires_grad_(False)`); joint trains hmm+trunk+heads.
+   Inner role r (4): validation tools from release folds -> out-of-fold forecasts; monitor = first remaining tool in sha256 order; fit = rest.
+   Refit: all 8 outer-training tools, each phase fixed at the median (half up) inner best epoch, forecasts the 2 test tools; calibration
+   (smallest interval scale in 0.50..3.00 step 0.05 with >=90% equal-tool inner-OOF coverage; capped at 3.0) and warning thresholds come from inner OOF;
+   equal-weight bag of the 4 inner fits + refit (`wp09.ensemble`, reported as `<arch>+bag`).
+   Unsealed run (`seal_test=false`): test labels are attached after training for reporting (`report_labels_for`) and per-tool adaptation diagnostics.
+7. Arms (`configs/wp09.json` architectures): A0 F0/K1, A1 F1/K1, A1r F1/K1 + embedding_reference, A2 F1/K3, A1c F1/K1 + condition_dropout 0.3 (MATWI only),
+   A1rw = A1r + `wear_auxiliary` 0.2 + `wear_sensor`. Nonastreda runs A0, A1, A1r, A2, A1rw (25 configurations x 5 fits) + 15 learning-curve study fits
+   (`run_datasets=["nonastreda"]`).
+   - A1rw wear head (IT-002): linear head on the fusion state `h`, Huber on raw measured wear/100 of FIT tools' readings (`wp09.paths.wear_readings`,
+     `wear_auxiliary.readings`, SHA-pinned `labelsets/nonastreda-wear-v1/wear.json`), fusion phase only, weight 0.2. Never an input; the head is not saved in the .pt.
+   - Wear sensor (IT-004/IT-007): `wp09.wear_sensor` = pinned DINOv2-S + rank-8 LoRA (q/v projections), tool-balanced Huber on wear/100, separate model.
+     `wp09.train.maybe_run_sensor` runs it INSIDE every A1rw fit (same dataset/fold/role scopes) after the forecasts are final; skipped on CPU unless
+     `P14_SENSOR_CPU=1`; failure only warns. Outputs `artifacts/wp09/wear_sensor/<ds>/fold<k>/<role>.json` (not under `fits/`, no freeze tag). Hyper-parameters
+     are hard-coded in `wear_sensor.CFG` (not in the config).
+8. Separately reported settings, never pooled with the label-free model: `wp09.inspection` (Bayesian random-drift Wiener degradation, inverse-Gaussian first
+   passage to `threshold_um`; modes `measured` = inspection-informed and `sensor` = sensor-informed; readings released by the inspection event strictly
+   before each pass end) and the studies in `wp09.fewshot` (target-exposed adaptation, cross-material and learning-curve few-shot).
+9. Reporting: `wp09.life_thirds` (equal-tool MAE overall and by life third tau/endpoint for neural, first passage, elapsed control; inspection and sensor
+   settings; inner OOF by default, `--outer` reads refits), `wp09.diagnose` (run health), `wp09.score`/`wp09.recompute` (protected scoring / independent recompute).
+10. Orchestration: `wp09.jobs` (plan, elements, resume) -> `slurm/run_all.sh` (extract -> freeze+tests -> train array -> collect) / `slurm/submit_wp09.sh`;
+    `slurm/collect_wp09.sh` runs integrity checks, `wp09.inspection run/summary`, `wp09.wear_sensor forecasts`, `wp09.life_thirds`, packs results.
+    `wp09.freeze` hashes every .py of wp01..wp07,wp07_repair,wp09, the listed configs, the release, the overlay files and all caches; `wp09.train.check_freeze` refuses to run on any change.
+Cross-cutting facts: encoders frozen on CPU extraction; HMM float64; fold-local scaling/PCA fitted on fit tools only; every fit writes JSON + .pt atomically; CPU and GPU fits are not bit-identical (never mix devices in a run).
 
 ## Folders and pipeline stages
 
@@ -115,10 +156,14 @@ graph LR
 
 Free-zone analyses that read the pipeline but never change it.
 
+**Notes:** Lab study package for the wear-threshold labels (`rca_analysis/tool_lab`); not imported by the WP09 pipeline; not frozen. `labelsets/nonastreda-wear-v1/VERIFY.json` and `rca_analysis/tool_lab/LABEL_REGISTRATION.md` describe its outputs.
+
 
 ### rca_analysis.tool_lab (`rca_analysis/tool_lab/__init__.py`, 7 lines)
 
 Local tool lab: CPU probes of the open-source tools proposed for cross-tool generalization.
+
+**Notes:** Label construction and lab experiments (`labels_build`, `labels_alt`, `labels_eval`, `wear`, `smoothing`, `chip_work`, `dino_wear`, `log_text`, ...). Uses outer-fold-0 inner rotations only. Source of the wear-threshold label set, the maintenance-log evidence and the sensor idea; not part of any fit. RCA classes: DATA_LIMITS.
 
 - imported by: rca_analysis.tool_lab.tests.test_framing, rca_analysis.tool_lab.tests.test_lab, rca_analysis.tool_lab.tests.test_labels
 
@@ -602,6 +647,8 @@ Reference generator for synthetic maintenance logs (VLT-HMM spec §46). Stdlib o
 
 Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Reads no targets or scores.
 
+**Notes:** Mechanical WP09 entry-gate check (contract 9.1, 12, 14, 20 stage J); reads `configs/wp09-freeze.json`, release.json, status files; reads no targets or scores. RCA classes: INFRASTRUCTURE.
+
 - configs: configs/wp09-freeze.json
 - artifacts: artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/release.json
 - `status(name)` L10
@@ -611,6 +658,8 @@ Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Re
 ### tests.test_real_readout (`tests/test_real_readout.py`, 34 lines)
 
 
+**Notes:** `wp06.lifetime_readout` units in seconds and calibration group exclusion. RCA classes: CALIBRATION_UNCERTAINTY.
+
 - imports: wp06.lifetime_readout, wp06.repair_development
 - class `LifetimeTests`(unittest.TestCase) L11: 
   - `test_conditioned_distribution_in_seconds(self)` L12
@@ -618,6 +667,8 @@ Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Re
 
 ### tests.test_wp01 (`tests/test_wp01.py`, 160 lines, CLI)
 
+
+**Notes:** Lifecycle arithmetic (gap/copy/endpoint), future-duration independence, global quarantine, interior-fault rejection, MATWI age/end boundary, split permutation and nested holdout. RCA classes: SPLIT_CV, DATA_LIMITS.
 
 - imports: wp01.acquire, wp01.build, wp01.lifecycle, wp01.splits
 - class `LifecycleTests`(unittest.TestCase) L33: 
@@ -632,6 +683,8 @@ Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Re
 ### tests.test_wp02 (`tests/test_wp02.py`, 141 lines, CLI)
 
 
+**Notes:** Physical descriptors (constant, tones, alias control, no gap bridging, first-4 prior-only), equal-tool moments/fallback, support-access spy. RCA classes: PREPROCESSING.
+
 - imports: wp02.controls, wp02.features, wp02.probes, wp02.run
 - class `PhysicalTests`(unittest.TestCase) L12: 
   - `test_constant_short_mask_and_known_physical_units(self)` L13
@@ -644,6 +697,8 @@ Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Re
 
 ### tests.test_wp03 (`tests/test_wp03.py`, 307 lines)
 
+
+**Notes:** HMM numerics: gradient, rare multi-jump, enumerated filtered/smoothed/endpoint paths, endpoint units/censoring, interval evidence, gradcheck, first-passage Erlang schedule. RCA classes: MODEL.
 
 - imports: wp03.core, wp03.model, wp03.passage, wp03.pilot
 - class `HMMChecks`(unittest.TestCase) L37: 
@@ -664,6 +719,8 @@ Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Re
 ### tests.test_wp04 (`tests/test_wp04.py`, 181 lines)
 
 
+**Notes:** Encoder contracts: prefix clock/gaps/hidden channels, spatial pooling/last_valid, tool-balanced fold scales and masks, atomic cache. RCA classes: ENCODING.
+
 - imports: wp04, wp04.adapters, wp04.cache, wp04.encoders, wp04.run
 - class `EncoderContracts`(unittest.TestCase) L23: 
   - `test_prefix_clock_gaps_and_hidden_channels(self)` L24
@@ -673,6 +730,8 @@ Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Re
 
 ### tests.test_wp05 (`tests/test_wp05.py`, 238 lines)
 
+
+**Notes:** OutageReplay (RNG, delayed reports, quality, delays/blocks/resume) and FusionInvariants (source-balanced whitening, zero-time, padded NaNs, outage keeps history and rebuilds reference). RCA classes: FUSION.
 
 - imports: wp05.batch, wp05.fusion, wp05.observation, wp05.pilot, wp05.quality, wp05.replay
 - class `OutageReplay`(unittest.TestCase) L13: 
@@ -692,6 +751,8 @@ Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Re
 ### tests.test_wp06 (`tests/test_wp06.py`, 150 lines)
 
 
+**Notes:** Integrated model: moments/quantiles, online single emission, mixed endpoint/censored loss, future packet cannot change earlier gradients. RCA classes: MODEL.
+
 - imports: wp05.batch, wp05.pilot, wp05.replay, wp06.model
 - class `IntegratedTests`(unittest.TestCase) L14: 
   - `setUpClass(cls)` L16
@@ -704,6 +765,8 @@ Mechanical WP09 entry-gate check (contract sections 9.1, 12, 14, 20 stage J). Re
 
 Tiny synthetic tools in the exact WP09 trainer formats (Series, Events, fold, tails, labels).
 
+**Notes:** Helper: tiny synthetic tools in exact WP09 trainer formats (`tool`, `cohort(n_tools, matwi_like, n_pass)`: fold, series, tails, labels, events). Not a test. RCA classes: INFRASTRUCTURE.
+
 - imports: wp02.data, wp05.pilot, wp05.replay
 - `tool(name, life_s, n_pass, seed, context, missing_every)` L15
 - `cohort(n_tools, matwi_like, n_pass)` L58: Returns fold, series, tails, labels, events (all tools; labels for every tool).
@@ -711,6 +774,8 @@ Tiny synthetic tools in the exact WP09 trainer formats (Series, Events, fold, ta
 ### tests.unit.test_missing_modality_fusion (`tests/unit/test_missing_modality_fusion.py`, 174 lines, CLI)
 
 Adversarial missing-modality checks through TokenAdapters -> Fusion (F0 and F1).
+
+**Notes:** Adversarial missing-modality checks through TokenAdapters -> Fusion F0/F1: absent content has no influence/gradient, stale history not fresh, F1 interaction off below two fresh modalities, masked tokens excluded, padding supplies no evidence, hidden force axis. RCA classes: FUSION, ADAPTATION.
 
 - imports: wp05.batch, wp05.fusion
 - class `MissingModality`(unittest.TestCase) L61: 
@@ -729,6 +794,8 @@ Adversarial missing-modality checks through TokenAdapters -> Fusion (F0 and F1).
 
 IT-000 (RCA loop, infrastructure): sbatch refuses a --mem option next to a --mem-per-cpu / --mem-per-gpu
 
+**Notes:** IT-000 (RCA loop): every batch script that a submitter (tools/rca/stage.py, slurm/run_all.sh, slurm/submit_wp09.sh) calls with a per-job memory option must declare memory per job, not per CPU or per GPU (the scheduler refuses both). RCA classes: INFRASTRUCTURE.
+
 - class `SlurmMemory`(unittest.TestCase) L31: 
   - `test_extraction_submission_is_found(self)` L32
   - `test_no_per_cpu_memory_where_callers_pass_mem(self)` L35
@@ -737,6 +804,8 @@ IT-000 (RCA loop, infrastructure): sbatch refuses a --mem option next to a --mem
 ### tests.unit.test_wp03_forward_only (`tests/unit/test_wp03_forward_only.py`, 56 lines, CLI)
 
 IT-005: the CT-HMM degradation stages can only move forward and failure is absorbing, for ANY parameters and
+
+**Notes:** IT-005: Q rates never point to an earlier stage and exp(Q dt) puts no mass on earlier stages for random parameters/conditions (mutation check documented in DECISIONS.md). RCA classes: MODEL, ARCHITECTURE.
 
 - imports: wp03.model
 - class `ForwardOnly`(unittest.TestCase) L12: 
@@ -748,6 +817,8 @@ IT-005: the CT-HMM degradation stages can only move forward and failure is absor
 ### tests.unit.test_wp09 (`tests/unit/test_wp09.py`, 317 lines, CLI)
 
 WP09 machinery: scopes, sealing, packing, scheduling, calibration, scoring lock and metrics.
+
+**Notes:** Scopes (folds partition, roles, all-tool release), Packing (LPT, per-config plan, refit waits, failed fit blocks refit), Calibration (interval scale reaches nominal), Scoring (lock, unlock names freeze, unsealed scoring, RMSE definition, NLL vs scipy, hand metrics), Freeze, ReviewFixes (locks, freeze isolation, resume, immutable plans), RucheEncoders (hub snapshot, prefetch). RCA classes: SPLIT_CV, CALIBRATION_UNCERTAINTY, INFRASTRUCTURE.
 
 - imports: wp02.data, wp09, wp09.jobs, wp09.paths, wp09.prefetch, wp09.score, wp09.train
 - configs: configs/wp04.json, configs/wp09.json
@@ -791,6 +862,8 @@ WP09 machinery: scopes, sealing, packing, scheduling, calibration, scoring lock 
 
 Runtime assertions and the post-run health report (wp09.train.check_forecast, wp09.diagnose).
 
+**Notes:** `check_forecast` raises on non-finite/non-positive/crossed quantiles/weights; warning kinds counted together. RCA classes: INFRASTRUCTURE.
+
 - imports: wp09, wp09.diagnose, wp09.train
 - class `ForecastAssertions`(unittest.TestCase) L19: 
   - `test_valid_forecast_passes(self)` L20
@@ -802,6 +875,8 @@ Runtime assertions and the post-run health report (wp09.train.check_forecast, wp
 ### tests.unit.test_wp09_e2e (`tests/unit/test_wp09_e2e.py`, 374 lines, CLI)
 
 End-to-end WP09 fit lifecycle on synthetic tools (review 2026-11-28, finding 3), plus GPU checks.
+
+**Notes:** End-to-end synthetic lifecycle: each role writes JSON + .pt, refit at median inner epochs, 88 views on refit and 16 on inner, resume skips, reforecast reproduces, bag equals members' average, score reports bag, recompute agrees, diagnostics recorded; LifecycleA1r; GPU reproducibility and CPU=GPU (skipped without CUDA). Note `test_report_labels_cannot_change_any_forecast` lives in test_wp09_fewshot and is torch-version sensitive (DECISIONS IT-002). RCA classes: TRAINING_SETUP, INFRASTRUCTURE.
 
 - imports: wp05.batch, wp05.pilot, wp05.replay, wp07_repair.inputs, wp09, wp09.diagnose, wp09.ensemble, wp09.jobs, wp09.recompute, wp09.reforecast, wp09.score, wp09.train
 - class `Lifecycle`(unittest.TestCase) L25: 
@@ -835,6 +910,8 @@ End-to-end WP09 fit lifecycle on synthetic tools (review 2026-11-28, finding 3),
 ### tests.unit.test_wp09_fewshot (`tests/unit/test_wp09_fewshot.py`, 341 lines, CLI)
 
 WP09 few-shot studies, A1c condition dropout, adaptation diagnostic and the RUL-Fuse audit items.
+
+**Notes:** RulFuseAudit (missing force gives no HMM evidence, old photo not fresh, refit never selects a checkpoint), Unsealed (labels cannot change forecasts), gradient diagnostics, condition dropout (A1c deterministic, MATWI only), Adaptation (only labels up to operation k; label_endpoint reveals lifetime), Studies (nested splits, target never seen), Planning (25 Nonastreda configurations incl. A1rw plus 15 study fits). RCA classes: SPLIT_CV, ADAPTATION, DATA_LIMITS.
 
 - imports: wp05.batch, wp05.replay, wp07_repair.inputs, wp09, wp09.fewshot, wp09.jobs, wp09.train
 - configs: configs/wp09.json
@@ -877,6 +954,8 @@ WP09 few-shot studies, A1c condition dropout, adaptation diagnostic and the RUL-
 
 Idea 1 (equal-weight bag of the 5 fits) and idea 2 (A1r: causal early-life embedding references).
 
+**Notes:** Reference rule (median of first-4-op earlier readings, current event excluded, frozen after op 4, hidden modality excluded, tool-balanced fallback), RelativeTokens (offset cancels exactly, clip +-10, 384 parameters), Bag (moments, Jensen, member agreement), Registration of A1r and bag. RCA classes: ENCODING, ADAPTATION, OVERFITTING.
+
 - imports: wp02.features, wp05.fusion, wp05.replay, wp06.model, wp09, wp09.ensemble, wp09.jobs, wp09.reference, wp09.score, wp09.train
 - class `Reference`(unittest.TestCase) L28: 
   - `test_reference_is_the_median_of_earlier_readings_of_the_first_four_operations(self)` L29: Contract 17.2 rule on embeddings: for event t, the median over the tool's visible readings delivered at
@@ -908,6 +987,8 @@ Idea 1 (equal-weight bag of the 5 fits) and idea 2 (A1r: causal early-life embed
 
 IT-003: inspection-informed first passage is causal, uses training tools only for its prior, and is correct
 
+**Notes:** IT-003: forecast uses only readings before the pass end, released by inspection, first pass end uses prior only, known-answer noise-free linear wear, prior from training tools only, life-third metrics. RCA classes: DATA_LIMITS.
+
 - imports: wp09, wp09.inspection
 - class `Inspection`(unittest.TestCase) L23: 
   - `setUp(self)` L24
@@ -924,6 +1005,8 @@ IT-003: inspection-informed first passage is causal, uses training tools only fo
 
 IT-005: life-third report arithmetic and scope (inner results only unless --outer).
 
+**Notes:** IT-005: thirds by fraction of life, missing labels skipped, inner only by default, equal-tool averaging. RCA classes: DATA_LIMITS.
+
 - imports: wp09, wp09.life_thirds
 - class `LifeThirds`(unittest.TestCase) L16: 
   - `test_thirds_by_fraction_of_life(self)` L17
@@ -935,6 +1018,8 @@ IT-005: life-third report arithmetic and scope (inner results only unless --oute
 ### tests.unit.test_wp09_maintenance_log (`tests/unit/test_wp09_maintenance_log.py`, 141 lines, CLI)
 
 IT-006: maintenance-log text is causal, label-free, identifier-free and keeps the reviewed force grammar.
+
+**Notes:** IT-006: entry uses only photos released before its pass end, no identifier/label/wear word, force grammar kept, only passes with force get a log, photo-free fallback, determinism, extraction stage (reports must equal reviewed sentences; mismatch aborts). RCA classes: ENCODING, PREPROCESSING.
 
 - imports: wp06.multimodal_features, wp07_repair.features, wp09, wp09.maintenance_log, wp09.paths
 - class `MaintenanceLog`(unittest.TestCase) L28: 
@@ -958,6 +1043,8 @@ IT-006: maintenance-log text is causal, label-free, identifier-free and keeps th
 
 Every rebinding made by wp09.paths.use_all_tool_caches is explicit and points at WP09 caches.
 
+**Notes:** Rebinding by `use_all_tool_caches` (`test_training_rebinding` needs Ruche feature caches), canonical_all order, LabelOverlay (class docstring still says `label_set`; overlay only inputs/targets, row alignment, release events byte-identical, changed file rejected, labels = endpoint - time on pass ends). RCA classes: INFRASTRUCTURE, SPLIT_CV, DATA_LIMITS.
+
 - imports: wp01.acquire, wp02.data, wp06.multimodal_features, wp06.real_development, wp06.train_multimodal_history, wp07_repair.inputs, wp09, wp09.paths
 - configs: configs/wp09.json
 - class `Rebinding`(unittest.TestCase) L8: 
@@ -978,6 +1065,8 @@ Every rebinding made by wp09.paths.use_all_tool_caches is explicit and points at
 
 IT-007: the LoRA wear sensor runs inside A1rw fits (so every run chain includes it), safely.
 
+**Notes:** IT-007: sensor only when the architecture asks, skipped on CPU unless enabled, inner trains with early stopping and refit uses median inner epoch, failure never fails the fit, `refit_epochs` median, A1rw registered with the sensor. RCA classes: ADAPTATION, INFRASTRUCTURE.
+
 - imports: wp09, wp09.train, wp09.wear_sensor
 - class `SensorInFit`(unittest.TestCase) L15: 
   - `call(self, role, options, dev, env, run_role)` L16
@@ -991,6 +1080,8 @@ IT-007: the LoRA wear sensor runs inside A1rw fits (so every run chain includes 
 ### tests.unit.test_wp09_wear_aux (`tests/unit/test_wp09_wear_aux.py`, 119 lines, CLI)
 
 IT-002: the wear-auxiliary arm (A1rw) trains a wear head on FIT tools' readings only, never leaks them.
+
+**Notes:** IT-002: head uses fit tools' readings only, monitor and prediction readings never read (direct access audit), fit readings shape the fit, head beats the mean, control arm has no wear target. CPU fits are not bit-reproducible across calls (weights cannot be compared). RCA classes: ADAPTATION, OVERFITTING.
 
 - imports: wp09, wp09.train
 - class `WearAuxiliary`(unittest.TestCase) L33: 
@@ -1006,6 +1097,8 @@ IT-002: the wear-auxiliary arm (A1rw) trains a wear head on FIT tools' readings 
 ### tests.unit.test_wp09_wear_sensor (`tests/unit/test_wp09_wear_sensor.py`, 105 lines, CLI)
 
 IT-004: LoRA wear sensor mechanics on a tiny stand-in backbone (no checkpoint download needed).
+
+**Notes:** IT-004 mechanics on a tiny ViT stand-in: LoRA exact at init, only adapters train, injection finds q/v in both layouts, fails loudly without targets, sensor keeps only adapters and head. RCA classes: ENCODING.
 
 - imports: wp09, wp09.wear_sensor
 - class `Attn`(nn.Module) L12: 
@@ -1239,10 +1332,17 @@ Stage and submit one RCA run on Ruche from a committed state (run on the LOGIN n
 
 Versioned lifecycle preparation for the two Project 14 datasets.
 
+**Notes:** Package marker (versioned lifecycle preparation). Protected release lives in `artifacts/wp01/**` (never edit). RCA classes: DATA_LIMITS, SPLIT_CV.
+
 
 ### wp01.acquire (`wp01/acquire.py`, 240 lines, CLI)
 
 Verify acquisition sources and index native records independently of their labels.
+
+**Notes:** Role: verify acquisition sources, index native records label-independently; provides `sha`, `write_json`, `wave_hash` used by almost every module (hash pinning everywhere).
+Inputs/outputs: raw Nonastreda files and MATWI MAT/CSV (`read_non`, `read_mat_set`); `artifacts/wp01/acquisitions`.
+Invariants: every file checked against the manifest SHA-256; `sha()` is the integrity primitive of freeze, overlay, caches.
+Pitfalls: protected release inputs; CLI only for the owner's rebuild. RCA classes: DATA_LIMITS, INFRASTRUCTURE.
 
 - imported by: rca_analysis.tool_lab.common, rca_analysis.tool_lab.dino_wear, rca_analysis.tool_lab.extended, rca_analysis.tool_lab.image_wear, rca_analysis.tool_lab.labels_build, tests.test_wp01, tests.unit.test_wp09_paths, wp01.build, wp01.spectra, wp02.controls, wp02.data, wp02.run, wp03.pilot, wp04.encoders, wp04.run, wp05.audit, wp05.observation, wp05.pilot, wp06.audit, wp06.audit_multimodal_history, wp06.forecast_development, wp06.forecast_multimodal_history, wp06.forecast_real_force, wp06.model, wp06.multimodal_features, wp06.native, wp06.real_development, wp06.repair_development, wp06.restart, wp06.run, wp06.summarize_multimodal_seeds, wp06.train_multimodal_history, wp06.train_real_force, wp07.audit, wp07.nested, wp07.verify, wp07_repair.evaluate, wp07_repair.forecast, wp07_repair.geometry, wp07_repair.guard, wp07_repair.inputs, wp07_repair.train, wp07_repair.warning, wp09.diagnose, wp09.ensemble, wp09.extract, wp09.fewshot, wp09.freeze, wp09.inspection, wp09.life_thirds, wp09.maintenance_log, wp09.paths, wp09.recompute, wp09.score, wp09.train, wp09.wear_sensor
 - artifacts: artifacts/wp01/acquisitions
@@ -1260,6 +1360,10 @@ Verify acquisition sources and index native records independently of their label
 
 Prepare content-addressed lifecycle inputs, isolated supervision and group folds.
 
+**Notes:** Role: builds the content-addressed release (`prepare_events`, `physical_context`, `build`): immutable inputs/targets, tail supervision routed apart from inputs, outer and inner folds.
+Invariants: events carry no labels; physical-unit folds only (tool-level locked). Pitfalls: contexts only for unambiguous set-level settings (Nonastreda all unknown).
+Tests: tests.test_wp01. RCA classes: SPLIT_CV, DATA_LIMITS.
+
 - imports: wp01.acquire, wp01.lifecycle, wp01.spectra, wp01.splits
 - imported by: tests.test_wp01
 - artifacts: artifacts/wp01
@@ -1272,6 +1376,10 @@ Prepare content-addressed lifecycle inputs, isolated supervision and group folds
 ### wp01.lifecycle (`wp01/lifecycle.py`, 395 lines)
 
 Pass-end input chronology and separately routed retrospective supervision.
+
+**Notes:** Role: `Event`/`ForecastTarget`, `assemble` (integer exposure to seconds once), `assign_sources` (cross-unit objects quarantined; same-unit copies released at the latest occurrence), `nonastreda` (gap-aware clock `non-gap-v1`), `matwi` (nanosecond clock `matwi-inclusive-ns-v1`).
+Invariants: causal chronology of pass-end and inspection events; supervision separated from inputs. Pitfalls: 134 copied Nonastreda recordings keep exposure but have no force (no HMM evidence, no gate weight; test in test_wp09_fewshot RulFuseAudit).
+Tests: tests.test_wp01. RCA classes: PREPROCESSING, DATA_LIMITS.
 
 - imported by: tests.test_wp01, wp01.build, wp06.native
 - class `Event`() L12: 
@@ -1288,6 +1396,8 @@ Pass-end input chronology and separately routed retrospective supervision.
 
 Assess a predeclared physical band using only each split's source recordings.
 
+**Notes:** Role: spectral band audit per split from source recordings only (`audit_bands`). Pitfall: predeclared band; no labels. RCA classes: PREPROCESSING.
+
 - imports: wp01.acquire
 - imported by: wp01.build
 - `spectrum(x, fs)` L13
@@ -1297,6 +1407,9 @@ Assess a predeclared physical band using only each split's source recordings.
 
 Immutable, label-independent outer and inner physical-unit folds.
 
+**Notes:** Role: label-independent outer/inner partitions (`partitions`, `splits(dataset, tools)`), salt-hashed. Invariant: every tool tested exactly once; checked again in `wp09.paths.all_units`. RCA classes: SPLIT_CV.
+Tests: tests.test_wp01 (`test_split_permutation_and_nested_holdout`), tests.unit.test_wp09 Scopes.
+
 - imported by: rca_analysis.tool_lab.tests.test_properties, tests.test_wp01, wp01.build
 - `partitions(tools, count, salt)` L6
 - `splits(dataset, tools)` L14
@@ -1305,10 +1418,14 @@ Immutable, label-independent outer and inner physical-unit folds.
 
 CPU physical-feature and grouped probe pilot.
 
+**Notes:** Package marker (physical features and grouped probes). RCA classes: PREPROCESSING.
+
 
 ### wp02.controls (`wp02/controls.py`, 89 lines)
 
 Synthetic offset, no-shift and changing-slope controls using the production probe.
+
+**Notes:** Role: synthetic offset/no-shift/changing-slope controls through the production probe (`run_controls`). Test: tests.test_wp02. RCA classes: PREPROCESSING, UNDERFITTING.
 
 - imports: wp01.acquire, wp02.data, wp02.probes
 - imported by: tests.test_wp02, wp02.run
@@ -1318,6 +1435,10 @@ Synthetic offset, no-shift and changing-slope controls using the production prob
 ### wp02.data (`wp02/data.py`, 164 lines)
 
 Read the reviewed release and cache label-free observations for the development enclave.
+
+**Notes:** Role: `Release` (reads `artifacts/wp01/releases/<id>/...`, patched by wp09.paths for overlays), `cache_dataset` (descriptor `.npz` series from raw force), `load_series`, `CLOCK={"nonastreda":"non-gap-v1","matwi":"matwi-inclusive-ns-v1"}`, `ROOT`, `OUT=artifacts/wp02`.
+Inputs/outputs: `configs/wp02.json`; `<ds>/<tool>.npz` + `manifest.json` with per-tool sha256 (WP09 redirects OUT to `artifacts/wp09-descriptors`). Series.ids = non-inspection event ids in order.
+Invariants: label-free observations. Pitfalls: `wp09.train.load_outer` aborts when the cache event ids differ from the inputs in force (overlay vs release): re-extract. RCA classes: PREPROCESSING, DATA_LIMITS.
 
 - imports: wp01.acquire, wp02.features
 - imported by: rca_analysis.tool_lab.common, rca_analysis.tool_lab.dino_wear, rca_analysis.tool_lab.extended, rca_analysis.tool_lab.image_wear, rca_analysis.tool_lab.labels_build, rca_analysis.tool_lab.log_text, rca_analysis.tool_lab.run, rca_analysis.tool_lab.tests.test_lab, tests.unit.synthetic_wp09, tests.unit.test_wp09, tests.unit.test_wp09_paths, wp02.controls, wp02.run, wp04.run, wp06.audit_multimodal_history, wp06.forecast_development, wp06.forecast_multimodal_history, wp06.forecast_real_force, wp06.multimodal_features, wp06.real_development, wp06.repair_development, wp06.train_multimodal_history, wp06.train_real_force, wp07.audit, wp07_repair.forecast, wp07_repair.geometry, wp07_repair.inputs, wp09.extract, wp09.fewshot, wp09.freeze, wp09.inspection, wp09.life_thirds, wp09.maintenance_log, wp09.pack_data, wp09.paths, wp09.recompute, wp09.score, wp09.train, wp09.wear_sensor
@@ -1336,6 +1457,9 @@ Read the reviewed release and cache label-free observations for the development 
 
 Native-rate measured descriptors. NaN denotes an unknown scalar before packing.
 
+**Notes:** Role: `physical_features` (60-value bank: 8 absolute features per axis, prefix-relative features, 12 cross-axis/spectral), `fallback_reference` (tool-balanced weighted median), `replay` (causal prefix reference from the first 4 operations, earlier operations only).
+Invariants: NaN = unknown scalar; no gap bridging; float64. Pitfalls: reference rebuilt per outage view in `wp05.batch.pack`. Tests: tests.test_wp02, test_wp09_ideas. RCA classes: PREPROCESSING, ENCODING.
+
 - imported by: rca_analysis.tool_lab.common, rca_analysis.tool_lab.extended, rca_analysis.tool_lab.harness, rca_analysis.tool_lab.tests.test_lab, rca_analysis.tool_lab.tests.test_properties, tests.test_wp02, tests.unit.test_wp09_ideas, wp02.data, wp02.probes, wp05.batch, wp05.pilot, wp06.train_real_force, wp07_repair.train, wp09.reforecast, wp09.train
 - `physical_features(x, time_s, fs, valid)` L6
 - `fallback_reference(series)` L70: Weighted componentwise median; each eligible training tool has equal total mass.
@@ -1344,6 +1468,9 @@ Native-rate measured descriptors. NaN denotes an unknown scalar before packing.
 ### wp02.probes (`wp02/probes.py`, 170 lines)
 
 Tool-balanced probes and the narrowly scoped scalar adaptation experiment.
+
+**Notes:** Role: tool-balanced ridge probes (`fit_probe`, `Scaler`, `design`), `support_bias` scalar adaptation, `metrics`. Used by `wp09.score.baselines` as the three ridge controls (usage_context, usage_abs, usage_rel; penalty 0.1, predictions max(0, 100*y)).
+Pitfalls: controls fit on the fold's outer-training tools with true labels. RCA classes: UNDERFITTING (control comparison), SPLIT_CV.
 
 - imports: wp02.features
 - imported by: rca_analysis.tool_lab.harness, rca_analysis.tool_lab.shift, rca_analysis.tool_lab.tests.test_lab, tests.test_wp02, wp02.controls, wp02.run, wp09.score
@@ -1361,6 +1488,8 @@ Tool-balanced probes and the narrowly scoped scalar adaptation experiment.
 ### wp02.run (`wp02/run.py`, 600 lines, CLI)
 
 Run the registered WP02 source-only pilot. No outer-test scoring entry point.
+
+**Notes:** Role: registered WP02 source-only pilot (`run`, `run_dataset`, `candidate_models`, `tidy_metrics`, `paired_delta`); no outer-test scoring entry point. Audit trail `support_packet` reads precisely listed labels. Tests: tests.test_wp02 (support access spy). RCA classes: SPLIT_CV, MODEL.
 
 - imports: wp01.acquire, wp02.controls, wp02.data, wp02.probes
 - imported by: tests.test_wp02
@@ -1382,10 +1511,15 @@ Run the registered WP02 source-only pilot. No outer-test scoring entry point.
 
 Continuous-time HMM numerical core, with seconds on its public time interfaces.
 
+**Notes:** Package marker for the CT-HMM core (seconds on public time interfaces). Invariant core: changing structure needs the user (ask-the-user skill).
+
 
 ### wp03.core (`wp03/core.py`, 271 lines)
 
 Log-domain row-source CTMC transitions, filtering and retrospective smoothing.
+
+**Notes:** Role: log-domain CTMC kernels (`log_kernel`, `filter_sequence`, `smooth`, `tail_factor`, `endpoint_likelihood`, `interval_with_observations`, `check_generator`, `check_prior`).
+Invariants: float64, structural zeros keep zero gradient, padded intervals never evaluated; endpoint kinds exact/interval/censored. Pitfalls: stiff generators; rare reachable traps. Tests: tests.test_wp03 (gradcheck, enumerated paths, endpoint units). RCA classes: MODEL, TRAINING_SETUP.
 
 - imported by: tests.test_wp03, wp03.model, wp03.passage, wp03.pilot, wp06.model, wp07_repair.train
 - class `Filtered`() L123: 
@@ -1406,9 +1540,8 @@ Log-domain row-source CTMC transitions, filtering and retrospective smoothing.
 
 Factorial rates and conditional Gaussian emissions for a fixed observation map.
 
-**Notes:** FactorialHMM: 4 forward-only transient stages (+ absorbing failure) x K_O regimes (1 for A0/A1/A1r, 3 for A2);
-rates conditioned on the 16-d context; float64 log-domain filtering on true cutting-time intervals; softplus rate
-floors; bounded emission scales. Invariant core (changing structure needs the user).
+**Notes:** FactorialHMM: 4 forward-only transient stages (+ absorbing failure) x K_O regimes (1 for A0/A1/A1r/A1rw, 3 for A2; `CoreConfig`); rates conditioned on the 16-d context; float64 log-domain filtering on true cutting-time intervals; softplus rate floors (+1e-6); emission scale bounded `0.05 + 9.95*sigmoid`. Stage advance `d -> d+1` (same regime), last stage -> failure, regime switches only within a stage, failure row zero; initial prior learnable (`initial_logits`, init 0.97 on stage 0). Degradation rate initialised from `training_mean_life_s` (mean fit-tool endpoint).
+Invariant core (changing structure needs the user). Tests: tests.unit.test_wp03_forward_only (random parameters; Q and exp(Q dt)), tests.test_wp03. RCA classes: MODEL, ARCHITECTURE, UNDERFITTING.
 
 - imports: wp03.core
 - imported by: tests.test_wp03, tests.unit.test_wp03_forward_only, wp03.pilot, wp06.model
@@ -1429,6 +1562,8 @@ floors; bounded emission scales. Invariant core (changing structure needs the us
 
 First passage for externally specified operating conditions, in seconds.
 
+**Notes:** Role: first passage under scheduled conditions (`first_passage`, `scheduled_forecast`, `_tail_mean` with graph classification before linear solves). Pitfall: unreachable closed classes give infinite mean. Tests: tests.test_wp03. RCA classes: MODEL.
+
 - imports: wp03.core
 - imported by: rca_analysis.tool_lab.tests.test_properties, tests.test_wp03
 - class `Forecast`() L10: 
@@ -1439,6 +1574,8 @@ First passage for externally specified operating conditions, in seconds.
 ### wp03.pilot (`wp03/pilot.py`, 273 lines, CLI)
 
 Bounded factorial CTMC learning controls, entirely synthetic and CPU-only.
+
+**Notes:** Role: bounded synthetic CPU pilot of the factorial CTMC (`simulate`, `fit`, `objective`); `configs/wp03.json`; artifacts `artifacts/wp03/*`. Not used in WP09 fits. RCA classes: MODEL.
 
 - imports: wp01.acquire, wp03.core, wp03.model
 - imported by: tests.test_wp03
@@ -1456,14 +1593,16 @@ Bounded factorial CTMC learning controls, entirely synthetic and CPU-only.
 
 Frozen sensor encoders and their local feature contracts.
 
+**Notes:** Package marker (frozen encoders and local feature contracts). Invariant: frozen pinned encoders.
+
 - imported by: tests.test_wp04, wp05.pilot
 
 ### wp04.adapters (`wp04/adapters.py`, 187 lines)
 
 Fold-local, tool-balanced token scaling and trainable 64-wide adapters.
 
-**Notes:** CoordinateScale stores mean/sd fitted on `fit_scope` tools (recorded; audited by tools/rca/leakage_probe.py);
-TokenAdapters project force (16 tokens), image (9) and text (1) to 64-d tokens; missing tokens masked.
+**Notes:** `CoordinateScale` stores mean/sd/known fitted on `fit_scope` tools only (tool-balanced: per-tool moments then pooled; scope recorded in extra state and audited by tools/rca/leakage_probe.py; `forward` raises if unfitted). `TokenAdapters` projects force (256-d, 12 bin tokens + 3 axis-descriptor + 1 cross-feature = 16 tokens), image (384 -> 9 tokens), text (1024 -> 1 token) to 64-d, with type/axis/bin/spatial embeddings and a transformer mixing layer; missing tokens are masked (never reach attention); scales also for the 60-value physical bank.
+Pitfalls: `sd` clamped at 1e-4; scaling must be refit per fit (`Fusion.fit_scales`, fit tools only, events before the endpoint). Tests: tests.test_wp04, tests.unit.test_missing_modality_fusion. RCA classes: ENCODING, ADAPTATION, PREPROCESSING.
 
 - imported by: tests.test_wp04, wp05.fusion, wp09.reference
 - class `CoordinateScale`(nn.Module) L7: 
@@ -1481,6 +1620,8 @@ TokenAdapters project force (16 tokens), image (9) and text (1) to 64-d tokens; 
 
 Atomic content-addressed records for immutable, unfitted encoder outputs.
 
+**Notes:** Atomic content-addressed cache of unfitted encoder outputs (`key`, `store`, `load`, `check_arrays`, `digest`). Invariant: incompatible metadata rejected. Tests: tests.test_wp04. RCA classes: INFRASTRUCTURE.
+
 - imported by: tests.test_wp04, wp04.run, wp05.pilot
 - `key(metadata)` L11
 - `digest(x)` L44
@@ -1491,6 +1632,9 @@ Atomic content-addressed records for immutable, unfitted encoder outputs.
 ### wp04.encoders (`wp04/encoders.py`, 273 lines)
 
 CPU extraction on physically timed, available observations.
+
+**Notes:** Frozen encoder loading and tokenisation on CPU: `load_encoder(kind)` (via `snapshot`, rebound to `wp09.paths.hub_snapshot` on Ruche), `force_chunks` (trailing window, as-of sample index), `force_tokens` (3 axes x 4 bins x 256), `image_transform` (centre square, 224 px), `image_tokens` (CLS + 2x4 pooled patches), `text_tokens` (max 256 tokens), `force_report`. Config `configs/wp04.json`, `configs/encoders.json`.
+Pitfalls: `Frozen.train()` keeps eval; also reused by `wp09.wear_sensor` (image_transform) and `wp09.maintenance_log` (text). Tests: tests.test_wp04. RCA classes: ENCODING.
 
 - imports: wp01.acquire
 - imported by: rca_analysis.tool_lab.dino_wear, rca_analysis.tool_lab.log_text, tests.test_wp04, wp04.run, wp06.multimodal_features, wp07_repair.geometry, wp09.maintenance_log, wp09.paths, wp09.wear_sensor
@@ -1514,6 +1658,8 @@ CPU extraction on physically timed, available observations.
 
 Bounded, label-free, source-only CPU acceptance of the three selected encoders.
 
+**Notes:** Role: bounded label-free CPU acceptance of the three encoders (`fixtures`, `identity`, `main`); `configs/quality.yaml`, `configs/wp04.json`; artifacts `artifacts/wp04`. WP09 rebinds `wr.RAW`. RCA classes: ENCODING, INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp02.data, wp04.cache, wp04.encoders
 - imported by: tests.test_wp04, wp05.pilot, wp06.multimodal_features, wp07_repair.geometry, wp09.paths
 - configs: configs/quality.yaml, configs/wp04.json
@@ -1526,10 +1672,14 @@ Bounded, label-free, source-only CPU acceptance of the three selected encoders.
 
 Missing-aware fusion and causal observation replay.
 
+**Notes:** Package marker (missing-aware fusion and causal replay).
+
 
 ### wp05.audit (`wp05/audit.py`, 170 lines, CLI)
 
 Reconstruct sampler decisions and independently score the frozen predictions.
+
+**Notes:** Role: independent reconstruction of sampler decisions and scoring of frozen WP05 predictions (CLI). Dev only. RCA classes: INFRASTRUCTURE.
 
 - imports: wp01.acquire, wp05.fusion, wp05.pilot, wp05.replay
 - `timeline(packets)` L19
@@ -1539,6 +1689,8 @@ Reconstruct sampler decisions and independently score the frozen predictions.
 
 Pack visible acquisitions only. Rebuild tool-local force references in each view.
 
+**Notes:** `pack(views, fallback)` -> padded tensors per event: `x`/`mask` per modality F/I/T (`SHAPES`), `valid`, `query`, `interaction`, `times`, `capture`, `quality` (3x5), `physical` (60), `reference`, `axes`; physical references rebuilt inside each view via `wp02.features.replay`. Pitfalls: packing is pure in (traces, fb) and is cached by `wp09.train.batch` (LRU 16 for random training views, kept for deterministic ones). Tests: tests.test_wp05, tests.unit.test_missing_modality_fusion. RCA classes: PREPROCESSING, FUSION.
+
 - imports: wp02.features
 - imported by: rca_analysis.tool_lab.tests.test_properties, tests.test_wp05, tests.test_wp06, tests.unit.test_missing_modality_fusion, tests.unit.test_wp09_e2e, tests.unit.test_wp09_fewshot, wp05.observation, wp05.pilot, wp06.audit, wp06.forecast_multimodal_history, wp06.forecast_real_force, wp06.model, wp06.native, wp06.real_development, wp06.repair_development, wp06.run, wp06.train_real_force, wp07.audit, wp07_repair.forecast, wp07_repair.train, wp07_repair.warning, wp09.ensemble, wp09.reference
 - `pack(views, fallback)` L10
@@ -1546,6 +1698,9 @@ Pack visible acquisitions only. Rebuild tool-local force references in each view
 ### wp05.fusion (`wp05/fusion.py`, 367 lines)
 
 Direct-phase fusion on causal packet histories. No endpoints enter forward.
+
+**Notes:** `Fusion(arm)` F0 (softmax gate over fresh modalities) / F1 (4 bottleneck queries cross-attend to fresh tokens; interaction only when >=2 fresh modalities from different physical sources); causal history (latest summary per modality, age, observed-ever flag) conditions each new evidence vector; direct and 3 auxiliary lognormal heads (`distribution`, `losses`: direct NLL + 0.1 Huber + 0.2 x auxiliary NLL). `fit_scales` fits all CoordinateScales on fit tools. Output `h` is the 64-d fusion state reused by the observation map and the A1rw wear head.
+Invariants: old photo is never fresh evidence; padded events supply no evidence; no endpoint enters forward. Pitfalls: on Nonastreda force+report share one source and the photo is its own inspection event, so F1 cross-attention fires only in delay views (A0 vs A1 differ little by construction). Tests: tests.test_wp05, tests.unit.test_missing_modality_fusion. RCA classes: FUSION, ARCHITECTURE, OVERFITTING.
 
 - imports: wp04.adapters
 - imported by: tests.test_wp05, tests.unit.test_missing_modality_fusion, tests.unit.test_wp09_ideas, wp05.audit, wp05.observation, wp05.pilot, wp06.forecast_multimodal_history, wp06.model, wp06.train_real_force, wp07_repair.forecast, wp07_repair.train, wp07_repair.warning, wp09.reference, wp09.train
@@ -1562,6 +1717,8 @@ Direct-phase fusion on causal packet histories. No endpoints enter forward.
 
 Fit the fixed observation map after direct-phase selection, on source tools only.
 
+**Notes:** `fit_map(groups, units, width=16)`: whitened PCA of fusion output `h` on fresh events of the FIT tools across all outage views, tool/view-balanced weights, SVD, sign-fixed basis; raises on insufficient rank. `project` maps `h` of fresh events. Invariants: fit scope = declared fit tools (checked). Pitfalls: fusion must be in eval mode and finished; map is saved in the .pt (`observation_map`). Tests: tests.test_wp05. RCA classes: FUSION, ENCODING, PREPROCESSING.
+
 - imports: wp01.acquire, wp05.batch, wp05.fusion, wp05.pilot, wp05.replay
 - imported by: tests.test_wp05, wp06.model, wp06.train_real_force, wp07_repair.train, wp09.train
 - `fit_map(groups, units, width)` L12
@@ -1572,8 +1729,8 @@ Fit the fixed observation map after direct-phase selection, on source tools only
 
 Bounded source-only synthetic learning and frozen-cache integration experiment.
 
-**Notes:** `suites` (16 inner views; 88 with large=True) and `criterion` (early-stopping score: half natural, half subsets)
-are evaluation-defining: never edit (guard_tests).
+**Notes:** `suites` (16 inner views; 88 with large=True) and `criterion` (early-stopping score: half natural, half subsets) are evaluation-defining: never edit (guard_tests). Also synthetic WP05 pilot (`fit`, `evaluate`, `real_replay`); reads `configs/outages.yaml`, `configs/wp05.json`.
+Pitfalls: `wp09.train.monitor_score` calls `criterion` with the monitor tool's per-view scores (fusion: direct mean MAE; hmm: observation+endpoint objective; expert/joint: MAE of mean). RCA classes: TRAINING_SETUP, SPLIT_CV, FUSION.
 
 - imports: wp01.acquire, wp02.features, wp04, wp04.cache, wp04.run, wp05.batch, wp05.fusion, wp05.quality, wp05.replay
 - imported by: tests.test_wp05, tests.test_wp06, tests.unit.synthetic_wp09, tests.unit.test_wp09_e2e, wp05.audit, wp05.observation, wp06.audit, wp06.forecast_development, wp06.model, wp06.native, wp06.real_development, wp06.repair_development, wp06.run, wp06.train_multimodal_history, wp07_repair.evaluate, wp07_repair.train, wp09.ensemble, wp09.reforecast, wp09.train
@@ -1594,6 +1751,8 @@ are evaluation-defining: never edit (guard_tests).
 
 Measured defect fractions following configs/quality.yaml; NaN means unknown.
 
+**Notes:** Measured defect fractions per `configs/quality.yaml` (`force_quality`, `image_quality`, `report_quality`); NaN = unknown, flagged not imputed. Pitfalls: Nonastreda timestamp-gap quality unknown; MATWI rails unknown. Tests: tests.test_wp05. RCA classes: PREPROCESSING, ENCODING.
+
 - imported by: tests.test_wp05, wp05.pilot, wp07_repair.geometry
 - configs: configs/quality.yaml
 - `force_quality(x, t, fs, rails)` L7
@@ -1604,10 +1763,8 @@ Measured defect fractions following configs/quality.yaml; NaN means unknown.
 
 Causal availability decisions. Identifiers stay outside model inputs.
 
-**Notes:** Causal delivery of readings; training_view draws the deterministic outage curriculum (permanent/block/packet,
-ramping over the first epochs); SUBSETS = F, I, T, FI, FT, IT, FIT (evaluation-defining, protected by guard_tests);
-reports withdrawn when their force source is hidden; interaction requires two fresh sources from different physical
-sources (rare on Nonastreda).
+**Notes:** Causal delivery of readings (`replay`, `Reading`, `Report`, `Event`, `View`, `Sampler`, `Packet`); `training_view(seed, outer, inner, epoch, tool)` draws the deterministic outage curriculum (policy feed/physical; natural / permanent / block / packet, probabilities ramping over the first 5 epochs to 0.4/0.3/0.2/0.1); SUBSETS = F, I, T, FI, FT, IT, FIT (evaluation-defining, protected by guard_tests); reports withdrawn when their force source is hidden; interaction requires two fresh sources from different physical sources (rare on Nonastreda). Delays count logical operations.
+Invariants: nothing from the future; identifiers stay outside model inputs. Pitfalls: view key includes sha of outer-train and fit units (`digest`). Tests: tests.test_wp05 OutageReplay. RCA classes: TRAINING_SETUP, FUSION, DATA_LIMITS.
 
 - imported by: tests.test_wp05, tests.test_wp06, tests.unit.synthetic_wp09, tests.unit.test_wp09_e2e, tests.unit.test_wp09_fewshot, tests.unit.test_wp09_ideas, tools.rca.leakage_probe, wp05.audit, wp05.observation, wp05.pilot, wp06.audit, wp06.forecast_development, wp06.forecast_multimodal_history, wp06.native, wp06.real_development, wp06.repair_development, wp06.run, wp06.train_multimodal_history, wp06.train_real_force, wp07.audit, wp07.nested, wp07_repair.forecast, wp07_repair.train, wp07_repair.warning, wp09.ensemble, wp09.reforecast, wp09.train
 - class `Reading`() L13: 
@@ -1627,12 +1784,16 @@ sources (rare on Nonastreda).
 
 Independent probability arithmetic on selected outputs and source-only fixture checks.
 
+**Notes:** Independent probability arithmetic and fixture checks on selected outputs (CLI, dev). RCA classes: INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp05.batch, wp05.pilot, wp05.replay, wp06.model, wp06.run
 - `main()` L17
 
 ### wp06.audit_multimodal_history (`wp06/audit_multimodal_history.py`, 133 lines, CLI)
 
 Independent paired score aggregation on common real development landmarks.
+
+**Notes:** Paired score aggregation on real development landmarks (dev; tool as sampling unit). RCA classes: SPLIT_CV.
 
 - imports: wp01.acquire, wp02.data, wp06.multimodal_features
 - imported by: wp06.summarize_multimodal_seeds
@@ -1643,12 +1804,16 @@ Independent paired score aggregation on common real development landmarks.
 
 Replay a real development prefix using the fit that excluded its tool.
 
+**Notes:** Replays a development prefix with the fit that excluded the tool (dev only). RCA classes: SPLIT_CV.
+
 - imports: wp01.acquire, wp02.data, wp05.pilot, wp05.replay, wp06.lifetime_readout, wp06.model, wp06.real_development, wp06.repair_development, wp06.run
 - `forecast_prefix(dataset, tool, count)` L21
 
 ### wp06.forecast_multimodal_history (`wp06/forecast_multimodal_history.py`, 85 lines, CLI)
 
 Forecast one real pass using the multimodal checkpoint fitted without its tool.
+
+**Notes:** One real pass forecast from the multimodal development checkpoint (dev). RCA classes: INFRASTRUCTURE.
 
 - imports: wp01.acquire, wp02.data, wp05.batch, wp05.fusion, wp05.replay, wp06.model, wp06.multimodal_features, wp06.real_development, wp06.train_multimodal_history
 - `forecast(ds, tool, passes, arm)` L19
@@ -1657,12 +1822,16 @@ Forecast one real pass using the multimodal checkpoint fitted without its tool.
 
 Evaluate a real-trained checkpoint on a chronological force prefix without loading targets.
 
+**Notes:** Evaluates a real-force development checkpoint on a chronological prefix without loading targets (dev). RCA classes: INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp02.data, wp05.batch, wp06.model, wp06.real_development, wp06.train_real_force
 - `forecast(dataset, tool, passes, arm)` L17
 
 ### wp06.lifetime_readout (`wp06/lifetime_readout.py`, 153 lines, CLI)
 
 Conditional remaining-time readout for a frozen WP06 development forecast.
+
+**Notes:** `LifetimeReadout`: conditional remaining-time readout (elapsed + neural mean) for frozen WP06 development forecasts, `fit`/`calibrated_fit`/`predict`. Used by wp07 nested selection and `wp07_repair.warning`; not in WP09 fits. RCA classes: CALIBRATION_UNCERTAINTY.
 
 - imported by: tests.test_real_readout, wp06.forecast_development, wp06.repair_development, wp07.nested, wp07_repair.warning
 - class `LifetimeReadout`() L14: 
@@ -1677,6 +1846,9 @@ Conditional remaining-time readout for a frozen WP06 development forecast.
 ### wp06.model (`wp06/model.py`, 305 lines)
 
 Endpoint-anchored neural and first-passage remaining-life forecasts in seconds.
+
+**Notes:** `Integrated(mean_lifetime, fallback, arm, regimes, source_components=(fusion, basis))`: fusion frozen and eval (`requires_grad_(False)`), `hmm` = FactorialHMM, `trunk` (Linear 139->64, GELU, dropout 0.1, float64), 4 `heads` (lognormal mixture params per state), `forward_sequence`, online `step`/`start_tool`/`close_tool`. `objective(out, remaining, mask, gap, phase)`: hmm = observation NLL + exact endpoint likelihood + 1e-4 x regulariser; expert = mixture NLL + 0.1 Huber; joint = hmm + expert. `quantiles`, `passage_summary`. Mean lifetime for rate init = mean fit-tool endpoint (`life` in wp09.train).
+Invariants: targets enter the loss only after causal inference; endpoint kinds exact/interval/censored. Pitfalls: `Integrated(source_components=None)` loads pinned WP05 artifacts (not used by WP09). Tests: tests.test_wp06. RCA classes: MODEL, ARCHITECTURE, CALIBRATION_UNCERTAINTY.
 
 - imports: wp01.acquire, wp03.core, wp03.model, wp05.batch, wp05.fusion, wp05.observation, wp05.pilot
 - imported by: tests.test_wp06, tests.unit.test_wp09_ideas, wp06.audit, wp06.forecast_development, wp06.forecast_multimodal_history, wp06.forecast_real_force, wp06.native, wp06.real_development, wp06.repair_development, wp06.run, wp06.train_real_force, wp07_repair.forecast, wp07_repair.train, wp09.ensemble, wp09.reforecast, wp09.train
@@ -1700,6 +1872,8 @@ Endpoint-anchored neural and first-passage remaining-life forecasts in seconds.
 
 Acquire real source-development image and causal report embeddings on CPU.
 
+**Notes:** Development extraction of image and report embeddings (`report_text(log_rms)`: force sentence of per-axis RMS ranges, `canonical`, `main`); `configs/real-multimodal-history.json`, OUT `artifacts/real-multimodal-history` (rebound to `artifacts/wp09-multimodal` by wp09.paths). `report_text` is the "reviewed force sentence" that `wp09.maintenance_log.rewrite_reports` must reproduce before replacing reports. RCA classes: ENCODING, PREPROCESSING.
+
 - imports: wp01.acquire, wp02.data, wp04.encoders, wp04.run, wp06.real_development, wp06.run
 - imported by: rca_analysis.tool_lab.log_text, tests.unit.test_wp09_maintenance_log, tests.unit.test_wp09_paths, wp06.audit_multimodal_history, wp06.forecast_multimodal_history, wp06.summarize_multimodal_seeds, wp06.train_multimodal_history, wp07.audit, wp07.nested, wp07_repair.geometry, wp07_repair.inputs, wp07_repair.warning, wp09.extract, wp09.maintenance_log, wp09.paths
 - configs: configs/real-multimodal-history.json
@@ -1712,6 +1886,8 @@ Acquire real source-development image and causal report embeddings on CPU.
 
 CPU native-format integration fixture with deterministic local stand-in encoders.
 
+**Notes:** CPU native-format integration fixture with deterministic stand-in encoders (`native`, `converted`, `run`). Test infrastructure. RCA classes: INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp01.lifecycle, wp05.batch, wp05.pilot, wp05.replay, wp06.model, wp06.run
 - `table(path, records)` L22
 - `native(root)` L29
@@ -1722,6 +1898,8 @@ CPU native-format integration fixture with deterministic local stand-in encoders
 
 Frozen WP06 diagnostic on real outer-fold-zero development tools only.
 
+**Notes:** Frozen WP06 diagnostic on outer-fold-zero development tools only (`force_events`, `main`); CACHE rebound by wp09.paths. Pitfall: outer fold 0 development tools were already studied (PIPELINE §6). RCA classes: SPLIT_CV, DATA_LIMITS.
+
 - imports: wp01.acquire, wp02.data, wp05.batch, wp05.pilot, wp05.replay, wp06.model, wp06.run
 - imported by: tests.unit.test_wp09_paths, wp06.forecast_development, wp06.forecast_multimodal_history, wp06.forecast_real_force, wp06.multimodal_features, wp06.repair_development, wp06.train_multimodal_history, wp06.train_real_force, wp07_repair.forecast, wp09.paths
 - artifacts: artifacts/real-development-check/results.json, artifacts/wp02/cache/bc2f960c95b2bf595953aa11d63ef8f67cbe4d0b2f959270cd6350b7a6600d8c
@@ -1731,6 +1909,8 @@ Frozen WP06 diagnostic on real outer-fold-zero development tools only.
 ### wp06.repair_development (`wp06/repair_development.py`, 174 lines, CLI)
 
 Paired source-development test with exclusion of entire physical tools.
+
+**Notes:** Paired source-development test excluding whole physical tools (`forecasts`, `metrics`); `configs/real-development-repair.json`. Dev. RCA classes: SPLIT_CV.
 
 - imports: wp01.acquire, wp02.data, wp05.batch, wp05.pilot, wp05.replay, wp06.lifetime_readout, wp06.model, wp06.real_development, wp06.run
 - imported by: tests.test_real_readout, wp06.forecast_development
@@ -1744,12 +1924,16 @@ Paired source-development test with exclusion of entire physical tools.
 
 Reconstruct each interrupted optimizer run in a clean CPU process.
 
+**Notes:** Reconstructs interrupted optimizer runs in a clean CPU process (dev). RCA classes: INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp06.run
 - `main()` L13
 
 ### wp06.run (`wp06/run.py`, 281 lines, CLI)
 
 CPU integration pilot. Targets enter the loss only after causal inference.
+
+**Notes:** CPU integration pilot (`bundle`, `main`); `configs/wp06.json`; artifacts `artifacts/wp06`, `artifacts/wp05/F1*.pt`. Dev. RCA classes: TRAINING_SETUP.
 
 - imports: wp01.acquire, wp05.batch, wp05.pilot, wp05.replay, wp06.model
 - imported by: wp06.audit, wp06.forecast_development, wp06.multimodal_features, wp06.native, wp06.real_development, wp06.repair_development, wp06.restart, wp06.train_real_force, wp07.audit, wp07.nested, wp07.verify, wp07_repair.train, wp07_repair.warning
@@ -1762,6 +1946,8 @@ CPU integration pilot. Targets enter the loss only after causal inference.
 
 Summarize two paired seeds, retaining the physical tool as the sampling unit.
 
+**Notes:** Summarises two paired development seeds, tool as sampling unit (dev). RCA classes: SPLIT_CV.
+
 - imports: wp01.acquire, wp06.audit_multimodal_history, wp06.multimodal_features
 - `read(path)` L12
 - `main()` L16
@@ -1769,6 +1955,8 @@ Summarize two paired seeds, retaining the physical tool as the sampling unit.
 ### wp06.train_multimodal_history (`wp06/train_multimodal_history.py`, 197 lines, CLI)
 
 Matched capped real-tool fits with trailing median force history and optional inspection/report tokens.
+
+**Notes:** Development fits with trailing-median force history and optional inspection/report tokens; `multimodal_events(ds, series, manifest, through_event)` is what `wp07_repair.inputs.events_for` builds on (its OUT/canonical are rebound by wp09.paths). `ThreeWindowModel`, `history3`. RCA classes: ENCODING, PREPROCESSING.
 
 - imports: wp01.acquire, wp02.data, wp05.pilot, wp05.replay, wp06.multimodal_features, wp06.real_development, wp06.train_real_force
 - imported by: tests.unit.test_wp09_paths, wp06.forecast_multimodal_history, wp07.audit, wp07.nested, wp07_repair.inputs, wp07_repair.warning, wp09.paths
@@ -1782,6 +1970,8 @@ Matched capped real-tool fits with trailing median force history and optional in
 ### wp06.train_real_force (`wp06/train_real_force.py`, 392 lines, CLI)
 
 Real force-only CPU pilot with matched grouped evaluation and causal lag covariates.
+
+**Notes:** Real force-only development pilot (`RealForce`, `run_fold`, `lag_features`, `packets`); `configs/real-force-training.json`. Dev; imported by wp07 modules. RCA classes: TRAINING_SETUP.
 
 - imports: wp01.acquire, wp02.data, wp02.features, wp05.batch, wp05.fusion, wp05.observation, wp05.replay, wp06.model, wp06.real_development, wp06.run
 - imported by: wp06.forecast_real_force, wp06.train_multimodal_history, wp07.audit, wp07.nested, wp07_repair.evaluate, wp07_repair.train, wp07_repair.warning
@@ -1805,6 +1995,8 @@ Real force-only CPU pilot with matched grouped evaluation and causal lag covaria
 
 Audit development data identities, nesting, weights, late-life errors and interval scoring.
 
+**Notes:** Audits development data identities, nesting, weights, late-life errors, interval scoring (CLI). RCA classes: SPLIT_CV, CALIBRATION_UNCERTAINTY.
+
 - imports: wp01.acquire, wp02.data, wp05.batch, wp05.replay, wp06.multimodal_features, wp06.run, wp06.train_multimodal_history, wp06.train_real_force, wp07.nested
 - imported by: wp07.verify
 - `read(p)` L20
@@ -1816,6 +2008,8 @@ Audit development data identities, nesting, weights, late-life errors and interv
 ### wp07.nested (`wp07/nested.py`, 237 lines, CLI)
 
 Fixed source-development nested selection and calibration check.
+
+**Notes:** Fixed source-development nested selection and calibration check (`weighted_q`, `elapsed_predictions`, `score`); `configs/wp07.json`; artifacts `artifacts/wp07`. RCA classes: SPLIT_CV, CALIBRATION_UNCERTAINTY.
 
 - imports: wp01.acquire, wp05.replay, wp06.lifetime_readout, wp06.multimodal_features, wp06.run, wp06.train_multimodal_history, wp06.train_real_force
 - imported by: wp07.audit, wp07_repair.warning
@@ -1831,6 +2025,8 @@ Fixed source-development nested selection and calibration check.
 
 Fail if the registered evidence dependencies changed; inspect the complete nested gate.
 
+**Notes:** Fails if registered evidence dependencies changed (`check_dependencies`; `configs/wp07-dependency-lock.json`). RCA classes: INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp06.run, wp07.audit
 - configs: configs/wp07-dependency-lock.json
 - `check_dependencies()` L9
@@ -1838,6 +2034,8 @@ Fail if the registered evidence dependencies changed; inspect the complete neste
 ### wp07_repair.evaluate (`wp07_repair/evaluate.py`, 142 lines, CLI)
 
 Audit and summarize the locked source-development warning comparisons.
+
+**Notes:** Audit and summary of locked source-development warning comparisons (`independent_cut`, `score`, `paired`, `summarize`). Dev. RCA classes: CALIBRATION_UNCERTAINTY.
 
 - imports: wp01.acquire, wp05.pilot, wp06.train_real_force, wp07_repair.guard, wp07_repair.train, wp07_repair.warning
 - `read(path)` L13
@@ -1856,6 +2054,8 @@ PARSE ERROR invalid non-printable character U+FEFF (<unknown>, line 1)
 
 Reproduce a held-development prefix and its calibrated diagnostic probabilities without labels.
 
+**Notes:** Reproduces a held-development prefix and calibrated diagnostic probabilities (`forecast`); `configs/wp07-repair-prefix.json`. Dev. RCA classes: INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp02.data, wp05.batch, wp05.fusion, wp05.replay, wp06.model, wp06.real_development, wp07_repair.guard, wp07_repair.inputs, wp07_repair.train, wp07_repair.warning
 - configs: configs/wp07-repair-prefix.json
 - `forecast(ds, u, passes, arch, ablation, prefix)` L20
@@ -1864,12 +2064,16 @@ Reproduce a held-development prefix and its calibrated diagnostic probabilities 
 
 Reconstruct actual chunk coverage from authenticated native files, independent of token pooling.
 
+**Notes:** Reconstructs actual chunk coverage from authenticated native files (dev audit). RCA classes: ENCODING.
+
 - imports: wp01.acquire, wp02.data, wp04.encoders, wp04.run, wp05.quality, wp06.multimodal_features, wp07_repair.warning
 - `main()` L17
 
 ### wp07_repair.guard (`wp07_repair/guard.py`, 19 lines)
 
 Verify the development run identity before loading inputs or fitted parameters.
+
+**Notes:** `verify()` checks the development run identity against `configs/wp07-repair-code-lock.json`. RCA classes: INFRASTRUCTURE.
 
 - imports: wp01.acquire
 - imported by: wp07_repair.evaluate, wp07_repair.forecast, wp07_repair.train
@@ -1879,6 +2083,9 @@ Verify the development run identity before loading inputs or fitted parameters.
 ### wp07_repair.inputs (`wp07_repair/inputs.py`, 98 lines)
 
 Contract-defined operating settings, real Mantis tokens and measured quality.
+
+**Notes:** `Conditions(nn.Module)` (16-d context from 3 standardised settings + known flags + material embedding; Nonastreda all unknown), `events_for(ds, s, through_event)` -> {tool: [Event]} with real Mantis tokens, measured quality, reports; verifies manifest (`extractor`, `upstream`, `release`) and sha of every force/quality `.npz`; asserts report parents/captures. `wp09.train.device_conditions` subclasses `Conditions`.
+Pitfalls: raises "Incompatible real-feature manifest" after any change of `wp07_repair/features.py`, the multimodal manifest (e.g. maintenance re-embedding after mantis extraction order) or the release id. RCA classes: ENCODING, PREPROCESSING, ADAPTATION.
 
 - imports: wp01.acquire, wp02.data, wp06.multimodal_features, wp06.train_multimodal_history, wp07_repair.warning
 - imported by: tests.unit.test_wp09_e2e, tests.unit.test_wp09_fewshot, tests.unit.test_wp09_paths, tools.rca.leakage_probe, wp07_repair.forecast, wp07_repair.train, wp09.ensemble, wp09.fewshot, wp09.paths, wp09.reforecast, wp09.train
@@ -1890,6 +2097,8 @@ Contract-defined operating settings, real Mantis tokens and measured quality.
 ### wp07_repair.train (`wp07_repair/train.py`, 385 lines, CLI)
 
 Source-only matched repair fits for the registered A0/A1/A2 architectures.
+
+**Notes:** Source-only matched repair fits for A0/A1/A2 (`run`, `optimizer`, `update`, `check_saved`); `configs/wp07-repair-*.json`. Dev; its trainer is the ancestor of `wp09.train`. RCA classes: TRAINING_SETUP.
 
 - imports: wp01.acquire, wp02.features, wp03.core, wp05.batch, wp05.fusion, wp05.observation, wp05.pilot, wp05.replay, wp06.model, wp06.run, wp06.train_real_force, wp07_repair.guard, wp07_repair.inputs, wp07_repair.warning
 - imported by: wp07_repair.evaluate, wp07_repair.forecast
@@ -1904,6 +2113,8 @@ Source-only matched repair fits for the registered A0/A1/A2 architectures.
 ### wp07_repair.warning (`wp07_repair/warning.py`, 198 lines, CLI)
 
 Five-minute CTMC warning policy, fitted only to out-of-tool source predictions.
+
+**Notes:** Five-minute CTMC warning policy (`risk300`, `neural_risk300`, `threshold`, `issue`, `rates`); `OUT=artifacts/wp07-repair` is rebound to the Mantis caches by wp09.paths. `wp09.train.calibration` and `forecast` call `risk300`/`neural_risk300`/`threshold` (horizon 300 s, `warning_horizon_s`). RCA classes: CALIBRATION_UNCERTAINTY.
 
 - imports: wp01.acquire, wp05.batch, wp05.fusion, wp05.replay, wp06.lifetime_readout, wp06.multimodal_features, wp06.run, wp06.train_multimodal_history, wp06.train_real_force, wp07.nested
 - imported by: wp07_repair.evaluate, wp07_repair.forecast, wp07_repair.geometry, wp07_repair.inputs, wp07_repair.train, wp09.ensemble, wp09.score, wp09.train
@@ -1920,11 +2131,15 @@ Five-minute CTMC warning policy, fitted only to out-of-tool source predictions.
 
 WP09 final protocol: all-tool label-free features, sealed outer-fold training, locked scoring.
 
+**Notes:** Package marker: WP09 final protocol (all-tool label-free features, sealed or unsealed outer-fold training, locked scoring). Protected inside it: `score.py`, `recompute.py`.
+
 - imported by: rca_analysis.tool_lab.log_text, tests.unit.test_wp09, tests.unit.test_wp09_diagnostics, tests.unit.test_wp09_e2e, tests.unit.test_wp09_fewshot, tests.unit.test_wp09_ideas, tests.unit.test_wp09_inspection, tests.unit.test_wp09_life_thirds, tests.unit.test_wp09_maintenance_log, tests.unit.test_wp09_paths, tests.unit.test_wp09_sensor_in_fit, tests.unit.test_wp09_wear_aux, tests.unit.test_wp09_wear_sensor, tools.rca.leakage_probe, wp09.recompute
 
 ### wp09.diagnose (`wp09/diagnose.py`, 270 lines, CLI)
 
 Post-run health report of a WP09 run: faults, convergence, overfitting and generalization.
+
+**Notes:** Post-run health report (`report`, `markdown`, `kind_of`): inventory, warnings by kind, convergence (ceiling hits), gradients, overfitting (generalization ratio), forecasts, fusion (F1 interaction, gate weights, A1r reference coverage), bag vs refit, hardest tools. Reads current-freeze fit and study results; writes `artifacts/wp09/score/diagnostics.{json,md}`; always exit 0 (not a gate). Tests: tests.unit.test_wp09_diagnostics, test_wp09_e2e. Pitfalls: does not report A1rw wear head or sensor results (stored in result keys `wear_auxiliary`, `wear_sensor`). RCA classes: OVERFITTING, UNDERFITTING, TRAINING_SETUP.
 
 - imports: wp01.acquire, wp09.paths, wp09.train
 - imported by: tests.unit.test_wp09_diagnostics, tests.unit.test_wp09_e2e
@@ -1943,6 +2158,8 @@ Post-run health report of a WP09 run: faults, convergence, overfitting and gener
 
 Idea 1 (registered 2026-11-28, before any WP09 result): equal-weight average of the 5 fits of a fold.
 
+**Notes:** Idea 1: equal-weight mixture of the 4 inner fits + refit (`member_outputs`, `mixture`, `ensemble`, `inner_members`); `<arch>+bag`; mean/first-passage/risk averaged, quantiles of the pooled mixture; uncalibrated, no thresholds. `main --write` recomputes all 88 views on the local CPU (GPU-trained weights agree to about 1e-4 relative). `wp09.train._run_locked` runs it after the refit is on disk; a failure is recorded in `result["ensemble"]["error"]`, never discards the refit. Tests: tests.unit.test_wp09_ideas Bag, tests.unit.test_wp09_e2e. RCA classes: OVERFITTING, CALIBRATION_UNCERTAINTY.
+
 - imports: wp01.acquire, wp05.batch, wp05.pilot, wp05.replay, wp06.model, wp07_repair.inputs, wp07_repair.warning, wp09.paths, wp09.reference, wp09.reforecast, wp09.train
 - imported by: tests.unit.test_wp09_e2e, tests.unit.test_wp09_ideas, wp09.train
 - `place(core, cond, dev)` L32: Move a rebuilt fit (weights, PCA observation map, condition module) to `dev`.
@@ -1956,6 +2173,9 @@ Idea 1 (registered 2026-11-28, before any WP09 result): equal-weight average of 
 
 Label-free all-tool feature extraction for WP09 (run once, locally or on a CPU node).
 
+**Notes:** Label-free all-tool extraction. `STAGES = descriptors, multimodal, maintenance, mantis`; `main` runs each missing stage in its own subprocess (`--stage`); `done(name)` for `maintenance` compares only `maintenance_log.version == "maintenance-log-v1"` in the multimodal manifest (changed `style` or code does not trigger re-embedding even though the manifest records both); `maintenance` must precede `mantis` (text-quality features read the reports). Writes `artifacts/wp09-features.json`. Config: `maintenance_log.enabled`, `run_datasets`.
+Pitfalls: any re-extraction changes the freeze; descriptor cache must match the overlay inputs; CPU only. RCA classes: ENCODING, PREPROCESSING, INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp02.data, wp06.multimodal_features, wp07_repair.features, wp09.maintenance_log, wp09.paths
 - configs: configs/wp09.json
 - artifacts: artifacts/wp09-features.json, artifacts/wp09-{descriptors
@@ -1967,6 +2187,8 @@ Label-free all-tool feature extraction for WP09 (run once, locally or on a CPU n
 ### wp09.fewshot (`wp09/fewshot.py`, 262 lines, CLI)
 
 Zero-shot vs few-shot on unseen tools (configs/wp09.json 'studies' and 'adaptation').
+
+**Notes:** Studies (`configs/wp09.json` studies, adaptation): MATWI cross-material (shots 0-3; not run: `run_datasets=["nonastreda"]`) and Nonastreda learning curve (sizes 2, 4, 7; 15 study fits, arch A1, seed 0, fixed monitor, nested fit sets). `load(ds, sp)` reads targets of fit and monitor tools only; `run`, `adaptation_summary` (identical points, operation >= 13), `study_summary`, `score` (needs `configs/wp09-unlock.json` only when sealed). Target-exposed adaptation (bias / finetune 30 steps lr 3e-4 / label_endpoint, shots 3,5,10, embargo 2) lives in `wp09.train.fit_and_forecast.adapt`. Tests: tests.unit.test_wp09_fewshot. RCA classes: DATA_LIMITS, ADAPTATION, SPLIT_CV.
 
 - imports: wp01.acquire, wp02.data, wp07_repair.inputs, wp09.paths, wp09.score, wp09.train
 - imported by: tests.unit.test_wp09_fewshot, wp09.jobs
@@ -1991,6 +2213,9 @@ Zero-shot vs few-shot on unseen tools (configs/wp09.json 'studies' and 'adaptati
 
 Write configs/wp09-freeze.json: hashes of every code file, protocol and input artifact a fit uses.
 
+**Notes:** Writes `configs/wp09-freeze.json`: sha256 of every `.py` under wp01, wp02, wp03, wp04, wp05, wp06, wp07, wp07_repair, wp09; the 11 listed configs; release CURRENT.json + release.json; the `release_overlay` files (`paths.LABEL_OVERLAY`); all descriptor `.npz`, multimodal and Mantis caches. `main` verifies each artifact before writing. Not frozen: tests, slurm, tools, rca_analysis; `wear.json` and `labelsets/.../targets.json` are covered only through their SHA inside the frozen `configs/wp09.json`.
+Pitfalls: any code or config edit invalidates all fits (`check_freeze`); results of another freeze are rejected by refit, score and jobs.finished. RCA classes: INFRASTRUCTURE.
+
 - imports: wp01.acquire, wp02.data, wp09.paths
 - configs: configs/baseline.yaml, configs/encoders.json, configs/outages.yaml, configs/quality.yaml, configs/real-force-training.json, configs/real-multimodal-history.json, configs/wp02.json, configs/wp04.json, configs/wp05.json, configs/wp06.json, configs/wp09-freeze.json, configs/wp09.json
 - artifacts: artifacts/wp01/CURRENT.json, artifacts/wp01/releases/{rel}/release.json
@@ -2000,6 +2225,9 @@ Write configs/wp09-freeze.json: hashes of every code file, protocol and input ar
 ### wp09.inspection (`wp09/inspection.py`, 251 lines, CLI)
 
 Inspection-informed first-passage RUL (IT-003): a SEPARATELY REPORTED setting, never part of the label-free model.
+
+**Notes:** Separately reported inspection-informed first passage (IT-003) and, with `predict_readings`, the sensor-informed mode (IT-004). `fit_prior` (c-grid 0.5..2.0 time transform, per-tool OLS lines, population prior, reading noise, diffusion), `posterior`, `rul_quantiles` (inverse Gaussian, 400 draws, 10-90% interval), `forecast_tool` (a reading is released by the inspection event after its pass end, used only at strictly later pass ends), `threshold(targets)` (needs single `threshold_um`), `run`, `tool_metrics`, `summary(mode, outer)`. Output `artifacts/wp09/inspection/<mode>/<ds>/fold<k>/<role>.json`.
+Invariants: priors from the role's training tools only (readings up to their endpoint); predicted tools contribute only their own past readings; `y` stored for refits only if `seal_test=false`. Pitfalls: reads full `targets.json` (including test-tool labels) to attach `y`; `summary --outer` is not guarded in code (milestone rule is procedural); output not tagged by freeze. Tests: tests.unit.test_wp09_inspection. RCA classes: DATA_LIMITS, MODEL.
 
 - imports: wp01.acquire, wp02.data, wp09.paths
 - imported by: tests.unit.test_wp09_inspection, wp09.wear_sensor
@@ -2020,6 +2248,9 @@ Inspection-informed first-passage RUL (IT-003): a SEPARATELY REPORTED setting, n
 ### wp09.jobs (`wp09/jobs.py`, 286 lines, CLI)
 
 WP09 job planning and execution for Ruche (or any machine).
+
+**Notes:** Planning/execution: `configs()` = run_datasets x folds x architectures (A1c only MATWI) x seeds = 25 Nonastreda configurations; `plan` (LPT packing, `ARCH_FACTOR` A1rw 1.2 = A1r + wear head, `REFIT_FACTOR` 1.4, `CONTENTION` 1.3, immutable named plans), `missing` (`--only-missing`), `run_fit`, `run_element` (resume: skips fits finished under the current freeze), `pilot`, `status`. Env `P14_DEVICE`, `P14_THREADS`, `SLURM_ARRAY_TASK_ID`. `PRIORITY` A1, A1r, A1rw, A2, A0, A1c.
+Pitfalls: cost model does not include the in-fit LoRA sensor (GPU time of A1rw inner/refit fits) while `slurm/wp09_gpu.sbatch` has `--time=04:00:00` with 8 fits per A100. Tests: tests.unit.test_wp09 Packing, test_wp09_fewshot Planning (25 configurations incl. A1rw). RCA classes: INFRASTRUCTURE.
 
 - imports: wp09.fewshot, wp09.paths, wp09.train
 - imported by: tests.unit.test_wp09, tests.unit.test_wp09_e2e, tests.unit.test_wp09_fewshot, tests.unit.test_wp09_ideas, wp09.score
@@ -2045,6 +2276,8 @@ WP09 job planning and execution for Ruche (or any machine).
 
 Accuracy by life third for every arm and setting (IT-005): neural mean, HMM first passage, elapsed control, and the
 
+**Notes:** Life-third report (IT-005): `thirds_of(rec, life)` (neural `mean`, `passage`, elapsed control `max(life - tau, 0)`; third = tau/(tau+y)), `collect(outer)` (inner*.json by default, refit.json with `--outer`), `equal_tool`, `report`, `markdown`; also reads inspection results. Output in `artifacts/wp09/score`. Pitfalls: `--outer` reads outer-test results (milestone only, not enforced in code); uses `r["life_s"]` of each fit as elapsed control. Tests: tests.unit.test_wp09_life_thirds. RCA classes: UNDERFITTING, DATA_LIMITS.
+
 - imports: wp01.acquire, wp02.data
 - imported by: tests.unit.test_wp09_life_thirds
 - artifacts: artifacts/wp09/fits, artifacts/wp09/inspection, artifacts/wp09/score
@@ -2059,6 +2292,9 @@ Accuracy by life third for every arm and setting (IT-005): neural mean, HMM firs
 ### wp09.maintenance_log (`wp09/maintenance_log.py`, 227 lines)
 
 Maintenance-log report text (IT-006): the text modality carries NEW information, causally and label-free.
+
+**Notes:** Maintenance-log report text (IT-006). `photo_stats` (7 stats: chip brightness/dark fraction/saturation/edges, work texture/grey SD/brightness; NaN when missing), `describe` (numbers) / `describe_words`, `tool_logs(events, force_text, photos, style)` (entry at pass end i: reviewed force sentence + "Maintenance log: pass n, cumulative cutting time t s." + previous released pass's statistics relative to the median of released photos at operations <= 4; "No chip or workpiece photo logged yet." before the first release; only passes with a force sentence get a log), `tool_photos` (Nonastreda only; photo sha verified against raw MANIFEST), `rewrite_reports` (asserts reports equal reviewed force sentences, aborts on `FORBIDDEN` words wear/um/rul/remaining/endpoint/dull/failure/label, <=256 tokens, re-embeds with pinned Qwen, repins manifest with `maintenance_log={version, style, code_sha256}`). `VERSION="maintenance-log-v1"`, config `maintenance_log.enabled=true`, `style="numbers"`.
+Invariants: photo released by its own inspection event; no identifier/wear/label text. Pitfalls: pass count and cumulative tau are in the text (exposure information the model already has); MATWI has no chip/work photos. Tests: tests.unit.test_wp09_maintenance_log. RCA classes: ENCODING, DATA_LIMITS, PREPROCESSING.
 
 - imports: wp01.acquire, wp02.data, wp04.encoders, wp06.multimodal_features, wp09.paths
 - imported by: rca_analysis.tool_lab.log_text, tests.unit.test_wp09_maintenance_log, wp09.extract
@@ -2077,6 +2313,8 @@ Maintenance-log report text (IT-006): the text modality carries NEW information,
 
 Pack exactly the raw files the WP01 release references (laptop -> Ruche upload).
 
+**Notes:** Packs exactly the raw files the release (and overlay) references for upload to Ruche (`referenced`, `main`). Pitfall: with the overlay the later passes are included. RCA classes: INFRASTRUCTURE.
+
 - imports: wp02.data, wp09.paths
 - configs: configs/wp09.json
 - `referenced()` L22
@@ -2085,6 +2323,9 @@ Pack exactly the raw files the WP01 release references (laptop -> Ruche upload).
 ### wp09.paths (`wp09/paths.py`, 202 lines)
 
 Redirect the reviewed (hash-locked) extractors and event builders to all-tool WP09 caches.
+
+**Notes:** Redirects reviewed extractors/event builders to all-tool caches (`use_all_tool_caches(extraction)`, `descriptor_cache`, `canonical_all`, `AllToolRelease`, `all_units` asserts folds partition tools and each tool is tested once, `raw_root` = `$P14_DATA`, `hub_snapshot(kind)` checksum-verified encoders, `run_datasets`, `manifest`). Overlay: `release_overlay()` + `_read_with_overlay` replace `Release.read` at import (every wp09 entry point imports this module); inputs overlay must contain every release event byte-identically and the same tools; targets overlay must have one landmark per (overlaid) input event and the release's tools; both SHA-256 pinned. `wear_readings(ds)` returns all tools' raw readings (callers must restrict to fit tools). Config keys: `release_overlay.nonastreda.{inputs.json,targets.json}` (sha c8579ae4..., c22b510d...), `wear_auxiliary.readings.nonastreda` (sha 70dbccaf...), `run_datasets`.
+Pitfalls: module-level monkey patching; `wp09.paths` must be imported before any Release read in a new entry point; LABEL_OVERLAY name kept for freeze/tests. Tests: tests.unit.test_wp09_paths. RCA classes: INFRASTRUCTURE, DATA_LIMITS, SPLIT_CV.
 
 - imports: wp01.acquire, wp02.data, wp04.encoders, wp04.run, wp06.multimodal_features, wp06.real_development, wp06.train_multimodal_history, wp07_repair.features, wp07_repair.inputs
 - imported by: rca_analysis.tool_lab.dino_wear, rca_analysis.tool_lab.log_text, tests.unit.test_wp09, tests.unit.test_wp09_maintenance_log, tests.unit.test_wp09_paths, tools.rca.leakage_probe, wp09.diagnose, wp09.ensemble, wp09.extract, wp09.fewshot, wp09.freeze, wp09.inspection, wp09.jobs, wp09.maintenance_log, wp09.pack_data, wp09.prefetch, wp09.recompute, wp09.reforecast, wp09.score, wp09.train, wp09.wear_sensor
@@ -2109,6 +2350,8 @@ Redirect the reviewed (hash-locked) extractors and event builders to all-tool WP
 
 Download the three pinned encoders into $HF_HOME (Ruche LOGIN node only; compute nodes are offline).
 
+**Notes:** Downloads the three pinned encoders into `$HF_HOME` (Ruche LOGIN node only; refuses compute nodes via SLURM_JOB_ID); `configs/encoders.json`. Tests: tests.unit.test_wp09. RCA classes: INFRASTRUCTURE.
+
 - imports: wp09.paths
 - imported by: tests.unit.test_wp09
 - configs: configs/encoders.json
@@ -2118,6 +2361,8 @@ Download the three pinned encoders into $HF_HOME (Ruche LOGIN node only; compute
 ### wp09.recompute (`wp09/recompute.py`, 145 lines, CLI)
 
 Independent recomputation of the headline WP09 test metrics (contract stage J).
+
+**Notes:** PROTECTED. Independent pure-Python recomputation of completeness, MAE, RMSE, near-end MAE, NLL, raw/calibrated coverage, interval score and the selected arm; must agree with score within 1e-9. Uses its own `selection(ds)`. Tests: tests.unit.test_wp09_e2e. RCA classes: CALIBRATION_UNCERTAINTY.
 
 - imports: wp01.acquire, wp02.data, wp09, wp09.paths
 - imported by: tests.unit.test_wp09_e2e
@@ -2133,8 +2378,7 @@ Independent recomputation of the headline WP09 test metrics (contract stage J).
 
 Idea 2 (registered 2026-11-28, arm A1r): each tool's encoder embeddings measured against its own early life.
 
-**Notes:** A1r: per-token causal early-life references (operations <= 4, before t, frozen after op 4, fit-tool fallback),
-relative tokens W(scale(x) - scale(ref)) clipped at +-10 training sd. Must be rebuilt inside every outage view.
+**Notes:** A1r: per-token causal early-life references (operations <= Q=4, strictly before event t, frozen after op 4, tool-balanced fit-tool fallback `fallback`), `prefix_reference`, `pack_ref`, `RefAdapters` (relative token `W clip(scale(x) - scale(ref), +-10 sd)` + kind/status embeddings; +384 parameters), `RefFusion`, `make_fusion(arm, options)` (A1r and A1rw: `options["embedding_reference"]`), `pack_for`. Must be rebuilt inside every outage view; `RefFusion` is not streamable. Tests: tests.unit.test_wp09_ideas, LifecycleA1r in test_wp09_e2e. RCA classes: ENCODING, ADAPTATION, FUSION.
 
 - imports: wp04.adapters, wp05.batch, wp05.fusion
 - imported by: rca_analysis.tool_lab.tests.test_properties, tests.unit.test_wp09_ideas, wp09.ensemble, wp09.reforecast, wp09.train
@@ -2160,6 +2404,8 @@ relative tokens W(scale(x) - scale(ref)) clipped at +-10 training sd. Must be re
 
 Rebuild a finished WP09 fit from its saved weights and forecast again, on CPU, without re-fitting.
 
+**Notes:** Rebuilds a finished fit from its `.pt` (weights, observation_map, conditions) on CPU and forecasts again without re-fitting (`rebuild`, `forecast`, `views`). Pitfall: wear head and sensor are not part of the .pt (not needed for forecasts). Tests: tests.unit.test_wp09_e2e. RCA classes: INFRASTRUCTURE.
+
 - imports: wp02.features, wp05.pilot, wp05.replay, wp06.model, wp07_repair.inputs, wp09.paths, wp09.reference, wp09.train
 - imported by: tests.unit.test_wp09_e2e, tools.rca.leakage_probe, wp09.ensemble
 - `rebuild(result, saved, series)` L28: (core, conditions) of a saved fit; `series` must hold its fit tools.
@@ -2171,9 +2417,8 @@ Rebuild a finished WP09 fit from its saved weights and forecast again, on CPU, w
 
 WP09 locked scoring (configs/wp09.json). Test labels are read only after a reviewer unlock.
 
-**Notes:** PROTECTED. inner scope: equal-tool inner OOF MAE per (ds, fold, arch) and the selected architecture. test scope
-(unsealed run, no unlock): per-tool metrics, controls (constant, elapsed life, three ridge probes), paired bootstraps,
-outage views, worst view, §19 G2 target-exposed diagnostic. RMSE = sqrt(mean tool MSE).
+**Notes:** PROTECTED. inner scope: equal-tool inner OOF MAE of the neural mean per (ds, fold, arch) over ALL registered architectures (incl. A1rw), and the selected architecture (lowest, seed-averaged). test scope (unsealed run, no unlock): per-tool metrics, controls (constant, elapsed life, three ridge probes fitted on the fold's outer-training tools), paired bootstraps (pairs A1-A0, A2-A1, A2-A0, A1c-A1, A1r-A1, and `<arch>+bag` vs `<arch>`; no A1rw-A1r pair), outage views, worst view, section 19 G2 target-exposed diagnostic. RMSE = sqrt(mean tool MSE). Requires a complete refit set (`len(configs())`) and one freeze. `P["near_end_s"]=600`, `warning_horizon_s=300`.
+Pitfalls: only current-freeze inner rows are used for selection; collect scans `P["architectures"]`. Tests: tests.unit.test_wp09, test_wp09_e2e, test_wp09_ideas. RCA classes: CALIBRATION_UNCERTAINTY, SPLIT_CV.
 
 - imports: wp01.acquire, wp02.data, wp02.probes, wp07_repair.warning, wp09.jobs, wp09.paths, wp09.train
 - imported by: tests.unit.test_wp09, tests.unit.test_wp09_e2e, tests.unit.test_wp09_ideas, tools.rca.metrics, wp09.fewshot
@@ -2197,15 +2442,9 @@ outage views, worst view, §19 G2 target-exposed diagnostic. RMSE = sqrt(mean to
 
 One WP09 fit: (dataset, outer fold, architecture, seed, role in {inner0..3, refit}).
 
-**Notes:** Entry `python -B -m wp09.train <ds> <fold> <arch> <seed> <role>`; refuses to run unless the freeze matches
-(check_freeze). load_outer reads targets of OUTER-TRAINING tools only. roles_split: inner r -> validation group from
-the release, monitor = first remaining tool in sha256 order, fit = the rest; refit -> all training tools, predicts
-test tools. fit_and_forecast: phases with per-phase AdamW (+5% warmup, cosine over the ceiling), clip norm 1,
-2 tools per update, early stopping on the monitor's outage-suite criterion (wp05.pilot.criterion, patience 10),
-best-state restore; WARN thresholds; fit_diagnostics (generalization, fusion, hmm, reference). refit_epochs = median
-inner best epochs (refit has 8 tools = 4 updates/epoch vs 3 in inner fits). calibration = smallest interval scale with
-90% equal-tool inner OOF coverage. Results are written atomically with .pt weights. RCA classes: TRAINING_SETUP,
-SPLIT_CV, OVERFITTING, UNDERFITTING, CALIBRATION_UNCERTAINTY.
+**Notes:** Entry `python -B -m wp09.train <ds> <fold> <arch> <seed> <role>`; refuses to run unless the freeze matches (`check_freeze`). `load_outer` reads targets of OUTER-TRAINING tools only (raises when the descriptor cache event ids differ from the inputs in force, or any endpoint is not exact). `roles_split`: inner r -> validation group from the release, monitor = first remaining tool in sha256('wp09-monitor|ds|k|r|tool') order, fit = the rest; refit -> all training tools, predicts test tools. `fit_and_forecast`: phases with per-phase AdamW (+5% warmup, cosine over the ceiling), clip norm 1, `tools_per_update=2`, patience 10 on the monitor's outage-suite criterion, best-state restore; training and monitor traces drop events at/after the tool's endpoint (`get(..., train=True)`: `time < endpoint_s`); `WARN` thresholds (vanishing_grad 1e-8, overfit_rise 0.2, generalization_ratio 2.0, flat_forecast 0.02, collapse 0.99); `fit_diagnostics`; per-tool adaptation diagnostic (unsealed; inner validation tools and refit test tools); `check_forecast` fails loudly on invalid forecasts. A1rw: wear head on `h` (fusion phase, Huber, weight 0.2, fit-tool readings only, `wear_auxiliary` info in the result) and `maybe_run_sensor` after the forecasts (IT-007). `refit_epochs` = median (half up) inner best epochs (refit has 8 tools = 4 updates/epoch vs 3 in inner fits). `calibration` = smallest interval scale with 90% equal-tool inner OOF coverage (capped at 3.0, flagged) and CTMC/neural warning thresholds. Results are written atomically with `.pt` weights; per-fit lock; `inner_results` rejects other freezes and other devices. `UNKNOWN_CONTEXT` for condition dropout (A1c). Env: `P14_DEVICE`, `P14_THREADS`, `P14_SENSOR_CPU`.
+Pitfalls: CPU vs GPU fits differ numerically; `label_scope` stored = all outer-training tools (also for inner fits, where it includes validation tools: not the training scope, use `fit_scope`/`monitor_scope`); the refit stores `y` of test tools when `seal_test=false`; sensor result files are shared across runs.
+Tests: tests.unit.test_wp09, test_wp09_e2e, test_wp09_fewshot, test_wp09_wear_aux, test_wp09_sensor_in_fit. RCA classes: TRAINING_SETUP, SPLIT_CV, OVERFITTING, UNDERFITTING, HYPERPARAMETERS, CALIBRATION_UNCERTAINTY, ADAPTATION.
 
 - imports: wp01.acquire, wp02.data, wp02.features, wp05.fusion, wp05.observation, wp05.pilot, wp05.replay, wp06.model, wp07_repair.inputs, wp07_repair.warning, wp09.ensemble, wp09.paths, wp09.reference, wp09.wear_sensor
 - imported by: tests.unit.test_wp09, tests.unit.test_wp09_diagnostics, tests.unit.test_wp09_e2e, tests.unit.test_wp09_fewshot, tests.unit.test_wp09_ideas, tests.unit.test_wp09_sensor_in_fit, tests.unit.test_wp09_wear_aux, tools.rca.leakage_probe, wp09.diagnose, wp09.ensemble, wp09.fewshot, wp09.jobs, wp09.reforecast, wp09.score, wp09.wear_sensor
@@ -2245,6 +2484,9 @@ SPLIT_CV, OVERFITTING, UNDERFITTING, CALIBRATION_UNCERTAINTY.
 ### wp09.wear_sensor (`wp09/wear_sensor.py`, 316 lines, CLI)
 
 LoRA-fine-tuned DINOv2 flank-wear sensor (IT-004): a SEPARATE model; the main WP09 model keeps its frozen encoders.
+
+**Notes:** LoRA-fine-tuned DINOv2 flank-wear sensor (IT-004/IT-007), a SEPARATE model: `LoRALinear` (exact at init, B=0), `add_lora` (attention query/value by name across transformers layouts; 24 wrapped), `Sensor` (head on [CLS, mean patch]), `photos(ds)` (inspection-event photos with sha), `train_sensor` (tool-balanced Huber on wear/100, jitter 8 px, early stop on monitor MAE, patience 5, max 30 epochs, `CFG`: rank 8, alpha 16, lr LoRA 1e-4 / head 1e-3, wd 0.01, batch 16, seed 0), `role_scopes` (same scopes as wp09.train.roles_split), `run_role` (writes `artifacts/wp09/wear_sensor/<ds>/fold<k>/<role>.json` with estimates for every tool and inner validation errors), `refit_epochs` (median best epoch from the `inner*.json` files found on disk), `sensor_forecasts` (reading noise widened by sensor monitor MAE x sqrt(pi/2); refit uses the mean inner monitor MAE), `forecasts_from_outputs` (collect step: globs every `fold*/*.json`).
+Invariants: trains on FIT tools' photos only; validation/test tools only predicted. Pitfalls: outputs are not keyed by freeze or architecture, `slurm/run_all.sh` moves only `artifacts/wp09/fits` aside, so stale sensor files from an earlier run can feed `refit_epochs` and the collect step; the hyper-parameters are not in `configs/wp09.json` (text only). Tests: tests.unit.test_wp09_wear_sensor, test_wp09_sensor_in_fit. RCA classes: ENCODING, ADAPTATION, DATA_LIMITS, INFRASTRUCTURE.
 
 - imports: wp01.acquire, wp02.data, wp04.encoders, wp09.inspection, wp09.paths, wp09.train
 - imported by: tests.unit.test_wp09_sensor_in_fit, tests.unit.test_wp09_wear_sensor, wp09.train

@@ -1,0 +1,62 @@
+{
+ "run_id": "IT-000-full-54bbd31-1208-004311",
+ "iteration": "IT-000",
+ "mode": "full",
+ "commit": "54bbd3155ddb2889c26b6db810d4a22cb21ace4e",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311",
+ "scope": {
+  "dataset": "as registered",
+  "archs": "all registered",
+  "folds": "all",
+  "seeds": "as registered",
+  "roles": "inner+refit+bag+studies"
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "04:00:00",
+ "n_fits": 115,
+ "elements": 4,
+ "workers": 8,
+ "est_gpu_hours": 1.74,
+ "caches": "extract",
+ "cache_note": "no cache-source run yet (the baseline extracts)",
+ "justify": "baseline: registered confirmatory run",
+ "jobs": {
+  "extract": "3024716",
+  "prepare": "3024717",
+  "tests": "3024718",
+  "gpucheck": "3024719",
+  "train": "3024720",
+  "harvest": "3024721"
+ },
+ "status": "running",
+ "submitted_at": "2026-12-08T00:43:12+01:00",
+ "submitted_epoch": 1796686992.216224,
+ "overlay": null,
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [],
+ "errors": [],
+ "gpu_hours": null,
+ "wall_minutes": null,
+ "_states": {
+  "extract": "RUNNING",
+  "prepare": "PENDING",
+  "tests": "PENDING",
+  "gpucheck": "RUNNING",
+  "train": "PENDING",
+  "harvest": "PENDING"
+ },
+ "_seen_errors": [],
+ "last_monitor": "2026-12-08T00:44:28+01:00 IT-000-full-54bbd31-1208-004311 [running] extract:RUNNING, prepare:PENDING, tests:PENDING, gpucheck:RUNNING, train:PENDING, harvest:PENDING | fits 0/115 failed 0",
+ "progress": {
+  "done": 0,
+  "total": 115,
+  "failed": 0,
+  "started": 0,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796687050.5440106,
+  "eta_minutes": null
+ }
+}

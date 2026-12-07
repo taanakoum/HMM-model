@@ -6,7 +6,7 @@
 ## Loop status
 
 - Status: **running** since 2026-12-08T00:36:42+01:00 (initialised)
-- Open iteration: IT-000 patching: Baseline: registered v6 protocol, unchanged
+- Open iteration: IT-000 running: Baseline: registered v6 protocol, unchanged
 - Baseline: {"commit": "437202036b5070d181cad813c4cf3e5d23a8d505", "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"}
 - References: proxy `None`, full `None`
 - Outer-test peeks: 0 (milestones 0)
@@ -19,6 +19,7 @@
 
 | run | iter | mode | commit | status | arch | MAE | first-passage MAE | elapsed MAE | skill vs elapsed | near-end MAE | NLL | cov90 | gen. ratio | warnings | GPU-h | wall |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| IT-000-full-54bbd31-1208-004311 | IT-000 | full | 54bbd315 | running | – | – | – | – | – | – | – | – | – | – | – | – |
 
 ## Root-cause board
 
@@ -29,6 +30,9 @@
 
 | id | priority | status | class | title | rationale | expected | cost GPU-h | risk |
 |---|---|---|---|---|---|---|---|---|
+| S-002 | 280.0 | open | CALIBRATION_UNCERTAINTY | Wear-sensor bias: check LoRA sensor estimates against raw readings per tool and life third | Laptop IT-004/IT-007: the LoRA DINOv2 sensor trains inside A1rw fits; smoke gave 50 µm monitor MAE (2 CPU epochs); the 10 µm per-tool bar is decided by the GPU run. A systematic bias shifts the sensor | Per-tool mean signed error |bias| < 10 µm; if larger and consistent in sign, a fit-only bias correction lowers sensor-in | 0.10 | Sensor setting is reported separately from the label-free model; does not move primary MAE |
+| S-001 | 240.0 | open | ARCHITECTURE | A1rw vs A1r: does the wear-auxiliary head improve inner OOF RUL? | Laptop IT-002 (DECISIONS.md) added A1rw (A1r + Huber wear head on fusion state h, weight 0.2) so the HMM's PCA observation map sees a wear-aligned state; never measured on GPU. The baseline full run f | A1rw MAE below A1r by >= MDE (25 s) on >= 60% of tools, first-passage MAE also lower; else drop the head | 0.10 | Free from the baseline; a weight of 0.2 untuned may under/over-regularise |
+| S-003 | 60.0 | open | EVALUATION | Isotonic label sensitivity: rescore with the isotonic wear-threshold variant | Laptop IT-000 chose power-law smoothing of the wear readings (endpoint SD 36 s against 93 s for isotonic) and ships an isotonic variant. Conclusions must not hinge on the smoother: score the same fits | Ranking against elapsed and constant controls unchanged and MAE shift below the MDE; otherwise label smoothing is a conf | 0.05 | Sensitivity report only; scoring stays on the registered labels (invariant) |
 
 ## Questions for the user
 
@@ -40,7 +44,7 @@
 
 ### IT-000: Baseline: registered v6 protocol, unchanged
 
-- Class: BASELINE; status **patching**; decision **-**
+- Class: BASELINE; status **running**; decision **-**
 - Opened 2026-12-08T00:40:17+01:00 at `437202036b`; commits -
 - Hypotheses: -; suggestion: -
 - Files changed: -
@@ -53,7 +57,13 @@
 
 **Plan.** stage.py --mode full; monitor; milestone open; record; set references
 
+**Runs.**
+
+- `IT-000-full-54bbd31-1208-004311` full running scope {'dataset': 'as registered', 'archs': 'all registered', 'folds': 'all', 'seeds': 'as registered', 'roles': 'inner+refit+bag+studies'} jobs {'extract': '3024716', 'prepare': '3024717', 'tests': '3024718', 'gpucheck': '3024719', 'train': '3024720', 'harvest': '3024721'} GPU-h – wall – min errors 0
+
 **Notes and reasoning log.**
 
 - 2026-12-08T00:40:17+01:00: Owner's standing instructions for unattended work (2026-12-08, before bootstrap): (1) Baseline = branch head labels/nonastreda-wear-v1 4372020; laptop iterations IT-000..IT-007 are recorded in DECISIONS.md (headings dated 2026-12-07/08) and are NOT this ledger's IT ids: this ledger restarts at IT-000; cite laptop work as 'laptop IT-00x (DECISIONS.md)'. Backlog carried over: A1rw vs A1r, wear-sensor bias, isotonic label sensitivity (MATWI excluded tonight). (2) No blocking questions overnight; work autonomously. (3) Bad GPU nodes: export SBATCH_EXCLUDE=<list> when calling stage.py; list in notes/bad_gpu_nodes.md. (4) Faulty runs are cancelled and fixed, never left running. (5) Invariant changes: queue as ledger questions with evidence, keep working within invariants. (6) publish.py may push validated iterations to origin/rca-loop unattended. (7) MATWI: leave alone tonight. Known risk: stage.py assumes 115 fits for full mode; the registered protocol now has 25 Nonastreda configurations and the LoRA sensor trains inside every A1rw fit, so the GPU-h estimate and 04:00:00 limit may be low.
+- 2026-12-08T00:43:10+01:00: Infrastructure fix inside IT-000 (no model or protocol change): the first full staging failed at submission (SLURM: '--mem, --mem-per-cpu, and --mem-per-gpu are mutually exclusive'): stage.py submits the extraction with '--mem=32G slurm/cpu.sbatch' while cpu.sbatch declared '#SBATCH --mem-per-cpu=4G'. Commit 54bbd31 sets '#SBATCH --mem=16G' (same 4 CPU x 4G per job) and adds tests/unit/test_slurm_memory.py (fails on 4372020/b145ed2 because cpu.sbatch carries --mem-per-cpu; passes after). The previous loop's clone had the same fix, which never reached this branch. The aborted submission left an orphan snapshot without meta: $WORKDIR/p14-rca/runs/IT-000-full-b145ed2-1208-004131 (no job ran). $WORKDIR/p14-rca/runs also holds ~30 run snapshots of an earlier, separate loop (IT-000..IT-030, 2026-12-06/07) whose ledger is not this one; never prune them from here.
+- 2026-12-08T00:43:12+01:00: staged IT-000-full-54bbd31-1208-004311 (full, 115 fits, est 1.74 GPU-h, jobs {'extract': '3024716', 'prepare': '3024717', 'tests': '3024718', 'gpucheck': '3024719', 'train': '3024720', 'harvest': '3024721'}; caches: no cache-source run yet (the baseline extracts))
 
