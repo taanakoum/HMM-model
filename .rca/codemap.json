@@ -3825,6 +3825,61 @@
    "tests": []
   },
   {
+   "module": "tests.unit.test_slurm_memory",
+   "path": "tests/unit/test_slurm_memory.py",
+   "doc": "IT-000 (RCA loop, infrastructure): sbatch refuses a --mem option next to a --mem-per-cpu / --mem-per-gpu",
+   "lines": 46,
+   "imports": [
+    "pathlib",
+    "re",
+    "unittest"
+   ],
+   "functions": [
+    {
+     "name": "scripts_called_with_mem",
+     "sig": "scripts_called_with_mem()",
+     "line": 16,
+     "doc": "Batch scripts whose submission carries a --mem= option (the next script named after it, same command)."
+    }
+   ],
+   "classes": [
+    {
+     "name": "SlurmMemory",
+     "line": 31,
+     "doc": "",
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "methods": [
+      {
+       "name": "test_extraction_submission_is_found",
+       "sig": "test_extraction_submission_is_found(self)",
+       "line": 32,
+       "doc": ""
+      },
+      {
+       "name": "test_no_per_cpu_memory_where_callers_pass_mem",
+       "sig": "test_no_per_cpu_memory_where_callers_pass_mem(self)",
+       "line": 35,
+       "doc": ""
+      }
+     ]
+    }
+   ],
+   "constants": [
+    "ROOT",
+    "SUBMITTERS",
+    "SCRIPT"
+   ],
+   "entry_point": true,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [],
+   "imported_by": [],
+   "tests": []
+  },
+  {
    "module": "tests.unit.test_wp03_forward_only",
    "path": "tests/unit/test_wp03_forward_only.py",
    "doc": "IT-005: the CT-HMM degradation stages can only move forward and failure is absorbing, for ANY parameters and",
@@ -14047,5 +14102,5 @@
    "wp09.train"
   ]
  },
- "structure_sha256": "95077f3b080b8ce08a6c254725466500474540b5d7df07ae44d821221e6641b7"
+ "structure_sha256": "90161b58ae72c592b079b49ad2aa0eea97814937362702ecf48921550c7d680d"
 }

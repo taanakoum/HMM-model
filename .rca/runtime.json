@@ -1,8 +1,11 @@
 {
  "brief_sha": "b364c1372c526d0ea0ba0a77d1989d1cc70a4c21e7341fcd91c9f7de4c7d5b83",
  "edits": {
-  "IT-000": []
+  "IT-000": [
+   "tests/unit/test_slurm_memory.py",
+   "slurm/cpu.sbatch"
+  ]
  },
  "stop_blocks": 0,
- "brief_at": "2026-12-08T00:40:22+01:00"
+ "brief_at": "2026-12-08T00:42:31+01:00"
 }
