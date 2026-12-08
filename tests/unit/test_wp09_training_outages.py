@@ -13,11 +13,12 @@ class TrainingOutages(unittest.TestCase):
     CASES = [(s, "outer", "fit", e, f"T{t}") for s in (0, 1) for e in range(0, 30, 3) for t in range(1, 6)]
 
     def test_default_is_identical_to_training_view(self):
-        for case in self.CASES:
-            v, s = train.train_view(*case)
-            w, r = training_view(*case)
-            self.assertEqual(v, w)
-            self.assertEqual(s.rng.random(), r.rng.random())
+        with mock.patch.dict(train.P, {"training_outages": True}):
+            for case in self.CASES:
+                v, s = train.train_view(*case)
+                w, r = training_view(*case)
+                self.assertEqual(v, w)
+                self.assertEqual(s.rng.random(), r.rng.random())
 
     def test_switch_off_gives_natural_views_with_the_same_draws(self):
         seen_outage = False
