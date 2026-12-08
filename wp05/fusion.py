@@ -25,6 +25,10 @@ class Fusion(nn.Module):
         if arm not in ("F0", "F1"):
             raise ValueError("Unknown fusion arm")
         self.arm = arm
+        # IT-002 switch (wp09 config fusion_carry_forward; default False = registered behaviour). When True the gate
+        # and F1 use, per modality, the fresh content or else the latest content delivered so far (its age and
+        # fresh/seen flags enter the gate), and F1 fires whenever >= 2 distinct modalities are present.
+        self.carry = False
         self.adapters = TokenAdapters()
         self.qscale = nn.ModuleList([CoordinateScale(5) for _ in range(3)])
         self.queries = nn.Parameter(torch.randn(3, 2, 64) * 0.02)
@@ -197,6 +201,11 @@ class Fusion(nn.Module):
                 )
             )
 
+        if self.carry:
+            present = fresh | seen
+            zf = torch.where(fresh[..., None], z, post)
+        else:
+            present, zf = fresh, z
         chi_pre = hist(pres, preages, before)
         chi_post = hist(posts, postages, ever)
         qa = torch.stack(qs, 2)
@@ -217,26 +226,32 @@ class Fusion(nn.Module):
         context = self.context(torch.cat((st.flatten(-2), chi_pre), -1))
         g = self.gate(
             torch.cat(
-                (z, qa, known, age[..., None], seen[..., None], fresh[..., None]), -1
+                (zf, qa, known, age[..., None], seen[..., None], fresh[..., None]), -1
             )
         ).squeeze(-1)
         active = fresh.any(-1)
         weights = torch.zeros_like(g)
         if active.any():
             weights[active] = (
-                g[active].masked_fill(~fresh[active], -torch.inf).softmax(-1)
+                g[active].masked_fill(~present[active], -torch.inf).softmax(-1)
             )
-        h0 = (weights[..., None] * z).sum(-2)
+        h0 = (weights[..., None] * zf).sum(-2)
+        cross = torch.zeros_like(active)
         h = h0
         if self.arm == "F1":
-            cross = b["interaction"] & (fresh.sum(-1) >= 2)
+            if self.carry:
+                cross = active & (present.sum(-1) >= 2)
+                vf = torch.where(fresh[..., None, None], v, post[..., None, :].expand_as(v))
+            else:
+                cross = b["interaction"] & (fresh.sum(-1) >= 2)
+                vf = v
             inter = torch.zeros_like(h0)
             if cross.any():
                 q = self.bottleneck + context[cross][:, None, :]
-                keys = self.knorm(v[cross].flatten(1, 2))
+                keys = self.knorm(vf[cross].flatten(1, 2))
                 bias = (
                     F.logsigmoid(g[cross])
-                    .masked_fill(~fresh[cross], -torch.inf)
+                    .masked_fill(~present[cross], -torch.inf)
                     .repeat_interleave(2, -1)
                 )
                 bias = bias[:, None, None, :].expand(-1, 4, 4, -1).reshape(-1, 4, 6)
@@ -298,6 +313,7 @@ class Fusion(nn.Module):
             h=h,
             active=active,
             fresh=fresh,
+            cross=cross,
             weights=weights,
             reliability=torch.where(fresh, g.sigmoid(), 0.0),
             chi_pre=chi_pre,
