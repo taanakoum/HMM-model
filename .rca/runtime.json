@@ -1,5 +1,5 @@
 {
- "brief_sha": "2132a491be050001478d165db9b3cc553798c0b9ffcef7b4e9c1959e2235efbc",
+ "brief_sha": "44a6385427377ed32f24b0071da96927b696e1a83c410b17c1e55b53f76c9bb5",
  "edits": {
   "IT-000": [
    "tests/unit/test_slurm_memory.py",
@@ -7,8 +7,11 @@
   ],
   "IT-001": [
    "tests/unit/test_wp09_training_outages.py"
+  ],
+  "IT-002": [
+   "tests/unit/test_wp05_fusion_carry.py"
   ]
  },
  "stop_blocks": 0,
- "brief_at": "2026-12-08T18:16:36+01:00"
+ "brief_at": "2026-12-08T18:23:31+01:00"
 }

@@ -21,7 +21,7 @@
    "module": "rca_analysis.baseline_report",
    "path": "rca_analysis/baseline_report.py",
    "doc": "Build the baseline documentation (docs/baseline/) from the harvested inner metrics of the RCA baseline run.",
-   "lines": 174,
+   "lines": 178,
    "imports": [
     "collections",
     "json",
@@ -3878,8 +3878,12 @@
     "wp05.batch",
     "wp05.fusion"
    ],
-   "imported_by": [],
-   "tests": []
+   "imported_by": [
+    "tests.unit.test_wp05_fusion_carry"
+   ],
+   "tests": [
+    "tests.unit.test_wp05_fusion_carry"
+   ]
   },
   {
    "module": "tests.unit.test_slurm_memory",
@@ -3992,6 +3996,93 @@
    "env": [],
    "internal_imports": [
     "wp03.model"
+   ],
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "module": "tests.unit.test_wp05_fusion_carry",
+   "path": "tests/unit/test_wp05_fusion_carry.py",
+   "doc": "IT-002: fusion_carry_forward switch (wp05.fusion.Fusion.carry).",
+   "lines": 95,
+   "imports": [
+    "tests.unit.test_missing_modality_fusion",
+    "tests.unit.test_missing_modality_fusion.B",
+    "tests.unit.test_missing_modality_fusion.MODS",
+    "tests.unit.test_missing_modality_fusion.N",
+    "tests.unit.test_missing_modality_fusion.batch",
+    "tests.unit.test_missing_modality_fusion.model",
+    "tests.unit.test_missing_modality_fusion.poison",
+    "torch",
+    "unittest",
+    "wp09.reference",
+    "wp09.reference.RefFusion",
+    "wp09.reference.make_fusion"
+   ],
+   "functions": [
+    {
+     "name": "carried",
+     "sig": "carried(arm)",
+     "line": 17,
+     "doc": ""
+    },
+    {
+     "name": "none",
+     "sig": "none()",
+     "line": 23,
+     "doc": ""
+    }
+   ],
+   "classes": [
+    {
+     "name": "FusionCarry",
+     "line": 27,
+     "doc": "",
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "methods": [
+      {
+       "name": "test_default_is_registered_fusion",
+       "sig": "test_default_is_registered_fusion(self)",
+       "line": 28,
+       "doc": ""
+      },
+      {
+       "name": "test_past_photo_is_weighed_with_later_force_and_f1_fires",
+       "sig": "test_past_photo_is_weighed_with_later_force_and_f1_fires(self)",
+       "line": 36,
+       "doc": ""
+      },
+      {
+       "name": "test_carry_is_causal",
+       "sig": "test_carry_is_causal(self)",
+       "line": 54,
+       "doc": ""
+      },
+      {
+       "name": "test_never_delivered_modality_has_no_influence_or_gradient",
+       "sig": "test_never_delivered_modality_has_no_influence_or_gradient(self)",
+       "line": 66,
+       "doc": ""
+      },
+      {
+       "name": "test_force_and_text_in_one_event_fire_without_root_flag",
+       "sig": "test_force_and_text_in_one_event_fire_without_root_flag(self)",
+       "line": 83,
+       "doc": ""
+      }
+     ]
+    }
+   ],
+   "constants": [],
+   "entry_point": true,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [
+    "tests.unit.test_missing_modality_fusion",
+    "wp09.reference"
    ],
    "imported_by": [],
    "tests": []
@@ -9064,7 +9155,7 @@
    "module": "wp05.fusion",
    "path": "wp05/fusion.py",
    "doc": "Direct-phase fusion on causal packet histories. No endpoints enter forward.",
-   "lines": 367,
+   "lines": 383,
    "imports": [
     "math",
     "torch",
@@ -9090,13 +9181,13 @@
     {
      "name": "distribution",
      "sig": "distribution(raw)",
-     "line": 336,
+     "line": 352,
      "doc": ""
     },
     {
      "name": "losses",
      "sig": "losses(out, target, query)",
-     "line": 342,
+     "line": 358,
      "doc": ""
     }
    ],
@@ -9118,13 +9209,13 @@
       {
        "name": "fit_scales",
        "sig": "fit_scales(self, by_tool, units)",
-       "line": 70,
+       "line": 74,
        "doc": ""
       },
       {
        "name": "forward",
        "sig": "forward(self, b, conditions, stream)",
-       "line": 89,
+       "line": 93,
        "doc": ""
       }
      ]
@@ -13110,7 +13201,7 @@
    "module": "wp09.reference",
    "path": "wp09/reference.py",
    "doc": "Idea 2 (registered 2026-11-28, arm A1r): each tool's encoder embeddings measured against its own early life.",
-   "lines": 211,
+   "lines": 214,
    "imports": [
     "math",
     "numpy",
@@ -13163,14 +13254,14 @@
     },
     {
      "name": "make_fusion",
-     "sig": "make_fusion(arm, options)",
+     "sig": "make_fusion(arm, options, carry)",
      "line": 204,
-     "doc": ""
+     "doc": "carry: IT-002 fusion_carry_forward switch (False = registered fusion; see wp05.fusion.Fusion.carry)."
     },
     {
      "name": "pack_for",
      "sig": "pack_for(fusion)",
-     "line": 208,
+     "line": 211,
      "doc": "The packing function a fusion module needs (references only for A1r)."
     }
    ],
@@ -13255,12 +13346,14 @@
    ],
    "imported_by": [
     "rca_analysis.tool_lab.tests.test_properties",
+    "tests.unit.test_wp05_fusion_carry",
     "tests.unit.test_wp09_ideas",
     "wp09.ensemble",
     "wp09.reforecast",
     "wp09.train"
    ],
    "tests": [
+    "tests.unit.test_wp05_fusion_carry",
     "tests.unit.test_wp09_ideas"
    ]
   },
@@ -13493,7 +13586,7 @@
    "module": "wp09.train",
    "path": "wp09/train.py",
    "doc": "One WP09 fit: (dataset, outer fold, architecture, seed, role in {inner0..3, refit}).",
-   "lines": 958,
+   "lines": 959,
    "imports": [
     "argparse",
     "collections",
@@ -13664,73 +13757,73 @@
     {
      "name": "inner_results",
      "sig": "inner_results(ds, k, arch, seed, freeze)",
-     "line": 741,
+     "line": 742,
      "doc": ""
     },
     {
      "name": "refit_epochs",
      "sig": "refit_epochs(ds, k, arch, seed, freeze)",
-     "line": 757,
+     "line": 758,
      "doc": ""
     },
     {
      "name": "calibration",
      "sig": "calibration(ds, k, arch, seed, freeze)",
-     "line": 765,
+     "line": 766,
      "doc": "APPROXIMATE empirical calibration (contract 9.8): fitted on inner models' OOF forecasts and"
     },
     {
      "name": "bag",
      "sig": "bag(ds, k, arch, seed, s, events, core, units, report)",
-     "line": 793,
+     "line": 794,
      "doc": "Idea 1 (configs/wp09.json 'ensemble'): equal-weight mixture of the 4 inner fits and this refit,"
     },
     {
      "name": "slurm_task",
      "sig": "slurm_task()",
-     "line": 817,
+     "line": 818,
      "doc": ""
     },
     {
      "name": "train_view",
      "sig": "train_view(seed, outer, inner, epoch, tool)",
-     "line": 824,
+     "line": 825,
      "doc": "Training view of one tool for one epoch. With P[\"training_outages\"] false (IT-001 ablation) every training"
     },
     {
      "name": "acquire",
      "sig": "acquire(dest)",
-     "line": 834,
+     "line": 835,
      "doc": "Exclusive per-fit lock: two array elements can never run the same fit concurrently."
     },
     {
      "name": "run_task",
      "sig": "run_task(ds, k, arch, seed, role, ceilings, skip_freeze)",
-     "line": 860,
+     "line": 861,
      "doc": ""
     },
     {
      "name": "report_labels_for",
      "sig": "report_labels_for(ds, units, series)",
-     "line": 880,
+     "line": 881,
      "doc": "Unsealed runs only: labels of `units` for reporting after training (never for training)."
     },
     {
      "name": "threads",
      "sig": "threads()",
-     "line": 889,
+     "line": 890,
      "doc": ""
     },
     {
      "name": "_run_locked",
      "sig": "_run_locked(ds, k, arch, seed, role, ceilings, freeze, dest)",
-     "line": 893,
+     "line": 894,
      "doc": ""
     },
     {
      "name": "main",
      "sig": "main()",
-     "line": 944,
+     "line": 945,
      "doc": ""
     }
    ],
@@ -14226,5 +14319,5 @@
    "wp09.train"
   ]
  },
- "structure_sha256": "59a8e64890971be21fbf5e754cb65ff9cffc1132c0b8488c0fb5fa5dc7bbc18e"
+ "structure_sha256": "e3eae768e77c9669d1a0e5ee83dd9047b4b1352bf8ad82d2b8781e4228842e95"
 }

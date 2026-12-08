@@ -75,7 +75,7 @@
  },
  "tools_per_update": 2,
  "training_outages": true,
- "fusion_carry_forward": false,
+ "fusion_carry_forward": true,
  "training_views": "wp05.replay.training_view(seed, sha(outer train), sha(fit units), epoch, tool): deterministic dependency-aware outage curriculum",
  "inner": "For outer fold k and inner rotation r: validation = folds[k].inner[r].validation; monitor = first remaining outer-training tool in sha256('wp09-monitor|ds|k|r|tool') order; fit = the rest. Each phase stops after `patience` epochs without improvement of the monitor's registered outage-suite criterion (wp05.pilot.criterion over suites(large=False)); the best-epoch state is restored.",
  "refit": "Fit on all outer-training tools of fold k, each phase run for the median (rounded half up) of the four inner best epochs, with the same per-phase cosine schedule spanning the ceiling. No monitor, no test labels.",

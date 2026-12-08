@@ -6,7 +6,7 @@
 ## Loop status
 
 - Status: **running** since 2026-12-08T10:14:33+01:00 (resumed by user)
-- Open iteration: none
+- Open iteration: IT-002 patching: Joint fusion: carry the latest delivered modalities forward; F1 fires on >=2 distinct modalities
 - Baseline: {"commit": "437202036b5070d181cad813c4cf3e5d23a8d505", "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"}
 - References: proxy `None`, full `IT-000-full-62330da-1208-074802`
 - Outer-test peeks: 1 (milestones 1)
@@ -67,12 +67,28 @@
 - Q-005 [open] Zero-modality-dropout comparison needs a code change (no overlay key controls the outage curriculum in wp05/replay.py:training_view); code changes need an iteration in 'patching', and IT-000 is 'running'. Close IT-000 now (accepted baseline) and run the comparison as IT-001? Options: A: close IT-000, run ablation as IT-001 (recommended) | B: keep IT-000 open (needs a ledger tool change by the owner). Why: Owner asked for the ablation before closing IT-000
 - Q-006 [answered] Close IT-000 now so code changes can start? Then IT-001 = zero modality dropout ablation, IT-002 = first-passage timing fix (H-003). Options: A: close IT-000; run IT-001 dropout ablation then IT-002 passage fix | B: other order. Why: No overlay can do either; code changes need a new iteration **Answer (2026-12-08T10:10:29+01:00):** Owner: close IT-000, run IT-001 zero modality dropout; assess whether IT-002 will give a significant improvement.
 - Q-007 [answered] IT-000 cannot close: tools/rca/guard_tests.py (lines 155-157) refuses any artifacts/wp01 diff between IT-000's open commit 4372020 and HEAD, which includes the owner-authorised byte-exact release restore 62330da (Q-001). Owner to exempt 62330da in guard_tests.py (protected). Options: A: owner patches guard_tests.py and commits; agent closes IT-000 and runs IT-001. Why: close refuses even with --override **Answer (2026-12-08T10:14:33+01:00):** Owner patched guard_tests.py to exempt 62330da.
+- Q-008 [open] Publish the IT-001 dropout report and 34 other local commits to origin/rca-loop by re-publishing IT-000 with publish.py? Options: yes: re-publish IT-000 (pushes report, switch, bad-node notes, ledger) | no: wait until IT-002 is accepted and publish with it. Why: publish.py refuses rejected iterations; pushing via the accepted baseline is the owner's call
 
 ## Milestones and exposure
 
 - M-001 run `IT-000-full-62330da-1208-074802` opened 2026-12-08T10:00:38+01:00 closed 2026-12-08T10:01:08+01:00: post-hoc, adaptively exposed. confirmatory baseline
 
 ## Iterations (newest first)
+
+### IT-002: Joint fusion: carry the latest delivered modalities forward; F1 fires on >=2 distinct modalities
+
+- Class: FUSION; status **patching**; decision **-**
+- Opened 2026-12-08T18:20:13+01:00 at `8a179cde95`; commits -
+- Hypotheses: -; suggestion: -
+- Files changed: -
+
+**Hypothesis.** H-005: F1 cross-attention never fires on Nonastreda (photos arrive on their own inspection events; report text shares the force root), and the fusion gate never weighs a photo against force, so A1 = A0. Carrying the latest delivered content of each modality forward (with its age in the gate) and letting F1 fire on >=2 distinct present modalities (force+text count as distinct) lets the model fuse each pass's photo with force and text on every later reading
+
+**Evidence before the change.** IT-000-full-62330da-1208-074802: f1_interaction_events 0 on every A1/A1r/A1rw fit; gate_weight_when_competing image null; A1 673 vs A0 667 inner MAE
+
+**Prediction.** If true: f1 interaction > 0 on most events; A1 beats A0 and the baseline A1 by >= 30 s inner natural MAE with outage views no worse. If false: interaction fires but MAE moves < 15 s
+
+**Plan.** config switch fusion_carry_forward (default false = registered); wp05/fusion.py uses fresh-or-carried content in gate and F1; diagnostics count real F1 events; tests; proxy A0/A1/A1rw paired vs baseline; causality probe
 
 ### IT-001: Ablation: zero modality dropout (no training outage curriculum)
 

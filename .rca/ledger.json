@@ -363,6 +363,25 @@
    "override": null,
    "sensitive_justification": "tests/unit/test_wp09_training_outages.py is a new test (adds checks only): default switch reproduces wp05.replay.training_view exactly; switch off gives natural views with identical sampler draws. No existing test changed.",
    "keep_reason": "training_outages switch (default true = registered behaviour, proven identical by tests/unit/test_wp09_training_outages.py) is instrumentation worth keeping for future robustness ablations; the report docs and generator change are documentation"
+  },
+  {
+   "id": "IT-002",
+   "title": "Joint fusion: carry the latest delivered modalities forward; F1 fires on >=2 distinct modalities",
+   "class": "FUSION",
+   "hypothesis": "H-005: F1 cross-attention never fires on Nonastreda (photos arrive on their own inspection events; report text shares the force root), and the fusion gate never weighs a photo against force, so A1 = A0. Carrying the latest delivered content of each modality forward (with its age in the gate) and letting F1 fire on >=2 distinct present modalities (force+text count as distinct) lets the model fuse each pass's photo with force and text on every later reading",
+   "evidence": "IT-000-full-62330da-1208-074802: f1_interaction_events 0 on every A1/A1r/A1rw fit; gate_weight_when_competing image null; A1 673 vs A0 667 inner MAE",
+   "prediction": "If true: f1 interaction > 0 on most events; A1 beats A0 and the baseline A1 by >= 30 s inner natural MAE with outage views no worse. If false: interaction fires but MAE moves < 15 s",
+   "plan": "config switch fusion_carry_forward (default false = registered); wp05/fusion.py uses fresh-or-carried content in gate and F1; diagnostics count real F1 events; tests; proxy A0/A1/A1rw paired vs baseline; causality probe",
+   "hypothesis_ids": [],
+   "suggestion": null,
+   "status": "patching",
+   "opened": "2026-12-08T18:20:13+01:00",
+   "commit_open": "8a179cde956fcd383035e66ca06b0618f1c61699",
+   "commits": [],
+   "runs": [],
+   "notes": [],
+   "files_changed": [],
+   "wide": false
   }
  ],
  "milestones": [
@@ -477,6 +496,19 @@
    "iteration": "IT-000",
    "answer": "Owner patched guard_tests.py to exempt 62330da.",
    "answered": "2026-12-08T10:14:33+01:00"
+  },
+  {
+   "id": "Q-008",
+   "question": "Publish the IT-001 dropout report and 34 other local commits to origin/rca-loop by re-publishing IT-000 with publish.py?",
+   "options": [
+    "yes: re-publish IT-000 (pushes report, switch, bad-node notes, ledger)",
+    "no: wait until IT-002 is accepted and publish with it"
+   ],
+   "why": "publish.py refuses rejected iterations; pushing via the accepted baseline is the owner's call",
+   "blocking": false,
+   "status": "open",
+   "asked": "2026-12-08T18:19:12+01:00",
+   "iteration": null
   }
  ],
  "events": [
@@ -828,6 +860,16 @@
    "cmd": "close",
    "iteration": "IT-001",
    "decision": "rejected"
+  },
+  {
+   "t": "2026-12-08T18:19:12+01:00",
+   "cmd": "ask",
+   "id": "Q-008"
+  },
+  {
+   "t": "2026-12-08T18:20:13+01:00",
+   "cmd": "open",
+   "iteration": "IT-002"
   }
  ]
 }
