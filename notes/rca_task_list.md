@@ -1,6 +1,6 @@
 # RCA task list (owner instructions, 2026-12-08) — keep until every item is done
 
-1. [running] IT-001 zero modality dropout (A1, A1rw; folds 0-4, inner0-3, seed 0) -> report as an extension of the baseline
+1. [running] IT-001 zero modality dropout: A1 20/20 + A1rw fold 0 in IT-001-proxy-f77645c-1208-101624 (proxy jobs hit the 01:30 limit); A1rw folds 1-2 and 3-4 restaged as two 8-fit runs
    (paired vs baseline; natural + outage views), add a section to docs/baseline/BASELINE_REPORT.md, commit + publish.
 2. [planned] IT-002 fusion (H-005, S-006, S-007), behind a config switch whose default is unchanged:
    a. F1 gate: >= 2 distinct modalities fire interaction (force + maintenance-log text count as distinct sources;

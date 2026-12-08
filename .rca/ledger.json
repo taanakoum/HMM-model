@@ -303,7 +303,8 @@
    "commit_open": "98b28470d69c399e7dbca73f6e8ccd3842a88035",
    "commits": [],
    "runs": [
-    "IT-001-proxy-f77645c-1208-101624"
+    "IT-001-proxy-f77645c-1208-101624",
+    "IT-001-proxy-d0664f2-1208-115153"
    ],
    "notes": [
     {
@@ -313,6 +314,10 @@
     {
      "t": "2026-12-08T10:18:39+01:00",
      "text": "Life-third decomposition (baseline inner OOF, run IT-000-full-62330da-1208-074802, natural view, equal-tool MAE s; third = tau/(tau+RUL)). Early: neural 742-827 vs elapsed 761 (skill -0.09..+0.02; data-limited, no arm beats elapsed). Mid: neural 632-685 vs elapsed 760 (skill +0.10..+0.17; where the model earns its gain). Late: neural 557 (A1rw) - 797 (A2) vs elapsed 618; raw first passage 412-483. First passage is 2500-2800 s early. Gating test: using first passage when the filtered last-stage probability exceeds a cross-fold threshold never helps (chosen threshold 1.01 = never, all arms): the HMM posterior does not identify late life, and first passage looks good late only because it is uniformly short (passage/y median 0.164). Decision: rescaling (S-004) cannot add stage information; next architectural step (IT-002) = physics-tied HMM stages supervised by wear bands from fit-tool readings (last band ends at the 110 um threshold), training-only labels, CT-HMM invariants kept."
+    },
+    {
+     "t": "2026-12-08T11:51:58+01:00",
+     "text": "staged IT-001-proxy-d0664f2-1208-115153 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3027908', 'tests': '3027909', 'train': '3027910', 'harvest': '3027911'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)"
     }
    ],
    "files_changed": [],
@@ -735,6 +740,12 @@
    "t": "2026-12-08T10:33:48+01:00",
    "cmd": "suggest add",
    "id": "S-007"
+  },
+  {
+   "t": "2026-12-08T11:51:58+01:00",
+   "cmd": "stage",
+   "run": "IT-001-proxy-d0664f2-1208-115153",
+   "mode": "proxy"
   }
  ]
 }

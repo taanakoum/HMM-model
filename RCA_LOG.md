@@ -27,6 +27,7 @@
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1r | 666.4 | 1638.8 | 713.8 | 0.066 | 746.8 | 8.373 | 0.897 | 1.60 | 105 | 6.12 | 124 min |
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1rw | 657.7 | 1706.3 | 713.8 | 0.079 | 624.0 | 8.299 | 0.895 | 1.93 | 105 | 6.12 | 124 min |
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A2 | 717.4 | 1505.9 | 713.8 | -0.005 | 900.0 | 8.330 | 0.899 | 1.94 | 105 | 6.12 | 124 min |
+| IT-001-proxy-d0664f2-1208-115153 | IT-001 | proxy | d0664f29 | submitted | – | – | – | – | – | – | – | – | – | – | – | – |
 | IT-001-proxy-f77645c-1208-101624 | IT-001 | proxy | f77645c4 | submitted | – | – | – | – | – | – | – | – | – | – | – | – |
 
 ## Root-cause board
@@ -85,11 +86,13 @@
 **Runs.**
 
 - `IT-001-proxy-f77645c-1208-101624` proxy submitted scope {'dataset': 'nonastreda', 'archs': ['A1', 'A1rw'], 'folds': [0, 1, 2, 3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3026203', 'tests': '3026204', 'train': '3026225', 'harvest': '3026226'} GPU-h – wall – min errors 0
+- `IT-001-proxy-d0664f2-1208-115153` proxy submitted scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3027908', 'tests': '3027909', 'train': '3027910', 'harvest': '3027911'} GPU-h – wall – min errors 0
 
 **Notes and reasoning log.**
 
 - 2026-12-08T10:16:28+01:00: staged IT-001-proxy-f77645c-1208-101624 (proxy, 40 fits, est 0.52 GPU-h, jobs {'prepare': '3026203', 'tests': '3026204', 'train': '3026225', 'harvest': '3026226'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
 - 2026-12-08T10:18:39+01:00: Life-third decomposition (baseline inner OOF, run IT-000-full-62330da-1208-074802, natural view, equal-tool MAE s; third = tau/(tau+RUL)). Early: neural 742-827 vs elapsed 761 (skill -0.09..+0.02; data-limited, no arm beats elapsed). Mid: neural 632-685 vs elapsed 760 (skill +0.10..+0.17; where the model earns its gain). Late: neural 557 (A1rw) - 797 (A2) vs elapsed 618; raw first passage 412-483. First passage is 2500-2800 s early. Gating test: using first passage when the filtered last-stage probability exceeds a cross-fold threshold never helps (chosen threshold 1.01 = never, all arms): the HMM posterior does not identify late life, and first passage looks good late only because it is uniformly short (passage/y median 0.164). Decision: rescaling (S-004) cannot add stage information; next architectural step (IT-002) = physics-tied HMM stages supervised by wear bands from fit-tool readings (last band ends at the 110 um threshold), training-only labels, CT-HMM invariants kept.
+- 2026-12-08T11:51:58+01:00: staged IT-001-proxy-d0664f2-1208-115153 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3027908', 'tests': '3027909', 'train': '3027910', 'harvest': '3027911'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
 
 ### IT-000: Baseline: registered v6 protocol, unchanged
 
