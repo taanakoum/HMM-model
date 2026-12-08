@@ -63,6 +63,34 @@
      "text": "Run IT-000-full-62330da-1208-074802 inner OOF feed/natural, 7140 forecasts: passage/y median 0.164 (p10 0.069, p90 0.586). Units consistent (wp03/core.py:log_kernel TIME_SCALE). One cross-fold scale factor cuts passage MAE: A0 1535->1247, A1 1594->1179, A1r 1639->1126, A1rw 1706->892, A2 1506->988 s; still above elapsed 714 s."
     }
    ]
+  },
+  {
+   "id": "H-004",
+   "class": "ARCHITECTURE",
+   "statement": "HMM stages are not aligned with physical degradation: the filtered stage posterior does not identify late life, so first passage carries no timing information; tying stages to wear bands from fit-tool readings will make first passage informative",
+   "status": "open",
+   "created": "2026-12-08T10:18:39+01:00",
+   "evidence": [
+    {
+     "t": "2026-12-08T10:18:39+01:00",
+     "iter": null,
+     "text": "Baseline inner: last-stage-probability gate never selected (all arms); passage/y median 0.164; first passage early 2500-2800 s vs late 412-483 s; A1rw (wear head) has best late-life MAE 557 vs 618 elapsed"
+    }
+   ]
+  },
+  {
+   "id": "H-005",
+   "class": "FUSION",
+   "statement": "Images never fuse jointly with force/text: photos arrive on separate inspection events and wp05.replay marks a packet interactive only with >=2 modalities from >=2 independent roots (report text derives from force), so the gate never weighs image against another modality and F1 cross-modal interaction never fires (A1 = A0 + unused parameters); the HMM observation (PCA of h) never sees a joint force+image state",
+   "status": "open",
+   "created": "2026-12-08T10:23:03+01:00",
+   "evidence": [
+    {
+     "t": "2026-12-08T10:23:03+01:00",
+     "iter": null,
+     "text": "Baseline health (IT-000-full-62330da-1208-074802): gate_weight_when_competing image = None and f1_interaction_rate = 0.0 in every arm; fresh shares force 0.42 / image 0.58 / text 0.42 (disjoint events); A0 inner 667 vs A1 673 (no F1 benefit). Images do reach the neural readout via chi_post history summaries."
+    }
+   ]
   }
  ],
  "suggestions": [
@@ -139,6 +167,21 @@
    "status": "open",
    "created": "2026-12-08T10:08:34+01:00",
    "priority": 150.0,
+   "sources": []
+  },
+  {
+   "id": "S-006",
+   "class": "FUSION",
+   "title": "Joint fusion with carried-forward modalities: gate over every seen modality (latest released embedding + age), so pass-end states include the latest photo and F1 interaction can fire",
+   "rationale": "H-005: no fused state ever contains image with force/text. Causal: a carried photo was released by its own earlier inspection. The gate already takes age/seen inputs; the change masks by seen instead of fresh and counts carried modalities as distinct roots.",
+   "expected": "F1 interaction > 0; A1 below A0 by > MDE; HMM observations carry wear-photo evidence at every pass end",
+   "cost_gpu_h": 1.0,
+   "p_success": 0.45,
+   "gain_s": 50.0,
+   "risk": "Stale images could dominate; outage robustness must be rechecked",
+   "status": "open",
+   "created": "2026-12-08T10:23:03+01:00",
+   "priority": 22.5,
    "sources": []
   }
  ],
@@ -233,12 +276,23 @@
    "plan": "config key training_outages (default true = unchanged) + test; commit; commit false; proxy A1,A1rw folds 0-4 inner0-3 seed 0; paired vs baseline fits; revert the false commit",
    "hypothesis_ids": [],
    "suggestion": null,
-   "status": "patching",
+   "status": "running",
    "opened": "2026-12-08T10:15:09+01:00",
    "commit_open": "98b28470d69c399e7dbca73f6e8ccd3842a88035",
    "commits": [],
-   "runs": [],
-   "notes": [],
+   "runs": [
+    "IT-001-proxy-f77645c-1208-101624"
+   ],
+   "notes": [
+    {
+     "t": "2026-12-08T10:16:28+01:00",
+     "text": "staged IT-001-proxy-f77645c-1208-101624 (proxy, 40 fits, est 0.52 GPU-h, jobs {'prepare': '3026203', 'tests': '3026204', 'train': '3026225', 'harvest': '3026226'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)"
+    },
+    {
+     "t": "2026-12-08T10:18:39+01:00",
+     "text": "Life-third decomposition (baseline inner OOF, run IT-000-full-62330da-1208-074802, natural view, equal-tool MAE s; third = tau/(tau+RUL)). Early: neural 742-827 vs elapsed 761 (skill -0.09..+0.02; data-limited, no arm beats elapsed). Mid: neural 632-685 vs elapsed 760 (skill +0.10..+0.17; where the model earns its gain). Late: neural 557 (A1rw) - 797 (A2) vs elapsed 618; raw first passage 412-483. First passage is 2500-2800 s early. Gating test: using first passage when the filtered last-stage probability exceeds a cross-fold threshold never helps (chosen threshold 1.01 = never, all arms): the HMM posterior does not identify late life, and first passage looks good late only because it is uniformly short (passage/y median 0.164). Decision: rescaling (S-004) cannot add stage information; next architectural step (IT-002) = physics-tied HMM stages supervised by wear bands from fit-tool readings (last band ends at the 110 um threshold), training-only labels, CT-HMM invariants kept."
+    }
+   ],
    "files_changed": [],
    "wide": false
   }
@@ -622,6 +676,32 @@
    "t": "2026-12-08T10:15:09+01:00",
    "cmd": "open",
    "iteration": "IT-001"
+  },
+  {
+   "t": "2026-12-08T10:16:28+01:00",
+   "cmd": "stage",
+   "run": "IT-001-proxy-f77645c-1208-101624",
+   "mode": "proxy"
+  },
+  {
+   "t": "2026-12-08T10:18:39+01:00",
+   "cmd": "note",
+   "iteration": "IT-001"
+  },
+  {
+   "t": "2026-12-08T10:18:39+01:00",
+   "cmd": "hypo add",
+   "id": "H-004"
+  },
+  {
+   "t": "2026-12-08T10:23:03+01:00",
+   "cmd": "hypo add",
+   "id": "H-005"
+  },
+  {
+   "t": "2026-12-08T10:23:03+01:00",
+   "cmd": "suggest add",
+   "id": "S-006"
   }
  ]
 }

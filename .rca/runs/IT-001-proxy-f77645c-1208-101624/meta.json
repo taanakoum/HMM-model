@@ -1,0 +1,78 @@
+{
+ "run_id": "IT-001-proxy-f77645c-1208-101624",
+ "iteration": "IT-001",
+ "mode": "proxy",
+ "commit": "f77645c4077d7a2f7b5670663fdfefaa513d6090",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-f77645c-1208-101624",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1",
+   "A1rw"
+  ],
+  "folds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 40,
+ "elements": 3,
+ "workers": 8,
+ "est_gpu_hours": 0.52,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802",
+ "justify": "IT-001 dropout ablation, paired with baseline A1/A1rw inner fits",
+ "jobs": {
+  "prepare": "3026203",
+  "tests": "3026204",
+  "train": "3026225",
+  "harvest": "3026226"
+ },
+ "status": "submitted",
+ "submitted_at": "2026-12-08T10:16:28+01:00",
+ "submitted_epoch": 1796721388.2765493,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [],
+ "gpu_hours": null,
+ "wall_minutes": null
+}

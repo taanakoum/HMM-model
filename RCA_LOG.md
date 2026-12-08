@@ -6,7 +6,7 @@
 ## Loop status
 
 - Status: **running** since 2026-12-08T10:14:33+01:00 (resumed by user)
-- Open iteration: IT-001 patching: Ablation: zero modality dropout (no training outage curriculum)
+- Open iteration: IT-001 running: Ablation: zero modality dropout (no training outage curriculum)
 - Baseline: {"commit": "437202036b5070d181cad813c4cf3e5d23a8d505", "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"}
 - References: proxy `None`, full `IT-000-full-62330da-1208-074802`
 - Outer-test peeks: 1 (milestones 1)
@@ -27,6 +27,7 @@
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1r | 666.4 | 1638.8 | 713.8 | 0.066 | 746.8 | 8.373 | 0.897 | 1.60 | 105 | 6.12 | 124 min |
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1rw | 657.7 | 1706.3 | 713.8 | 0.079 | 624.0 | 8.299 | 0.895 | 1.93 | 105 | 6.12 | 124 min |
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A2 | 717.4 | 1505.9 | 713.8 | -0.005 | 900.0 | 8.330 | 0.899 | 1.94 | 105 | 6.12 | 124 min |
+| IT-001-proxy-f77645c-1208-101624 | IT-001 | proxy | f77645c4 | submitted | – | – | – | – | – | – | – | – | – | – | – | – |
 
 ## Root-cause board
 
@@ -35,6 +36,8 @@
 | H-001 | INFRASTRUCTURE | **open** | Full-run fits may hit the 04:00:00 wp09_gpu limit: 25 Nonastreda configurations (125 fits + studies, stage.py assumes 115) and the LoRA wear sensor training inside every A1rw fit, with ARCH_FACTOR for A1rw missing in tools/rca/stage.py and no sensor cost in wp09/jobs.py | code-cartographer report 2026-12-08, verified: tools/rca/stage.py:37 ARCH_FACTOR lacks A1rw; wp09/jobs.py:38 A1rw 1.2 without sensor term; slurm/wp09_gpu.sbatch |
 | H-002 | EVALUATION | **refuted** | The separately reported inspection setting may read outer-test labels: wp09.inspection.run loads the full targets.json and keeps y for refits when seal_test=false; life_thirds/inspection --outer have no milestone check | Code read wp09/inspection.py:run (commit 26b8399): predicted tools' forecasts use a prior fitted on training tools only (train endpoints and readings up to thei |
 | H-003 | PIPELINE_BUG | **open** | The first-passage forecast is never trained on lifetime: passage_mean = 100*gamma.(-T)^-1.1 (wp06/model.py:predict) depends only on HMM rates fitted by observation likelihood; no loss term ties absorption time to RUL, so it is ~6x too short | Run IT-000-full-62330da-1208-074802 inner OOF feed/natural, 7140 forecasts: passage/y median 0.164 (p10 0.069, p90 0.586). Units consistent (wp03/core.py:log_ke |
+| H-004 | ARCHITECTURE | **open** | HMM stages are not aligned with physical degradation: the filtered stage posterior does not identify late life, so first passage carries no timing information; tying stages to wear bands from fit-tool readings will make first passage informative | Baseline inner: last-stage-probability gate never selected (all arms); passage/y median 0.164; first passage early 2500-2800 s vs late 412-483 s; A1rw (wear hea |
+| H-005 | FUSION | **open** | Images never fuse jointly with force/text: photos arrive on separate inspection events and wp05.replay marks a packet interactive only with >=2 modalities from >=2 independent roots (report text derives from force), so the gate never weighs image against another modality and F1 cross-modal interaction never fires (A1 = A0 + unused parameters); the HMM observation (PCA of h) never sees a joint force+image state | Baseline health (IT-000-full-62330da-1208-074802): gate_weight_when_competing image = None and f1_interaction_rate = 0.0 in every arm; fresh shares force 0.42 / |
 
 ## Suggestions backlog (priority = p_success x gain_s / max(cost_gpu_h, 0.1))
 
@@ -45,6 +48,7 @@
 | S-005 | 150.0 | open | CALIBRATION_UNCERTAINTY | Shrink neural RUL toward elapsed life with an inner-OOF blend weight | Offline cross-fold blend (w ~0.6): A0 667->648, A1 673->658, A1r 666->645, A1rw 658->630, A2 717->690 s inner. | -15..-28 s inner MAE (about the MDE) | 0.10 | Small gain; owner asked to skip small gains for now |
 | S-004 | 106.7 | open | ARCHITECTURE | Train first-passage timing: add a fit-tool passage loss or OOF scale calibration of the HMM time scale | H-003: absorption times are ~6x too short; offline cross-fold scale gives -40..-48% passage MAE and lowers J by ~0.25*(passage gap). | passage MAE below 1000 s for A1rw; primary MAE unchanged | 1.50 | Post-hoc scale is label-scoped calibration (inner OOF only); a trained loss may perturb the HMM |
 | S-003 | 60.0 | open | EVALUATION | Isotonic label sensitivity: rescore with the isotonic wear-threshold variant | Laptop IT-000 chose power-law smoothing of the wear readings (endpoint SD 36 s against 93 s for isotonic) and ships an isotonic variant. Conclusions must not hinge on the smoother: score the same fits | Ranking against elapsed and constant controls unchanged and MAE shift below the MDE; otherwise label smoothing is a conf | 0.05 | Sensitivity report only; scoring stays on the registered labels (invariant) |
+| S-006 | 22.5 | open | FUSION | Joint fusion with carried-forward modalities: gate over every seen modality (latest released embedding + age), so pass-end states include the latest photo and F1 interaction can fire | H-005: no fused state ever contains image with force/text. Causal: a carried photo was released by its own earlier inspection. The gate already takes age/seen inputs; the change masks by seen instead  | F1 interaction > 0; A1 below A0 by > MDE; HMM observations carry wear-photo evidence at every pass end | 1.00 | Stale images could dominate; outage robustness must be rechecked |
 
 ## Questions for the user
 
@@ -64,7 +68,7 @@
 
 ### IT-001: Ablation: zero modality dropout (no training outage curriculum)
 
-- Class: TRAINING_SETUP; status **patching**; decision **-**
+- Class: TRAINING_SETUP; status **running**; decision **-**
 - Opened 2026-12-08T10:15:09+01:00 at `98b28470d6`; commits -
 - Hypotheses: -; suggestion: -
 - Files changed: -
@@ -76,6 +80,15 @@
 **Prediction.** If true: with zero dropout natural MAE changes < MDE (25 s) and mean/worst outage-view MAE rise clearly. If false: natural MAE improves by > MDE without outage-view degradation
 
 **Plan.** config key training_outages (default true = unchanged) + test; commit; commit false; proxy A1,A1rw folds 0-4 inner0-3 seed 0; paired vs baseline fits; revert the false commit
+
+**Runs.**
+
+- `IT-001-proxy-f77645c-1208-101624` proxy submitted scope {'dataset': 'nonastreda', 'archs': ['A1', 'A1rw'], 'folds': [0, 1, 2, 3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3026203', 'tests': '3026204', 'train': '3026225', 'harvest': '3026226'} GPU-h – wall – min errors 0
+
+**Notes and reasoning log.**
+
+- 2026-12-08T10:16:28+01:00: staged IT-001-proxy-f77645c-1208-101624 (proxy, 40 fits, est 0.52 GPU-h, jobs {'prepare': '3026203', 'tests': '3026204', 'train': '3026225', 'harvest': '3026226'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T10:18:39+01:00: Life-third decomposition (baseline inner OOF, run IT-000-full-62330da-1208-074802, natural view, equal-tool MAE s; third = tau/(tau+RUL)). Early: neural 742-827 vs elapsed 761 (skill -0.09..+0.02; data-limited, no arm beats elapsed). Mid: neural 632-685 vs elapsed 760 (skill +0.10..+0.17; where the model earns its gain). Late: neural 557 (A1rw) - 797 (A2) vs elapsed 618; raw first passage 412-483. First passage is 2500-2800 s early. Gating test: using first passage when the filtered last-stage probability exceeds a cross-fold threshold never helps (chosen threshold 1.01 = never, all arms): the HMM posterior does not identify late life, and first passage looks good late only because it is uniformly short (passage/y median 0.164). Decision: rescaling (S-004) cannot add stage information; next architectural step (IT-002) = physics-tied HMM stages supervised by wear bands from fit-tool readings (last band ends at the 110 um threshold), training-only labels, CT-HMM invariants kept.
 
 ### IT-000: Baseline: registered v6 protocol, unchanged
 
