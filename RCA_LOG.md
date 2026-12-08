@@ -6,7 +6,7 @@
 ## Loop status
 
 - Status: **running** since 2026-12-08T10:14:33+01:00 (resumed by user)
-- Open iteration: IT-001 running: Ablation: zero modality dropout (no training outage curriculum)
+- Open iteration: none
 - Baseline: {"commit": "437202036b5070d181cad813c4cf3e5d23a8d505", "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"}
 - References: proxy `None`, full `IT-000-full-62330da-1208-074802`
 - Outer-test peeks: 1 (milestones 1)
@@ -29,10 +29,10 @@
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A2 | 717.4 | 1505.9 | 713.8 | -0.005 | 900.0 | 8.330 | 0.899 | 1.94 | 105 | 6.12 | 124 min |
 | IT-001-proxy-41a5a46-1208-122507 | IT-001 | proxy | 41a5a46e | failed | – | – | – | – | – | – | – | – | – | – | 0.03 | 34 min |
 | IT-001-proxy-8a061cd-1208-115245 | IT-001 | proxy | 8a061cd7 | failed | – | – | – | – | – | – | – | – | – | – | 0.34 | 31 min |
-| IT-001-proxy-8d43c09-1208-125945 | IT-001 | proxy | 8d43c094 | submitted | – | – | – | – | – | – | – | – | – | – | – | – |
+| IT-001-proxy-8d43c09-1208-125945 | IT-001 | proxy | 8d43c094 | harvested | A1rw | 714.6 | 1529.7 | 748.9 | 0.046 | 701.3 | 8.746 | 0.788 | 1.73 | 9 | 0.50 | 313 min |
 | IT-001-proxy-ced0299-1208-122556 | IT-001 | proxy | ced02999 | failed | – | – | – | – | – | – | – | – | – | – | 0.03 | 33 min |
 | IT-001-proxy-d0664f2-1208-115153 | IT-001 | proxy | d0664f29 | failed | – | – | – | – | – | – | – | – | – | – | 0.36 | 32 min |
-| IT-001-proxy-f66110b-1208-125921 | IT-001 | proxy | f66110bb | submitted | – | – | – | – | – | – | – | – | – | – | – | – |
+| IT-001-proxy-f66110b-1208-125921 | IT-001 | proxy | f66110bb | harvested | A1rw | 568.7 | 1651.1 | 648.7 | 0.123 | 519.7 | 8.600 | 0.772 | 1.96 | 8 | 0.55 | 220 min |
 | IT-001-proxy-f77645c-1208-101624 | IT-001 | proxy | f77645c4 | harvested | A1 | 728.2 | 1513.2 | 713.8 | -0.020 | 886.3 | 8.715 | 0.808 | 2.24 | 29 | 4.50 | 102 min |
 | IT-001-proxy-f77645c-1208-101624 | IT-001 | proxy | f77645c4 | harvested | A1rw | 677.8 | 1740.0 | 557.9 | -0.215 | 659.5 | 8.966 | 0.788 | 2.21 | 29 | 4.50 | 102 min |
 
@@ -76,10 +76,10 @@
 
 ### IT-001: Ablation: zero modality dropout (no training outage curriculum)
 
-- Class: TRAINING_SETUP; status **running**; decision **-**
+- Class: TRAINING_SETUP; status **closed**; decision **rejected**
 - Opened 2026-12-08T10:15:09+01:00 at `98b28470d6`; commits -
 - Hypotheses: -; suggestion: -
-- Files changed: -
+- Files changed: configs/wp09.json, tests/unit/test_wp09_training_outages.py, wp09/train.py
 
 **Hypothesis.** The training outage curriculum (wp05.replay.training_view, up to 60% outage views) buys robustness to missing modalities at little natural-view cost
 
@@ -96,8 +96,8 @@
 - `IT-001-proxy-8a061cd-1208-115245` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3027918', 'tests': '3027919', 'train': '3027920', 'harvest': '3027921'} GPU-h 0.34 wall 31 min errors 9
 - `IT-001-proxy-41a5a46-1208-122507` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028432', 'tests': '3028433', 'train': '3028434', 'harvest': '3028435'} GPU-h 0.03 wall 34 min errors 7
 - `IT-001-proxy-ced0299-1208-122556` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028439', 'tests': '3028440', 'train': '3028441', 'harvest': '3028442'} GPU-h 0.03 wall 33 min errors 8
-- `IT-001-proxy-f66110b-1208-125921` proxy submitted scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028510', 'tests': '3028511', 'train': '3028512', 'harvest': '3028513'} GPU-h – wall – min errors 0
-- `IT-001-proxy-8d43c09-1208-125945` proxy submitted scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028514', 'tests': '3028515', 'train': '3028516', 'harvest': '3028517'} GPU-h – wall – min errors 0
+- `IT-001-proxy-f66110b-1208-125921` proxy harvested scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028510', 'tests': '3028511', 'train': '3028512', 'harvest': '3028513'} GPU-h 0.55 wall 220 min errors 5
+- `IT-001-proxy-8d43c09-1208-125945` proxy harvested scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028514', 'tests': '3028515', 'train': '3028516', 'harvest': '3028517'} GPU-h 0.50 wall 313 min errors 5
 
 **Notes and reasoning log.**
 
@@ -110,6 +110,14 @@
 - 2026-12-08T12:59:25+01:00: staged IT-001-proxy-f66110b-1208-125921 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028510', 'tests': '3028511', 'train': '3028512', 'harvest': '3028513'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
 - 2026-12-08T12:59:49+01:00: staged IT-001-proxy-8d43c09-1208-125945 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028514', 'tests': '3028515', 'train': '3028516', 'harvest': '3028517'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
 - 2026-12-08T18:14:59+01:00: IT-001 RESULT (40 paired fits; runs IT-001-proxy-f77645c-1208-101624, IT-001-proxy-f66110b-1208-125921, IT-001-proxy-8d43c09-1208-125945 vs IT-000-full-62330da-1208-074802; inner OOF equal-tool MAE s). Zero dropout: A1 natural 673->728 (+55, worse on 8/10 tools), A1rw 658->655 (-3); mean outage view A1 774->865, A1rw 773->826; worst view A1 992->1064, A1rw 1038->1076; IT view A1 745->1064, T view A1 809->1061; first passage A1 1594->1513, A1rw 1706->1580 (10/10). Fits 2.8x slower (median 3444 vs 1234 s). Prediction 'if true' confirmed: dropout buys robustness at no natural cost (and helps A1 natural). Keep the curriculum. Report: docs/baseline/IT001_DROPOUT_ABLATION.md.
+
+**Decision: rejected** (2026-12-08T18:16:38+01:00).
+
+Reasoning: Zero modality dropout is not adopted: it degrades robustness (mean outage view +91 s A1, +53 s A1rw) and A1 natural MAE (+55 s, 8/10 tools); A1rw natural unchanged. Hypothesis that the curriculum buys robustness at no natural cost is supported. The training_outages switch stays at the registered default (true); the ablation commits were reverted at HEAD.
+
+Proof: 40 paired inner fits: IT-001-proxy-f77645c-1208-101624, IT-001-proxy-f66110b-1208-125921, IT-001-proxy-8d43c09-1208-125945 vs IT-000-full-62330da-1208-074802; docs/baseline/IT001_DROPOUT_ABLATION.md.
+
+Sensitive files justification: tests/unit/test_wp09_training_outages.py is a new test (adds checks only): default switch reproduces wp05.replay.training_view exactly; switch off gives natural views with identical sampler draws. No existing test changed.
 
 ### IT-000: Baseline: registered v6 protocol, unchanged
 
