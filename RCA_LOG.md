@@ -29,6 +29,7 @@
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A2 | 717.4 | 1505.9 | 713.8 | -0.005 | 900.0 | 8.330 | 0.899 | 1.94 | 105 | 6.12 | 124 min |
 | IT-001-proxy-41a5a46-1208-122507 | IT-001 | proxy | 41a5a46e | failed | – | – | – | – | – | – | – | – | – | – | 0.03 | 34 min |
 | IT-001-proxy-8a061cd-1208-115245 | IT-001 | proxy | 8a061cd7 | failed | – | – | – | – | – | – | – | – | – | – | 0.34 | 31 min |
+| IT-001-proxy-8d43c09-1208-125945 | IT-001 | proxy | 8d43c094 | submitted | – | – | – | – | – | – | – | – | – | – | – | – |
 | IT-001-proxy-ced0299-1208-122556 | IT-001 | proxy | ced02999 | failed | – | – | – | – | – | – | – | – | – | – | 0.03 | 33 min |
 | IT-001-proxy-d0664f2-1208-115153 | IT-001 | proxy | d0664f29 | failed | – | – | – | – | – | – | – | – | – | – | 0.36 | 32 min |
 | IT-001-proxy-f66110b-1208-125921 | IT-001 | proxy | f66110bb | submitted | – | – | – | – | – | – | – | – | – | – | – | – |
@@ -96,6 +97,7 @@
 - `IT-001-proxy-41a5a46-1208-122507` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028432', 'tests': '3028433', 'train': '3028434', 'harvest': '3028435'} GPU-h 0.03 wall 34 min errors 7
 - `IT-001-proxy-ced0299-1208-122556` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028439', 'tests': '3028440', 'train': '3028441', 'harvest': '3028442'} GPU-h 0.03 wall 33 min errors 8
 - `IT-001-proxy-f66110b-1208-125921` proxy submitted scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028510', 'tests': '3028511', 'train': '3028512', 'harvest': '3028513'} GPU-h – wall – min errors 0
+- `IT-001-proxy-8d43c09-1208-125945` proxy submitted scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028514', 'tests': '3028515', 'train': '3028516', 'harvest': '3028517'} GPU-h – wall – min errors 0
 
 **Notes and reasoning log.**
 
@@ -106,6 +108,8 @@
 - 2026-12-08T12:25:16+01:00: staged IT-001-proxy-41a5a46-1208-122507 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028432', 'tests': '3028433', 'train': '3028434', 'harvest': '3028435'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
 - 2026-12-08T12:26:08+01:00: staged IT-001-proxy-ced0299-1208-122556 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028439', 'tests': '3028440', 'train': '3028441', 'harvest': '3028442'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
 - 2026-12-08T12:59:25+01:00: staged IT-001-proxy-f66110b-1208-125921 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028510', 'tests': '3028511', 'train': '3028512', 'harvest': '3028513'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T12:59:49+01:00: staged IT-001-proxy-8d43c09-1208-125945 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028514', 'tests': '3028515', 'train': '3028516', 'harvest': '3028517'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T18:14:59+01:00: IT-001 RESULT (40 paired fits; runs IT-001-proxy-f77645c-1208-101624, IT-001-proxy-f66110b-1208-125921, IT-001-proxy-8d43c09-1208-125945 vs IT-000-full-62330da-1208-074802; inner OOF equal-tool MAE s). Zero dropout: A1 natural 673->728 (+55, worse on 8/10 tools), A1rw 658->655 (-3); mean outage view A1 774->865, A1rw 773->826; worst view A1 992->1064, A1rw 1038->1076; IT view A1 745->1064, T view A1 809->1061; first passage A1 1594->1513, A1rw 1706->1580 (10/10). Fits 2.8x slower (median 3444 vs 1234 s). Prediction 'if true' confirmed: dropout buys robustness at no natural cost (and helps A1 natural). Keep the curriculum. Report: docs/baseline/IT001_DROPOUT_ABLATION.md.
 
 ### IT-000: Baseline: registered v6 protocol, unchanged
 
