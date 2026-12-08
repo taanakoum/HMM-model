@@ -5,7 +5,7 @@
 
 ## Loop status
 
-- Status: **running** since 2026-12-08T00:36:42+01:00 (initialised)
+- Status: **running** since 2026-12-08T03:11:08+01:00 (resumed by user)
 - Open iteration: IT-000 running: Baseline: registered v6 protocol, unchanged
 - Baseline: {"commit": "437202036b5070d181cad813c4cf3e5d23a8d505", "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"}
 - References: proxy `None`, full `None`
@@ -19,12 +19,14 @@
 
 | run | iter | mode | commit | status | arch | MAE | first-passage MAE | elapsed MAE | skill vs elapsed | near-end MAE | NLL | cov90 | gen. ratio | warnings | GPU-h | wall |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| IT-000-full-54bbd31-1208-004311 | IT-000 | full | 54bbd315 | running | – | – | – | – | – | – | – | – | – | – | – | – |
+| IT-000-full-54bbd31-1208-004311 | IT-000 | full | 54bbd315 | harvested | – | – | – | – | – | – | – | – | – | 0 | 0.04 | 5 min |
 
 ## Root-cause board
 
 | id | class | status | statement | evidence (latest) |
 |---|---|---|---|---|
+| H-001 | INFRASTRUCTURE | **open** | Full-run fits may hit the 04:00:00 wp09_gpu limit: 25 Nonastreda configurations (125 fits + studies, stage.py assumes 115) and the LoRA wear sensor training inside every A1rw fit, with ARCH_FACTOR for A1rw missing in tools/rca/stage.py and no sensor cost in wp09/jobs.py | code-cartographer report 2026-12-08, verified: tools/rca/stage.py:37 ARCH_FACTOR lacks A1rw; wp09/jobs.py:38 A1rw 1.2 without sensor term; slurm/wp09_gpu.sbatch |
+| H-002 | EVALUATION | **refuted** | The separately reported inspection setting may read outer-test labels: wp09.inspection.run loads the full targets.json and keeps y for refits when seal_test=false; life_thirds/inspection --outer have no milestone check | Code read wp09/inspection.py:run (commit 26b8399): predicted tools' forecasts use a prior fitted on training tools only (train endpoints and readings up to thei |
 
 ## Suggestions backlog (priority = p_success x gain_s / max(cost_gpu_h, 0.1))
 
@@ -36,6 +38,7 @@
 
 ## Questions for the user
 
+- Q-001 [answered] Run IT-000-full-54bbd31-1208-004311 failed at extraction: 'Acquisition checksum mismatch' on the WP01 release.json. Every artifacts/wp01/releases/** file in this repo is stored with LF line endings, while the pinned SHA-256 values (configs/wp02.json wp01_manifest_sha256 and the per-file hashes in release.json) are of the CRLF bytes: 22/22 release files fail as stored and 22/22 pass after LF->CRLF; the earlier loop's snapshot p14-rca/runs/IT-000-full-9f9e2a4-1206-002730 holds the exact CRLF bytes (22/22 pass). The release is protected (owner only). How should it be restored? Options: A: owner restores CRLF bytes (copy from the old snapshot), adds '/artifacts/wp01/releases/** -text' to .gitattributes and commits; I restage the baseline | B: owner authorises me to do A inside IT-000 as an infrastructure fix (byte-exact copy, verified against every pinned hash). Why: Every run of this branch fails at the first extraction stage until the release bytes match their pins **Answer (2026-12-08T03:11:08+01:00):** Owner (2026-12-08): option B, full permission to do what is necessary to make the baseline run finish.
 
 ## Milestones and exposure
 
@@ -59,7 +62,7 @@
 
 **Runs.**
 
-- `IT-000-full-54bbd31-1208-004311` full running scope {'dataset': 'as registered', 'archs': 'all registered', 'folds': 'all', 'seeds': 'as registered', 'roles': 'inner+refit+bag+studies'} jobs {'extract': '3024716', 'prepare': '3024717', 'tests': '3024718', 'gpucheck': '3024719', 'train': '3024720', 'harvest': '3024721'} GPU-h – wall – min errors 0
+- `IT-000-full-54bbd31-1208-004311` full harvested scope {'dataset': 'as registered', 'archs': 'all registered', 'folds': 'all', 'seeds': 'as registered', 'roles': 'inner+refit+bag+studies'} jobs {'extract': '3024716', 'prepare': '3024717', 'tests': '3024718', 'gpucheck': '3024719', 'train': '3024720', 'harvest': '3024721'} GPU-h 0.04 wall 5 min errors 2
 
 **Notes and reasoning log.**
 

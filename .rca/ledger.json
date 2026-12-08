@@ -4,8 +4,8 @@
  "project": "Forecast remaining useful life (cutting seconds) of unseen tools on Nonastreda (later MATWI) with frozen-encoder multimodal fusion + factorial continuous-time HMM, beating the elapsed-life and constant controls on equal-tool MAE with honest uncertainty.",
  "loop": {
   "status": "running",
-  "reason": "initialised",
-  "since": "2026-12-08T00:36:42+01:00"
+  "reason": "resumed by user",
+  "since": "2026-12-08T03:11:08+01:00"
  },
  "baseline": {
   "commit": "437202036b5070d181cad813c4cf3e5d23a8d505",
@@ -15,7 +15,42 @@
   "proxy": null,
   "full": null
  },
- "hypotheses": [],
+ "hypotheses": [
+  {
+   "id": "H-001",
+   "class": "INFRASTRUCTURE",
+   "statement": "Full-run fits may hit the 04:00:00 wp09_gpu limit: 25 Nonastreda configurations (125 fits + studies, stage.py assumes 115) and the LoRA wear sensor training inside every A1rw fit, with ARCH_FACTOR for A1rw missing in tools/rca/stage.py and no sensor cost in wp09/jobs.py",
+   "status": "open",
+   "created": "2026-12-08T00:45:58+01:00",
+   "evidence": [
+    {
+     "t": "2026-12-08T00:45:58+01:00",
+     "iter": null,
+     "text": "code-cartographer report 2026-12-08, verified: tools/rca/stage.py:37 ARCH_FACTOR lacks A1rw; wp09/jobs.py:38 A1rw 1.2 without sensor term; slurm/wp09_gpu.sbatch --time=04:00:00. Test on run IT-000-full-54bbd31-1208-004311: TIMEOUT or truncated A1rw fits."
+    }
+   ]
+  },
+  {
+   "id": "H-002",
+   "class": "EVALUATION",
+   "statement": "The separately reported inspection setting may read outer-test labels: wp09.inspection.run loads the full targets.json and keeps y for refits when seal_test=false; life_thirds/inspection --outer have no milestone check",
+   "status": "refuted",
+   "created": "2026-12-08T00:45:58+01:00",
+   "evidence": [
+    {
+     "t": "2026-12-08T00:45:58+01:00",
+     "iter": null,
+     "text": "code-cartographer report 2026-12-08 (wp09/inspection.py:run). Not part of the label-free model; must be verified before any inspection/sensor number is reported (integrity-guard)."
+    },
+    {
+     "t": "2026-12-08T00:46:22+01:00",
+     "iter": null,
+     "text": "Code read wp09/inspection.py:run (commit 26b8399): predicted tools' forecasts use a prior fitted on training tools only (train endpoints and readings up to their endpoints) plus their own readings; outer-test labels enter only as rec['y'] for scoring, and only in refit files because configs/wp09.json seal_test=false (the same unsealed protocol as the main fits). summary() defaults to outer=False and collect_wp09.sh calls it so. No forecast leakage. Residual risk is procedural: refit inspection/sensor files and life_thirds --outer must be read only inside a milestone (rule 4); the code does not enforce it."
+    }
+   ],
+   "updated": "2026-12-08T00:46:22+01:00"
+  }
+ ],
  "suggestions": [
   {
    "id": "S-001",
@@ -102,7 +137,23 @@
  "milestones": [],
  "test_peeks": 0,
  "fidelity": [],
- "questions": [],
+ "questions": [
+  {
+   "id": "Q-001",
+   "question": "Run IT-000-full-54bbd31-1208-004311 failed at extraction: 'Acquisition checksum mismatch' on the WP01 release.json. Every artifacts/wp01/releases/** file in this repo is stored with LF line endings, while the pinned SHA-256 values (configs/wp02.json wp01_manifest_sha256 and the per-file hashes in release.json) are of the CRLF bytes: 22/22 release files fail as stored and 22/22 pass after LF->CRLF; the earlier loop's snapshot p14-rca/runs/IT-000-full-9f9e2a4-1206-002730 holds the exact CRLF bytes (22/22 pass). The release is protected (owner only). How should it be restored?",
+   "options": [
+    "A: owner restores CRLF bytes (copy from the old snapshot), adds '/artifacts/wp01/releases/** -text' to .gitattributes and commits; I restage the baseline",
+    "B: owner authorises me to do A inside IT-000 as an infrastructure fix (byte-exact copy, verified against every pinned hash)"
+   ],
+   "why": "Every run of this branch fails at the first extraction stage until the release bytes match their pins",
+   "blocking": false,
+   "status": "answered",
+   "asked": "2026-12-08T00:49:49+01:00",
+   "iteration": "IT-000",
+   "answer": "Owner (2026-12-08): option B, full permission to do what is necessary to make the baseline run finish.",
+   "answered": "2026-12-08T03:11:08+01:00"
+  }
+ ],
  "events": [
   {
    "t": "2026-12-08T00:36:42+01:00",
@@ -143,6 +194,41 @@
    "t": "2026-12-08T00:45:22+01:00",
    "cmd": "suggest add",
    "id": "S-003"
+  },
+  {
+   "t": "2026-12-08T00:45:58+01:00",
+   "cmd": "hypo add",
+   "id": "H-001"
+  },
+  {
+   "t": "2026-12-08T00:45:58+01:00",
+   "cmd": "hypo add",
+   "id": "H-002"
+  },
+  {
+   "t": "2026-12-08T00:46:22+01:00",
+   "cmd": "hypo set",
+   "id": "H-002",
+   "status": "refuted"
+  },
+  {
+   "t": "2026-12-08T00:49:49+01:00",
+   "cmd": "ask",
+   "id": "Q-001"
+  },
+  {
+   "t": "2026-12-08T00:50:09+01:00",
+   "cmd": "halt",
+   "reason": "escalated"
+  },
+  {
+   "t": "2026-12-08T03:11:08+01:00",
+   "cmd": "resume"
+  },
+  {
+   "t": "2026-12-08T03:11:08+01:00",
+   "cmd": "answer",
+   "id": "Q-001"
   }
  ]
 }

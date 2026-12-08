@@ -29,26 +29,44 @@
   "train": "3024720",
   "harvest": "3024721"
  },
- "status": "running",
+ "status": "harvested",
  "submitted_at": "2026-12-08T00:43:12+01:00",
  "submitted_epoch": 1796686992.216224,
  "overlay": null,
  "tag": "",
  "tests_skipped": false,
  "linked_caches": [],
- "errors": [],
- "gpu_hours": null,
- "wall_minutes": null,
+ "errors": [
+  {
+   "t": "2026-12-08T00:50:09+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-000-extract-3024716.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"<frozen runpy>\", line 198, in _run_module_as_main |   File \"<frozen runpy>\", line 88, in _run_code |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp09/extract.py\", line 126, in <module> |     print(x.stage, f\"{stage(x.stage):.0f}s\", flush=True) |                       ^^^^^^^^^^^^^^ |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp09/extract.py\", line 37, in stage |     rel = paths.AllToolRelease() |           ^^^^^^^^^^^^^^^^^^^^^^ |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp02/data.py\", line 29, in __init__ |     verify(self.root/\"release.json\",CFG[\"wp01_manifest_sha256\"]) |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp01/acquire.py\", line 60, in verify |     raise ValueError(f\"Acquisition checksum mismatch: {path}\") | ValueError: Acquisition checksum mismatch: /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/artifacts/wp01/releases/ac0d595d6273a04d3004056e5a62db24691516a9fdffbdff752efdd562951c40/release.json | extraction stage descriptors failed (exit 1); rerun to resume"
+  },
+  {
+   "t": "2026-12-08T00:50:09+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-000-harvest-3024721.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"<stdin>\", line 5, in <module> |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp09/train.py\", line 101, in check_freeze |     raise RuntimeError(\"configs/wp09-freeze.json missing: run python -B -m wp09.freeze\") | RuntimeError: configs/wp09-freeze.json missing: run python -B -m wp09.freeze | Traceback (most recent call last): |   File \"<frozen runpy>\", line 198, in _run_module_as_main |   File \"<frozen runpy>\", line 88, in _run_code |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp09/inspection.py\", line 250, in <module> |     main() |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp09/inspection.py\", line 241, in main |     for k in range(len(Release().read(f\"{ds}/folds.json\"))): |                        ^^^^^^^^^ |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp02/data.py\", line 29, in __init__ |     verify(self.root/\"release.json\",CFG[\"wp01_manifest_sha256\"]) |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311/wp01/acquire.py\", line 60, in verify |     raise ValueError(f\"Acquisition ch..."
+  }
+ ],
+ "gpu_hours": 0.045,
+ "wall_minutes": 4.7,
  "_states": {
-  "extract": "RUNNING",
-  "prepare": "PENDING",
-  "tests": "PENDING",
-  "gpucheck": "RUNNING",
-  "train": "PENDING",
-  "harvest": "PENDING"
+  "extract": "FAILED",
+  "prepare": "FAILED",
+  "tests": "FAILED",
+  "gpucheck": "COMPLETED",
+  "train": "FAILED",
+  "harvest": "COMPLETED"
  },
- "_seen_errors": [],
- "last_monitor": "2026-12-08T00:44:28+01:00 IT-000-full-54bbd31-1208-004311 [running] extract:RUNNING, prepare:PENDING, tests:PENDING, gpucheck:RUNNING, train:PENDING, harvest:PENDING | fits 0/115 failed 0",
+ "_seen_errors": [
+  "a0c5778c8f83",
+  "becf034bc47e"
+ ],
+ "last_monitor": "2026-12-08T00:50:09+01:00 IT-000-full-54bbd31-1208-004311 [harvested] extract:FAILED, prepare:FAILED, tests:FAILED, gpucheck:COMPLETED, train:FAILED, harvest:COMPLETED | fits 0/115 failed 0 | errors 2",
  "progress": {
   "done": 0,
   "total": 115,
@@ -56,7 +74,25 @@
   "started": 0,
   "fit_wall_median_s": null,
   "fit_wall_max_s": null,
-  "last_activity_epoch": 1796687050.5440106,
+  "last_activity_epoch": 1796687274.700235,
   "eta_minutes": null
- }
+ },
+ "train_queue_minutes": null,
+ "harvest": {
+  "mode": "full",
+  "finished": "2026-12-08T00:47:54+01:00",
+  "fits_ok_lines": 0,
+  "fits_failed": 0,
+  "steps": {
+   "collect": 2,
+   "score_inner": 0,
+   "score_test": 1,
+   "recompute": 1,
+   "test_metrics": 1,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": "FAILED",
+ "finished_at": "2026-12-08T00:50:09+01:00"
 }

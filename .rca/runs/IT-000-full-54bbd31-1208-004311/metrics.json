@@ -1,0 +1,49 @@
+{
+ "kind": "rca inner metrics",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311",
+ "freeze_sha256": null,
+ "other_freeze_fits": 0,
+ "scope": {
+  "dataset": null,
+  "folds": [],
+  "seeds": [],
+  "roles": [],
+  "archs": []
+ },
+ "devices": [],
+ "integrity": {
+  "leakage_violations": [],
+  "leakage_ok": true,
+  "causality_probe": {
+   "status": "skipped",
+   "checked": 0,
+   "max_abs_diff_s": 0.0,
+   "reason": "FileNotFoundError: Build WP09 features first: python -B -m wp09.extract"
+  },
+  "causality_failures": [],
+  "tests_job": "FAILED"
+ },
+ "summary": {},
+ "per_tool": {},
+ "health": {},
+ "warnings": {
+  "total": 0,
+  "fits_with_warnings": 0,
+  "by_kind": {},
+  "per_fit": {}
+ },
+ "wall": {
+  "fits": 0,
+  "median_s": null,
+  "total_s": 0
+ },
+ "occurrences": [],
+ "crosscheck": {
+  "status": "ok",
+  "max_rel_diff": 0.0,
+  "occurrences": 0
+ },
+ "fits_failed": 0,
+ "gpu_names": null,
+ "tests": "FAILED"
+}

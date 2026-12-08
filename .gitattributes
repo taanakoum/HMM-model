@@ -1,2 +1,3 @@
 # pinned by SHA-256 in configs/wp09.json: never convert line endings
 labelsets/** -text
+/artifacts/wp01/releases/** -text
