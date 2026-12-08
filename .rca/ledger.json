@@ -306,7 +306,9 @@
     "IT-001-proxy-f77645c-1208-101624",
     "IT-001-proxy-d0664f2-1208-115153",
     "IT-001-proxy-8a061cd-1208-115245",
-    "IT-001-proxy-41a5a46-1208-122507"
+    "IT-001-proxy-41a5a46-1208-122507",
+    "IT-001-proxy-ced0299-1208-122556",
+    "IT-001-proxy-f66110b-1208-125921"
    ],
    "notes": [
     {
@@ -328,6 +330,14 @@
     {
      "t": "2026-12-08T12:25:16+01:00",
      "text": "staged IT-001-proxy-41a5a46-1208-122507 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028432', 'tests': '3028433', 'train': '3028434', 'harvest': '3028435'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)"
+    },
+    {
+     "t": "2026-12-08T12:26:08+01:00",
+     "text": "staged IT-001-proxy-ced0299-1208-122556 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028439', 'tests': '3028440', 'train': '3028441', 'harvest': '3028442'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)"
+    },
+    {
+     "t": "2026-12-08T12:59:25+01:00",
+     "text": "staged IT-001-proxy-f66110b-1208-125921 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028510', 'tests': '3028511', 'train': '3028512', 'harvest': '3028513'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)"
     }
    ],
    "files_changed": [],
@@ -767,6 +777,18 @@
    "t": "2026-12-08T12:25:16+01:00",
    "cmd": "stage",
    "run": "IT-001-proxy-41a5a46-1208-122507",
+   "mode": "proxy"
+  },
+  {
+   "t": "2026-12-08T12:26:08+01:00",
+   "cmd": "stage",
+   "run": "IT-001-proxy-ced0299-1208-122556",
+   "mode": "proxy"
+  },
+  {
+   "t": "2026-12-08T12:59:25+01:00",
+   "cmd": "stage",
+   "run": "IT-001-proxy-f66110b-1208-125921",
    "mode": "proxy"
   }
  ]

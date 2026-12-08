@@ -1,0 +1,162 @@
+{
+ "run_id": "IT-001-proxy-ced0299-1208-122556",
+ "iteration": "IT-001",
+ "mode": "proxy",
+ "commit": "ced0299924727cd40db55902ca9d5dea7aa52597",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-ced0299-1208-122556",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rw"
+  ],
+  "folds": [
+   3,
+   4
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 8,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.09,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802",
+ "justify": "IT-001 completion: A1rw folds 3-4 (retry; ruche-gpu16 excluded after CUDA launch failures)",
+ "jobs": {
+  "prepare": "3028439",
+  "tests": "3028440",
+  "train": "3028441",
+  "harvest": "3028442"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-08T12:26:08+01:00",
+ "submitted_epoch": 1796729168.6561952,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [
+  {
+   "t": "2026-12-08T12:59:08+01:00",
+   "kind": "job cancelled",
+   "log": "rca-it-001-harvest-3028442.out",
+   "line": "[2026-12-08T12:59:04.154] error: *** JOB 3028442 ON node025 CANCELLED AT 2026-12-08T12:59:04 DUE to SIGNAL Terminated ***",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T12:59:08+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-001-proxy-3028441_0.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"<string>\", line 1, in <module> |   File \"/gpfs/users/alakoummo/.conda/envs/p14/lib/python3.11/site-packages/torch/cuda/__init__.py\", line 591, in _lazy_init |     torch._C._cuda_init() | RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. | BAD GPU NODE: ruche-gpu13.cluster"
+  },
+  {
+   "t": "2026-12-08T12:59:08+01:00",
+   "kind": "bad GPU node",
+   "log": "rca-it-001-proxy-3028441_0.out",
+   "line": "BAD GPU NODE: ruche-gpu13.cluster",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T12:59:08+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-001-tests-3028440.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-ced0299-1208-122556/tests/unit/test_wp09.py\", line 237, in test_hub_snapshot_verifies_every_file |     self.assertTrue(paths.hub_snapshot(kind).is_dir()) |                     ^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-ced0299-1208-122556/wp09/paths.py\", line 123, in hub_snapshot |     raise ValueError(f\"{f} differs from the audited checkpoint bytes\") | ValueError: /gpfs/workdir/alakoummo/hf_cache/hub/models--paris-noah--Mantis-8M/snapshots/bc7d5ab40c02133386a28e2c127f35c17c86901d/config.json differs from the audited checkpoint bytes |  | ====================================================================== | ERROR: test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes (test_wp09.RucheEncoders.test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes) | ---------------------------------------------------------------------- | Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-ced0299-1208-122556/tests/unit/test_wp09.py\", line 255, in test_prefetch_requests_exact_pinned_files_and_r..."
+  },
+  {
+   "t": "2026-12-08T12:59:08+01:00",
+   "kind": "cache/encoder checksum mismatch",
+   "log": "rca-it-001-tests-3028440.out",
+   "line": "raise ValueError(f\"{f} differs from the audited checkpoint bytes\")",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T12:59:08+01:00",
+   "kind": "cache/encoder checksum mismatch",
+   "log": "rca-it-001-tests-3028440.out",
+   "line": "ValueError: /gpfs/workdir/alakoummo/hf_cache/hub/models--paris-noah--Mantis-8M/snapshots/bc7d5ab40c02133386a28e2c127f35c17c86901d/config.json differs from the audited checkpoint bytes",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T12:59:08+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-tests-3028440.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T12:59:08+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-tests-3028440.out",
+   "line": "FAILED (failures=1, errors=2, skipped=4)",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.026,
+ "wall_minutes": 32.9,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [
+  "5d7720833b43",
+  "893fa56bd362",
+  "a0765774ddc0",
+  "a745b6e30705",
+  "c0846a8067ac",
+  "ce37a20b46e0",
+  "d664b4a49bda",
+  "f1b9da67b5f7"
+ ],
+ "train_queue_minutes": 29.9,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-08T12:59:08+01:00",
+ "last_monitor": "2026-12-08T12:59:08+01:00 IT-001-proxy-ced0299-1208-122556 [failed] prepare:COMPLETED, tests:FAILED, train:FAILED, harvest:FAILED | fits 23/8 failed 2 | errors 8",
+ "progress": {
+  "done": 23,
+  "total": 8,
+  "failed": 2,
+  "started": 0,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796731144.1548152,
+  "eta_minutes": null
+ }
+}
