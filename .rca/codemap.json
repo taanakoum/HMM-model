@@ -5571,7 +5571,7 @@
    "module": "tests.unit.test_wp09_training_outages",
    "path": "tests/unit/test_wp09_training_outages.py",
    "doc": "IT-001: configs/wp09.json `training_outages` switches the training outage curriculum (modality dropout).",
-   "lines": 37,
+   "lines": 38,
    "imports": [
     "unittest",
     "unittest.mock",
@@ -5599,7 +5599,7 @@
       {
        "name": "test_switch_off_gives_natural_views_with_the_same_draws",
        "sig": "test_switch_off_gives_natural_views_with_the_same_draws(self)",
-       "line": 22,
+       "line": 23,
        "doc": ""
       }
      ]

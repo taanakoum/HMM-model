@@ -69,7 +69,7 @@ Cross-cutting facts: encoders frozen on CPU extraction; HMM float64; fold-local 
 | Source-development evaluation (WP07) | wp07/, wp07_repair/ | 11 | 1542 | wp07.audit, wp07.nested, wp07.verify, wp07_repair.evaluate, wp07_repair.forecast, wp07_repair.geometry, wp07_repair.train, wp07_repair.warning |
 | Final run: extract, freeze, train, jobs, score, diagnose, bag, references (WP09) | wp09/ | 19 | 4106 | wp09.diagnose, wp09.ensemble, wp09.extract, wp09.fewshot, wp09.freeze, wp09.inspection, wp09.jobs, wp09.life_thirds, wp09.pack_data, wp09.prefetch, wp09.recompute, wp09.reforecast, wp09.score, wp09.train, wp09.wear_sensor |
 | Ruche job scripts | slurm/, scripts/ | 12 | 63 | scripts.wp09_gate |
-| Tests | tests/ | 24 | 3660 | tests.test_wp01, tests.test_wp02, tests.unit.test_missing_modality_fusion, tests.unit.test_slurm_memory, tests.unit.test_wp03_forward_only, tests.unit.test_wp09, tests.unit.test_wp09_diagnostics, tests.unit.test_wp09_e2e, tests.unit.test_wp09_fewshot, tests.unit.test_wp09_ideas, tests.unit.test_wp09 |
+| Tests | tests/ | 24 | 3661 | tests.test_wp01, tests.test_wp02, tests.unit.test_missing_modality_fusion, tests.unit.test_slurm_memory, tests.unit.test_wp03_forward_only, tests.unit.test_wp09, tests.unit.test_wp09_diagnostics, tests.unit.test_wp09_e2e, tests.unit.test_wp09_fewshot, tests.unit.test_wp09_ideas, tests.unit.test_wp09 |
 | RCA loop tools | tools/ | 16 | 3311 | tools.rca.calibrate, tools.rca.codemap, tools.rca.compare, tools.rca.guard_tests, tools.rca.leakage_probe, tools.rca.ledger, tools.rca.metrics, tools.rca.monitor, tools.rca.prune, tools.rca.publish, tools.rca.run_fits, tools.rca.search, tools.rca.stage |
 
 ## Package dependency graph
@@ -1077,7 +1077,7 @@ IT-007: the LoRA wear sensor runs inside A1rw fits (so every run chain includes 
   - `test_refit_epochs_is_the_median_of_inner_sensors(self)` L59
   - `test_a1rw_is_registered_with_the_sensor(self)` L69
 
-### tests.unit.test_wp09_training_outages (`tests/unit/test_wp09_training_outages.py`, 37 lines, CLI)
+### tests.unit.test_wp09_training_outages (`tests/unit/test_wp09_training_outages.py`, 38 lines, CLI)
 
 IT-001: configs/wp09.json `training_outages` switches the training outage curriculum (modality dropout).
 
@@ -1085,7 +1085,7 @@ IT-001: configs/wp09.json `training_outages` switches the training outage curric
 - configs: configs/wp09.json
 - class `TrainingOutages`(unittest.TestCase) L12: 
   - `test_default_is_identical_to_training_view(self)` L15
-  - `test_switch_off_gives_natural_views_with_the_same_draws(self)` L22
+  - `test_switch_off_gives_natural_views_with_the_same_draws(self)` L23
 
 ### tests.unit.test_wp09_wear_aux (`tests/unit/test_wp09_wear_aux.py`, 119 lines, CLI)
 
