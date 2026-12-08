@@ -397,3 +397,7 @@ forecasts.
 
 **Tests:** `tests/unit/test_wp09_sensor_in_fit.py` 6/6. `test_wp09_wear_aux` gains an assertion that the
 CPU fit records the skip (6/6).
+
+## 2026-12-08: Outer-test exposure, RCA milestone M-001 (confirmatory baseline)
+
+Outer-test results of run IT-000-full-62330da-1208-074802 (branch head 4372020 plus infrastructure fixes 54bbd31, 62330da) were read once inside milestone M-001 (counted test peek 1). Selected model equal-tool MAE 638 s vs elapsed life 719 s (paired -81 s, 95% CI [-345, 185], 6/10 tools). An earlier unintended glimpse of three refit MAE warning lines (2026-12-08 ~08:55) is recorded in RCA_LOG.md. No selection was made on outer-test numbers.

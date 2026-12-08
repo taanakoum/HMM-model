@@ -433,7 +433,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         us = list(np.random.default_rng([seed, epoch]).permutation(fit))
         for i in range(0, len(us), P["tools_per_update"]):
             units = us[i: i + P["tools_per_update"]]
-            trs = [get(u, *training_view(seed, outer_d, fit_d, epoch, u), train=True) for u in units]
+            trs = [get(u, *train_view(seed, outer_d, fit_d, epoch, u), train=True) for u in units]
             ctx = [UNKNOWN_CONTEXT if condition_hidden(seed, epoch, u, drop_p) else s[u].context for u in units]
             b = batch(units, trs, contexts=ctx)
             yield units, trs, b, targets(trs, b)
@@ -819,6 +819,16 @@ def slurm_task():
 
     job = os.environ.get("SLURM_ARRAY_JOB_ID") or os.environ.get("SLURM_JOB_ID")
     return f"{job}_{os.environ.get('SLURM_ARRAY_TASK_ID', '')}" if job else "-"
+
+
+def train_view(seed, outer, inner, epoch, tool):
+    """Training view of one tool for one epoch. With P["training_outages"] false (IT-001 ablation) every training
+    view is natural (no modality dropout); the sampler and its random draws are unchanged, so only the outage
+    curriculum is removed. Evaluation views are never affected."""
+    view, sampler = training_view(seed, outer, inner, epoch, tool)
+    if not P.get("training_outages", True):
+        view = View(view.policy, "natural", "FIT")
+    return view, sampler
 
 
 def acquire(dest):

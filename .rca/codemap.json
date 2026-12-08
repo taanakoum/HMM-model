@@ -5568,6 +5568,59 @@
    "tests": []
   },
   {
+   "module": "tests.unit.test_wp09_training_outages",
+   "path": "tests/unit/test_wp09_training_outages.py",
+   "doc": "IT-001: configs/wp09.json `training_outages` switches the training outage curriculum (modality dropout).",
+   "lines": 37,
+   "imports": [
+    "unittest",
+    "unittest.mock",
+    "wp05.replay",
+    "wp05.replay.training_view",
+    "wp09",
+    "wp09.train"
+   ],
+   "functions": [],
+   "classes": [
+    {
+     "name": "TrainingOutages",
+     "line": 12,
+     "doc": "",
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "methods": [
+      {
+       "name": "test_default_is_identical_to_training_view",
+       "sig": "test_default_is_identical_to_training_view(self)",
+       "line": 15,
+       "doc": ""
+      },
+      {
+       "name": "test_switch_off_gives_natural_views_with_the_same_draws",
+       "sig": "test_switch_off_gives_natural_views_with_the_same_draws(self)",
+       "line": 22,
+       "doc": ""
+      }
+     ]
+    }
+   ],
+   "constants": [],
+   "entry_point": true,
+   "configs": [
+    "configs/wp09.json"
+   ],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [
+    "wp05.replay",
+    "wp09",
+    "wp09.train"
+   ],
+   "imported_by": [],
+   "tests": []
+  },
+  {
    "module": "tests.unit.test_wp09_wear_aux",
    "path": "tests/unit/test_wp09_wear_aux.py",
    "doc": "IT-002: the wear-auxiliary arm (A1rw) trains a wear head on FIT tools' readings only, never leaks them.",
@@ -9438,6 +9491,7 @@
     "tests.unit.test_wp09_e2e",
     "tests.unit.test_wp09_fewshot",
     "tests.unit.test_wp09_ideas",
+    "tests.unit.test_wp09_training_outages",
     "tools.rca.leakage_probe",
     "wp05.audit",
     "wp05.observation",
@@ -9466,7 +9520,8 @@
     "tests.unit.synthetic_wp09",
     "tests.unit.test_wp09_e2e",
     "tests.unit.test_wp09_fewshot",
-    "tests.unit.test_wp09_ideas"
+    "tests.unit.test_wp09_ideas",
+    "tests.unit.test_wp09_training_outages"
    ]
   },
   {
@@ -11656,6 +11711,7 @@
     "tests.unit.test_wp09_maintenance_log",
     "tests.unit.test_wp09_paths",
     "tests.unit.test_wp09_sensor_in_fit",
+    "tests.unit.test_wp09_training_outages",
     "tests.unit.test_wp09_wear_aux",
     "tests.unit.test_wp09_wear_sensor",
     "tools.rca.leakage_probe",
@@ -11672,6 +11728,7 @@
     "tests.unit.test_wp09_maintenance_log",
     "tests.unit.test_wp09_paths",
     "tests.unit.test_wp09_sensor_in_fit",
+    "tests.unit.test_wp09_training_outages",
     "tests.unit.test_wp09_wear_aux",
     "tests.unit.test_wp09_wear_sensor"
    ]
@@ -13379,7 +13436,7 @@
    "module": "wp09.train",
    "path": "wp09/train.py",
    "doc": "One WP09 fit: (dataset, outer fold, architecture, seed, role in {inner0..3, refit}).",
-   "lines": 948,
+   "lines": 958,
    "imports": [
     "argparse",
     "collections",
@@ -13578,39 +13635,45 @@
      "doc": ""
     },
     {
+     "name": "train_view",
+     "sig": "train_view(seed, outer, inner, epoch, tool)",
+     "line": 824,
+     "doc": "Training view of one tool for one epoch. With P[\"training_outages\"] false (IT-001 ablation) every training"
+    },
+    {
      "name": "acquire",
      "sig": "acquire(dest)",
-     "line": 824,
+     "line": 834,
      "doc": "Exclusive per-fit lock: two array elements can never run the same fit concurrently."
     },
     {
      "name": "run_task",
      "sig": "run_task(ds, k, arch, seed, role, ceilings, skip_freeze)",
-     "line": 850,
+     "line": 860,
      "doc": ""
     },
     {
      "name": "report_labels_for",
      "sig": "report_labels_for(ds, units, series)",
-     "line": 870,
+     "line": 880,
      "doc": "Unsealed runs only: labels of `units` for reporting after training (never for training)."
     },
     {
      "name": "threads",
      "sig": "threads()",
-     "line": 879,
+     "line": 889,
      "doc": ""
     },
     {
      "name": "_run_locked",
      "sig": "_run_locked(ds, k, arch, seed, role, ceilings, freeze, dest)",
-     "line": 883,
+     "line": 893,
      "doc": ""
     },
     {
      "name": "main",
      "sig": "main()",
-     "line": 934,
+     "line": 944,
      "doc": ""
     }
    ],
@@ -13665,6 +13728,7 @@
     "tests.unit.test_wp09_fewshot",
     "tests.unit.test_wp09_ideas",
     "tests.unit.test_wp09_sensor_in_fit",
+    "tests.unit.test_wp09_training_outages",
     "tests.unit.test_wp09_wear_aux",
     "tools.rca.leakage_probe",
     "wp09.diagnose",
@@ -13682,6 +13746,7 @@
     "tests.unit.test_wp09_fewshot",
     "tests.unit.test_wp09_ideas",
     "tests.unit.test_wp09_sensor_in_fit",
+    "tests.unit.test_wp09_training_outages",
     "tests.unit.test_wp09_wear_aux"
    ]
   },
@@ -14085,6 +14150,7 @@
    "tests.unit.test_wp09",
    "tests.unit.test_wp09_fewshot",
    "tests.unit.test_wp09_paths",
+   "tests.unit.test_wp09_training_outages",
    "tools.rca.guard_tests",
    "tools.rca.ledger",
    "tools.rca.search",
@@ -14102,5 +14168,5 @@
    "wp09.train"
   ]
  },
- "structure_sha256": "90161b58ae72c592b079b49ad2aa0eea97814937362702ecf48921550c7d680d"
+ "structure_sha256": "ac2de4bf4a62e2d056ba17ac637d1073f06c6f3b88a0bda59f88085cbe82a65d"
 }

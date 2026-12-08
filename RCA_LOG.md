@@ -5,11 +5,11 @@
 
 ## Loop status
 
-- Status: **running** since 2026-12-08T03:11:08+01:00 (resumed by user)
-- Open iteration: IT-000 running: Baseline: registered v6 protocol, unchanged
+- Status: **running** since 2026-12-08T10:14:33+01:00 (resumed by user)
+- Open iteration: IT-001 patching: Ablation: zero modality dropout (no training outage curriculum)
 - Baseline: {"commit": "437202036b5070d181cad813c4cf3e5d23a8d505", "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"}
-- References: proxy `None`, full `None`
-- Outer-test peeks: 0 (milestones 0)
+- References: proxy `None`, full `IT-000-full-62330da-1208-074802`
+- Outer-test peeks: 1 (milestones 1)
 
 ## Proxy calibration
 
@@ -20,6 +20,13 @@
 | run | iter | mode | commit | status | arch | MAE | first-passage MAE | elapsed MAE | skill vs elapsed | near-end MAE | NLL | cov90 | gen. ratio | warnings | GPU-h | wall |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | IT-000-full-54bbd31-1208-004311 | IT-000 | full | 54bbd315 | harvested | – | – | – | – | – | – | – | – | – | 0 | 0.04 | 5 min |
+| IT-000-full-62330da-1208-031151 | IT-000 | full | 62330dad | failed | – | – | – | – | – | – | – | – | – | – | 0.01 | 0 min |
+| IT-000-full-62330da-1208-074357 | IT-000 | full | 62330dad | failed | – | – | – | – | – | – | – | – | – | – | 0.06 | 3 min |
+| IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A0 | 666.6 | 1535.0 | 713.8 | 0.066 | 742.0 | 8.306 | 0.851 | 2.01 | 105 | 6.12 | 124 min |
+| IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1 | 673.0 | 1594.4 | 713.8 | 0.057 | 823.5 | 8.520 | 0.851 | 1.85 | 105 | 6.12 | 124 min |
+| IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1r | 666.4 | 1638.8 | 713.8 | 0.066 | 746.8 | 8.373 | 0.897 | 1.60 | 105 | 6.12 | 124 min |
+| IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1rw | 657.7 | 1706.3 | 713.8 | 0.079 | 624.0 | 8.299 | 0.895 | 1.93 | 105 | 6.12 | 124 min |
+| IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A2 | 717.4 | 1505.9 | 713.8 | -0.005 | 900.0 | 8.330 | 0.899 | 1.94 | 105 | 6.12 | 124 min |
 
 ## Root-cause board
 
@@ -27,6 +34,7 @@
 |---|---|---|---|---|
 | H-001 | INFRASTRUCTURE | **open** | Full-run fits may hit the 04:00:00 wp09_gpu limit: 25 Nonastreda configurations (125 fits + studies, stage.py assumes 115) and the LoRA wear sensor training inside every A1rw fit, with ARCH_FACTOR for A1rw missing in tools/rca/stage.py and no sensor cost in wp09/jobs.py | code-cartographer report 2026-12-08, verified: tools/rca/stage.py:37 ARCH_FACTOR lacks A1rw; wp09/jobs.py:38 A1rw 1.2 without sensor term; slurm/wp09_gpu.sbatch |
 | H-002 | EVALUATION | **refuted** | The separately reported inspection setting may read outer-test labels: wp09.inspection.run loads the full targets.json and keeps y for refits when seal_test=false; life_thirds/inspection --outer have no milestone check | Code read wp09/inspection.py:run (commit 26b8399): predicted tools' forecasts use a prior fitted on training tools only (train endpoints and readings up to thei |
+| H-003 | PIPELINE_BUG | **open** | The first-passage forecast is never trained on lifetime: passage_mean = 100*gamma.(-T)^-1.1 (wp06/model.py:predict) depends only on HMM rates fitted by observation likelihood; no loss term ties absorption time to RUL, so it is ~6x too short | Run IT-000-full-62330da-1208-074802 inner OOF feed/natural, 7140 forecasts: passage/y median 0.164 (p10 0.069, p90 0.586). Units consistent (wp03/core.py:log_ke |
 
 ## Suggestions backlog (priority = p_success x gain_s / max(cost_gpu_h, 0.1))
 
@@ -34,23 +42,47 @@
 |---|---|---|---|---|---|---|---|---|
 | S-002 | 280.0 | open | CALIBRATION_UNCERTAINTY | Wear-sensor bias: check LoRA sensor estimates against raw readings per tool and life third | Laptop IT-004/IT-007: the LoRA DINOv2 sensor trains inside A1rw fits; smoke gave 50 µm monitor MAE (2 CPU epochs); the 10 µm per-tool bar is decided by the GPU run. A systematic bias shifts the sensor | Per-tool mean signed error |bias| < 10 µm; if larger and consistent in sign, a fit-only bias correction lowers sensor-in | 0.10 | Sensor setting is reported separately from the label-free model; does not move primary MAE |
 | S-001 | 240.0 | open | ARCHITECTURE | A1rw vs A1r: does the wear-auxiliary head improve inner OOF RUL? | Laptop IT-002 (DECISIONS.md) added A1rw (A1r + Huber wear head on fusion state h, weight 0.2) so the HMM's PCA observation map sees a wear-aligned state; never measured on GPU. The baseline full run f | A1rw MAE below A1r by >= MDE (25 s) on >= 60% of tools, first-passage MAE also lower; else drop the head | 0.10 | Free from the baseline; a weight of 0.2 untuned may under/over-regularise |
+| S-005 | 150.0 | open | CALIBRATION_UNCERTAINTY | Shrink neural RUL toward elapsed life with an inner-OOF blend weight | Offline cross-fold blend (w ~0.6): A0 667->648, A1 673->658, A1r 666->645, A1rw 658->630, A2 717->690 s inner. | -15..-28 s inner MAE (about the MDE) | 0.10 | Small gain; owner asked to skip small gains for now |
+| S-004 | 106.7 | open | ARCHITECTURE | Train first-passage timing: add a fit-tool passage loss or OOF scale calibration of the HMM time scale | H-003: absorption times are ~6x too short; offline cross-fold scale gives -40..-48% passage MAE and lowers J by ~0.25*(passage gap). | passage MAE below 1000 s for A1rw; primary MAE unchanged | 1.50 | Post-hoc scale is label-scoped calibration (inner OOF only); a trained loss may perturb the HMM |
 | S-003 | 60.0 | open | EVALUATION | Isotonic label sensitivity: rescore with the isotonic wear-threshold variant | Laptop IT-000 chose power-law smoothing of the wear readings (endpoint SD 36 s against 93 s for isotonic) and ships an isotonic variant. Conclusions must not hinge on the smoother: score the same fits | Ranking against elapsed and constant controls unchanged and MAE shift below the MDE; otherwise label smoothing is a conf | 0.05 | Sensitivity report only; scoring stays on the registered labels (invariant) |
 
 ## Questions for the user
 
 - Q-001 [answered] Run IT-000-full-54bbd31-1208-004311 failed at extraction: 'Acquisition checksum mismatch' on the WP01 release.json. Every artifacts/wp01/releases/** file in this repo is stored with LF line endings, while the pinned SHA-256 values (configs/wp02.json wp01_manifest_sha256 and the per-file hashes in release.json) are of the CRLF bytes: 22/22 release files fail as stored and 22/22 pass after LF->CRLF; the earlier loop's snapshot p14-rca/runs/IT-000-full-9f9e2a4-1206-002730 holds the exact CRLF bytes (22/22 pass). The release is protected (owner only). How should it be restored? Options: A: owner restores CRLF bytes (copy from the old snapshot), adds '/artifacts/wp01/releases/** -text' to .gitattributes and commits; I restage the baseline | B: owner authorises me to do A inside IT-000 as an infrastructure fix (byte-exact copy, verified against every pinned hash). Why: Every run of this branch fails at the first extraction stage until the release bytes match their pins **Answer (2026-12-08T03:11:08+01:00):** Owner (2026-12-08): option B, full permission to do what is necessary to make the baseline run finish.
+- Q-002 [answered] tools/rca/monitor.py made failed run IT-000-full-54bbd31-1208-004311 the cache source (its harvest completed after extraction failed), so stage.py links empty caches (run IT-000-full-62330da-1208-031151, cancelled). The hooks block my deleting .rca/cache_source.json. Please run: rm .rca/cache_source.json; and later fix monitor.py so a run whose extract job failed never becomes the cache source. Options: A: owner deletes .rca/cache_source.json; I restage the baseline (it extracts). Why: Without it every run links empty caches and fails **Answer (2026-12-08T07:43:52+01:00):** Owner deleted .rca/cache_source.json (2026-12-08).
+- Q-003 [answered] Baseline IT-000-full-62330da-1208-074802 finished (inner results in the ledger note). Open the milestone now for the counted outer-test read, or wait for other directions? Also tools/rca/monitor.py crashes in scan_logs on this run, so the run stays 'running' in .rca and metrics.json is not copied (owner fix needed). Options: A: open milestone and complete IT-000 | B: wait for owner directions. Why: Owner asked to report results and wait for directions **Answer (2026-12-08T09:58:07+01:00):** Owner: open milestone, read outer test; before closing IT-000 run all 3 modalities with zero modality dropout to measure the effect of dropout; then suggest improvements.
+- Q-004 [answered] Milestone blocked: tools/rca/monitor.py scan_logs regex 'FAILED (\S+)' matches the unittest summary 'FAILED (failures=1, ...)' and crashes, so the baseline run is never marked harvested. Owner to patch the regex to require ds/fold/arch/seed/role (protected file). Options: A: owner patches monitor.py and commits. Why: milestone open requires a harvested full run **Answer (2026-12-08T10:00:16+01:00):** Owner patched tools/rca/monitor.py regex and committed.
+- Q-005 [open] Zero-modality-dropout comparison needs a code change (no overlay key controls the outage curriculum in wp05/replay.py:training_view); code changes need an iteration in 'patching', and IT-000 is 'running'. Close IT-000 now (accepted baseline) and run the comparison as IT-001? Options: A: close IT-000, run ablation as IT-001 (recommended) | B: keep IT-000 open (needs a ledger tool change by the owner). Why: Owner asked for the ablation before closing IT-000
+- Q-006 [answered] Close IT-000 now so code changes can start? Then IT-001 = zero modality dropout ablation, IT-002 = first-passage timing fix (H-003). Options: A: close IT-000; run IT-001 dropout ablation then IT-002 passage fix | B: other order. Why: No overlay can do either; code changes need a new iteration **Answer (2026-12-08T10:10:29+01:00):** Owner: close IT-000, run IT-001 zero modality dropout; assess whether IT-002 will give a significant improvement.
+- Q-007 [answered] IT-000 cannot close: tools/rca/guard_tests.py (lines 155-157) refuses any artifacts/wp01 diff between IT-000's open commit 4372020 and HEAD, which includes the owner-authorised byte-exact release restore 62330da (Q-001). Owner to exempt 62330da in guard_tests.py (protected). Options: A: owner patches guard_tests.py and commits; agent closes IT-000 and runs IT-001. Why: close refuses even with --override **Answer (2026-12-08T10:14:33+01:00):** Owner patched guard_tests.py to exempt 62330da.
 
 ## Milestones and exposure
 
+- M-001 run `IT-000-full-62330da-1208-074802` opened 2026-12-08T10:00:38+01:00 closed 2026-12-08T10:01:08+01:00: post-hoc, adaptively exposed. confirmatory baseline
 
 ## Iterations (newest first)
 
-### IT-000: Baseline: registered v6 protocol, unchanged
+### IT-001: Ablation: zero modality dropout (no training outage curriculum)
 
-- Class: BASELINE; status **running**; decision **-**
-- Opened 2026-12-08T00:40:17+01:00 at `437202036b`; commits -
+- Class: TRAINING_SETUP; status **patching**; decision **-**
+- Opened 2026-12-08T10:15:09+01:00 at `98b28470d6`; commits -
 - Hypotheses: -; suggestion: -
 - Files changed: -
+
+**Hypothesis.** The training outage curriculum (wp05.replay.training_view, up to 60% outage views) buys robustness to missing modalities at little natural-view cost
+
+**Evidence before the change.** Baseline inner (IT-000-full-62330da-1208-074802): natural MAE A1 673 / A1rw 658; mean outage-view MAE 767 / 765; worst view 1096 / 1090
+
+**Prediction.** If true: with zero dropout natural MAE changes < MDE (25 s) and mean/worst outage-view MAE rise clearly. If false: natural MAE improves by > MDE without outage-view degradation
+
+**Plan.** config key training_outages (default true = unchanged) + test; commit; commit false; proxy A1,A1rw folds 0-4 inner0-3 seed 0; paired vs baseline fits; revert the false commit
+
+### IT-000: Baseline: registered v6 protocol, unchanged
+
+- Class: BASELINE; status **closed**; decision **accepted**
+- Opened 2026-12-08T00:40:17+01:00 at `437202036b`; commits -
+- Hypotheses: -; suggestion: -
+- Files changed: slurm/cpu.sbatch, tests/unit/test_slurm_memory.py
 
 **Hypothesis.** The current model's behaviour is unknown; measure it exactly as registered
 
@@ -63,10 +95,29 @@
 **Runs.**
 
 - `IT-000-full-54bbd31-1208-004311` full harvested scope {'dataset': 'as registered', 'archs': 'all registered', 'folds': 'all', 'seeds': 'as registered', 'roles': 'inner+refit+bag+studies'} jobs {'extract': '3024716', 'prepare': '3024717', 'tests': '3024718', 'gpucheck': '3024719', 'train': '3024720', 'harvest': '3024721'} GPU-h 0.04 wall 5 min errors 2
+- `IT-000-full-62330da-1208-031151` full failed scope {'dataset': 'as registered', 'archs': 'all registered', 'folds': 'all', 'seeds': 'as registered', 'roles': 'inner+refit+bag+studies'} jobs {'prepare': '3024953', 'tests': '3024954', 'gpucheck': '3024955', 'train': '3024956', 'harvest': '3024957'} GPU-h 0.01 wall 0 min errors 2
+- `IT-000-full-62330da-1208-074357` full failed scope {'dataset': 'as registered', 'archs': 'all registered', 'folds': 'all', 'seeds': 'as registered', 'roles': 'inner+refit+bag+studies'} jobs {'extract': '3025413', 'prepare': '3025414', 'tests': '3025415', 'gpucheck': '3025416', 'train': '3025417', 'harvest': '3025418'} GPU-h 0.06 wall 3 min errors 2
+- `IT-000-full-62330da-1208-074802` full harvested scope {'dataset': 'as registered', 'archs': 'all registered', 'folds': 'all', 'seeds': 'as registered', 'roles': 'inner+refit+bag+studies'} jobs {'extract': '3025423', 'prepare': '3025424', 'tests': '3025425', 'gpucheck': '3025426', 'train': '3025427', 'harvest': '3025428'} GPU-h 6.12 wall 124 min errors 5
 
 **Notes and reasoning log.**
 
 - 2026-12-08T00:40:17+01:00: Owner's standing instructions for unattended work (2026-12-08, before bootstrap): (1) Baseline = branch head labels/nonastreda-wear-v1 4372020; laptop iterations IT-000..IT-007 are recorded in DECISIONS.md (headings dated 2026-12-07/08) and are NOT this ledger's IT ids: this ledger restarts at IT-000; cite laptop work as 'laptop IT-00x (DECISIONS.md)'. Backlog carried over: A1rw vs A1r, wear-sensor bias, isotonic label sensitivity (MATWI excluded tonight). (2) No blocking questions overnight; work autonomously. (3) Bad GPU nodes: export SBATCH_EXCLUDE=<list> when calling stage.py; list in notes/bad_gpu_nodes.md. (4) Faulty runs are cancelled and fixed, never left running. (5) Invariant changes: queue as ledger questions with evidence, keep working within invariants. (6) publish.py may push validated iterations to origin/rca-loop unattended. (7) MATWI: leave alone tonight. Known risk: stage.py assumes 115 fits for full mode; the registered protocol now has 25 Nonastreda configurations and the LoRA sensor trains inside every A1rw fit, so the GPU-h estimate and 04:00:00 limit may be low.
 - 2026-12-08T00:43:10+01:00: Infrastructure fix inside IT-000 (no model or protocol change): the first full staging failed at submission (SLURM: '--mem, --mem-per-cpu, and --mem-per-gpu are mutually exclusive'): stage.py submits the extraction with '--mem=32G slurm/cpu.sbatch' while cpu.sbatch declared '#SBATCH --mem-per-cpu=4G'. Commit 54bbd31 sets '#SBATCH --mem=16G' (same 4 CPU x 4G per job) and adds tests/unit/test_slurm_memory.py (fails on 4372020/b145ed2 because cpu.sbatch carries --mem-per-cpu; passes after). The previous loop's clone had the same fix, which never reached this branch. The aborted submission left an orphan snapshot without meta: $WORKDIR/p14-rca/runs/IT-000-full-b145ed2-1208-004131 (no job ran). $WORKDIR/p14-rca/runs also holds ~30 run snapshots of an earlier, separate loop (IT-000..IT-030, 2026-12-06/07) whose ledger is not this one; never prune them from here.
 - 2026-12-08T00:43:12+01:00: staged IT-000-full-54bbd31-1208-004311 (full, 115 fits, est 1.74 GPU-h, jobs {'extract': '3024716', 'prepare': '3024717', 'tests': '3024718', 'gpucheck': '3024719', 'train': '3024720', 'harvest': '3024721'}; caches: no cache-source run yet (the baseline extracts))
+- 2026-12-08T03:11:52+01:00: staged IT-000-full-62330da-1208-031151 (full, 115 fits, est 1.74 GPU-h, jobs {'prepare': '3024953', 'tests': '3024954', 'gpucheck': '3024955', 'train': '3024956', 'harvest': '3024957'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311)
+- 2026-12-08T07:43:58+01:00: staged IT-000-full-62330da-1208-074357 (full, 115 fits, est 1.74 GPU-h, jobs {'extract': '3025413', 'prepare': '3025414', 'tests': '3025415', 'gpucheck': '3025416', 'train': '3025417', 'harvest': '3025418'}; caches: no cache-source run yet (the baseline extracts))
+- 2026-12-08T07:47:45+01:00: Run IT-000-full-62330da-1208-074357 failed at extraction: FileNotFoundError $WORKDIR/p14_data/raw/nonastreda/tool/T1R9B3.jpg. Jobs run with --export=NONE, so slurm/env.sh picks $WORKDIR/p14_data when it exists; that folder was a stale partial copy (303 tool photos, release only) while $WORKDIR/rul_data has the 512 photos the extended inputs need. Fix (owner's full permission, reversible): renamed p14_data to p14_data.stale-303photos-20261208. Harvest and gpucheck cancelled before harvest could write metrics, so the run did not become the cache source.
+- 2026-12-08T07:48:04+01:00: staged IT-000-full-62330da-1208-074802 (full, 115 fits, est 1.74 GPU-h, jobs {'extract': '3025423', 'prepare': '3025424', 'tests': '3025425', 'gpucheck': '3025426', 'train': '3025427', 'harvest': '3025428'}; caches: no cache-source run yet (the baseline extracts))
+- 2026-12-08T08:20:03+01:00: Run IT-000-full-62330da-1208-074802: extract (19 min) and prepare completed; train running on ruche-gpu13/16/17. Test job FAILED: 159 tests, failures=1 errors=2, all test-isolation defects under SLURM, not model or integrity defects: (a) test_wp09.RucheEncoders hub_snapshot/prefetch tests patch HF_HOME but wp09/paths.py:hub_snapshot reads HF_HUB_CACHE first, which slurm/env.sh exports, so the real Mantis cache is checked against the test's fake digests (real config.json sha c9e8b1e5... equals the pin in configs/encoders.json); (b) test_wp09.ReviewFixes.test_per_fit_lock_is_exclusive: inside a SLURM task wp09/train.py:acquire reclaims a lock written by its own task id (requeue rule), so the second acquire is not None. Pre-existing; to fix in a later iteration by isolating the env in the tests (clear HF_HUB_CACHE / SLURM_ARRAY_* in those tests), never by weakening assertions. Training continues.
+- 2026-12-08T08:54:26+01:00: EXPOSURE (unintended, 2026-12-08 ~08:55): while checking run IT-000-full-62330da-1208-074802 for errors, a grep of fit logs showed refit WARNING lines that report prediction-tool (outer-test) MAE for nonastreda refits fold0 A1rw (771 s), fold2 A1 (780 s), fold2 A1r (720 s). Not a milestone read; nothing is or will be selected on these numbers; future log scans exclude refit lines. Also: tools/rca/monitor.py one-shot crashed on this run (ValueError: not enough values to unpack (expected 5, got 1) in poll); progress was counted from files instead (49 results, 31 locks at ~45 min, no failed fits).
+- 2026-12-08T09:53:01+01:00: BASELINE INNER RESULTS, run IT-000-full-62330da-1208-074802 (all jobs COMPLETED; train 4x A100 ~1.5 h; 100 inner fits, median 1234 s; Nonastreda, 5 folds x 4 inner rotations, seed 0; leakage_ok, causality probe ok (8 fits), crosscheck ok). Equal-tool inner OOF, natural view, seconds: elapsed control 714 for all arms. A0 MAE 667 / first-passage 1535 / skill 0.066 / near-end 742 / NLL 8.31 / cov90 0.85 / gen ratio 2.01 / J 1063. A1 673 / 1594 / 0.057 / 823 / 8.52 / 0.85 / 1.85 / 1086. A1r 666 / 1639 / 0.066 / 747 / 8.37 / 0.90 / 1.60 / 1051. A1rw 658 / 1710 / 0.079 / 624 / 8.30 / 0.90 / 1.93 / 1098. A2 717 / 1510 / -0.005 / 900 / 8.33 / 0.90 / 1.94 / 1077. Only 5-6 of 10 tools beat elapsed in every arm; first-passage MAE is about 2x elapsed in every arm; worst outage view 1060-1110 s. Warnings: 105 in 69 fits (44 generalization, 28 fusion monitor rise, 12 joint, 10 expert at epoch ceiling, 3 HMM stage moving backwards). tools/rca/monitor.py crashes in scan_logs (line 103, a fit-log line not of the form ds/fold/arch/seed/role), so .rca/runs/<run>/metrics.json was not written; numbers read from the run dir's rca_metrics.json. Outer test not read (no milestone yet).
+- 2026-12-08T10:01:07+01:00: MILESTONE M-001 (counted outer-test read 1), run IT-000-full-62330da-1208-074802, 25 refits complete, independent recompute agrees (max rel diff 6e-16). Nonastreda outer test, equal-tool MAE s (10 tools): constant 991, elapsed life 719, ridge_usage_abs 606, ridge_usage_rel 684, ridge_usage_context 735. A0 662 (first passage 1406, cov90 0.67), A1 658 (1610, 0.78), A1r 676 (1600, 0.81), A2 684 (1530, 0.82), A1rw 612 (1660, 0.79, near-end 661), selected (A1rw folds 0,3,4; A1 fold 1; A0 fold 2) 638 (cov90 0.76). Bags: MAE 669-732, cov90 0.91-0.93. Paired vs elapsed: selected -81 s [-345, 185], 6/10 tools; A1rw -107 [-366, 139], 6/10; no arm significant. Worst view feed/empty 938-1027 s. First passage is about 2x elapsed in every arm. Raw 90% coverage on test 0.67-0.82 (inner 0.85-0.90): under-coverage on unseen tools. Inner-to-outer consistent: A1rw best in both (inner 658, outer 612). A simple ridge usage baseline (606) is as good as the best neural arm.
+
+**Decision: accepted** (2026-12-08T10:14:59+01:00).
+
+Reasoning: Baseline measured as registered (branch head 4372020 + infrastructure-only fixes 54bbd31 memory directive, 62330da byte-exact WP01 release, c31ae0a monitor regex). Inner best A1rw 658 s vs elapsed 714; outer M-001 selected 638 vs 719 (n.s.).
+
+Proof: Run IT-000-full-62330da-1208-074802 harvested; leakage_ok; causality probe ok; crosscheck ok; independent recompute agrees; M-001 recorded.
+
+Sensitive files justification: tests/unit/test_slurm_memory.py is a new test (adds checks only): it asserts batch scripts submitted with --mem declare memory per job; no existing test or assertion was changed or removed.
 

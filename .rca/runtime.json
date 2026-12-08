@@ -1,11 +1,14 @@
 {
- "brief_sha": "6f336d018250f96a387f58c5dfff59d08d51dd7e09312caee5964fbe155ee6a2",
+ "brief_sha": "b17ca54886961b6bcf049751586871e4bff30ebf0177a260dfadf936517fafe9",
  "edits": {
   "IT-000": [
    "tests/unit/test_slurm_memory.py",
    "slurm/cpu.sbatch"
+  ],
+  "IT-001": [
+   "tests/unit/test_wp09_training_outages.py"
   ]
  },
  "stop_blocks": 0,
- "brief_at": "2026-12-08T03:11:08+01:00"
+ "brief_at": "2026-12-08T10:15:08+01:00"
 }

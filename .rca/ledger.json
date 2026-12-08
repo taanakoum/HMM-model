@@ -5,7 +5,7 @@
  "loop": {
   "status": "running",
   "reason": "resumed by user",
-  "since": "2026-12-08T03:11:08+01:00"
+  "since": "2026-12-08T10:14:33+01:00"
  },
  "baseline": {
   "commit": "437202036b5070d181cad813c4cf3e5d23a8d505",
@@ -13,7 +13,7 @@
  },
  "reference": {
   "proxy": null,
-  "full": null
+  "full": "IT-000-full-62330da-1208-074802"
  },
  "hypotheses": [
   {
@@ -49,6 +49,20 @@
     }
    ],
    "updated": "2026-12-08T00:46:22+01:00"
+  },
+  {
+   "id": "H-003",
+   "class": "PIPELINE_BUG",
+   "statement": "The first-passage forecast is never trained on lifetime: passage_mean = 100*gamma.(-T)^-1.1 (wp06/model.py:predict) depends only on HMM rates fitted by observation likelihood; no loss term ties absorption time to RUL, so it is ~6x too short",
+   "status": "open",
+   "created": "2026-12-08T10:08:33+01:00",
+   "evidence": [
+    {
+     "t": "2026-12-08T10:08:33+01:00",
+     "iter": null,
+     "text": "Run IT-000-full-62330da-1208-074802 inner OOF feed/natural, 7140 forecasts: passage/y median 0.164 (p10 0.069, p90 0.586). Units consistent (wp03/core.py:log_kernel TIME_SCALE). One cross-fold scale factor cuts passage MAE: A0 1535->1247, A1 1594->1179, A1r 1639->1126, A1rw 1706->892, A2 1506->988 s; still above elapsed 714 s."
+    }
+   ]
   }
  ],
  "suggestions": [
@@ -96,6 +110,36 @@
    "created": "2026-12-08T00:45:22+01:00",
    "priority": 60.0,
    "sources": []
+  },
+  {
+   "id": "S-004",
+   "class": "ARCHITECTURE",
+   "title": "Train first-passage timing: add a fit-tool passage loss or OOF scale calibration of the HMM time scale",
+   "rationale": "H-003: absorption times are ~6x too short; offline cross-fold scale gives -40..-48% passage MAE and lowers J by ~0.25*(passage gap).",
+   "expected": "passage MAE below 1000 s for A1rw; primary MAE unchanged",
+   "cost_gpu_h": 1.5,
+   "p_success": 0.8,
+   "gain_s": 200.0,
+   "risk": "Post-hoc scale is label-scoped calibration (inner OOF only); a trained loss may perturb the HMM",
+   "status": "open",
+   "created": "2026-12-08T10:08:33+01:00",
+   "priority": 106.67,
+   "sources": []
+  },
+  {
+   "id": "S-005",
+   "class": "CALIBRATION_UNCERTAINTY",
+   "title": "Shrink neural RUL toward elapsed life with an inner-OOF blend weight",
+   "rationale": "Offline cross-fold blend (w ~0.6): A0 667->648, A1 673->658, A1r 666->645, A1rw 658->630, A2 717->690 s inner.",
+   "expected": "-15..-28 s inner MAE (about the MDE)",
+   "cost_gpu_h": 0.1,
+   "p_success": 0.6,
+   "gain_s": 25.0,
+   "risk": "Small gain; owner asked to skip small gains for now",
+   "status": "open",
+   "created": "2026-12-08T10:08:34+01:00",
+   "priority": 150.0,
+   "sources": []
   }
  ],
  "iterations": [
@@ -109,12 +153,15 @@
    "plan": "stage.py --mode full; monitor; milestone open; record; set references",
    "hypothesis_ids": [],
    "suggestion": null,
-   "status": "running",
+   "status": "closed",
    "opened": "2026-12-08T00:40:17+01:00",
    "commit_open": "437202036b5070d181cad813c4cf3e5d23a8d505",
    "commits": [],
    "runs": [
-    "IT-000-full-54bbd31-1208-004311"
+    "IT-000-full-54bbd31-1208-004311",
+    "IT-000-full-62330da-1208-031151",
+    "IT-000-full-62330da-1208-074357",
+    "IT-000-full-62330da-1208-074802"
    ],
    "notes": [
     {
@@ -128,14 +175,85 @@
     {
      "t": "2026-12-08T00:43:12+01:00",
      "text": "staged IT-000-full-54bbd31-1208-004311 (full, 115 fits, est 1.74 GPU-h, jobs {'extract': '3024716', 'prepare': '3024717', 'tests': '3024718', 'gpucheck': '3024719', 'train': '3024720', 'harvest': '3024721'}; caches: no cache-source run yet (the baseline extracts))"
+    },
+    {
+     "t": "2026-12-08T03:11:52+01:00",
+     "text": "staged IT-000-full-62330da-1208-031151 (full, 115 fits, est 1.74 GPU-h, jobs {'prepare': '3024953', 'tests': '3024954', 'gpucheck': '3024955', 'train': '3024956', 'harvest': '3024957'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311)"
+    },
+    {
+     "t": "2026-12-08T07:43:58+01:00",
+     "text": "staged IT-000-full-62330da-1208-074357 (full, 115 fits, est 1.74 GPU-h, jobs {'extract': '3025413', 'prepare': '3025414', 'tests': '3025415', 'gpucheck': '3025416', 'train': '3025417', 'harvest': '3025418'}; caches: no cache-source run yet (the baseline extracts))"
+    },
+    {
+     "t": "2026-12-08T07:47:45+01:00",
+     "text": "Run IT-000-full-62330da-1208-074357 failed at extraction: FileNotFoundError $WORKDIR/p14_data/raw/nonastreda/tool/T1R9B3.jpg. Jobs run with --export=NONE, so slurm/env.sh picks $WORKDIR/p14_data when it exists; that folder was a stale partial copy (303 tool photos, release only) while $WORKDIR/rul_data has the 512 photos the extended inputs need. Fix (owner's full permission, reversible): renamed p14_data to p14_data.stale-303photos-20261208. Harvest and gpucheck cancelled before harvest could write metrics, so the run did not become the cache source."
+    },
+    {
+     "t": "2026-12-08T07:48:04+01:00",
+     "text": "staged IT-000-full-62330da-1208-074802 (full, 115 fits, est 1.74 GPU-h, jobs {'extract': '3025423', 'prepare': '3025424', 'tests': '3025425', 'gpucheck': '3025426', 'train': '3025427', 'harvest': '3025428'}; caches: no cache-source run yet (the baseline extracts))"
+    },
+    {
+     "t": "2026-12-08T08:20:03+01:00",
+     "text": "Run IT-000-full-62330da-1208-074802: extract (19 min) and prepare completed; train running on ruche-gpu13/16/17. Test job FAILED: 159 tests, failures=1 errors=2, all test-isolation defects under SLURM, not model or integrity defects: (a) test_wp09.RucheEncoders hub_snapshot/prefetch tests patch HF_HOME but wp09/paths.py:hub_snapshot reads HF_HUB_CACHE first, which slurm/env.sh exports, so the real Mantis cache is checked against the test's fake digests (real config.json sha c9e8b1e5... equals the pin in configs/encoders.json); (b) test_wp09.ReviewFixes.test_per_fit_lock_is_exclusive: inside a SLURM task wp09/train.py:acquire reclaims a lock written by its own task id (requeue rule), so the second acquire is not None. Pre-existing; to fix in a later iteration by isolating the env in the tests (clear HF_HUB_CACHE / SLURM_ARRAY_* in those tests), never by weakening assertions. Training continues."
+    },
+    {
+     "t": "2026-12-08T08:54:26+01:00",
+     "text": "EXPOSURE (unintended, 2026-12-08 ~08:55): while checking run IT-000-full-62330da-1208-074802 for errors, a grep of fit logs showed refit WARNING lines that report prediction-tool (outer-test) MAE for nonastreda refits fold0 A1rw (771 s), fold2 A1 (780 s), fold2 A1r (720 s). Not a milestone read; nothing is or will be selected on these numbers; future log scans exclude refit lines. Also: tools/rca/monitor.py one-shot crashed on this run (ValueError: not enough values to unpack (expected 5, got 1) in poll); progress was counted from files instead (49 results, 31 locks at ~45 min, no failed fits)."
+    },
+    {
+     "t": "2026-12-08T09:53:01+01:00",
+     "text": "BASELINE INNER RESULTS, run IT-000-full-62330da-1208-074802 (all jobs COMPLETED; train 4x A100 ~1.5 h; 100 inner fits, median 1234 s; Nonastreda, 5 folds x 4 inner rotations, seed 0; leakage_ok, causality probe ok (8 fits), crosscheck ok). Equal-tool inner OOF, natural view, seconds: elapsed control 714 for all arms. A0 MAE 667 / first-passage 1535 / skill 0.066 / near-end 742 / NLL 8.31 / cov90 0.85 / gen ratio 2.01 / J 1063. A1 673 / 1594 / 0.057 / 823 / 8.52 / 0.85 / 1.85 / 1086. A1r 666 / 1639 / 0.066 / 747 / 8.37 / 0.90 / 1.60 / 1051. A1rw 658 / 1710 / 0.079 / 624 / 8.30 / 0.90 / 1.93 / 1098. A2 717 / 1510 / -0.005 / 900 / 8.33 / 0.90 / 1.94 / 1077. Only 5-6 of 10 tools beat elapsed in every arm; first-passage MAE is about 2x elapsed in every arm; worst outage view 1060-1110 s. Warnings: 105 in 69 fits (44 generalization, 28 fusion monitor rise, 12 joint, 10 expert at epoch ceiling, 3 HMM stage moving backwards). tools/rca/monitor.py crashes in scan_logs (line 103, a fit-log line not of the form ds/fold/arch/seed/role), so .rca/runs/<run>/metrics.json was not written; numbers read from the run dir's rca_metrics.json. Outer test not read (no milestone yet)."
+    },
+    {
+     "t": "2026-12-08T10:01:07+01:00",
+     "text": "MILESTONE M-001 (counted outer-test read 1), run IT-000-full-62330da-1208-074802, 25 refits complete, independent recompute agrees (max rel diff 6e-16). Nonastreda outer test, equal-tool MAE s (10 tools): constant 991, elapsed life 719, ridge_usage_abs 606, ridge_usage_rel 684, ridge_usage_context 735. A0 662 (first passage 1406, cov90 0.67), A1 658 (1610, 0.78), A1r 676 (1600, 0.81), A2 684 (1530, 0.82), A1rw 612 (1660, 0.79, near-end 661), selected (A1rw folds 0,3,4; A1 fold 1; A0 fold 2) 638 (cov90 0.76). Bags: MAE 669-732, cov90 0.91-0.93. Paired vs elapsed: selected -81 s [-345, 185], 6/10 tools; A1rw -107 [-366, 139], 6/10; no arm significant. Worst view feed/empty 938-1027 s. First passage is about 2x elapsed in every arm. Raw 90% coverage on test 0.67-0.82 (inner 0.85-0.90): under-coverage on unseen tools. Inner-to-outer consistent: A1rw best in both (inner 658, outer 612). A simple ridge usage baseline (606) is as good as the best neural arm."
     }
    ],
+   "files_changed": [
+    "slurm/cpu.sbatch",
+    "tests/unit/test_slurm_memory.py"
+   ],
+   "wide": false,
+   "decision": "accepted",
+   "reasoning": "Baseline measured as registered (branch head 4372020 + infrastructure-only fixes 54bbd31 memory directive, 62330da byte-exact WP01 release, c31ae0a monitor regex). Inner best A1rw 658 s vs elapsed 714; outer M-001 selected 638 vs 719 (n.s.).",
+   "proof": "Run IT-000-full-62330da-1208-074802 harvested; leakage_ok; causality probe ok; crosscheck ok; independent recompute agrees; M-001 recorded.",
+   "decided_at": "2026-12-08T10:14:59+01:00",
+   "commit_close": "98b28470d69c399e7dbca73f6e8ccd3842a88035",
+   "override": null,
+   "sensitive_justification": "tests/unit/test_slurm_memory.py is a new test (adds checks only): it asserts batch scripts submitted with --mem declare memory per job; no existing test or assertion was changed or removed.",
+   "keep_reason": null
+  },
+  {
+   "id": "IT-001",
+   "title": "Ablation: zero modality dropout (no training outage curriculum)",
+   "class": "TRAINING_SETUP",
+   "hypothesis": "The training outage curriculum (wp05.replay.training_view, up to 60% outage views) buys robustness to missing modalities at little natural-view cost",
+   "evidence": "Baseline inner (IT-000-full-62330da-1208-074802): natural MAE A1 673 / A1rw 658; mean outage-view MAE 767 / 765; worst view 1096 / 1090",
+   "prediction": "If true: with zero dropout natural MAE changes < MDE (25 s) and mean/worst outage-view MAE rise clearly. If false: natural MAE improves by > MDE without outage-view degradation",
+   "plan": "config key training_outages (default true = unchanged) + test; commit; commit false; proxy A1,A1rw folds 0-4 inner0-3 seed 0; paired vs baseline fits; revert the false commit",
+   "hypothesis_ids": [],
+   "suggestion": null,
+   "status": "patching",
+   "opened": "2026-12-08T10:15:09+01:00",
+   "commit_open": "98b28470d69c399e7dbca73f6e8ccd3842a88035",
+   "commits": [],
+   "runs": [],
+   "notes": [],
    "files_changed": [],
    "wide": false
   }
  ],
- "milestones": [],
- "test_peeks": 0,
+ "milestones": [
+  {
+   "id": "M-001",
+   "run_id": "IT-000-full-62330da-1208-074802",
+   "reason": "confirmatory baseline",
+   "opened": "2026-12-08T10:00:38+01:00",
+   "confirmatory": false,
+   "closed": "2026-12-08T10:01:08+01:00"
+  }
+ ],
+ "test_peeks": 1,
  "fidelity": [],
  "questions": [
   {
@@ -152,6 +270,91 @@
    "iteration": "IT-000",
    "answer": "Owner (2026-12-08): option B, full permission to do what is necessary to make the baseline run finish.",
    "answered": "2026-12-08T03:11:08+01:00"
+  },
+  {
+   "id": "Q-002",
+   "question": "tools/rca/monitor.py made failed run IT-000-full-54bbd31-1208-004311 the cache source (its harvest completed after extraction failed), so stage.py links empty caches (run IT-000-full-62330da-1208-031151, cancelled). The hooks block my deleting .rca/cache_source.json. Please run: rm .rca/cache_source.json; and later fix monitor.py so a run whose extract job failed never becomes the cache source.",
+   "options": [
+    "A: owner deletes .rca/cache_source.json; I restage the baseline (it extracts)"
+   ],
+   "why": "Without it every run links empty caches and fails",
+   "blocking": false,
+   "status": "answered",
+   "asked": "2026-12-08T03:13:12+01:00",
+   "iteration": "IT-000",
+   "answer": "Owner deleted .rca/cache_source.json (2026-12-08).",
+   "answered": "2026-12-08T07:43:52+01:00"
+  },
+  {
+   "id": "Q-003",
+   "question": "Baseline IT-000-full-62330da-1208-074802 finished (inner results in the ledger note). Open the milestone now for the counted outer-test read, or wait for other directions? Also tools/rca/monitor.py crashes in scan_logs on this run, so the run stays 'running' in .rca and metrics.json is not copied (owner fix needed).",
+   "options": [
+    "A: open milestone and complete IT-000",
+    "B: wait for owner directions"
+   ],
+   "why": "Owner asked to report results and wait for directions",
+   "blocking": false,
+   "status": "answered",
+   "asked": "2026-12-08T09:53:23+01:00",
+   "iteration": "IT-000",
+   "answer": "Owner: open milestone, read outer test; before closing IT-000 run all 3 modalities with zero modality dropout to measure the effect of dropout; then suggest improvements.",
+   "answered": "2026-12-08T09:58:07+01:00"
+  },
+  {
+   "id": "Q-004",
+   "question": "Milestone blocked: tools/rca/monitor.py scan_logs regex 'FAILED (\\S+)' matches the unittest summary 'FAILED (failures=1, ...)' and crashes, so the baseline run is never marked harvested. Owner to patch the regex to require ds/fold/arch/seed/role (protected file).",
+   "options": [
+    "A: owner patches monitor.py and commits"
+   ],
+   "why": "milestone open requires a harvested full run",
+   "blocking": false,
+   "status": "answered",
+   "asked": "2026-12-08T09:59:19+01:00",
+   "iteration": "IT-000",
+   "answer": "Owner patched tools/rca/monitor.py regex and committed.",
+   "answered": "2026-12-08T10:00:16+01:00"
+  },
+  {
+   "id": "Q-005",
+   "question": "Zero-modality-dropout comparison needs a code change (no overlay key controls the outage curriculum in wp05/replay.py:training_view); code changes need an iteration in 'patching', and IT-000 is 'running'. Close IT-000 now (accepted baseline) and run the comparison as IT-001?",
+   "options": [
+    "A: close IT-000, run ablation as IT-001 (recommended)",
+    "B: keep IT-000 open (needs a ledger tool change by the owner)"
+   ],
+   "why": "Owner asked for the ablation before closing IT-000",
+   "blocking": false,
+   "status": "open",
+   "asked": "2026-12-08T10:01:50+01:00",
+   "iteration": "IT-000"
+  },
+  {
+   "id": "Q-006",
+   "question": "Close IT-000 now so code changes can start? Then IT-001 = zero modality dropout ablation, IT-002 = first-passage timing fix (H-003).",
+   "options": [
+    "A: close IT-000; run IT-001 dropout ablation then IT-002 passage fix",
+    "B: other order"
+   ],
+   "why": "No overlay can do either; code changes need a new iteration",
+   "blocking": false,
+   "status": "answered",
+   "asked": "2026-12-08T10:08:34+01:00",
+   "iteration": "IT-000",
+   "answer": "Owner: close IT-000, run IT-001 zero modality dropout; assess whether IT-002 will give a significant improvement.",
+   "answered": "2026-12-08T10:10:29+01:00"
+  },
+  {
+   "id": "Q-007",
+   "question": "IT-000 cannot close: tools/rca/guard_tests.py (lines 155-157) refuses any artifacts/wp01 diff between IT-000's open commit 4372020 and HEAD, which includes the owner-authorised byte-exact release restore 62330da (Q-001). Owner to exempt 62330da in guard_tests.py (protected).",
+   "options": [
+    "A: owner patches guard_tests.py and commits; agent closes IT-000 and runs IT-001"
+   ],
+   "why": "close refuses even with --override",
+   "blocking": false,
+   "status": "answered",
+   "asked": "2026-12-08T10:11:54+01:00",
+   "iteration": "IT-000",
+   "answer": "Owner patched guard_tests.py to exempt 62330da.",
+   "answered": "2026-12-08T10:14:33+01:00"
   }
  ],
  "events": [
@@ -229,6 +432,196 @@
    "t": "2026-12-08T03:11:08+01:00",
    "cmd": "answer",
    "id": "Q-001"
+  },
+  {
+   "t": "2026-12-08T03:11:52+01:00",
+   "cmd": "stage",
+   "run": "IT-000-full-62330da-1208-031151",
+   "mode": "full"
+  },
+  {
+   "t": "2026-12-08T03:13:12+01:00",
+   "cmd": "ask",
+   "id": "Q-002"
+  },
+  {
+   "t": "2026-12-08T03:13:12+01:00",
+   "cmd": "halt",
+   "reason": "escalated"
+  },
+  {
+   "t": "2026-12-08T07:43:52+01:00",
+   "cmd": "resume"
+  },
+  {
+   "t": "2026-12-08T07:43:52+01:00",
+   "cmd": "answer",
+   "id": "Q-002"
+  },
+  {
+   "t": "2026-12-08T07:43:58+01:00",
+   "cmd": "stage",
+   "run": "IT-000-full-62330da-1208-074357",
+   "mode": "full"
+  },
+  {
+   "t": "2026-12-08T07:47:45+01:00",
+   "cmd": "note",
+   "iteration": "IT-000"
+  },
+  {
+   "t": "2026-12-08T07:48:04+01:00",
+   "cmd": "stage",
+   "run": "IT-000-full-62330da-1208-074802",
+   "mode": "full"
+  },
+  {
+   "t": "2026-12-08T08:20:03+01:00",
+   "cmd": "note",
+   "iteration": "IT-000"
+  },
+  {
+   "t": "2026-12-08T08:54:26+01:00",
+   "cmd": "note",
+   "iteration": "IT-000"
+  },
+  {
+   "t": "2026-12-08T09:53:01+01:00",
+   "cmd": "note",
+   "iteration": "IT-000"
+  },
+  {
+   "t": "2026-12-08T09:53:23+01:00",
+   "cmd": "ask",
+   "id": "Q-003"
+  },
+  {
+   "t": "2026-12-08T09:53:23+01:00",
+   "cmd": "halt",
+   "reason": "paused"
+  },
+  {
+   "t": "2026-12-08T09:58:07+01:00",
+   "cmd": "resume"
+  },
+  {
+   "t": "2026-12-08T09:58:07+01:00",
+   "cmd": "answer",
+   "id": "Q-003"
+  },
+  {
+   "t": "2026-12-08T09:59:19+01:00",
+   "cmd": "ask",
+   "id": "Q-004"
+  },
+  {
+   "t": "2026-12-08T09:59:19+01:00",
+   "cmd": "halt",
+   "reason": "escalated"
+  },
+  {
+   "t": "2026-12-08T10:00:16+01:00",
+   "cmd": "resume"
+  },
+  {
+   "t": "2026-12-08T10:00:16+01:00",
+   "cmd": "answer",
+   "id": "Q-004"
+  },
+  {
+   "t": "2026-12-08T10:00:38+01:00",
+   "cmd": "milestone open",
+   "id": "M-001",
+   "run": "IT-000-full-62330da-1208-074802"
+  },
+  {
+   "t": "2026-12-08T10:01:07+01:00",
+   "cmd": "note",
+   "iteration": "IT-000"
+  },
+  {
+   "t": "2026-12-08T10:01:08+01:00",
+   "cmd": "milestone close"
+  },
+  {
+   "t": "2026-12-08T10:01:08+01:00",
+   "cmd": "set-reference",
+   "scope": "full",
+   "run": "IT-000-full-62330da-1208-074802"
+  },
+  {
+   "t": "2026-12-08T10:01:50+01:00",
+   "cmd": "ask",
+   "id": "Q-005"
+  },
+  {
+   "t": "2026-12-08T10:01:50+01:00",
+   "cmd": "halt",
+   "reason": "paused"
+  },
+  {
+   "t": "2026-12-08T10:08:33+01:00",
+   "cmd": "hypo add",
+   "id": "H-003"
+  },
+  {
+   "t": "2026-12-08T10:08:33+01:00",
+   "cmd": "suggest add",
+   "id": "S-004"
+  },
+  {
+   "t": "2026-12-08T10:08:34+01:00",
+   "cmd": "suggest add",
+   "id": "S-005"
+  },
+  {
+   "t": "2026-12-08T10:08:34+01:00",
+   "cmd": "ask",
+   "id": "Q-006"
+  },
+  {
+   "t": "2026-12-08T10:08:34+01:00",
+   "cmd": "halt",
+   "reason": "paused"
+  },
+  {
+   "t": "2026-12-08T10:10:28+01:00",
+   "cmd": "resume"
+  },
+  {
+   "t": "2026-12-08T10:10:29+01:00",
+   "cmd": "answer",
+   "id": "Q-006"
+  },
+  {
+   "t": "2026-12-08T10:11:54+01:00",
+   "cmd": "ask",
+   "id": "Q-007"
+  },
+  {
+   "t": "2026-12-08T10:11:54+01:00",
+   "cmd": "halt",
+   "reason": "escalated"
+  },
+  {
+   "t": "2026-12-08T10:14:33+01:00",
+   "cmd": "resume"
+  },
+  {
+   "t": "2026-12-08T10:14:33+01:00",
+   "cmd": "answer",
+   "id": "Q-007"
+  },
+  {
+   "t": "2026-12-08T10:14:59+01:00",
+   "cmd": "close",
+   "iteration": "IT-000",
+   "decision": "accepted"
+  },
+  {
+   "t": "2026-12-08T10:15:09+01:00",
+   "cmd": "open",
+   "iteration": "IT-001"
   }
  ]
 }
