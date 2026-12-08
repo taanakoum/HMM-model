@@ -57,6 +57,14 @@ print("integrity problems:", bad or "none")
 raise SystemExit(1 if bad else 0)
 EOF
 integrity=$?
+# IT-003 / IT-005: the inspection-informed setting (CPU, seconds; reported separately from the label-free model)
+# and accuracy by life third (inner out-of-fold). Non-fatal: reporting never masks the integrity result above.
+python -B -m wp09.inspection run || echo "inspection-informed setting failed (non-fatal)"
+python -B -m wp09.inspection summary > /dev/null || echo "inspection summary failed (non-fatal)"
+# IT-007: sensor-informed first passage from the sensors trained inside the A1rw fits
+python -B -m wp09.wear_sensor forecasts || echo "sensor forecasts failed (non-fatal)"
+python -B -m wp09.inspection summary --mode sensor > /dev/null || echo "sensor summary failed (non-fatal)"
+python -B -m wp09.life_thirds || echo "life-third report failed (non-fatal)"
 set -e
 pilot=""
 [ -f artifacts/wp09/pilot.json ] && pilot=artifacts/wp09/pilot.json
@@ -64,7 +72,7 @@ pilot=""
 tar -czf artifacts/wp09-results.tar.gz --exclude='p14-wp09-collect-*' --exclude='*.lock' --exclude='*.tmp' \
     artifacts/wp09/fits artifacts/wp09/jobs artifacts/wp09/logs configs/wp09-freeze.json \
     artifacts/wp09-features.json artifacts/wp09-descriptors artifacts/wp09-multimodal artifacts/wp09-mantis \
-    $(ls -d artifacts/wp09/score 2>/dev/null) $pilot  # everything the freeze lists, so the laptop can verify it and score
+    $(ls -d artifacts/wp09/score artifacts/wp09/inspection artifacts/wp09/wear_sensor 2>/dev/null) $pilot  # everything the freeze lists, so the laptop can verify it and score
 sha256sum artifacts/wp09-results.tar.gz | tee artifacts/wp09-results.tar.gz.sha256
 ls -lh artifacts/wp09-results.tar.gz
 if [ "$integrity" -ne 0 ]; then

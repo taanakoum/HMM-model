@@ -1,0 +1,82 @@
+{
+ "run_id": "IT-000-full-62330da-1208-031151",
+ "iteration": "IT-000",
+ "mode": "full",
+ "commit": "62330dad40f498468314a0fa7c28c660b2109391",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-031151",
+ "scope": {
+  "dataset": "as registered",
+  "archs": "all registered",
+  "folds": "all",
+  "seeds": "as registered",
+  "roles": "inner+refit+bag+studies"
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "04:00:00",
+ "n_fits": 115,
+ "elements": 4,
+ "workers": 8,
+ "est_gpu_hours": 1.74,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-54bbd31-1208-004311",
+ "justify": "baseline: registered confirmatory run (release bytes restored, Q-001)",
+ "jobs": {
+  "prepare": "3024953",
+  "tests": "3024954",
+  "gpucheck": "3024955",
+  "train": "3024956",
+  "harvest": "3024957"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-08T03:11:52+01:00",
+ "submitted_epoch": 1796695912.6991334,
+ "overlay": null,
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [],
+ "errors": [
+  {
+   "t": "2026-12-08T03:13:12+01:00",
+   "kind": "job cancelled",
+   "log": "rca-it-000-gpucheck-3024955.out",
+   "line": "[2026-12-08T03:12:21.081] error: *** JOB 3024955 ON ruche-gpu01 CANCELLED AT 2026-12-08T03:12:21 DUE to SIGNAL Terminated ***",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T03:13:12+01:00",
+   "kind": "job cancelled",
+   "log": "rca-it-000-prepare-3024953.out",
+   "line": "[2026-12-08T03:12:21.058] error: *** JOB 3024953 ON node001 CANCELLED AT 2026-12-08T03:12:21 DUE to SIGNAL Terminated ***",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.008,
+ "wall_minutes": 0.5,
+ "_states": {
+  "prepare": "FAILED",
+  "tests": "FAILED",
+  "gpucheck": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [
+  "4be7879b8f68",
+  "b80595c273dc"
+ ],
+ "train_queue_minutes": null,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-08T03:13:12+01:00",
+ "last_monitor": "2026-12-08T03:13:12+01:00 IT-000-full-62330da-1208-031151 [failed] prepare:FAILED, tests:FAILED, gpucheck:FAILED, train:FAILED, harvest:FAILED | fits 0/115 failed 0 | errors 2",
+ "progress": {
+  "done": 0,
+  "total": 115,
+  "failed": 0,
+  "started": 0,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796695941.0813746,
+  "eta_minutes": null
+ }
+}

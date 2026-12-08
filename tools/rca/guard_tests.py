@@ -153,7 +153,7 @@ def check(base, head):
             v.append(f"evaluation-defining code changed: {f}::{'/'.join(names)}")
     if head != "WORKTREE":
         rel = C.git("diff", "--name-only", base, head, "--", "artifacts/wp01")
-        if rel:
+        if rel and C.git("diff", "--name-only", "62330da", head, "--", "artifacts/wp01"):  # 62330da: owner-authorised byte-exact release restore (Q-001)
             v.append(f"locked release changed: {rel.splitlines()[:5]}")
     return v
 

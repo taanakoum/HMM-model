@@ -320,8 +320,8 @@ class Studies(unittest.TestCase):
 
 class Planning(unittest.TestCase):
     def test_plan_covers_every_configuration_and_study_once(self):
-        """The array plan contains each of the 20 Nonastreda configurations (A0, A1, A1r, A2 x 5 folds) and
-        15 study fits exactly once."""
+        """The array plan contains each of the 25 Nonastreda configurations (A0, A1, A1r, A1rw, A2 x 5 folds;
+        A1rw registered 2026-12-07, IT-002) and 15 study fits exactly once."""
         with tempfile.TemporaryDirectory() as d, mock.patch.object(jobs, "JOBS", Path(d)), \
                 mock.patch.object(jobs, "PILOT", Path(d) / "none.json"):
             cs, st = jobs.configs(), jobs.study_tasks()
@@ -331,7 +331,8 @@ class Planning(unittest.TestCase):
             self.assertEqual(sorted(e for e in entries if e[0] != "study"), sorted(cs))
             self.assertEqual(sorted(e[1] for e in entries if e[0] == "study"), sorted(st))
             self.assertEqual(len(p["elements"]), n)
-            self.assertEqual((p["configurations"], p["study_tasks"]), (20, 15))
+            self.assertEqual((p["configurations"], p["study_tasks"]), (25, 15))
+            self.assertEqual(sum(c[2] == "A1rw" for c in cs), 5)
             json.loads((Path(d) / "plan-t.json").read_text())
 
 

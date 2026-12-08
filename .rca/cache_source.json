@@ -1,7 +1,6 @@
 {
- "run_id": "IT-000-full-9f9e2a4-1206-002730",
- "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-9f9e2a4-1206-002730",
- "commit": "9f9e2a413a9e39a8c548a59fdab52ec0954525e2",
- "t": "2026-12-06T10:24:22+01:00",
- "note": "corrected by IT-001: the previous source IT-000-full-3536002-1206-002019 had a FAILED extract (release checksum) and no caches; monitor.py:193 records a source without checking the extract state"
+ "run_id": "IT-000-full-62330da-1208-074802",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802",
+ "commit": "62330dad40f498468314a0fa7c28c660b2109391",
+ "t": "2026-12-08T10:00:25+01:00"
 }

@@ -51,9 +51,11 @@ class Packing(unittest.TestCase):
             p = jobs.plan(workers=8, target_hours=3, studies=[])
         cs = [tuple(c) for e in p["elements"] for c in e]
         self.assertEqual(sorted(cs), sorted(jobs.configs()))
-        # run datasets x 5 folds x (A0, A1, A1r, A2), + MATWI-only A1c x 5 folds when MATWI is in the run, per seed
+        # run datasets x 5 folds x (A0, A1, A1r, A1rw, A2), + MATWI-only A1c x 5 folds when MATWI is in the run, per
+        # seed (A1rw registered 2026-12-07, IT-002: A1r + training-only wear target)
         run = train.P["run_datasets"]
-        self.assertEqual(len(cs), (len(run) * 5 * 4 + 5 * ("matwi" in run)) * len(train.P["seeds"]))
+        self.assertEqual(len(cs), (len(run) * 5 * 5 + 5 * ("matwi" in run)) * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rw" for c in cs), len(run) * 5 * len(train.P["seeds"]))
         self.assertEqual(train.P["seeds"], [0])  # user-authorized single-seed run (configs/wp09.json)
 
     def test_per_config_plan_puts_one_configuration_per_element(self):
@@ -177,26 +179,12 @@ class ReviewFixes(unittest.TestCase):
     """reviews/WP09-review-01.md findings 1 and 2."""
 
     def test_per_fit_lock_is_exclusive(self):
-        # The lock excludes other SLURM array tasks (and processes outside SLURM). It deliberately does NOT exclude a
-        # second process of the SAME task: a requeued element reclaims its own lock (train.acquire). Within one
-        # element each fit is queued once (wp09/jobs.py run_element), so that cannot run a fit twice. The task id is
-        # fixed explicitly here so the test means the same thing on a laptop and inside a SLURM job.
-        for holder, other in (("-", "-"), ("100_0", "100_1"), ("100_0", "200_0")):
-            dest = Path(tempfile.mkdtemp()) / "x" / "inner0.json"
-            with mock.patch.object(train, "slurm_task", return_value=holder):
-                first = train.acquire(dest)
-            self.assertIsNotNone(first)
-            with mock.patch.object(train, "slurm_task", return_value=other):
-                self.assertIsNone(train.acquire(dest))  # another process / task cannot take it
-            first.unlink()
-            with mock.patch.object(train, "slurm_task", return_value=other):
-                self.assertIsNotNone(train.acquire(dest))
-
-    def test_per_fit_lock_is_reclaimed_by_its_requeued_task(self):
         dest = Path(tempfile.mkdtemp()) / "x" / "inner0.json"
-        with mock.patch.object(train, "slurm_task", return_value="100_3"):
-            self.assertIsNotNone(train.acquire(dest))
-            self.assertIsNotNone(train.acquire(dest))  # same SLURM task again = requeued element
+        first = train.acquire(dest)
+        self.assertIsNotNone(first)
+        self.assertIsNone(train.acquire(dest))  # a second process cannot take it
+        first.unlink()
+        self.assertIsNotNone(train.acquire(dest))
 
     def test_inner_results_from_another_freeze_are_rejected(self):
         tmp = Path(tempfile.mkdtemp())
@@ -242,23 +230,16 @@ class RucheEncoders(unittest.TestCase):
         cfg.write_text(json.dumps(fake))
         return home, cfg
 
-    @staticmethod
-    def _env(home):
-        # paths.hub_snapshot (like huggingface_hub) prefers HF_HUB_CACHE over HF_HOME/hub, and slurm/env.sh exports
-        # HF_HUB_CACHE on Ruche: point both at the fake cache, or the test reads the real one.
-        return {"HF_HOME": str(home), "HF_HUB_CACHE": str(Path(home) / "hub")}
-
     def test_hub_snapshot_verifies_every_file(self):
         home, cfg = self._fake_cache()
-        with mock.patch.dict("os.environ", self._env(home)), mock.patch.object(paths, "ENCODERS", cfg):
+        with mock.patch.dict("os.environ", {"HF_HOME": str(home)}), mock.patch.object(paths, "ENCODERS", cfg):
             for kind in ("force", "image", "text"):
                 self.assertTrue(paths.hub_snapshot(kind).is_dir())
-                self.assertTrue(str(paths.hub_snapshot(kind)).startswith(str(home)))
         home, cfg = self._fake_cache(corrupt=("text", "model.safetensors"))
-        with mock.patch.dict("os.environ", self._env(home)), mock.patch.object(paths, "ENCODERS", cfg):
+        with mock.patch.dict("os.environ", {"HF_HOME": str(home)}), mock.patch.object(paths, "ENCODERS", cfg):
             with self.assertRaises(ValueError):
                 paths.hub_snapshot("text")
-        with mock.patch.dict("os.environ", self._env(Path(tempfile.mkdtemp()))):
+        with mock.patch.dict("os.environ", {"HF_HOME": str(Path(tempfile.mkdtemp()))}):
             with self.assertRaises(FileNotFoundError):
                 paths.hub_snapshot("force")
 
@@ -268,14 +249,13 @@ class RucheEncoders(unittest.TestCase):
         home, cfg = self._fake_cache()
         calls = []
         fake_hub = mock.MagicMock(hf_hub_download=lambda **kw: calls.append(kw))
-        with mock.patch.dict("sys.modules", {"huggingface_hub": fake_hub}),                 mock.patch.dict("os.environ", self._env(home), clear=False), mock.patch.object(paths, "ENCODERS", cfg):
+        with mock.patch.dict("sys.modules", {"huggingface_hub": fake_hub}),                 mock.patch.dict("os.environ", {"HF_HOME": str(home)}, clear=False), mock.patch.object(paths, "ENCODERS", cfg):
             import os
             os.environ.pop("SLURM_JOB_ID", None)
             prefetch.main()
             spec = json.loads(cfg.read_bytes())["encoders"]
             self.assertEqual(len(calls), sum(len(e["files"]) for e in spec.values()))
             self.assertTrue(all(c["revision"] == spec[k]["revision"] for k in spec for c in calls if c["repo_id"] == spec[k]["repo"]))
-            self.assertTrue(all(c["cache_dir"] == str(home / "hub") for c in calls))  # downloads go to the configured cache
             with mock.patch.dict("os.environ", {"SLURM_JOB_ID": "1"}):
                 with self.assertRaises(SystemExit):
                     prefetch.main()

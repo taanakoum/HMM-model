@@ -168,104 +168,236 @@ A fresh audit agent reviewed every WP09 module, script and test. It found no blo
 
 **Synthetic check of A1r with tool-constant offsets** (contract ceilings, 5 folds × 2 held-out tools): neural MAE 410.6 s for A1 vs 400.7 s for A1r; A1r beats elapsed on 8/10 tools vs 6/10 for A1. The difference is within noise on 10 tools, but A1r learns at least as well.
 
-## 2026-12-06 RCA IT-000: confirmatory baseline run and first outer-test exposure
+## 2026-12-07: Nonastreda labels become wear-threshold labels (owner's instruction, IT-000)
 
-- **Run:** `IT-000-full-9f9e2a4-1206-002730` (commit 9f9e2a4), registered v6 protocol unchanged; 115/115 fits on gpua100.
-- **Infrastructure fixes before it ran (no computation changed):** `slurm/cpu.sbatch` requests memory per job (`--mem=16G`) so that command-line `--mem` overrides are accepted by Slurm; the WP01 release JSON files are restored to their sealed CRLF bytes (`.gitattributes` `-text`), which reproduces every registered sha256; the RCA monitor parses only fit ids in `FAILED` lines (user patch).
-- **Outer-test exposure:** milestone M-001, test peek 1, read post hoc for the confirmatory record only; nothing is selected on it. Equal-tool test MAE: A0 1044 s, selected 1068 s, elapsed life 1045 s, constant 986 s, ridge usage+context 957 s. Full numbers in RCA_LOG.md (IT-000).
-- **Consequence:** this is the preserved confirmatory baseline. Every later RCA decision uses inner out-of-fold metrics only.
+**Decision.** By the owner's explicit instruction, WP09 trains and scores Nonastreda on
+`labelsets/nonastreda-wear-v1`. The new endpoint is the first passage of expert-graded flank wear
+through 110 µm on the release's gap-aware cutting clock.
 
-## 2026-12-06 RCA IT-003: lifetime likelihood in the HMM objective (protocol version +rca-it003-lifetime)
+**This changes the evaluation target**, the invariant "evaluation keys / labels". The decision is the
+owner's, and the results on the release labels stay valid and archived.
+- The scoring code and the WP01 release are unchanged.
+- `wp09/paths.py` serves the SHA-pinned targets file for `nonastreda/non-gap-v1` only, with the same
+  landmark rows as the release.
+- `wp09/freeze.py` freezes the file.
 
-- **Change:** the HMM loss (`wp06/model.py` `objective`) adds, per tool, the emission-free lifetime log-likelihood `log p(life | pi, Q)`: the product of the transient kernels from the start distribution to the last event, followed by the existing endpoint factor. It enters both the loss and the HMM-phase monitor criterion with weight 1 (`TIMING_WEIGHT`).
-- **Why (RCA evidence, inner out-of-fold, IT-000):** the first-passage forecast is biased early on 10/10 tools. At a tool's first event it forecasts a median of 514 s against a median life of 3328 s. Training raises the rates about 6.5x above their life-consistent initialisation, because the per-event average of the 16-d emission log-likelihood dilutes the survival information about 60 times (hypothesis H-011).
-- **Unchanged:** the CT-HMM core, filtering, both forecasts, the splits, scoring, the encoders and the outage suites. Status: experimental until the proxy decision in IT-003.
+**Why.**
+- The release endpoint, "first image labelled dulled", is a noisy wear threshold:
+  - experts declared "dulled" between 65 and 347 µm of flank wear (median 131 µm over all passes);
+  - T6 and T8 were declared at 76 and 65 µm, then cut on to 143 and 179 µm.
+- On the 8 outer-fold-0 training tools, the measured endpoint cuts lifetime spread (CV 0.25 to 0.17).
+  The lab elapsed-control MAE falls from 942 to 609 s.
 
-## 2026-12-06 RCA IT-003: rejected and reverted (protocol back to wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref)
+**How it was chosen.** Lab study `rca_analysis/tool_lab`, inner rotations of outer fold 0 only, with no
+outer-test label read.
+- **Threshold:** 110 µm, the median wear at the dataset's own "dulled" declarations over the training
+  tools, fixed before scoring.
+- **Smoothing:** a power law, chosen by a pre-registered label-only reliability criterion (endpoint SD
+  under subsampling: 36 s against 93 s for isotonic).
+- **Sensitivity:** an isotonic variant ships with it.
+- **Verification:** every check in `labelsets/nonastreda-wear-v1/VERIFY.json` passes:
+  - clock exactness;
+  - two independent re-derivations;
+  - determinism;
+  - overlay row alignment;
+  - property tests.
 
-- **Outcome:** proxy IT-003-proxy-a6b56e5-1206-120934 against reference IT-002-replay-5539e71-1206-104101 (inner out-of-fold, A1, 5 folds, seed 0).
-  - The mechanism held: first-passage MAE went from 1409 to 1171 s.
-  - The primary neural MAE went from 1005 to 1051 s (MDE 105.6 s), and stage_time_corr from 0.66 to 0.57.
-- **Action:** the change is reverted, and the protocol returns to its registered version. Details are in reviews/RCA-IT-003-proof.md.
+**What this does not change.**
+- Model, inputs, folds, features and outage views.
+- MATWI labels.
+- The label-free input invariant: wear readings are labels, never inputs.
 
-## 2026-12-06 RCA IT-004: Huber point-loss weight 0.1 -> 1.0 (protocol version +rca-it004-point1)
+**Known effect.** Inputs end at the old dulling declaration, so 5 tools have an unobserved gap before
+their wear endpoint. Adding the later passes as inputs needs a WP01 release extension, owned by the
+owner.
 
-- **Change:** in `wp06/model.py` `objective`, the expert loss becomes mixture NLL + `POINT_WEIGHT` (1.0) x Huber on the scaled neural mean. The weight was a hard-coded 0.1. Contract sec. 8 fixes the loss terms but not this weight.
-- **Why:** saved inner out-of-fold fits of IT-000 and the IT-002 replay show the neural mean biased high on every architecture: +111 to +261 s, with mean/exp(mu) of 1.41 to 1.53. The mixture median is biased low (-380 to -397 s).
-- **Unchanged:** the scored point forecast stays the mixture mean. The CT-HMM, the splits, the scoring and the encoders are untouched. Status: experimental until the IT-004 proxy decision.
+## 2026-12-07: Nonastreda inputs extended past the old closure (owner's explicit permission, IT-001)
 
-## 2026-12-06 RCA IT-004: rejected and reverted (protocol back to wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref)
+**Decision.** The owner explicitly permitted extending the release. Nonastreda's inputs now include the
+passes the tools actually cut after the old "dulled" declaration.
+- Every release event stays byte-identical.
+- The photo withheld after each tool's declared pass is added.
+- Then every run/block-contiguous later native pass is added: its pass end (force from the native
+  recording, unless the release's duplicate rule drops it) and its tool photo.
+- The clock continues with native durations. The rule "contiguous step = native duration" holds on all
+  267 contiguous release pairs.
+- Result: 1,024 events (512 passes) against the release's 616.
 
-- **Outcome:** proxy IT-004-proxy-7f0bef6-1206-124536 against IT-002-replay (inner out-of-fold).
-  - The MAE stayed at 1005 -> 1003 s and the bias moved only from +253 to +204 s.
-  - The generalization ratio rose from 1.89 to 2.10.
-- **Action:** the point-loss weight returns to 0.1. Details are in reviews/RCA-IT-004-proof.md.
+**Mechanism.** It is served through `release_overlay` in `configs/wp09.json` (SHA-pinned). WP01's files
+are not edited.
+- `wp09/paths.py` refuses an inputs file that changes or drops a release event.
+- It refuses a targets file whose rows are not one per input event.
+- `wp09/train.py` refuses a descriptor cache built from other inputs.
 
-## 2026-12-06 RCA IT-007: direct linear readout path on current inputs (protocol version +rca-it007-linear)
+**Validation.**
+- The pipeline's own descriptor extraction runs on all 10 tools with the extended inputs (512 pass ends,
+  every force and photo hash re-verified).
+- Overlay unit tests: 8/8.
 
-- **Change:** `wp06.model.Integrated` gains a zero-initialised linear term, added to the log-location of every mixture component.
-  - Inputs: the 60 physical force descriptors, standardised tool-balanced on the fit tools only (NaN -> 0); a fresh-force flag; the 16 event conditions.
-  - It trains with the trunk and heads in the expert, joint and fine-tuning phases, never in the HMM phase.
-- **Why:** on identical inner splits, a ridge on the registered control's inputs reaches 875 s and the model 1005 s (IT-005/IT-006, hypothesis H-014). The model's trunk reads only fused embeddings, the clock and the conditions, never the raw descriptors.
-- **Unchanged:** the CT-HMM, both forecasts, the frozen encoders and fusion, the splits and the scoring. Status: experimental until the IT-007 proxy decision.
+**Effect on labels.** Labelled pass ends rise from 303 to 357. Late-endpoint tools (T3, T5, T6, T8, T10)
+now have inputs up to and past their wear endpoint. Events at or after the endpoint are never trained on
+(train.py filters by endpoint) and never scored (rul_valid false).
 
-## 2026-12-06 RCA IT-007: inconclusive and reverted (protocol back to wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref)
+## 2026-12-07: Wear readings as a training-only auxiliary target, arm A1rw (owner's instruction, IT-002)
 
-- **Outcome:** proxies at two seeds (inner out-of-fold, A1).
-  - seed 0: -38.8 s, better on 8/10 tools;
-  - seed 1: -7.2 s, better on 5/10 tools;
-  - two-seed mean: -23 s, far below the MDE of 105.6 s.
-- **Action:** the linear path is removed. Details are in reviews/RCA-IT-007-proof.md.
+**Decision.** A new registered arm, **A1rw**, is A1r plus a linear head on the fusion state `h`.
+- The head predicts the raw measured flank wear (µm / 100) of the **fit tools** in the fusion phase.
+- The loss is Huber with weight 0.2: fixed, not tuned, and the same weight as the existing auxiliary RUL
+  loss.
+- A1r is its exact control. Inner out-of-fold selection decides between them, and A1rw runs only as an
+  additional arm: Nonastreda goes from 20 to 25 configurations.
 
-## 2026-12-06 RCA IT-009: modality dropout of training views (protocol version +rca-it009-moddrop; user choice Q-007)
+**Integrity.**
+- Monitor and prediction tools' readings are never read. A direct access-audit test proves this.
+- No reading is ever an input of a forecast, so the label-free-input invariant holds.
+- Readings come from a SHA-pinned file (`wear_auxiliary.readings`) and are raw only, never smoothed.
 
-- **Change:** new protocol key `modality_dropout` = 0.5.
-  - In the HMM, expert and joint phases, each fit tool's training view is force-only (image and text hidden for the whole life) with probability 0.5 per epoch, drawn from rng(seed, epoch, sha(tool)) in `wp09.train.modality_view`.
-  - The fusion phase keeps the registered curriculum.
-- **Why:** the force-only inference view beats the natural view in every architecture (IT-000 inner). Linear probes on force inputs reach 841-875 s against the model's 1005 s (IT-006/IT-008).
-- **Unchanged:** all three modalities stay in the model and every evaluation view is untouched. Status: experimental until the IT-009 proxy decision.
+**Why.** It addresses the objective mismatch: the HMM reuses the fusion state through the PCA map, so a
+wear-aligned state gives the HMM the physical degradation that defines the endpoint.
 
-## 2026-12-06 RCA milestone M-002: export of the baseline results (outer-test exposure #2, no new information)
+**MATWI.** Adding a readings file in the same schema enables it there.
 
-- **Request:** the user asked for the confirmatory baseline (IT-000-full-9f9e2a4-1206-002730) results on their own computer for a report.
-- **What was packaged:** the inner and outer score files, metrics, the leakage record, the fit JSONs (no weights), the IT-000 reviews and RCA_LOG.md. They went into $WORKDIR/p14-rca/exports/baseline_IT-000_results.tar.gz (sha256 18870d1a9a156710...), inside milestone M-002.
-- **What was not done:** no file contents were read by the agent beyond what M-001 already exposed, and no selection or decision uses them.
+**Tests.**
+- `tests/unit/test_wp09_wear_aux.py`: 5/5.
+- The existing end-to-end lifecycle tests pass (35/35, 4 GPU-only skips).
+- The two plan-count tests are updated to the registered 25 configurations, with an extra assertion that
+  A1rw is planned. `guard_tests.py`: INTEGRITY OK.
 
-## 2026-12-06 RCA IT-009: rejected and reverted (protocol back to wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref)
+**Two laptop-only test outcomes, both pre-existing and unrelated to this change:**
+- `test_report_labels_cannot_change_any_forecast` also fails on commit 07de0dc on the laptop: CPU torch
+  2.15 is not bit-reproducible between fits. Ruche pins torch 2.14.1+cu126.
+- `test_training_rebinding` needs the Ruche feature caches.
 
-- **Outcome:** modality dropout made the inner out-of-fold MAE worse on 20 fits, in both views:
-  - natural: 1005 -> 1035 s, better on 4/10 tools;
-  - force-only: 941 -> 962 s.
-- **Action:** the `modality_dropout` key and its code are removed. Details are in reviews/RCA-IT-009-proof.md.
+## 2026-12-07: Inspection-informed first passage, reported separately (owner's instruction, IT-003)
 
-## 2026-12-06 RCA IT-010/IT-011: VLT-HMM program; synthetic maintenance logs replace the report text for VLT-HMM only (spec §46.7)
+**What it is.** `wp09/inspection.py` is a separate forecaster. It is never part of the label-free model,
+and its results are never pooled with it.
+- It uses a Bayesian random-drift degradation model: priors from the role's training tools' raw
+  readings, then a per-tool update from that tool's own readings, released by inspections strictly
+  before each pass end.
+- RUL is the inverse-Gaussian first passage to the label set's threshold.
+- This is also the "few-shot on wear readings" setting. A wear reading reveals the current state, never
+  the lifetime, unlike an exact RUL label.
+- It applies to MATWI once a readings file and a threshold exist.
 
-- **User decisions:**
-  - start the VLT-HMM program (docs/vlt-hmm; PROMPT1.md, Q-012);
-  - amend the frozen-encoder invariant per §47.9 (Q-009);
-  - guard `wp10/**` (Q-010);
-  - GPU budget of 24 GPU-h per day and 3 per proxy (Q-011).
-  The user applied all of them to rca.config.json.
-- **Audit:** the M1 audit (docs/vlt-hmm/AUDIT.md, run IT-010-smoke-d765cbd-1206-170512) confirmed that the Nonastreda report text is a deterministic decade band of the current force window's RMS. It is not independent evidence (§3.7).
-- **Change:** for VLT-HMM configurations, the text modality K becomes synthetic maintenance logs (wp10.text, generator `maintlog-1`).
-  - The generator is template-based and fits nothing. It reads label-free inputs only.
-  - Every sentence is tagged process, maint, data or force. Force sentences are withdrawn whenever force is hidden.
-  - Variants: K-full, K-noforce, K-null. K-shuffled is built from training tools at training time.
-  - Every K result is labelled "synthetic maintenance logs (simulated)", and conclusions are reported with and without K.
-- **Unchanged:** WP09, its protocol version, its report text and its results. VLT-HMM configurations get their own protocol version when the first one is registered (M3).
+**Laptop check** (inner out-of-fold, all 5 folds, inner roles only, no outer-test label read):
 
-## 2026-12-06 RCA IT-015: VLT-HMM M2 adds trained temporal-encoder architectures A1t1 and A1t1nc (protocol ...-bag-ref-vlt-t1)
+| | inspection-informed | elapsed control |
+|---|---:|---:|
+| equal-tool MAE | 645 s | 709 s |
+| early life | 747 s | 754 s |
+| mid life | 790 s | 753 s |
+| late life | **348 s** | 616 s |
 
-- **Basis:** the user approved M2 (Q-013), and the invariant is amended per §47.9 (Q-009). New temporal encoders may be trained per fit, on fit tools only.
-- **Change:** configs/wp09.json gains two architectures. A0, A1, A1r, A2 and A1c are unchanged.
-  - **A1t1:** F1 fusion, 1 regime. The force input comes from a multivariate PatchTST trained in each fit's fusion phase on the raw 8.192 s windows of the fit tools, with cross-channel attention.
-  - **A1t1nc:** the same without cross-channel attention.
-  - Channel normalization is fitted on fit tools only. Mantis embeddings are not used by these two architectures. The 60 causal descriptors are kept.
-- **Version:** bumped to `wp09-final-v6-nonastreda-first-unsealed-gpu-hmmlr-bag-ref-vlt-t1`. The freeze now also hashes wp10.
-- **Selection:** inner-OOF selection (score.inner_selection) would see the new architectures in a full run, but only proxies are planned before a decision. The IT-000 baseline result stays the confirmatory reference.
+- Per fold: 478 vs 576, 652 vs 774, 695 vs 653, 630 vs 632, 768 vs 909.
+- The gain is real but modest, and concentrated late in life. The lab figure (363 vs 609) was fold 0
+  only.
+- The strict causality costs little: on fold 0, 478 s, against 468 s when the current pass's reading is
+  allowed.
 
-## 2026-12-06 RCA IT-016: correction to IT-015, VLT architectures moved out of the registered table
+**Tests:** `tests/unit/test_wp09_inspection.py` 6/6 (causality, release by inspection, prior-only start,
+known answer, fit-only prior, life-third metrics).
 
-- **Problem:** registering A1t1/A1t1nc in `architectures` enlarged the registered WP09 full plan from 20 to 30 Nonastreda configurations. Two registered-plan tests failed, correctly.
-- **Fix:** the two entries now sit in a separate `vlt_architectures` table that only `wp09.train.arch_spec` resolves, for staged runs.
-- **Result:** the registered plan, scoring and inner selection are unchanged (A0, A1, A1r, A2, A1c). The statement above that the new architectures would enter inner selection no longer applies.
+## 2026-12-07: LoRA-fine-tuned DINOv2 wear sensor, a separate model (owner's approval, IT-004)
+
+**Decision.** The owner approved fine-tuning the image encoder inside a separate wear sensor
+(`wp09/wear_sensor.py`). The main WP09 model keeps its frozen, pinned encoders.
+- **Model:** the pinned DINOv2-S with rank-8 LoRA on the attention query and value projections. The
+  layers are found by name across transformers versions; 24 are wrapped. A head on [CLS, mean patch]
+  regresses raw measured flank wear with a tool-balanced Huber loss.
+- **Scopes:** as the neural fits. Each inner role trains on its fit tools' photos and early-stops on its
+  monitor tool; the refit uses the median inner best epoch.
+- **Output:** the estimates feed the sensor-informed first passage (`wp09.inspection` mode `sensor`),
+  which is label-free at test time and reported separately.
+- **Ruche:** a separate 1-GPU job (`slurm/wear_sensor.sbatch`), submitted by `run_all.sh` after the
+  prepare step.
+
+**Validation on the laptop.**
+- Unit tests: 5/5 (LoRA exact at initialisation, gradients only in the adapters, both transformers
+  layouts, training lowers the loss, fit-only targets).
+- A real-data smoke run: fold 0 inner0, 2 CPU epochs, the pinned checkpoint, all 10 tools' photos
+  hash-verified, estimates written and the sensor-informed forecast produced.
+- The smoke run's accuracy is not a result: 2 epochs give a monitor MAE of 50 µm. Whether the sensor
+  reaches the about 10 µm per-tool bar is decided by the full GPU run.
+
+## 2026-12-07: Life-third reporting; forward-only HMM transitions locked by a test (owner's instruction, IT-005)
+
+**Life-third report.** `wp09/life_thirds.py` gives the equal-tool MAE overall and by life third
+(tau / endpoint) for every arm's neural mean, HMM first passage and elapsed control, plus the inspection
+and sensor settings.
+- It reads inner out-of-fold results by default. `--outer` reads refit results, inside a milestone only.
+- `slurm/collect_wp09.sh` runs the inspection setting and this report after training. These steps are
+  non-fatal, and their outputs are archived.
+
+**Forward-only HMM.** By construction, the CT-HMM rates exist only from a state to the next stage (or to
+failure from the last stage) and between regimes of the same stage. The failure row is zero.
+- `tests/unit/test_wp03_forward_only.py` locks this for random parameters and conditions, checking both Q
+  and exp(Q dt). A mutation check (an injected stage-1-to-stage-0 rate) makes both tests fail.
+- The filtered posterior's expected stage can still dip when evidence says the tool is less worn than
+  believed. That is belief revision, not a backward state transition. `fit_diagnostics` already warns
+  when it is systematic (a negative stage-time correlation).
+
+**Tests:** forward-only 2/2, life-third report 4/4.
+
+## 2026-12-08: Maintenance-log report text with new information (owner's instruction, IT-006)
+
+**Decision.** The text modality becomes a maintenance-log entry (`wp09/maintenance_log.py`, written by the
+new extraction stage `maintenance` and re-embedded with the pinned Qwen). It contains:
+- the reviewed force sentence;
+- pass count and cumulative cutting time;
+- the **previous** pass's chip and workpiece photo statistics, relative to the tool's first passes.
+
+Chip and workpiece photos were never used by the model, and the labels never use them: flank wear is graded
+on the tool photos.
+
+**Causality and leakage.**
+- A photo is released only by its own inspection event, so an entry sees passes before its own.
+- The reference uses released early passes only.
+- No tool or run identifier, wear value, label or endpoint word can appear in a log. Extraction aborts if
+  one does.
+- Reports must equal the reviewed force sentences before they are replaced.
+- `text_quality` validates the force sentence of the new grammar.
+
+**Evidence** (lab, fold-0 inner rotations, real data, lagged one pass):
+
+| | wear MAE | RUL MAE |
+|---|---:|---:|
+| force bank alone | 18.8 µm (R² 0.62) | 763 s |
+| + raw lagged photo statistics | 14.4 µm (R² 0.75), better on 8 of 8 tools | 554 s (-210 [-418, -16]) |
+
+- Relative features alone still help.
+- Permuting the statistics across tools removes the RUL gain (+7 s), so the information is tool-specific.
+
+**Through the text channel** (pinned Qwen embedding, linear probe), much less is kept:
+- old force-only reports add nothing (+0.2 µm, +16 s);
+- new logs add -1.2 µm on wear (5 of 8 tools), and RUL is unchanged.
+- The style was chosen by a rule fixed before comparing (lower wear MAE): numbers 17.6 µm against graded
+  words 18.2 µm. Graded words did better on RUL (726 s), which is not the decision metric.
+- The neural text adapter may extract more than a linear probe. Feeding the 7 statistics as numbers is a
+  stronger channel and is a candidate next step.
+
+**Tests:** `tests/unit/test_wp09_maintenance_log.py` 10/10 (causality, release by inspection, no
+identifiers, labels or wear words, the force grammar kept, report coverage, the photo-free fallback,
+determinism, and the extraction stage including abort on mismatch). guard_tests INTEGRITY OK.
+
+## 2026-12-08: The wear sensor trains inside the A1rw fits (owner's instruction, IT-007)
+
+**Decision.** The RCA loop's run chain (`tools/rca/stage.py`, protected) has no slot for a separate job,
+so the LoRA wear sensor (IT-004) now trains **inside every A1rw fit**, through
+`wp09.train.maybe_run_sensor`. It uses that fit's own dataset, fold, role and scopes; the refit uses the
+median inner sensor epoch. `slurm/run_all.sh` and the loop therefore both include it with no manual step.
+The collect step (`collect_wp09.sh`, also run by the loop's full-run harvest) builds the sensor-informed
+forecasts.
+
+**Safety.**
+- The sensor runs after the fit's forecasts are final, so it cannot change them.
+- It is skipped on CPU unless `P14_SENSOR_CPU=1`.
+- A sensor failure is a warning recorded in the fit result, never a failed fit.
+- `run_all.sh` no longer submits the separate sensor job, which would train it twice.
+
+**Tests:** `tests/unit/test_wp09_sensor_in_fit.py` 6/6. `test_wp09_wear_aux` gains an assertion that the
+CPU fit records the skip (6/6).
+
+## 2026-12-08: Outer-test exposure, RCA milestone M-001 (confirmatory baseline)
+
+Outer-test results of run IT-000-full-62330da-1208-074802 (branch head 4372020 plus infrastructure fixes 54bbd31, 62330da) were read once inside milestone M-001 (counted test peek 1). Selected model equal-tool MAE 638 s vs elapsed life 719 s (paired -81 s, 95% CI [-345, 185], 6/10 tools). An earlier unintended glimpse of three refit MAE warning lines (2026-12-08 ~08:55) is recorded in RCA_LOG.md. No selection was made on outer-test numbers.

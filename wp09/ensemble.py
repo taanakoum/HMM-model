@@ -26,8 +26,7 @@ import torch
 from wp05.batch import pack
 from wp06.model import quantiles
 from wp05.replay import replay
-from .reference import pack_for, RefFusion, pack_ref, prefix_reference
-from .stack import apply as stack_apply, force_visible
+from .reference import RefFusion, pack_ref, prefix_reference
 
 
 def place(core, cond, dev):
@@ -46,7 +45,7 @@ def member_outputs(core, cond, traces, context, dev, refs=None):
     from .train import to_device
 
     packed = (pack_ref(traces, core.fallback, refs) if isinstance(core.fusion, RefFusion)
-              else pack_for(core.fusion)(traces, core.fallback))  # raw force windows for trained encoders
+              else pack(traces, core.fallback))
     b = to_device(packed, dev)
     c = cond([context] * len(traces))
     b["c_event"] = c[:, None].expand(-1, b["times"].shape[1], -1)
@@ -100,13 +99,7 @@ def ensemble(members, events, series, units, views, dev, labels=None, chunk=24):
             trs = [tr for _, tr in part]
             refs = prefix_reference(trs) if any(isinstance(c.fusion, RefFusion) for c, _ in members) else None
             for core, cond in members:
-                for (name, _), tr, o in zip(part, trs, member_outputs(core, cond, trs, series[u].context, dev, refs)):
-                    st = core.__dict__.get("stack")  # RCA IT-026: stacked member point forecast
-                    if st is not None:
-                        qi = [j for j, p in enumerate(tr) if p.query]
-                        # RCA IT-029: stack_apply returns (point, ridge); the whole pair used to become "mean"
-                        point, _ = stack_apply(st, series[u], o["events"], force_visible(tr, qi), o["mean"].numpy())
-                        o["mean"] = torch.as_tensor(point, dtype=o["mean"].dtype)
+                for (name, _), o in zip(part, member_outputs(core, cond, trs, series[u].context, dev, refs)):
                     outs[name].append(o)
         out[u] = {name: mixture(outs[name], name == "physical/natural", labels) for name, _ in views}
     return out

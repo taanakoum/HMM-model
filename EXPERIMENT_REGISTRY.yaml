@@ -151,3 +151,30 @@ wp09_final:  # single seed [0], 30 configurations, 150 fits (user instruction 20
   fits_executed: 0 final; 6 tiny-ceiling smoke fits in a scratch folder (not results)
   outer_unlock: false
   runbook: RUCHE_RUNBOOK.md
+
+wp09_wear_labels_nonastreda:  # owner instruction 2026-12-07, IT-000; registered before any WP09 score on these labels
+  protocol: configs/wp09.json (version wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref)
+  labels: labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.json (sha256 a71d7bc5e205f8ce4b4af6569f9f0ae3cc1dd235c9fb4067f6e6642ca8d8ac66)
+  sensitivity_labels: labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.iso.json (sha256 283cbf2dc2be92b4d84389167b886dbe154ba99c49f9ba2b1734dbabbd3a374f)
+  target_kind: time_to_wear_threshold (first passage of flank wear through 110 um, power-law smoothing)
+  label_study: rca_analysis/tool_lab/LABEL_REGISTRATION.md (sections 1, 7-10); results in rca_analysis/tool_lab/results/
+  datasets: [nonastreda]
+  fit_scope: as wp09_final (inner fits on outer-training tools; refit without monitor)
+  outer_unlock: false (unsealed reporting as in v6; decisions on inner out-of-fold only)
+  primary_comparison: skill vs the elapsed-life control fitted on the same fit tools (the control is much stronger under these labels; lab probe 583-609 s)
+  lab_expectation: label-free probes did not beat elapsed time under these labels (force bank 821 s, MiniRocket 676 s vs elapsed 583 s, release inputs); inspection-informed first passage did (363 s); WP09 fusion + HMM is the test of whether the full model does
+  status: code and labels committed on branch labels/nonastreda-wear-v1; no WP09 fit yet
+
+wp09_wear_branch_v7_additions:  # owner instructions 2026-12-07, IT-001..IT-005; registered before any WP09 score
+  inputs: labelsets/nonastreda-wear-v1/overlay/inputs.non-gap-v1.json (sha256 c8579ae479c87f837533933e03dcb543dbd255d2a60b40bdff5c1f6bbf1b69e4; 1024 events, every release event byte-identical)
+  targets: labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.json (sha256 c22b510d2de1b316727cc4976928c07530658cc129720a508a32dfba023e001b; 357 labelled pass ends)
+  architectures: [A0, A1, A1r, A1rw, A2]  # A1rw = A1r + training-only wear target (weight 0.2), A1r its control
+  configurations: 25 (5 architectures x 5 folds), 125 fits + 15 study fits
+  selection: unchanged rule (lowest seed-averaged equal-tool inner OOF MAE); A1rw competes like any arm
+  separately_reported_settings:
+    inspection_measured: wp09/inspection.py (readings strictly before each pass end; laptop inner-OOF check 645 vs elapsed 709 s, late 348 vs 616 s)
+    inspection_sensor: wp09/wear_sensor.py LoRA DINOv2 (rank 8; fit-tool targets; monitor early stopping) + wp09/inspection.py mode sensor
+  reporting: wp09/life_thirds.py (inner OOF; --outer only in a milestone)
+  invariants_checked: forward-only CT-HMM transitions and absorbing failure (tests/unit/test_wp03_forward_only.py, mutation-checked)
+  laptop_validation: 141 unit tests (135 pass, 4 GPU skips, 2 environment-bound: one fails on the original commit too, one needs Ruche caches); lab selftest 44/44; guard_tests INTEGRITY OK vs 07de0dc; descriptor extraction on the extended inputs for all 10 tools
+  status: committed on branch labels/nonastreda-wear-v1; awaiting the owner's Ruche run (RUCHE_RUNBOOK.md Part E)

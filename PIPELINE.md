@@ -18,6 +18,38 @@ The model forecasts **remaining useful life (RUL) in cutting seconds** at the en
 
 The two datasets are never pooled. Every metric is reported separately for each.
 
+**Label set in force (since 2026-12-07; `configs/wp09.json` `label_set`).** Nonastreda is trained and
+scored on `labelsets/nonastreda-wear-v1`, not on the release's "first dulled image" endpoint. The model,
+inputs, folds, features and scoring code are unchanged.
+- **Endpoint:** the first passage of expert-graded flank wear through **110 µm**, on the same gap-aware
+  cutting clock.
+  - 110 µm is the median wear at which the dataset's experts declared "dulled".
+  - The experts' "dulled" calls ranged from 65 to 347 µm, so the old endpoint was a noisy wear
+    threshold.
+- **Target name:** `time_to_wear_threshold`.
+- **Smoothing:** a per-tool monotone power law, chosen by a registered label-only reliability
+  criterion. An isotonic variant ships for sensitivity analysis.
+- **Mechanism:** `wp09/paths.py` serves the SHA-pinned file in place of
+  `nonastreda/non-gap-v1/targets.json`. It keeps the release's landmark rows, and `wp09/freeze.py`
+  freezes the file. Removing the `label_set` key restores the release labels.
+- **Inputs extended (IT-001).** The inputs continue past the old dulling declaration, with the passes
+  the tools actually cut: 1,024 events against 616. Every release event is byte-identical.
+  - Late-endpoint tools (T3, T5, T6, T8, T10) now have observations up to failure.
+  - Events after the wear endpoint are neither trained on nor scored.
+- **Details:** `labelsets/nonastreda-wear-v1/LABEL_CARD.md` and
+  `rca_analysis/tool_lab/LABEL_REGISTRATION.md`.
+
+**Added on the same branch (IT-002 to IT-005).**
+- **Arm A1rw:** A1r plus a training-only wear target. The fusion state learns to predict the fit tools'
+  measured flank wear, and no reading is ever an input.
+- **Two separately reported settings, never pooled with the label-free model:**
+  - *inspection-informed* first passage from the tool's own past wear readings (`wp09/inspection.py`);
+  - *sensor-informed* first passage from a LoRA-fine-tuned DINOv2 wear sensor (`wp09/wear_sensor.py`).
+    The sensor is a separate model; the main model's encoders stay frozen.
+- **Accuracy by life third** for every arm and setting (`wp09/life_thirds.py`).
+- **A property test** proving that CT-HMM stages only move forward and that failure is absorbing.
+- **Overnight run and RCA loop:** `RUCHE_RUNBOOK.md` Part E.
+
 ## 2. Inputs at each event (all label-free, all causal)
 
 A tool's life is a timeline of two event types, ordered by cutting exposure. A pass-end event happens when a cut finishes. An inspection event happens when a photo of the tool is taken after a pass.

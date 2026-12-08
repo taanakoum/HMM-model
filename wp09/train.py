@@ -26,23 +26,16 @@ from wp05.replay import View, replay, training_view
 from wp06.model import Integrated, objective, quantiles
 from . import paths
 from .reference import RefFusion, fallback as embedding_fallback, make_fusion, pack_for
-from .stack import RidgeStack, apply as stack_apply, force_visible, stack_weight
 
 CONFIG = ROOT / "configs/wp09.json"
 P = json.loads(CONFIG.read_bytes())
 OUT = ROOT / "artifacts/wp09/fits"
 ROLES = ("inner0", "inner1", "inner2", "inner3", "refit")
-# RCA IT-021 diagnostic roles (never part of the registered plan, never scored as out-of-fold):
-#   cap{r}       capacity: fit = all outer-training tools, no monitor, fixed epochs = phase ceilings, no prediction tools;
-#                the in-sample per-tool MAE is diagnostics.generalization.train_tools (inner split r only names it).
-#   curve{r}n{m} learning curve: inner split r with only the first m of its fit tools (fixed sha256 order), same monitor,
-#                forecasts on the same inner validation tools (out-of-fold).
-DIAGNOSTIC_ROLES = tuple(f"cap{r}" for r in range(4)) + tuple(f"curve{r}n{m}" for r in range(4) for m in (2, 3, 4))
 
 
 def arch_spec(arch):
     """(fusion arm, regimes, options) of a registered architecture; options may restrict datasets."""
-    v = P["architectures"][arch] if arch in P["architectures"] else P.get("vlt_architectures", {})[arch]
+    v = P["architectures"][arch]
     return v[0], v[1], (v[2] if len(v) > 2 else {})
 
 
@@ -125,6 +118,13 @@ def load_outer(ds, k):
         if sha(cache / f"{u}.npz") != manifest["sha256"][u]:
             raise ValueError(f"Changed descriptor cache {ds} {u}")
     series = load_series(cache, units)
+    # the descriptor cache must have been built from the inputs in force (release or release_overlay, IT-001)
+    events = rel.read(f"{ds}/{CLOCK[ds]}/inputs.json")
+    for u in units:
+        want = [e["event_id"] for e in events if e["tool"] == u and e["kind"] != "inspection"]
+        if [str(e) for e in series[u].ids] != want:
+            raise ValueError(f"Descriptor cache {ds} {u} was built from other inputs than the ones in force "
+                             f"({len(series[u].ids)} vs {len(want)} events): re-extract (python -B -m wp09.extract)")
     raw = rel.read(f"{ds}/{CLOCK[ds]}/targets.json")
     train = set(fold["train"])
     tails = {r["tool"]: r for r in raw["tails"] if r["tool"] in train}
@@ -137,15 +137,6 @@ def load_outer(ds, k):
 
 
 def roles_split(ds, k, fold, role):
-    if role.startswith("cap"):
-        return dict(fit=sorted(fold["train"]), monitor=[], predict=[], sealed=False)
-    if role.startswith("curve"):
-        r, m = int(role[5]), int(role.split("n")[1])
-        base = roles_split(ds, k, fold, f"inner{r}")
-        order = sorted(base["fit"], key=lambda u: hashlib.sha256(f"wp09-curve-inner|{ds}|{k}|{r}|{u}".encode()).digest())
-        if not 1 <= m <= len(order):
-            raise ValueError(f"{role}: {m} fit tools requested, {len(order)} available")
-        return dict(base, fit=sorted(order[:m]))
     if role == "refit":
         return dict(fit=sorted(fold["train"]), monitor=[], predict=sorted(fold["test"]),
                     sealed=bool(P.get("seal_test", True)))
@@ -223,7 +214,7 @@ WARN = dict(vanishing_grad=1e-8, overfit_rise=0.2, generalization_ratio=2.0, fla
 
 
 @torch.no_grad()
-def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, warn, tid, stack=None, series=None):
+def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, warn, tid):
     """Per-fit health record, read by wp09.diagnose after the run. Natural views only.
 
     generalization: equal-tool MAE on the fit/monitor tools (their own training labels) versus the
@@ -249,8 +240,6 @@ def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, wa
             y = np.array([labels[tr[j].event] for j in i])
             tau = np.array([tr[j].time for j in i])
             m = o["mean"][0, i].double().cpu().numpy()
-            if stack is not None:  # RCA IT-026: the scored point forecast, as on the prediction tools
-                m = stack_apply(stack, series[u], [tr[j].event for j in i], force_visible(tr, i), m)[0]
             gen["train_tools"][u] = dict(mae_s=float(np.mean(abs(m - y))), n=len(i),
                                          elapsed_mae_s=float(np.mean(abs(np.maximum(0.0, life - tau) - y))))
         fresh = f["fresh"][0].cpu().numpy()
@@ -322,6 +311,34 @@ def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, wa
     return out
 
 
+def maybe_run_sensor(ds, k, role, dev, options, warn, log=print):
+    """IT-007: train the LoRA wear sensor (wp09.wear_sensor, a separate model) for this fit's own (dataset, fold, role)
+    and scopes when the architecture asks for it (A1rw: options wear_sensor). Runs after the fit's forecasts, so it
+    cannot change them; skipped on CPU unless P14_SENSOR_CPU=1 (LoRA training is GPU work); never fatal to the fit.
+    The refit sensor trains for the median inner sensor epoch. Returns a summary stored in the fit result."""
+    if not options.get("wear_sensor"):
+        return None
+    if dev.type != "cuda" and os.environ.get("P14_SENSOR_CPU") != "1":
+        return dict(skipped="cpu device (set P14_SENSOR_CPU=1 to train the sensor on CPU)")
+    from . import wear_sensor as WS
+
+    readings = paths.wear_readings(ds)
+    if not readings:
+        return dict(skipped="no wear readings configured")
+    try:
+        pics = WS.photos(ds)
+        fit_tools, _, _ = WS.role_scopes(ds, k, role)
+        if not any(pics.get(u) for u in fit_tools):
+            return dict(skipped="no tool photos for the fit tools")
+        fixed = WS.refit_epochs(ds, k) if role == "refit" else None
+        r = WS.run_role(ds, k, role, readings, pics, dev, WS.CFG["max_epochs"], fixed_epochs=fixed, log=log)
+    except Exception as err:  # the sensor is a separate model: its failure must not discard the RUL fit
+        warn(f"wear sensor failed (non-fatal): {type(err).__name__}: {err}")
+        return dict(error=f"{type(err).__name__}: {err}")
+    return dict(best_epoch=r["best_epoch"], monitor_mae_um=r["monitor_mae_um"],
+                validation_errors=r["validation_errors"], wall_s=r["wall_s"])
+
+
 def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, epochs=None, ceilings=None,
                      split=None, report_labels=None):
     """Train on `labels` (fit and monitor tools only) and forecast the prediction tools.
@@ -338,6 +355,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     if ds not in options.get("datasets", P["datasets"]):
         raise ValueError(f"{arch} is not registered for {ds}")
     drop_p = float(options.get("condition_dropout", 0.0))
+    wear_w = float(options.get("wear_auxiliary", 0.0))  # IT-002: weight of the training-only wear target
     sp = split or roles_split(ds, k, fold, role)
     fit, monitor = sp["fit"], sp["monitor"]
     tid = task_id(ds, k, arch, seed, role)
@@ -415,7 +433,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         us = list(np.random.default_rng([seed, epoch]).permutation(fit))
         for i in range(0, len(us), P["tools_per_update"]):
             units = us[i: i + P["tools_per_update"]]
-            trs = [get(u, *training_view(seed, outer_d, fit_d, epoch, u), train=True) for u in units]
+            trs = [get(u, *train_view(seed, outer_d, fit_d, epoch, u), train=True) for u in units]
             ctx = [UNKNOWN_CONTEXT if condition_hidden(seed, epoch, u, drop_p) else s[u].context for u in units]
             b = batch(units, trs, contexts=ctx)
             yield units, trs, b, targets(trs, b)
@@ -540,13 +558,67 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     positive = [np.mean([np.log(labels[e] / 100) for e in s[u].ids if e in labels]) for u in fit]
     fusion.direct[-1].bias.data[0] = float(np.mean(positive))
 
-    def fusion_step(opt, sched, units, trs, b, y):
-        return upd(opt, sched, losses(fusion(b, b["c_event"]), y.float(), b["query"]))
+    # IT-002 wear-auxiliary target: raw measured flank wear of the FIT tools only (never monitor or prediction
+    # tools, never an input). A linear head on the fusion state h predicts wear/100 um in the fusion phase, so
+    # the representation the HMM reuses (via the PCA map) is aligned with the physical degradation.
+    wear_fit, wear_head, wear_info = {}, None, None
+    if wear_w > 0:
+        readings = paths.wear_readings(ds)
+        for u in fit:
+            own = {str(e) for e in s[u].ids}
+            wear_fit.update({e: w for e, w in readings.get(u, {}).items() if e in own})
+        if not wear_fit:
+            raise ValueError(f"{tid}: wear_auxiliary arm but no wear readings for the fit tools")
+        with torch.no_grad():
+            probe = batch([fit[0]], [get(fit[0], View("physical"), train=True)])
+            d_h = fusion(probe, probe["c_event"])["h"].shape[-1]
+        wear_head = torch.nn.Linear(d_h, 1).to(dev)
+        wear_head.bias.data[0] = float(np.mean(list(wear_fit.values())) / 100)
 
-    run_phase("fusion", [(fusion, P["learning_rates"]["fusion"]), (cond, P["learning_rates"]["condition"])],
-              [fusion, cond], fusion_step, ["fusion", "condition"])
+    def wear_targets(traces, b):
+        y = torch.full(b["times"].shape, float("nan"), device=b["times"].device)
+        for i, tr in enumerate(traces):
+            y[i, : len(tr)] = torch.tensor([wear_fit.get(p.event, float("nan")) for p in tr], device=y.device)
+        return y / 100
+
+    def wear_loss(o, traces, b):
+        wy = wear_targets(traces, b)
+        m = wy.isfinite() & o["active"]
+        if not m.any():
+            return o["h"].sum() * 0
+        return torch.nn.functional.huber_loss(wear_head(o["h"]).squeeze(-1)[m], wy[m])
+
+    def fusion_step(opt, sched, units, trs, b, y):
+        o = fusion(b, b["c_event"])
+        v = losses(o, y.float(), b["query"])
+        if wear_head is not None:
+            v = v + wear_w * wear_loss(o, trs, b)
+        return upd(opt, sched, v)
+
+    fusion_modules = [(fusion, P["learning_rates"]["fusion"]), (cond, P["learning_rates"]["condition"])]
+    fusion_trained, fusion_names = [fusion, cond], ["fusion", "condition"]
+    if wear_head is not None:
+        fusion_modules.append((wear_head, P["learning_rates"]["fusion"]))
+        fusion_trained.append(wear_head)
+        fusion_names.append("wear_head")
+    run_phase("fusion", fusion_modules, fusion_trained, fusion_step, fusion_names)
     fusion.eval()
     cond.eval()
+    if wear_head is not None:
+        wear_head.eval()
+        with torch.no_grad():
+            errs = []
+            for u in fit:
+                tr = get(u, View("physical"), train=True)
+                b = batch([u], [tr])
+                o = fusion(b, b["c_event"])
+                wy = wear_targets([tr], b)[0]
+                m = wy.isfinite() & o["active"][0]
+                if m.any():
+                    errs.append(float((wear_head(o["h"][0][m]).squeeze(-1) - wy[m]).abs().mean() * 100))
+        wear_info = dict(weight=wear_w, readings=len(wear_fit), fit_tools=len(fit),
+                         fit_wear_mae_um=float(np.mean(errs)) if errs else None)
+        trace(tid, f"wear auxiliary: {len(wear_fit)} fit readings, fit-tool wear MAE {wear_info['fit_wear_mae_um']} um")
     with torch.no_grad():
         groups = {}
         for u in fit:
@@ -563,8 +635,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         basis = fit_map(groups, fit)
     cond.requires_grad_(False)
     life = float(np.mean([tails[u]["endpoint_s"] for u in fit]))
-    core = Integrated(life, fb, arm=arm, regimes=regimes, source_components=(fusion, basis),
-                      temper=float(options.get("evidence_temper", 1.0))).to(dev)
+    core = Integrated(life, fb, arm=arm, regimes=regimes, source_components=(fusion, basis)).to(dev)
     core.__dict__["condition_module"] = cond  # saved with the weights; not a registered submodule
     if core.hmm.config.states != 4 * regimes:
         raise AssertionError("Unexpected factorial state count")
@@ -585,10 +656,6 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
                   ["hmm", "trunk", "heads"])
     core.eval()
 
-    w_stack = stack_weight(options)  # RCA IT-026: ridge control fitted on the fit tools only, after training
-    stack = RidgeStack.fit(s, labels, fit, w_stack) if w_stack is not None else None
-    core.__dict__["stack"] = stack  # RCA IT-030: the live refit enters the bag stacked (as reforecast.rebuild does)
-
     @torch.no_grad()
     def forecast(u, view, full):
         tr = get(u, view)
@@ -600,9 +667,6 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
                    mean=o["mean"][0, i].tolist(), passage=o["passage_mean"][0, i].tolist(),
                    lo=q[:, 0].tolist(), median=q[:, 1].tolist(), hi=q[:, 2].tolist(),
                    realized=["".join(tr[j].readings) for j in i])
-        if stack is not None:  # RCA IT-026: stacked point forecast; the mixture's expected value is kept
-            point, r = stack_apply(stack, s[u], rec["events"], force_visible(tr, i), rec["mean"])
-            rec.update(neural_mean=rec["mean"], ridge=r.tolist(), mean=point.tolist())
         if full:
             rec.update(ctmc=risk300(o)[0, i].tolist(), neural=neural_risk300(o)[0, i].tolist(),
                        gamma=o["gamma"][0, i].tolist(), mu=o["mu"][0, i].tolist(), sd=o["sd"][0, i].tolist())
@@ -651,8 +715,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         return out
 
     inner = role.startswith("inner")
-    small = role.startswith(("inner", "cap", "curve"))
-    views = list(suites(False)) if small else list(suites(large=True))  # refit/study: the full 88-view suite
+    views = list(suites(False)) if inner else list(suites(large=True))  # refit/study: the full 88-view suite
     predictions = {u: {"physical/natural": forecast(u, View("physical"), True),
                        **{n: forecast(u, v, False) for n, v in views if n != "physical/natural"}}
                    for u in sp["predict"]}
@@ -660,11 +723,11 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     # the run is unsealed; never for study fits
     do_adapt = not sp["sealed"] and (inner or role == "refit")
     adaptation = {u: adapt(u, predictions[u]["physical/natural"]) for u in sp["predict"]} if do_adapt else None
-    diagnostics = fit_diagnostics(core, batch, get, fit + monitor, labels, predictions, life, warn, tid, stack, s)
+    diagnostics = fit_diagnostics(core, batch, get, fit + monitor, labels, predictions, life, warn, tid)
+    sensor = maybe_run_sensor(ds, k, role, dev, options, warn, log=lambda m: trace(tid, m))  # after the forecasts
     trace(tid, f"done in {time.monotonic() - start:.0f}s with {len(warnings)} warning(s)")
-    extra = {"stack": stack.params()} if stack is not None else {}
-    return dict(**extra,
-        adaptation=adaptation, diagnostics=diagnostics, warnings=warnings,
+    return dict(
+        adaptation=adaptation, diagnostics=diagnostics, warnings=warnings, wear_auxiliary=wear_info, wear_sensor=sensor,
         task=task_id(ds, k, arch, seed, role), dataset=ds, fold=k, architecture=arch, seed=seed, role=role,
         fit_scope=fit, monitor_scope=monitor, query_scope=sp["predict"], support_scope=[],
         sealed=sp["sealed"], label_scope=sorted(fold["train"]), history=history, life_s=life,
@@ -758,6 +821,16 @@ def slurm_task():
     return f"{job}_{os.environ.get('SLURM_ARRAY_TASK_ID', '')}" if job else "-"
 
 
+def train_view(seed, outer, inner, epoch, tool):
+    """Training view of one tool for one epoch. With P["training_outages"] false (IT-001 ablation) every training
+    view is natural (no modality dropout); the sampler and its random draws are unchanged, so only the outage
+    curriculum is removed. Evaluation views are never affected."""
+    view, sampler = training_view(seed, outer, inner, epoch, tool)
+    if not P.get("training_outages", True):
+        view = View(view.policy, "natural", "FIT")
+    return view, sampler
+
+
 def acquire(dest):
     """Exclusive per-fit lock: two array elements can never run the same fit concurrently."""
     import os
@@ -825,8 +898,6 @@ def _run_locked(ds, k, arch, seed, role, ceilings, freeze, dest):
     fold, s, tails, labels = load_outer(ds, k)
     events = events_for(ds, s)
     epochs = refit_epochs(ds, k, arch, seed, freeze) if role == "refit" else None
-    if role.startswith("cap"):  # capacity: train every phase to its ceiling, no early stopping
-        epochs = dict(ceilings or P["phase_ceilings"])
     report = report_labels_for(ds, fold["test"], s) if role == "refit" else None
     result, core = fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, epochs, ceilings,
                                     report_labels=report)
@@ -874,9 +945,9 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("dataset", choices=P["datasets"])
     a.add_argument("fold", type=int, choices=P["outer_folds"])
-    a.add_argument("arch", choices=list(P["architectures"]) + list(P.get("vlt_architectures", {})))
+    a.add_argument("arch", choices=list(P["architectures"]))
     a.add_argument("seed", type=int, choices=P["seeds"])
-    a.add_argument("role", choices=ROLES + DIAGNOSTIC_ROLES)
+    a.add_argument("role", choices=ROLES)
     x = a.parse_args()
     print(task_id(x.dataset, x.fold, x.arch, x.seed, x.role), run_task(x.dataset, x.fold, x.arch, x.seed, x.role),
           flush=True)

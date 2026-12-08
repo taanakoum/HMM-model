@@ -22,7 +22,6 @@ from wp05.replay import View, replay
 from wp06.model import Integrated, quantiles
 from . import paths
 from .reference import make_fusion, pack_for
-from .stack import RidgeStack, apply as stack_apply, force_visible
 from .train import arch_spec, device_conditions, load_outer, result_path
 
 
@@ -31,10 +30,8 @@ def rebuild(result, saved, series):
     arm, regimes, options = arch_spec(result["architecture"])
     fb = fallback_reference([series[u] for u in result["fit_scope"]])
     obs = saved["observation_map"]
-    core = Integrated(result["life_s"], fb, arm=arm, regimes=regimes, source_components=(make_fusion(arm, options), obs),
-                      temper=float(options.get("evidence_temper", 1.0)))
+    core = Integrated(result["life_s"], fb, arm=arm, regimes=regimes, source_components=(make_fusion(arm, options), obs))
     core.load_state_dict(saved["weights"])
-    core.__dict__["stack"] = RidgeStack.from_params(result["stack"]) if result.get("stack") else None  # RCA IT-026
     cond = device_conditions([series[u].context for u in result["fit_scope"]])
     cond.load_state_dict(saved["conditions"])
     return core.eval(), cond.eval()
@@ -50,10 +47,7 @@ def forecast(core, cond, events, series, u, view):
     o = core.forward_sequence(b)
     i = [j for j, p in enumerate(tr) if p.query]
     q = quantiles(o["filtered"].log_gamma[0, i], o["mu"][0, i], o["sd"][0, i])
-    events = [tr[j].event for j in i]
-    point, _ = stack_apply(core.__dict__.get("stack"), series[u], events, force_visible(tr, i),
-                           o["mean"][0, i].double().cpu().numpy())
-    return dict(events=events, mean=point.tolist(),
+    return dict(events=[tr[j].event for j in i], mean=o["mean"][0, i].tolist(),
                 passage=o["passage_mean"][0, i].tolist(), lo=q[:, 0].tolist(), median=q[:, 1].tolist(),
                 hi=q[:, 2].tolist())
 

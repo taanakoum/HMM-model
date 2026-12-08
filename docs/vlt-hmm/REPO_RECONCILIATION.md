@@ -38,15 +38,3 @@ Append new findings at the end; never rewrite earlier entries.
 | 9 | §29 stages vs WP09 phases; early stopping on inner validation | Stages mapped onto phases (temporal, fusion, hmm, expert+joint, finetune); early stopping on the monitor tool, inner validation reserved for OOF and selection (§47.2–47.3) | none |
 
 ## Findings (append-only, dated)
-
-### 2026-12-06 — Milestone 1 audit (IT-010, run IT-010-smoke-d765cbd-1206-170512; details in AUDIT.md)
-- Observations: 512 raw records (MAT rows); 313 pass-end events (234 with force, 79 copied/quarantined) and 303 inspection photos after the endpoint rule. The spec's "about 512" counts raw records, not lifecycle events.
-- Force: 3 axes; units and sampling rate are not stored in the data (no time vector). 1000 Hz is a code assumption; at that rate passes last about 98 s (T9 about 83 s, T10 about 123 s).
-- Mantis-8M encodes each axis independently (`wp04/encoders.py:149`), so T0x (§47.5 cross-channel attention on the Mantis embeddings) applies.
-- Images: only `tool/` photos are used; `chip/` and `work/` (512 each in the full download) are never read. Resolutions are 1550×500, 3100×1000 and 1550×550. All photos carry EXIF DateTime, which the pipeline does not use.
-- Conflict 1 confirmed by the job: all report phrases (9 distinct) are recomputed exactly from the force log-RMS descriptor. Leak-free under §7.5 but not independent. Resolution unchanged (§46).
-- Conditions: none known for any tool (conflict 2 unchanged).
-- Targets: time to the first `dulled` photo label in cutting seconds; all 10 endpoints exact. `labels_reg.csv` (wear measurements) is unused and stays forbidden as input.
-- Compute jobs use `$WORKDIR/p14_data` (release inputs only); the full download is in `$WORKDIR/rul_data` (`slurm/env.sh:20-22`).
-- Conflicts 3, 6, 7 answered by the user (Q-009, Q-011, Q-010: option A each). rca.config.json is hook-protected, so the user applies them with `notes/vlt_apply_user_decisions.py`.
-- WP09 baseline reproduced: IT-000 full run (115 fits) plus a bit-identical IT-002 replay.

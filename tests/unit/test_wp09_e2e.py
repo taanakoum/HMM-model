@@ -302,28 +302,6 @@ class LifecycleA1r(Lifecycle):
         self.assertTrue(saved["weights"]["fusion.adapters.fallback_known_I"].any())
 
 
-class LifecycleF2w16s(Lifecycle):
-    """RCA IT-028: the same lifecycle for the stacked architecture F2w16s (wp09/stack.py). Every IT-027 fit crashed
-    while writing its result (NaN in the ridge parameters) because no test ran a stacked fit through run_task: here
-    all 5 roles write strict-JSON results, rebuild from .pt and reproduce the stacked forecasts, and bag."""
-
-    ARCH = "F2w16s"
-
-    def test_stacked_results_record_the_blend_of_neural_and_ridge(self):
-        """Each role stores the fit-tool ridge (weight 0.5) and every forecast keeps the neural expected value and
-        the ridge forecast, with mean = 0.5 * neural_mean + 0.5 * ridge on the natural and an outage view."""
-        for r in train.ROLES:
-            res = self.res[r]
-            self.assertEqual(res["stack"]["weight"], 0.5)
-            self.assertEqual(res["stack"]["units"], list(res["fit_scope"]))
-            for u in res["query_scope"]:
-                for name in ("physical/natural", "physical/subset/FI"):
-                    p = res["predictions"][u][name]
-                    self.assertTrue(np.isfinite(p["ridge"]).all())
-                    np.testing.assert_allclose(p["mean"], 0.5 * np.array(p["neural_mean"]) + 0.5 * np.array(p["ridge"]),
-                                               rtol=1e-12, atol=1e-9)
-
-
 @unittest.skipUnless(torch.cuda.is_available(), "needs a CUDA device")
 class Gpu(unittest.TestCase):
     def fit(self, dev):

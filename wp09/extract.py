@@ -18,7 +18,12 @@ from . import paths
 RAW = paths.raw_root()  # $P14_DATA on Ruche
 
 
-STAGES = ("descriptors", "multimodal", "mantis")
+STAGES = ("descriptors", "multimodal", "maintenance", "mantis")  # maintenance: IT-006 log text (before mantis,
+# whose text-quality features read the reports)
+
+
+def maintenance_enabled():
+    return bool(json.loads((paths.ROOT / "configs/wp09.json").read_bytes()).get("maintenance_log", {}).get("enabled"))
 
 
 def stage(name, raw=RAW):
@@ -39,6 +44,11 @@ def stage(name, raw=RAW):
 
         mf.CFG = {**mf.CFG, "extract_cap_s": 7200}  # execution cap only; protocol hash unchanged
         mf.main()
+    elif name == "maintenance":
+        paths.use_all_tool_caches(extraction=True)
+        from . import maintenance_log
+
+        maintenance_log.rewrite_reports()
     else:
         paths.use_all_tool_caches(extraction=True)
         import wp07_repair.features as rf
@@ -54,6 +64,14 @@ def done(name):
         except FileNotFoundError:
             return False
         return all((c / ds / "manifest.json").exists() for ds in paths.run_datasets())
+    if name == "maintenance":  # done when disabled, or when the multimodal manifest carries this version's logs
+        if not maintenance_enabled():
+            return True
+        m = paths.MULTIMODAL / "features/manifest.json"
+        if not m.exists():
+            return False
+        from .maintenance_log import VERSION
+        return json.loads(m.read_bytes()).get("maintenance_log", {}).get("version") == VERSION
     m = (paths.MULTIMODAL if name == "multimodal" else paths.MANTIS) / "features/manifest.json"
     if not m.exists():
         return False
@@ -91,7 +109,8 @@ def main(raw=RAW):
             ("multimodal", paths.MULTIMODAL / "features/manifest.json"),
             ("mantis", paths.MANTIS / "features/manifest.json"))},
         code={p: sha(wd.ROOT / p) for p in ("wp02/data.py", "wp02/features.py", "wp06/multimodal_features.py",
-                                             "wp07_repair/features.py", "wp09/paths.py", "wp09/extract.py")},
+                                             "wp07_repair/features.py", "wp09/paths.py", "wp09/extract.py",
+                                             "wp09/maintenance_log.py")},
         wall_s=log, total_wall_s=time.monotonic() - begin)
     write_json(paths.ROOT / "artifacts/wp09-features.json", out)
     print(json.dumps(out["wall_s"]))

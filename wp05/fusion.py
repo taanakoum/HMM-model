@@ -11,18 +11,6 @@ def gather_time(x, idx):
     return x[torch.arange(len(x), device=x.device)[:, None], idx.clamp_min(0)]
 
 
-F2_CHUNK = 16  # active events per Path-B call: fixed so results never depend on how many events a batch holds
-
-
-def masked_softmax(logits, mask):
-    """Softmax over the last axis restricted to `mask`; all-masked rows give zeros (never NaN)."""
-    any_ = mask.any(-1, keepdim=True)
-    z = logits.masked_fill(~mask, -torch.inf)
-    z = torch.where(any_, z, torch.zeros_like(z))
-    w = torch.softmax(z - z.amax(-1, keepdim=True).detach(), -1)
-    return torch.where(mask & any_, w, torch.zeros_like(w))
-
-
 def latest(fresh, capture):
     """Latest available capture wins; stable event order breaks ties."""
     captures = torch.where(fresh, capture, -torch.inf)
@@ -34,7 +22,7 @@ def latest(fresh, capture):
 class Fusion(nn.Module):
     def __init__(self, arm):
         super().__init__()
-        if arm not in ("F0", "F1", "F2", "F2r"):
+        if arm not in ("F0", "F1"):
             raise ValueError("Unknown fusion arm")
         self.arm = arm
         self.adapters = TokenAdapters()
@@ -68,23 +56,6 @@ class Fusion(nn.Module):
             )
             self.blend = nn.Parameter(torch.tensor(-3.0))
             self.norm = nn.LayerNorm(64)
-        if arm in ("F2", "F2r"):
-            # VLT-HMM M3 (spec §19, RCA IT-022). Path A: e = w^T tanh(W z + U r_meta) (+ log rho for F2r), masked
-            # softmax over fresh modalities. Path B: one query (pooled force if fresh, else fallback + W_f z_alpha)
-            # attends over the content of fresh modalities and, as conditioning only, the latest earlier summary of
-            # each seen but not fresh modality (with an age embedding); count bias -log N_valid per modality.
-            self.f2_w = nn.Linear(64, 32)
-            self.f2_u = nn.Linear(13, 32, bias=False)
-            self.f2_v = nn.Linear(32, 1, bias=False)
-            self.f2_fallback = nn.Parameter(torch.zeros(64))
-            self.f2_wf = nn.Linear(64, 64, bias=False)
-            self.f2_hist = nn.Linear(1, 64)
-            self.f2_kind = nn.Embedding(2, 64)  # 0 fresh content, 1 earlier summary
-            self.f2_attn = nn.MultiheadAttention(64, 4, dropout=0.1, batch_first=True)
-            self.f2_drop = nn.Dropout(0.1)
-            self.f2_norm = nn.LayerNorm(64)
-            self.f2_proj = nn.Sequential(nn.Linear(128, 128), nn.GELU(), nn.Linear(128, 64))
-            self.f2_out = nn.LayerNorm(64)
         self.regime = nn.Parameter(torch.zeros(16))
         self.direct = nn.Sequential(
             nn.Linear(139, 64), nn.GELU(), nn.Dropout(0.1), nn.Linear(64, 2)
@@ -133,11 +104,9 @@ class Fusion(nn.Module):
         )
         values = []
         fresh = []
-        content = []
         for m, (tokens, token_mask) in enumerate(adapted.values()):
             on = token_mask.any(-1) & valid
             fresh.append(on)
-            content.append((tokens, token_mask))
             v = tokens.new_zeros((B, N, 2, 64))
             if on.any():
                 q = self.queries[m].expand(int(on.sum()), -1, -1)
@@ -259,9 +228,6 @@ class Fusion(nn.Module):
             )
         h0 = (weights[..., None] * z).sum(-2)
         h = h0
-        diag = {}
-        if self.arm in ("F2", "F2r"):
-            h, weights, diag = self.f2(z, content, fresh, seen, post, post_age, qa, known, age, g, active)
         if self.arm == "F1":
             cross = b["interaction"] & (fresh.sum(-1) >= 2)
             inter = torch.zeros_like(h0)
@@ -329,7 +295,6 @@ class Fusion(nn.Module):
             2,
         )
         return dict(
-            **diag,
             h=h,
             active=active,
             fresh=fresh,
@@ -366,70 +331,6 @@ class Fusion(nn.Module):
             direct=direct,
             aux=aux,
         )
-
-
-def _f2_path(self, z, content, fresh, seen, post, post_age, qa, known, age, g, active):
-    """F2 (spec §19.1-19.3). Returns (h, alpha, diagnostics); h is zero on events without fresh evidence."""
-    B, N = active.shape
-    r_meta = torch.cat((qa, known.to(qa.dtype), age[..., None], seen[..., None].to(qa.dtype),
-                        fresh[..., None].to(qa.dtype)), -1)
-    e = self.f2_v(torch.tanh(self.f2_w(z) + self.f2_u(r_meta))).squeeze(-1)
-    if self.arm == "F2r":
-        e = e + F.logsigmoid(g)
-    alpha = masked_softmax(e, fresh)
-    z_alpha = (alpha[..., None] * z).sum(-2)
-    h = z_alpha.new_zeros((B, N, 64))
-    fallback_used = torch.zeros_like(active)
-    n_valid = torch.zeros((B, N, 3), dtype=torch.long, device=z.device)
-    if active.any():
-        idx = active.nonzero(as_tuple=True)
-        # sequence entries: content of every modality (masked unless fresh) + one earlier summary per modality
-        parts, masks, mods, kinds = [], [], [], []
-        for m, (items, imask) in enumerate(content):
-            parts.append(items[idx])
-            masks.append(imask[idx] & fresh[idx][:, m, None])
-            mods.append(torch.full((items.shape[-2],), m, device=z.device))
-            kinds.append(torch.zeros(items.shape[-2], dtype=torch.long, device=z.device))
-        hist = (post + self.f2_hist(post_age[..., None].to(post.dtype)))[idx]  # full grid, then select
-        parts.append(hist)
-        masks.append(seen[idx] & ~fresh[idx])
-        mods.append(torch.arange(3, device=z.device))
-        kinds.append(torch.ones(3, dtype=torch.long, device=z.device))
-        seq = torch.cat(parts, 1) + self.f2_kind(torch.cat(kinds))
-        smask = torch.cat(masks, 1)
-        mod = torch.cat(mods)
-        onehot = F.one_hot(mod, 3).to(seq.dtype)                                 # (L, 3)
-        count = smask.to(seq.dtype) @ onehot                                      # (n, 3) valid entries per modality
-        bias = -(count.clamp_min(1).log() @ onehot.T)                             # count bias per entry
-        if self.arm == "F2r":
-            bias = bias + F.logsigmoid(g[idx]) @ onehot.T
-        bias = bias.masked_fill(~smask, -torch.inf)
-        force_on = fresh[idx][:, 0]
-        fallback = (self.f2_fallback + self.f2_wf(z_alpha))[idx]  # full grid, then select
-        anchor = torch.where(force_on[:, None], z[idx][:, 0], fallback)
-        outs = []
-        n = len(anchor)
-        za = z_alpha[idx]
-        for i in range(0, n, F2_CHUNK):  # fixed-size chunks: batch-size invariant (causality probe)
-            a, s, bi, zi = anchor[i:i + F2_CHUNK], seq[i:i + F2_CHUNK], bias[i:i + F2_CHUNK], za[i:i + F2_CHUNK]
-            k = len(a)
-            if k < F2_CHUNK:
-                pad = F2_CHUNK - k
-                a = torch.cat((a, a.new_zeros((pad, 64))))
-                zi = torch.cat((zi, zi.new_zeros((pad, 64))))
-                s = torch.cat((s, s.new_zeros((pad, *s.shape[1:]))))
-                bi = torch.cat((bi, torch.zeros((pad, bi.shape[1]), dtype=bi.dtype, device=bi.device)))
-            mask = bi[:, None, None, :].expand(-1, 4, 1, -1).reshape(-1, 1, bi.shape[1])
-            o = self.f2_attn(a[:, None], s, s, attn_mask=mask, need_weights=False)[0][:, 0]
-            z_tc = self.f2_norm(a + self.f2_drop(o))
-            outs.append(self.f2_out(self.f2_proj(torch.cat((zi, z_tc), -1)))[:k])
-        h[idx] = torch.cat(outs)
-        fallback_used[idx] = ~force_on
-        n_valid[idx] = count.round().long()
-    return h, alpha, dict(f2_alpha=alpha, f2_fallback_used=fallback_used, f2_valid_counts=n_valid)
-
-
-Fusion.f2 = _f2_path
 
 
 def distribution(raw):

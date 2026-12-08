@@ -9,7 +9,7 @@ from wp01.acquire import sha, write_json
 from wp02.data import ROOT
 from . import paths
 
-PACKAGES = ("wp01", "wp02", "wp03", "wp04", "wp05", "wp06", "wp07", "wp07_repair", "wp09", "wp10")
+PACKAGES = ("wp01", "wp02", "wp03", "wp04", "wp05", "wp06", "wp07", "wp07_repair", "wp09")
 CONFIGS = ("configs/wp09.json", "configs/encoders.json", "configs/real-multimodal-history.json",
            "configs/real-force-training.json", "configs/wp02.json", "configs/wp04.json", "configs/wp05.json",
            "configs/wp06.json", "configs/quality.yaml", "configs/outages.yaml", "configs/baseline.yaml")
@@ -27,6 +27,8 @@ def collect():
     rel = json.loads((ROOT / "artifacts/wp01/CURRENT.json").read_bytes())["release"]
     for name in ("artifacts/wp01/CURRENT.json", f"artifacts/wp01/releases/{rel}/release.json"):
         art[name] = sha(ROOT / name)
+    for path, digest in paths.LABEL_OVERLAY.values():  # an active label set is a frozen input like the release
+        art[str(path.relative_to(ROOT)).replace("\\", "/")] = digest
     cache = paths.descriptor_cache()
     for ds in paths.run_datasets():
         m = cache / ds / "manifest.json"

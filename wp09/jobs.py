@@ -33,9 +33,9 @@ from .train import P, ROOT, arch_spec, result_path, task_id
 JOBS = ROOT / "artifacts/wp09/jobs"
 PILOT = ROOT / "artifacts/wp09/pilot.json"
 DEFAULT_COST = {"nonastreda": 300.0, "matwi": 1800.0}  # seconds per inner fit before a pilot exists
-PRIORITY = {"A1": 0, "A1r": 1, "A2": 2, "A0": 3, "A1c": 4, "A1t1": 5, "A1t1nc": 6, "A1x": 7, "A1w16": 8, "A1w4": 9, "F2w16": 10, "F2rw16": 11, "F2w16s": 12}  # inside an element: main model first, studies last
+PRIORITY = {"A1": 0, "A1r": 1, "A1rw": 2, "A2": 3, "A0": 4, "A1c": 5}  # inside an element: main model first, studies last
 # A1r measured 2026-11-28 (synthetic, 1 thread, fixed epochs): inner +12-21%, refit +23-25% versus A1
-ARCH_FACTOR = {"A0": 0.9, "A1": 1.0, "A1r": 1.15, "A1c": 1.0, "A2": 1.1, "A1t1": 1.6, "A1t1nc": 1.5, "A1x": 1.05, "A1w16": 1.0, "A1w4": 1.0, "F2w16": 1.15, "F2rw16": 1.15, "F2w16s": 1.15}  # VLT M2: trained encoder
+ARCH_FACTOR = {"A0": 0.9, "A1": 1.0, "A1r": 1.15, "A1rw": 1.2, "A1c": 1.0, "A2": 1.1}  # A1rw: A1r + wear head
 # refit: more tools, but stops at the median inner best epoch; plus the registered bag of 5 fits
 # (configs/wp09.json 'ensemble'), measured at about 0.3-0.5 of a fit (5 fits x 88 views of the test tools)
 REFIT_FACTOR = 1.4 if P.get("ensemble", {}).get("enabled") else 1.0
