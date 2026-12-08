@@ -183,6 +183,21 @@
    "created": "2026-12-08T10:23:03+01:00",
    "priority": 22.5,
    "sources": []
+  },
+  {
+   "id": "S-007",
+   "class": "FUSION",
+   "title": "Photo of a pass present on every reading of that pass (same tau, dt 0) and carried forward with its age to later readings",
+   "rationale": "Owner request 2026-12-08. Each pass has pass_end (force, maintenance-log text) and inspection (tool photo) at the same cutting time (dt_s 0, ordinal_after_pass). Today the scored pass-end forecast never sees its own pass's photo. Joining them adds no cutting time (RUL unchanged); the forecast is issued after the inspection instead of just before: state this and verify with the causality probe. Combined with S-006 and the relaxed F1 gate in IT-002.",
+   "expected": "Every pass-end state fuses force+text+image; F1 interaction > 0; A1 beats A0 by > MDE; outage views not worse",
+   "cost_gpu_h": 1.0,
+   "p_success": 0.5,
+   "gain_s": 60.0,
+   "risk": "Forecast issue time moves after the inspection; outage views must still hide the photo when the image modality is out",
+   "status": "open",
+   "created": "2026-12-08T10:33:48+01:00",
+   "priority": 30.0,
+   "sources": []
   }
  ],
  "iterations": [
@@ -264,7 +279,14 @@
    "commit_close": "98b28470d69c399e7dbca73f6e8ccd3842a88035",
    "override": null,
    "sensitive_justification": "tests/unit/test_slurm_memory.py is a new test (adds checks only): it asserts batch scripts submitted with --mem declare memory per job; no existing test or assertion was changed or removed.",
-   "keep_reason": null
+   "keep_reason": null,
+   "publish": {
+    "status": "published",
+    "sha": "373219effee1edf767c7f775ffa90798cf0b616a",
+    "branch": "rca-loop",
+    "remote": "origin",
+    "t": "2026-12-08T10:23:41+01:00"
+   }
   },
   {
    "id": "IT-001",
@@ -702,6 +724,17 @@
    "t": "2026-12-08T10:23:03+01:00",
    "cmd": "suggest add",
    "id": "S-006"
+  },
+  {
+   "t": "2026-12-08T10:23:41+01:00",
+   "cmd": "publish",
+   "iteration": "IT-000",
+   "sha": "373219effee1edf767c7f775ffa90798cf0b616a"
+  },
+  {
+   "t": "2026-12-08T10:33:48+01:00",
+   "cmd": "suggest add",
+   "id": "S-007"
   }
  ]
 }
