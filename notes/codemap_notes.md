@@ -439,3 +439,8 @@ Lab study package for the wear-threshold labels (`rca_analysis/tool_lab`); not i
 
 ## rca_analysis.tool_lab
 Label construction and lab experiments (`labels_build`, `labels_alt`, `labels_eval`, `wear`, `smoothing`, `chip_work`, `dino_wear`, `log_text`, ...). Uses outer-fold-0 inner rotations only. Source of the wear-threshold label set, the maintenance-log evidence and the sensor idea; not part of any fit. RCA classes: DATA_LIMITS.
+
+## rca_analysis.baseline_report
+Builds docs/baseline/BASELINE_REPORT.md and baseline_inner_metrics.json from a harvested run's rca_metrics.json and
+inner fit files (life thirds, wear-sensor validation). Outer-test numbers are copied from the M-001 record, never read
+from test files. Login-node safe (JSON only).

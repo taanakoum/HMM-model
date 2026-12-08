@@ -18,6 +18,63 @@
    "tests": []
   },
   {
+   "module": "rca_analysis.baseline_report",
+   "path": "rca_analysis/baseline_report.py",
+   "doc": "Build the baseline documentation (docs/baseline/) from the harvested inner metrics of the RCA baseline run.",
+   "lines": 174,
+   "imports": [
+    "collections",
+    "json",
+    "numpy",
+    "pathlib",
+    "sys"
+   ],
+   "functions": [
+    {
+     "name": "f",
+     "sig": "f(x, d)",
+     "line": 27,
+     "doc": ""
+    },
+    {
+     "name": "life_thirds",
+     "sig": "life_thirds()",
+     "line": 31,
+     "doc": ""
+    },
+    {
+     "name": "sensor",
+     "sig": "sensor()",
+     "line": 53,
+     "doc": ""
+    },
+    {
+     "name": "main",
+     "sig": "main()",
+     "line": 64,
+     "doc": ""
+    }
+   ],
+   "classes": [],
+   "constants": [
+    "RUN",
+    "OUT",
+    "ARCHS",
+    "DESC"
+   ],
+   "entry_point": true,
+   "configs": [
+    "configs/encoders.json"
+   ],
+   "artifacts": [
+    "artifacts/wp09/fits/nonastreda/fold"
+   ],
+   "env": [],
+   "internal_imports": [],
+   "imported_by": [],
+   "tests": []
+  },
+  {
    "module": "rca_analysis.tool_lab",
    "path": "rca_analysis/tool_lab/__init__.py",
    "doc": "Local tool lab: CPU probes of the open-source tools proposed for cross-tool generalization.",
@@ -14102,6 +14159,7 @@
    "wp09.freeze"
   ],
   "configs/encoders.json": [
+   "rca_analysis.baseline_report",
    "wp09.freeze",
    "wp09.paths",
    "wp09.prefetch"
@@ -14168,5 +14226,5 @@
    "wp09.train"
   ]
  },
- "structure_sha256": "ac2de4bf4a62e2d056ba17ac637d1073f06c6f3b88a0bda59f88085cbe82a65d"
+ "structure_sha256": "59a8e64890971be21fbf5e754cb65ff9cffc1132c0b8488c0fb5fa5dc7bbc18e"
 }
