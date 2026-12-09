@@ -39,6 +39,10 @@ def rebuild(result, saved, series):
     if extra:
         d_h = saved["weights"]["wear_state.wear_head.weight"].shape[1]
         core.wear_state = WearState(torch.nn.Linear(d_h, 1), d_h, 1.0)
+    if options.get("life_filter"):  # IT-005: prior life is a saved buffer
+        from .life_filter import LifeFilter
+
+        core.life_filter = LifeFilter(core.hmm.config.states, extra, 1.0)
     core.load_state_dict(saved["weights"])
     cond = device_conditions([series[u].context for u in result["fit_scope"]])
     cond.load_state_dict(saved["conditions"])

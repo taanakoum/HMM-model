@@ -5066,7 +5066,7 @@
    "module": "tests.unit.test_wp09",
    "path": "tests/unit/test_wp09.py",
    "doc": "WP09 machinery: scopes, sealing, packing, scheduling, calibration, scoring lock and metrics.",
-   "lines": 342,
+   "lines": 343,
    "imports": [
     "json",
     "numpy",
@@ -5128,26 +5128,26 @@
       {
        "name": "test_per_config_plan_puts_one_configuration_per_element",
        "sig": "test_per_config_plan_puts_one_configuration_per_element(self)",
-       "line": 86,
+       "line": 87,
        "doc": ""
       },
       {
        "name": "test_refit_waits_for_its_inner_fits",
        "sig": "test_refit_waits_for_its_inner_fits(self)",
-       "line": 92,
+       "line": 93,
        "doc": ""
       },
       {
        "name": "test_failed_fit_propagates_and_blocks_its_refit",
        "sig": "test_failed_fit_propagates_and_blocks_its_refit(self)",
-       "line": 110,
+       "line": 111,
        "doc": ""
       }
      ]
     },
     {
      "name": "Calibration",
-     "line": 125,
+     "line": 126,
      "doc": "",
      "bases": [
       "unittest.TestCase"
@@ -5156,14 +5156,14 @@
       {
        "name": "test_interval_scale_reaches_nominal_coverage",
        "sig": "test_interval_scale_reaches_nominal_coverage(self)",
-       "line": 126,
+       "line": 127,
        "doc": ""
       }
      ]
     },
     {
      "name": "Scoring",
-     "line": 144,
+     "line": 145,
      "doc": "",
      "bases": [
       "unittest.TestCase"
@@ -5172,44 +5172,44 @@
       {
        "name": "test_test_scope_is_locked_without_unlock",
        "sig": "test_test_scope_is_locked_without_unlock(self)",
-       "line": 145,
+       "line": 146,
        "doc": "With seal_test on, test scoring refuses without an unlock record."
       },
       {
        "name": "test_unlock_must_name_current_freeze",
        "sig": "test_unlock_must_name_current_freeze(self)",
-       "line": 151,
+       "line": 152,
        "doc": ""
       },
       {
        "name": "test_unsealed_run_scores_without_unlock",
        "sig": "test_unsealed_run_scores_without_unlock(self)",
-       "line": 159,
+       "line": 160,
        "doc": "seal_test=false (user instruction 2026-11-28): scoring needs no unlock and says so."
       },
       {
        "name": "test_rmse_is_root_of_mean_tool_mse",
        "sig": "test_rmse_is_root_of_mean_tool_mse(self)",
-       "line": 164,
+       "line": 165,
        "doc": "Contract 18.5: tools with errors (3, 3) and (0, 4) give sqrt((9 + 8) / 2), not mean(3, sqrt(8))."
       },
       {
        "name": "test_mixture_nll_matches_scipy",
        "sig": "test_mixture_nll_matches_scipy(self)",
-       "line": 174,
+       "line": 175,
        "doc": ""
       },
       {
        "name": "test_tool_metrics_hand_values",
        "sig": "test_tool_metrics_hand_values(self)",
-       "line": 182,
+       "line": 183,
        "doc": ""
       }
      ]
     },
     {
      "name": "Freeze",
-     "line": 191,
+     "line": 192,
      "doc": "",
      "bases": [
       "unittest.TestCase"
@@ -5218,14 +5218,14 @@
       {
        "name": "test_check_freeze_detects_any_change",
        "sig": "test_check_freeze_detects_any_change(self)",
-       "line": 192,
+       "line": 193,
        "doc": ""
       }
      ]
     },
     {
      "name": "ReviewFixes",
-     "line": 203,
+     "line": 204,
      "doc": "reviews/WP09-review-01.md findings 1 and 2.",
      "bases": [
       "unittest.TestCase"
@@ -5234,32 +5234,32 @@
       {
        "name": "test_per_fit_lock_is_exclusive",
        "sig": "test_per_fit_lock_is_exclusive(self)",
-       "line": 206,
+       "line": 207,
        "doc": ""
       },
       {
        "name": "test_inner_results_from_another_freeze_are_rejected",
        "sig": "test_inner_results_from_another_freeze_are_rejected(self)",
-       "line": 214,
+       "line": 215,
        "doc": ""
       },
       {
        "name": "test_resume_counts_only_current_freeze",
        "sig": "test_resume_counts_only_current_freeze(self)",
-       "line": 224,
+       "line": 225,
        "doc": ""
       },
       {
        "name": "test_named_plans_are_immutable",
        "sig": "test_named_plans_are_immutable(self)",
-       "line": 231,
+       "line": 232,
        "doc": ""
       }
      ]
     },
     {
      "name": "RucheEncoders",
-     "line": 239,
+     "line": 240,
      "doc": "Encoders are fetched on the Ruche login node and verified against audited checksums.",
      "bases": [
       "unittest.TestCase"
@@ -5268,38 +5268,38 @@
       {
        "name": "_fake_cache",
        "sig": "_fake_cache(self, corrupt)",
-       "line": 242,
+       "line": 243,
        "doc": ""
       },
       {
        "name": "test_hub_snapshot_verifies_every_file",
        "sig": "test_hub_snapshot_verifies_every_file(self)",
-       "line": 258,
+       "line": 259,
        "doc": ""
       },
       {
        "name": "test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes",
        "sig": "test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes(self)",
-       "line": 271,
+       "line": 272,
        "doc": ""
       },
       {
        "name": "test_pinned_revisions_match_the_audited_encoder_contract",
        "sig": "test_pinned_revisions_match_the_audited_encoder_contract(self)",
-       "line": 288,
+       "line": 289,
        "doc": ""
       },
       {
        "name": "test_raw_root_follows_p14_data",
        "sig": "test_raw_root_follows_p14_data(self)",
-       "line": 295,
+       "line": 296,
        "doc": ""
       }
      ]
     },
     {
      "name": "ReviewTwoFixes",
-     "line": 300,
+     "line": 301,
      "doc": "reviews/WP09-review-02.md findings.",
      "bases": [
       "unittest.TestCase"
@@ -5308,25 +5308,25 @@
       {
        "name": "test_requeued_element_takes_over_its_own_lock_only",
        "sig": "test_requeued_element_takes_over_its_own_lock_only(self)",
-       "line": 303,
+       "line": 304,
        "doc": ""
       },
       {
        "name": "test_only_missing_plan_skips_complete_configurations",
        "sig": "test_only_missing_plan_skips_complete_configurations(self)",
-       "line": 311,
+       "line": 312,
        "doc": "jobs.missing (the --only-missing path) keeps a configuration unless all 5 of its fits are finished under"
       },
       {
        "name": "test_recompute_completeness_uses_registered_seeds",
        "sig": "test_recompute_completeness_uses_registered_seeds(self)",
-       "line": 330,
+       "line": 331,
        "doc": ""
       },
       {
        "name": "test_freeze_identity_is_content_only",
        "sig": "test_freeze_identity_is_content_only(self)",
-       "line": 335,
+       "line": 336,
        "doc": ""
       }
      ]
@@ -5662,7 +5662,7 @@
    "module": "tests.unit.test_wp09_fewshot",
    "path": "tests/unit/test_wp09_fewshot.py",
    "doc": "WP09 few-shot studies, A1c condition dropout, adaptation diagnostic and the RUL-Fuse audit items.",
-   "lines": 348,
+   "lines": 350,
    "imports": [
     "json",
     "numpy",
@@ -5889,25 +5889,25 @@
        "name": "test_registered_tasks_on_the_release",
        "sig": "test_registered_tasks_on_the_release(self)",
        "line": 286,
-       "doc": "Nonastreda-first run: 5 folds x 3 curve sizes = 15 study fits; the MATWI cross-material study"
+       "doc": "Nonastreda-first run: 10 leave-one-tool-out folds x 3 curve sizes = 30 study fits (v7: 5 x 3 = 15); the MATWI cross-material study"
       },
       {
        "name": "test_study_fit_is_sealed_and_loads_no_target_label",
        "sig": "test_study_fit_is_sealed_and_loads_no_target_label(self)",
-       "line": 297,
+       "line": 298,
        "doc": "A study fit forecasts its target without labels; its training labels exclude the target tool."
       },
       {
        "name": "test_study_summary_uses_controls_from_the_same_fit_tools",
        "sig": "test_study_summary_uses_controls_from_the_same_fit_tools(self)",
-       "line": 310,
+       "line": 311,
        "doc": "Study scoring: elapsed-life control uses the mean lifetime of that fit's own training tools."
       }
      ]
     },
     {
      "name": "Planning",
-     "line": 321,
+     "line": 322,
      "doc": "",
      "bases": [
       "unittest.TestCase"
@@ -5916,7 +5916,7 @@
       {
        "name": "test_plan_covers_every_configuration_and_study_once",
        "sig": "test_plan_covers_every_configuration_and_study_once(self)",
-       "line": 322,
+       "line": 323,
        "doc": "The array plan contains each of the 25 Nonastreda configurations (A0, A1, A1r, A1rw, A2 x 5 folds;"
       }
      ]
@@ -6248,6 +6248,73 @@
    "internal_imports": [
     "wp09",
     "wp09.inspection"
+   ],
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "module": "tests.unit.test_wp09_life_filter",
+   "path": "tests/unit/test_wp09_life_filter.py",
+   "doc": "IT-005 learned recursive life filter (owner's options 1 + 2).",
+   "lines": 76,
+   "imports": [
+    "math",
+    "torch",
+    "unittest",
+    "wp09.life_filter",
+    "wp09.life_filter.LifeFilter"
+   ],
+   "functions": [
+    {
+     "name": "inputs",
+     "sig": "inputs(raw, dt, states, desc)",
+     "line": 16,
+     "doc": ""
+    }
+   ],
+   "classes": [
+    {
+     "name": "LifeFilterTests",
+     "line": 26,
+     "doc": "",
+     "bases": [
+      "unittest.TestCase"
+     ],
+     "methods": [
+      {
+       "name": "test_initial_gain_and_range",
+       "sig": "test_initial_gain_and_range(self)",
+       "line": 27,
+       "doc": ""
+      },
+      {
+       "name": "test_consistent_life_gives_rul_falling_with_the_clock",
+       "sig": "test_consistent_life_gives_rul_falling_with_the_clock(self)",
+       "line": 35,
+       "doc": ""
+      },
+      {
+       "name": "test_causal_and_padding_carries_the_estimate",
+       "sig": "test_causal_and_padding_carries_the_estimate(self)",
+       "line": 46,
+       "doc": ""
+      },
+      {
+       "name": "test_noisy_raw_forecasts_are_smoothed",
+       "sig": "test_noisy_raw_forecasts_are_smoothed(self)",
+       "line": 62,
+       "doc": ""
+      }
+     ]
+    }
+   ],
+   "constants": [],
+   "entry_point": true,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [
+    "wp09.life_filter"
    ],
    "imported_by": [],
    "tests": []
@@ -6846,7 +6913,7 @@
    "module": "tests.unit.test_wp09_wear_sensor",
    "path": "tests/unit/test_wp09_wear_sensor.py",
    "doc": "IT-004: LoRA wear sensor mechanics on a tiny stand-in backbone (no checkpoint download needed).",
-   "lines": 134,
+   "lines": 136,
    "imports": [
     "torch",
     "torch.nn",
@@ -7563,7 +7630,7 @@
    "module": "tools.rca.metrics",
    "path": "tools/rca/metrics.py",
    "doc": "Extract RCA metrics from a WP09 run directory (stdlib only; runs in the harvest job on Ruche).",
-   "lines": 346,
+   "lines": 355,
    "imports": [
     "argparse",
     "collections",
@@ -7633,31 +7700,31 @@
     {
      "name": "scope_violations",
      "sig": "scope_violations(r, run_dir)",
-     "line": 125,
+     "line": 134,
      "doc": "Label-free split audit of one inner fit (all modalities share these scopes)."
     },
     {
      "name": "inner_metrics",
      "sig": "inner_metrics(run_dir, crosscheck)",
-     "line": 148,
+     "line": 157,
      "doc": ""
     },
     {
      "name": "cross",
      "sig": "cross(occ)",
-     "line": 285,
+     "line": 294,
      "doc": "Agreement with the project's scorer (wp09.score.tool_metrics, scale 1, no thresholds) to 1e-9."
     },
     {
      "name": "test_metrics",
      "sig": "test_metrics(run_dir)",
-     "line": 306,
+     "line": 315,
      "doc": ""
     },
     {
      "name": "main",
      "sig": "main()",
-     "line": 320,
+     "line": 329,
      "doc": ""
     }
    ],
@@ -7671,7 +7738,8 @@
    ],
    "entry_point": true,
    "configs": [
-    "configs/wp09-freeze.json"
+    "configs/wp09-freeze.json",
+    "configs/wp09.json"
    ],
    "artifacts": [
     "artifacts/wp01/CURRENT.json",
@@ -11155,7 +11223,7 @@
    "module": "wp06.model",
    "path": "wp06/model.py",
    "doc": "Endpoint-anchored neural and first-passage remaining-life forecasts in seconds.",
-   "lines": 354,
+   "lines": 362,
    "imports": [
     "dataclasses",
     "dataclasses.dataclass",
@@ -11197,19 +11265,19 @@
     {
      "name": "objective",
      "sig": "objective(out, remaining, mask, gap, phase, endpoint_kind, lower_s, upper_s, consistency, late, late_s)",
-     "line": 236,
+     "line": 244,
      "doc": "consistency, late (IT-002 fused run; 0 = registered objective):"
     },
     {
      "name": "extra_terms",
      "sig": "extra_terms(mean, y, keep, consistency, late, late_scaled)",
-     "line": 304,
+     "line": 312,
      "doc": "Per-tool means of the clock-consistency and late-overestimation terms (scaled units: 100 s), averaged over"
     },
     {
      "name": "passage_summary",
      "sig": "passage_summary(gamma, q, horizon_s)",
-     "line": 330,
+     "line": 338,
      "doc": "Constant-condition absorption distribution for the positive-rate neural generator."
     }
    ],
@@ -11238,49 +11306,49 @@
       {
        "name": "train",
        "sig": "train(self, mode)",
-       "line": 80,
+       "line": 81,
        "doc": ""
       },
       {
        "name": "encode",
        "sig": "encode(self, b)",
-       "line": 86,
+       "line": 87,
        "doc": ""
       },
       {
        "name": "_encode",
        "sig": "_encode(self, b, stream, previous_time)",
-       "line": 90,
+       "line": 91,
        "doc": ""
       },
       {
        "name": "predict",
        "sig": "predict(self, encoded, prior)",
-       "line": 124,
+       "line": 125,
        "doc": ""
       },
       {
        "name": "forward_sequence",
        "sig": "forward_sequence(self, inputs)",
-       "line": 171,
+       "line": 179,
        "doc": ""
       },
       {
        "name": "start_tool",
        "sig": "start_tool(self, tool)",
-       "line": 174,
+       "line": 182,
        "doc": ""
       },
       {
        "name": "step",
        "sig": "step(self, state, tool, packet, condition, preceding)",
-       "line": 178,
+       "line": 186,
        "doc": ""
       },
       {
        "name": "close_tool",
        "sig": "close_tool(self, state)",
-       "line": 230,
+       "line": 238,
        "doc": ""
       }
      ]
@@ -13778,6 +13846,56 @@
    ]
   },
   {
+   "module": "wp09.life_filter",
+   "path": "wp09/life_filter.py",
+   "doc": "Learned recursive life filter (RCA IT-005, owner's options 1 + 2, 2026-12-09).",
+   "lines": 51,
+   "imports": [
+    "math",
+    "torch",
+    "torch.nn"
+   ],
+   "functions": [],
+   "classes": [
+    {
+     "name": "LifeFilter",
+     "line": 24,
+     "doc": "",
+     "bases": [
+      "nn.Module"
+     ],
+     "methods": [
+      {
+       "name": "__init__",
+       "sig": "__init__(self, states, descriptors, prior_life_s, gain)",
+       "line": 25,
+       "doc": ""
+      },
+      {
+       "name": "forward",
+       "sig": "forward(self, raw_mean_s, raw_var, gamma, fresh, dt_s, valid, desc)",
+       "line": 34,
+       "doc": "All (B, N, ...) tensors -> (filtered RUL (B, N) s, gain (B, N))."
+      }
+     ]
+    }
+   ],
+   "constants": [],
+   "entry_point": false,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [],
+   "imported_by": [
+    "tests.unit.test_wp09_life_filter",
+    "wp09.reforecast",
+    "wp09.train"
+   ],
+   "tests": [
+    "tests.unit.test_wp09_life_filter"
+   ]
+  },
+  {
    "module": "wp09.life_thirds",
    "path": "wp09/life_thirds.py",
    "doc": "Accuracy by life third for every arm and setting (IT-005): neural mean, HMM first passage, elapsed control, and the",
@@ -14486,7 +14604,7 @@
    "module": "wp09.reforecast",
    "path": "wp09/reforecast.py",
    "doc": "Rebuild a finished WP09 fit from its saved weights and forecast again, on CPU, without re-fitting.",
-   "lines": 98,
+   "lines": 102,
    "imports": [
     "argparse",
     "json",
@@ -14504,6 +14622,7 @@
     "wp06.model.quantiles",
     "wp07_repair.inputs",
     "wp07_repair.inputs.events_for",
+    "wp09.life_filter.LifeFilter",
     "wp09.paths",
     "wp09.reference.make_fusion",
     "wp09.reference.pack_for",
@@ -14524,19 +14643,19 @@
     {
      "name": "forecast",
      "sig": "forecast(core, cond, events, series, u, view)",
-     "line": 49,
+     "line": 53,
      "doc": ""
     },
     {
      "name": "views",
      "sig": "views()",
-     "line": 63,
+     "line": 67,
      "doc": ""
     },
     {
      "name": "main",
      "sig": "main()",
-     "line": 67,
+     "line": 71,
      "doc": ""
     }
    ],
@@ -14552,6 +14671,7 @@
     "wp05.replay",
     "wp06.model",
     "wp07_repair.inputs",
+    "wp09.life_filter",
     "wp09.paths",
     "wp09.reference",
     "wp09.train",
@@ -14714,7 +14834,7 @@
    "module": "wp09.train",
    "path": "wp09/train.py",
    "doc": "One WP09 fit: (dataset, outer fold, architecture, seed, role in {inner0..3, refit}).",
-   "lines": 1016,
+   "lines": 1025,
    "imports": [
     "argparse",
     "collections",
@@ -14766,6 +14886,7 @@
     "wp07_repair.warning.threshold",
     "wp09.ensemble.ensemble",
     "wp09.ensemble.inner_members",
+    "wp09.life_filter.LifeFilter",
     "wp09.paths",
     "wp09.reference.RefFusion",
     "wp09.reference.fallback",
@@ -14887,73 +15008,73 @@
     {
      "name": "inner_results",
      "sig": "inner_results(ds, k, arch, seed, freeze)",
-     "line": 799,
+     "line": 808,
      "doc": ""
     },
     {
      "name": "refit_epochs",
      "sig": "refit_epochs(ds, k, arch, seed, freeze)",
-     "line": 815,
+     "line": 824,
      "doc": ""
     },
     {
      "name": "calibration",
      "sig": "calibration(ds, k, arch, seed, freeze)",
-     "line": 823,
+     "line": 832,
      "doc": "APPROXIMATE empirical calibration (contract 9.8): fitted on inner models' OOF forecasts and"
     },
     {
      "name": "bag",
      "sig": "bag(ds, k, arch, seed, s, events, core, units, report)",
-     "line": 851,
+     "line": 860,
      "doc": "Idea 1 (configs/wp09.json 'ensemble'): equal-weight mixture of the 4 inner fits and this refit,"
     },
     {
      "name": "slurm_task",
      "sig": "slurm_task()",
-     "line": 875,
+     "line": 884,
      "doc": ""
     },
     {
      "name": "train_view",
      "sig": "train_view(seed, outer, inner, epoch, tool)",
-     "line": 882,
+     "line": 891,
      "doc": "Training view of one tool for one epoch. With P[\"training_outages\"] false (IT-001 ablation) every training"
     },
     {
      "name": "acquire",
      "sig": "acquire(dest)",
-     "line": 892,
+     "line": 901,
      "doc": "Exclusive per-fit lock: two array elements can never run the same fit concurrently."
     },
     {
      "name": "run_task",
      "sig": "run_task(ds, k, arch, seed, role, ceilings, skip_freeze)",
-     "line": 918,
+     "line": 927,
      "doc": ""
     },
     {
      "name": "report_labels_for",
      "sig": "report_labels_for(ds, units, series)",
-     "line": 938,
+     "line": 947,
      "doc": "Unsealed runs only: labels of `units` for reporting after training (never for training)."
     },
     {
      "name": "threads",
      "sig": "threads()",
-     "line": 947,
+     "line": 956,
      "doc": ""
     },
     {
      "name": "_run_locked",
      "sig": "_run_locked(ds, k, arch, seed, role, ceilings, freeze, dest)",
-     "line": 951,
+     "line": 960,
      "doc": ""
     },
     {
      "name": "main",
      "sig": "main()",
-     "line": 1002,
+     "line": 1011,
      "doc": ""
     }
    ],
@@ -14997,6 +15118,7 @@
     "wp07_repair.inputs",
     "wp07_repair.warning",
     "wp09.ensemble",
+    "wp09.life_filter",
     "wp09.paths",
     "wp09.reference",
     "wp09.wear_sensor",
@@ -15502,6 +15624,7 @@
    "tests.unit.test_wp09_training_outages",
    "tools.rca.guard_tests",
    "tools.rca.ledger",
+   "tools.rca.metrics",
    "tools.rca.search",
    "tools.rca.stage",
    "wp09.extract",
@@ -15517,5 +15640,5 @@
    "wp09.train"
   ]
  },
- "structure_sha256": "3dd95640290dd54e6694eeae85022ab940e1923917a7619d2dda571951644b94"
+ "structure_sha256": "6fb439180a60dff91a3676807815a1279ff2e7d979268c2ff71426d2d7dfdd81"
 }

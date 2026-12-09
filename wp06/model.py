@@ -50,6 +50,7 @@ class Integrated(nn.Module):
         super().__init__()
         self.fallback = fallback
         self.wear_state = None  # IT-004: optional wp09.wear_state.WearState (set after construction)
+        self.life_filter = None  # IT-005: optional wp09.life_filter.LifeFilter (set after construction)
         if source_components is None:
             self.fusion = Fusion(arm)
             status = json.loads((OUT.parents[1] / "status/WP05.json").read_bytes())
@@ -123,6 +124,7 @@ class Integrated(nn.Module):
 
     def predict(self, encoded, prior=None):
         z, p, ci, dt, valid, history = encoded[:6]
+        desc = None
         if len(encoded) > 6:  # IT-004: wear-state descriptors shift the transition conditions and feed the trunk
             desc = self.wear_state(*encoded[6:8], valid, encoded[8])
             shift = self.wear_state.to_cond(desc)
@@ -151,6 +153,12 @@ class Integrated(nn.Module):
         q = self.hmm.generator(p.conditions)
         t = q[..., :-1, :-1]
         stage = torch.linalg.solve(-t, torch.ones_like(mu).unsqueeze(-1)).squeeze(-1)
+        gain = None
+        if self.life_filter is not None:  # IT-005: learned recursive life filter; mixture shifted in log space
+            raw_mean = 100 * (lg.exp() * (mu + sd.square() / 2).exp()).sum(-1)
+            raw_var = 10000 * (lg.exp() * (2 * mu + 2 * sd.square()).exp()).sum(-1) - raw_mean.square()
+            filt, gain = self.life_filter(raw_mean, raw_var, lg.exp(), p.fresh, dt, valid, desc)
+            mu = mu + (filt / raw_mean.clamp_min(1e-6)).log()[..., None]
         mean = 100 * (lg.exp() * (mu + sd.square() / 2).exp()).sum(-1)
         second = 10000 * (lg.exp() * (2 * mu + 2 * sd.square()).exp()).sum(-1)
         return dict(
@@ -166,7 +174,7 @@ class Integrated(nn.Module):
             passage_mean=100 * (lg.exp() * stage).sum(-1),
             q=q,
             regularizer=reg,
-        )
+        ) | ({} if gain is None else dict(life_gain=gain))
 
     def forward_sequence(self, inputs):
         return self.predict(self.encode(inputs))

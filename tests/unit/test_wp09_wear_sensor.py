@@ -120,8 +120,10 @@ class LoRA(unittest.TestCase):
             losses = {}
             for inc in (0.0, 1.0):
                 WS.CFG["increment"] = inc
+                torch.manual_seed(1)  # identical backbone weights in both runs
+                backbone = TinyViT()
                 _, _, _, curve = WS.train_sensor(x, y, w, None, None, torch.device("cpu"), max_epochs=1,
-                                                 log=lambda s: None, backbone=TinyViT(), groups=groups)
+                                                 log=lambda s: None, backbone=backbone, groups=groups)
                 losses[inc] = curve[0]["train"]
         finally:
             WS.CFG["increment"] = old

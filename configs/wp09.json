@@ -116,6 +116,22 @@
     "wear_state": true,
     "stage_wear": 1.0
    }
+  ],
+  "A1rwWF": [
+   "F1",
+   1,
+   {
+    "embedding_reference": true,
+    "wear_auxiliary": 0.2,
+    "wear_sensor": true,
+    "carry_forward": true,
+    "carry_decay": true,
+    "independent_text": true,
+    "wear_increment": 1.0,
+    "wear_state": true,
+    "stage_wear": 1.0,
+    "life_filter": true
+   }
   ]
  },
  "optional_A3": "not run (zero allocated fits; Chronos-2 extraction not accepted)",

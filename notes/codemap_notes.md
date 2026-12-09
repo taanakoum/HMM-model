@@ -335,6 +335,9 @@ Pitfalls: CPU vs GPU fits differ numerically; `label_scope` stored = all outer-t
 Tests: tests.unit.test_wp09, test_wp09_e2e, test_wp09_fewshot, test_wp09_wear_aux, test_wp09_sensor_in_fit. RCA classes: TRAINING_SETUP, SPLIT_CV, OVERFITTING, UNDERFITTING, HYPERPARAMETERS, CALIBRATION_UNCERTAINTY, ADAPTATION.
 RCA IT-004 options (arm A1rwW): `wear_increment` (fusion phase: Huber of predicted vs measured wear increments between consecutive labelled readings of a tool), `wear_state` (WearState on the core, fleet prior rate = mean measured slope of the FIT tools, trained in hmm/expert/joint at the trunk lr), `stage_wear` (hmm and joint phases: cross-entropy of the filtered stage marginal against the wear band of the FIT tools' readings; band edges = quartiles of readings below 110 um). All need wear_auxiliary > 0.
 
+## wp09.life_filter
+RCA IT-005 (owner options 1+2, 2026-12-09): learned recursive life filter L_t = L_{t-1} + g_t (tau_t + raw mean_t - L_{t-1}), L_0 = fleet mean life of the FIT tools, RUL = max(L_t - tau_t, 1 s); gain from fresh flags, stage probabilities, log cv, log1p(dt), wear-state descriptors (init 0.3). `Integrated.predict` shifts every mixture component's mu by log(filtered/raw), so the neural mixture is kept; output `life_gain`. Trained in expert and joint phases (trunk lr). Arm A1rwWF = A1rwW + life_filter. Jitter decomposition behind it: head-input changes 73% vs stage switching 27% of squared forecast change (A1rw inner). Tests: tests/unit/test_wp09_life_filter.py.
+
 ## wp09.wear_state
 RCA IT-004 (owner direction 2026-12-09): causal wear-state descriptors from the frozen fusion-phase wear head: exponentially forgetting least-squares level and rate shrunk toward the fleet prior rate (learned tau, kappa), time to 110 um, learned cumulative damage integral (starts as elapsed time). Feeds HMM transition conditions (zero-init `to_cond`) and the RUL trunk. Tests: tests/unit/test_wp09_wear_state.py.
 

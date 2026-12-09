@@ -74,13 +74,14 @@ class Packing(unittest.TestCase):
         #  A1rwW registered 2026-12-09, IT-004: combined wear-rate arm; v8 protocol: 10 leave-one-tool-out folds)
         nf = len(train.P["outer_folds"])
         self.assertEqual(nf, 10)
-        self.assertEqual(len(cs), (len(run) * nf * 10 + nf * ("matwi" in run)) * len(train.P["seeds"]))
+        self.assertEqual(len(cs), (len(run) * nf * 11 + nf * ("matwi" in run)) * len(train.P["seeds"]))  # + A1rwWF (IT-005)
         self.assertEqual(sum(c[2] == "A1rw" for c in cs), len(run) * nf * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rwT" for c in cs), len(run) * nf * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rwTC" for c in cs), len(run) * nf * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rwC" for c in cs), len(run) * nf * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rwCL" for c in cs), len(run) * nf * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rwW" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwWF" for c in cs), len(run) * nf * len(train.P["seeds"]))
         self.assertEqual(train.P["seeds"], [0])  # user-authorized single-seed run (configs/wp09.json)
 
     def test_per_config_plan_puts_one_configuration_per_element(self):

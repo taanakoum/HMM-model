@@ -667,6 +667,11 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         r0 = float(np.mean(slopes)) if slopes else 20.0
         core.wear_state = WearState(wear_head, d_h, r0).to(dev)
         trace(tid, f"wear state: fleet prior rate {r0:.1f} um/ks from {len(slopes)} fit tools")
+    if options.get("life_filter"):  # IT-005: learned recursive life filter, prior = mean life of the FIT tools
+        from .life_filter import LifeFilter
+
+        core.life_filter = LifeFilter(core.hmm.config.states, extra, life).to(dev)
+        trace(tid, f"life filter: prior life {life:.0f} s, initial gain 0.3")
     stage_edges = None
     if stage_w:  # IT-004: stage s <-> wear band s, band edges = quartiles of the FIT tools' readings below 110 um
         below = [w for w in wear_fit.values() if w < 110.0]
@@ -710,6 +715,10 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         if core.wear_state is not None:
             mods.append((core.wear_state, lr["trunk"]))
             names.append("wear_state")
+        if core.life_filter is not None:
+            core.life_filter.requires_grad_(phase != "hmm")
+            mods.append((core.life_filter, lr["trunk"]))
+            names.append("life_filter")
         run_phase(phase, mods, [core], step, names)
     core.eval()
 
