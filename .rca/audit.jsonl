@@ -73,3 +73,4 @@
 {"t": "2026-12-09T17:25:56+01:00", "cmd": "note", "iteration": "IT-002"}
 {"t": "2026-12-09T17:25:57+01:00", "cmd": "milestone close"}
 {"t": "2026-12-09T17:26:07+01:00", "cmd": "milestone close"}
+{"t": "2026-12-09T17:32:11+01:00", "cmd": "publish", "iteration": "IT-000", "sha": "99c33fe306446e770b110f9e0cdab3b318dd3aad"}

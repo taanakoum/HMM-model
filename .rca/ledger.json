@@ -282,10 +282,10 @@
    "keep_reason": null,
    "publish": {
     "status": "published",
-    "sha": "373219effee1edf767c7f775ffa90798cf0b616a",
+    "sha": "99c33fe306446e770b110f9e0cdab3b318dd3aad",
     "branch": "rca-loop",
     "remote": "origin",
-    "t": "2026-12-08T10:23:41+01:00"
+    "t": "2026-12-09T17:32:11+01:00"
    }
   },
   {
@@ -907,6 +907,12 @@
   {
    "t": "2026-12-09T17:26:07+01:00",
    "cmd": "milestone close"
+  },
+  {
+   "t": "2026-12-09T17:32:11+01:00",
+   "cmd": "publish",
+   "iteration": "IT-000",
+   "sha": "99c33fe306446e770b110f9e0cdab3b318dd3aad"
   }
  ]
 }
