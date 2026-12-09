@@ -140,6 +140,8 @@ code as the A1rw evaluation (`a1rw_posthoc.py`, `a1rw_report.py`; full per-arm r
 ## 0. Result
 
 Selection rule (fixed before any outer number was read): {C['rule']}
+Candidate set declared in the RCA ledger before any A1rwCL result was read: A1rwC+M3, A1rwCL+M3, ENS(A1rw,A1rwC)+M3,
+ENS(A1rw,A1rwCL)+M3, ENS(A1rw,A1rwC,A1rwCL)+M3. With five candidates the winner's inner margin is optimistically biased.
 
 **Decision: {C['choice_reason']}.**
 
@@ -160,6 +162,10 @@ Selection rule (fixed before any outer number was read): {C['rule']}
 - **A1rwCL** = A1rwC + light training terms in the integrated objective (`wp06/model.py: extra_terms`):
   clock consistency 0.02 x Huber(yhat_t - yhat_(t-1) + dtau) between consecutive labelled events, and late
   overestimation 0.03 x Huber(max(0, yhat - y)) for y <= 600 s.
+- **ENS:A+B[+C]** = equal-weight average of the members' raw forecasts (mean, median, interval bounds) on identical
+  events, then the same M3 filter and conformal intervals (nested inner LOTO). Motivation: A1rwC is better than A1rw in
+  mid-life and worse late (inner, raw: middle third -72 s, last 600 s +158 s), so their errors partly cancel.
+  For ENS arms, HMM internals in the side tables describe the first member (A1rw).
 - **Rejected (IT-002):** the same two terms at 0.2 / 0.3 (arms A1rwT, A1rwTC). Fusion and HMM phases reproduced A1rw
   exactly, but in the expert phase the validation-tool MAE was worse on 3/3 fold-0 fits at epoch 11 (970 vs 901,
   961 vs 847, 1028 vs 976 s; one fit early-stopped at epoch 6 with best 1028 vs A1rw's 890). The terms were ~6x the

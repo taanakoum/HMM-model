@@ -43,7 +43,27 @@ def _tool(pred, life):
 
 
 def load(arm, role_kind, views=(NATURAL,)):
-    """{fold: {tool: {view: arrays}}}; role_kind 'inner' (OOF over r=0..3) or 'outer' (refit)."""
+    """{fold: {tool: {view: arrays}}}; role_kind 'inner' (OOF over r=0..3) or 'outer' (refit).
+    arm 'ENS:A+B[+C]' = equal-weight average of the members' mean/median/lo/hi/passage on identical events."""
+    if arm.startswith("ENS:"):
+        members = [load(m, role_kind, views) for m in arm[4:].split("+")]
+        out = {}
+        for k, tools in members[0].items():
+            out[k] = {}
+            for u, vs in tools.items():
+                out[k][u] = {}
+                for v, a in vs.items():
+                    parts = [m[k][u][v] for m in members if u in m[k] and v in m[k][u]]
+                    if len(parts) != len(members):
+                        continue
+                    for b in parts[1:]:
+                        if not np.allclose(b["tau_s"], a["tau_s"]) or not np.allclose(b["y"], a["y"]):
+                            raise ValueError(f"{arm}: members not aligned for fold {k} {u} {v}")
+                    e = dict(a)
+                    for key in ("mean", "median", "lo", "hi", "passage"):
+                        e[key] = np.mean([b[key] for b in parts], 0)
+                    out[k][u][v] = e
+        return out
     out = {}
     for k in range(5):
         out[k] = {}
@@ -62,7 +82,15 @@ def load(arm, role_kind, views=(NATURAL,)):
 
 
 def fit_meta(k, arm, role="refit"):
+    """ENS arms: the first member's metadata (scopes are identical; internals then describe that member)."""
+    if arm.startswith("ENS:"):
+        arm = arm[4:].split("+")[0]
     return json.loads(fit_path(k, arm, role).read_text())
+
+
+def arm_dir(arm):
+    """Folder name of an arm under docs/final ('ENS:A1rw+A1rwC' -> 'ENS_A1rw_A1rwC')."""
+    return arm.replace("ENS:", "ENS_").replace("+", "_")
 
 
 def metrics(a, scale=1.0, mean=None):

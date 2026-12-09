@@ -34,7 +34,7 @@ def forecasts(d):
 def units(part):
     base = D.load("A1rw", part)
     fb = forecasts(BASE)
-    fc = {a: forecasts(FINAL / a) for a in ARMS if (FINAL / a / "posthoc_forecasts.json").exists()}
+    fc = {a: forecasts(FINAL / D.arm_dir(a)) for a in ARMS if (FINAL / D.arm_dir(a) / "posthoc_forecasts.json").exists()}
     out = []
     for k in range(5):
         for u, views in base[k].items():
@@ -172,8 +172,8 @@ def main():
             print(f"  {model:12} MAE {v['mae_s']:6.0f}  MAPE {v['mape_pct']:6.1f}%  skill {v['skill_vs_elapsed']:+.3f}")
     out["side"] = {"A1rw": side_metrics(BASE, "A1rw")}
     for a in ARMS:
-        if (FINAL / a / "metrics.json").exists():
-            out["side"][a] = side_metrics(FINAL / a, a)
+        if (FINAL / D.arm_dir(a) / "metrics.json").exists():
+            out["side"][a] = side_metrics(FINAL / D.arm_dir(a), a)
     (FINAL / "compare.json").write_text(json.dumps(out, indent=1))
     figures(out)
     print("wrote", FINAL / "compare.json")
