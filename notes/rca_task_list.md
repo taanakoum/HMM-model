@@ -15,3 +15,4 @@
 5. [owner] tools fixes noted: monitor cache-source rule for failed extractions; stage.py ARCH_FACTOR for A1rw.
    - fused run: staging A1rwT folds 2,3 (inner0-3 + refit, single element) 18:07
    - fused run: staging A1rwT folds 4 (inner0-3 + refit, single element) 18:09
+   - fused run: staging A1rwTC folds 0,1 (inner0-3 + refit, single element) 18:12
