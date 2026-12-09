@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="680" height="380" fill="white"/>
+<text x="340.0" y="16" text-anchor="middle" font-size="13" font-weight="bold">Inference-time modality masking, A1rw outer test (same model)</text>
+<text x="340.0" y="374" text-anchor="middle"></text>
+<text x="14" y="190.0" text-anchor="middle" transform="rotate(-90 14 190.0)">s</text>
+<line x1="60" x2="660" y1="300.0" y2="300.0" stroke="#e5e7eb"/><text x="56" y="304.0" text-anchor="end">0</text>
+<line x1="60" x2="660" y1="213.3" y2="213.3" stroke="#e5e7eb"/><text x="56" y="217.3" text-anchor="end">500</text>
+<line x1="60" x2="660" y1="126.7" y2="126.7" stroke="#e5e7eb"/><text x="56" y="130.7" text-anchor="end">1000</text>
+<line x1="60" x2="660" y1="40.0" y2="40.0" stroke="#e5e7eb"/><text x="56" y="44.0" text-anchor="end">1500</text>
+<rect x="60" y="40" width="600" height="260" fill="none" stroke="#9ca3af"/>
+<rect x="67.5" y="193.9" width="30.0" height="106.1" fill="#2563eb"><title>MAE all (FIT): 612</title></rect>
+<rect x="142.5" y="184.2" width="30.0" height="115.8" fill="#2563eb"><title>MAE no image (FT): 668</title></rect>
+<rect x="217.5" y="183.8" width="30.0" height="116.2" fill="#2563eb"><title>MAE no text (FI): 671</title></rect>
+<rect x="292.5" y="173.7" width="30.0" height="126.3" fill="#2563eb"><title>MAE no force (IT): 729</title></rect>
+<rect x="367.5" y="154.8" width="30.0" height="145.2" fill="#2563eb"><title>MAE force only: 838</title></rect>
+<rect x="442.5" y="166.1" width="30.0" height="133.9" fill="#2563eb"><title>MAE image only: 773</title></rect>
+<rect x="517.5" y="162.6" width="30.0" height="137.4" fill="#2563eb"><title>MAE text only: 793</title></rect>
+<rect x="592.5" y="122.1" width="30.0" height="177.9" fill="#2563eb"><title>MAE nothing: 1.03e+03</title></rect>
+<rect x="97.5" y="197.5" width="30.0" height="102.5" fill="#dc2626"><title>last-third MAE all (FIT): 591</title></rect>
+<rect x="172.5" y="185.1" width="30.0" height="114.9" fill="#dc2626"><title>last-third MAE no image (FT): 663</title></rect>
+<rect x="247.5" y="145.9" width="30.0" height="154.1" fill="#dc2626"><title>last-third MAE no text (FI): 889</title></rect>
+<rect x="322.5" y="191.9" width="30.0" height="108.1" fill="#dc2626"><title>last-third MAE no force (IT): 623</title></rect>
+<rect x="397.5" y="93.4" width="30.0" height="206.6" fill="#dc2626"><title>last-third MAE force only: 1.19e+03</title></rect>
+<rect x="472.5" y="135.5" width="30.0" height="164.5" fill="#dc2626"><title>last-third MAE image only: 949</title></rect>
+<rect x="547.5" y="170.4" width="30.0" height="129.6" fill="#dc2626"><title>last-third MAE text only: 748</title></rect>
+<rect x="622.5" y="23.7" width="30.0" height="276.3" fill="#dc2626"><title>last-third MAE nothing: 1.59e+03</title></rect>
+<text x="97.5" y="312" text-anchor="end" transform="rotate(-40 97.5 312)">all (FIT)</text>
+<text x="172.5" y="312" text-anchor="end" transform="rotate(-40 172.5 312)">no image (FT)</text>
+<text x="247.5" y="312" text-anchor="end" transform="rotate(-40 247.5 312)">no text (FI)</text>
+<text x="322.5" y="312" text-anchor="end" transform="rotate(-40 322.5 312)">no force (IT)</text>
+<text x="397.5" y="312" text-anchor="end" transform="rotate(-40 397.5 312)">force only</text>
+<text x="472.5" y="312" text-anchor="end" transform="rotate(-40 472.5 312)">image only</text>
+<text x="547.5" y="312" text-anchor="end" transform="rotate(-40 547.5 312)">text only</text>
+<text x="622.5" y="312" text-anchor="end" transform="rotate(-40 622.5 312)">nothing</text>
+<line x1="490" x2="508" y1="48" y2="48" stroke="#2563eb" stroke-width="2"/><text x="512" y="52">MAE</text>
+<line x1="490" x2="508" y1="62" y2="62" stroke="#dc2626" stroke-width="2"/><text x="512" y="66">last-third MAE</text>
+</svg>

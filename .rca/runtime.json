@@ -1,5 +1,5 @@
 {
- "brief_sha": "44a6385427377ed32f24b0071da96927b696e1a83c410b17c1e55b53f76c9bb5",
+ "brief_sha": "f8615e14464666c8533b968e0e94e70184005ae9e35966ca930e0da9eca50c56",
  "edits": {
   "IT-000": [
    "tests/unit/test_slurm_memory.py",
@@ -13,5 +13,5 @@
   ]
  },
  "stop_blocks": 0,
- "brief_at": "2026-12-08T18:23:31+01:00"
+ "brief_at": "2026-12-09T17:26:43+01:00"
 }

@@ -401,3 +401,14 @@ CPU fit records the skip (6/6).
 ## 2026-12-08: Outer-test exposure, RCA milestone M-001 (confirmatory baseline)
 
 Outer-test results of run IT-000-full-62330da-1208-074802 (branch head 4372020 plus infrastructure fixes 54bbd31, 62330da) were read once inside milestone M-001 (counted test peek 1). Selected model equal-tool MAE 638 s vs elapsed life 719 s (paired -81 s, 95% CI [-345, 185], 6/10 tools). An earlier unintended glimpse of three refit MAE warning lines (2026-12-08 ~08:55) is recorded in RCA_LOG.md. No selection was made on outer-test numbers.
+
+## 2026-12-09: Outer-test exposure, RCA milestone M-002 (owner-requested A1rw documentation)
+
+At the owner's explicit request, the per-event outer-test forecasts of run IT-000-full-62330da-1208-074802 (refits, all
+arms; inspection refits) were read inside milestone M-002 (counted test peek 2) to document A1rw in full
+(`docs/a1rw/`). CPU-only post-hoc corrections were fitted per outer fold on inner out-of-fold forecasts, and the
+method was chosen by nested inner leave-one-tool-out (M3 RUL-clock filter: inner LOTO 658 -> 575 s). The outer test
+was used only to confirm it (A1rw 612 -> 497 s). Disclosed: (1) a finer alpha grid (0.01) was evaluated after the
+outer numbers of the 0.05 grid were seen; inner LOTO prefers the 0.05 grid (575 vs 590 s), and both are reported;
+(2) A1rw is named the focus model partly after seeing outer results (it is also the best arm on inner OOF, 658 s).
+No change to the registered protocol, the scoring or the release.

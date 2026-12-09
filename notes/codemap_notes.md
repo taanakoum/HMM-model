@@ -448,3 +448,18 @@ from test files. Login-node safe (JSON only).
 
 ## tests.unit.test_wp05_fusion_carry
 IT-002 checks for `Fusion.carry`: off by default (also through make_fusion), a past photo is weighed with later force and F1 fires, carry is causal, never-delivered (outage) content has no influence/gradient, force+text in one event fire F1 without the independent-root flag. Reuses the batch helpers of tests.unit.test_missing_modality_fusion.
+
+## rca_analysis.a1rw_data
+Loader of the baseline run per-event forecasts (inner OOF over inner0..3, outer refit), elapsed control from each fit life_s, per-tool metric helpers. Documentation only (docs/a1rw); no pipeline effect.
+
+## rca_analysis.a1rw_posthoc
+CPU-only post-hoc corrections of A1rw (affine, elapsed blend, RUL-clock filter M3/M9, Kalman M7/M8), fitted per outer fold on inner OOF, chosen by nested inner LOTO; conformal interval scales from inner data. Writes docs/a1rw/posthoc.json.
+
+## rca_analysis.a1rw_report
+Full A1rw evaluation (point, percentage, tolerance, stage, per-tool, cluster bootstrap, intervals, quantile calibration, masking, inspection variants, operational policy, internals) and SVG figures into docs/a1rw.
+
+## rca_analysis.a1rw_writeup
+Renders docs/a1rw/A1RW_EVALUATION.md from metrics.json and posthoc.json.
+
+## rca_analysis.svgplot
+Dependency-free SVG line and bar charts (matplotlib is unavailable on Ruche).

@@ -18,6 +18,456 @@
    "tests": []
   },
   {
+   "module": "rca_analysis.a1rw_data",
+   "path": "rca_analysis/a1rw_data.py",
+   "doc": "Load the baseline run's per-event forecasts (inner out-of-fold and outer test) for documentation and post-hoc study.",
+   "lines": 111,
+   "imports": [
+    "json",
+    "numpy",
+    "pathlib",
+    "pathlib.Path"
+   ],
+   "functions": [
+    {
+     "name": "fit_path",
+     "sig": "fit_path(k, arm, role)",
+     "line": 22,
+     "doc": ""
+    },
+    {
+     "name": "_tool",
+     "sig": "_tool(pred, life)",
+     "line": 26,
+     "doc": ""
+    },
+    {
+     "name": "load",
+     "sig": "load(arm, role_kind, views)",
+     "line": 38,
+     "doc": "{fold: {tool: {view: arrays}}}; role_kind 'inner' (OOF over r=0..3) or 'outer' (refit)."
+    },
+    {
+     "name": "fit_meta",
+     "sig": "fit_meta(k, arm, role)",
+     "line": 57,
+     "doc": ""
+    },
+    {
+     "name": "metrics",
+     "sig": "metrics(a, scale, mean)",
+     "line": 61,
+     "doc": "Per-tool point and interval metrics (score.py definitions plus MAPE family and quantile reliability)."
+    },
+    {
+     "name": "equal_tool",
+     "sig": "equal_tool(per_tool)",
+     "line": 94,
+     "doc": "Equal-tool mean of each metric over tools (None-safe)."
+    },
+    {
+     "name": "boot_ci",
+     "sig": "boot_ci(diffs, n, seed)",
+     "line": 105,
+     "doc": ""
+    }
+   ],
+   "classes": [],
+   "constants": [
+    "RUN",
+    "ART",
+    "ARMS",
+    "NATURAL",
+    "NEAR_END_S",
+    "KEYS"
+   ],
+   "entry_point": false,
+   "configs": [],
+   "artifacts": [
+    "artifacts/wp09"
+   ],
+   "env": [],
+   "internal_imports": [],
+   "imported_by": [
+    "rca_analysis.a1rw_posthoc",
+    "rca_analysis.a1rw_report",
+    "rca_analysis.a1rw_writeup"
+   ],
+   "tests": []
+  },
+  {
+   "module": "rca_analysis.a1rw_posthoc",
+   "path": "rca_analysis/a1rw_posthoc.py",
+   "doc": "CPU-only post-hoc corrections of the baseline A1rw forecasts (no retraining, no GPU).",
+   "lines": 233,
+   "imports": [
+    "itertools",
+    "json",
+    "numpy",
+    "pathlib",
+    "pathlib.Path",
+    "rca_analysis.a1rw_data",
+    "rca_analysis.a1rw_data.NATURAL",
+    "rca_analysis.a1rw_data.boot_ci",
+    "rca_analysis.a1rw_data.load",
+    "sys"
+   ],
+   "functions": [
+    {
+     "name": "f_raw",
+     "sig": "f_raw(a, P)",
+     "line": 31,
+     "doc": ""
+    },
+    {
+     "name": "f_affine",
+     "sig": "f_affine(a, P)",
+     "line": 35,
+     "doc": ""
+    },
+    {
+     "name": "f_blend",
+     "sig": "f_blend(a, P)",
+     "line": 39,
+     "doc": ""
+    },
+    {
+     "name": "f_alpha",
+     "sig": "f_alpha(a, P)",
+     "line": 44,
+     "doc": "M3: constant-gain filter on the RUL clock, started at the first forecast."
+    },
+    {
+     "name": "f_alpha_warm",
+     "sig": "f_alpha_warm(a, P)",
+     "line": 56,
+     "doc": "M9: M3 with a diffuse start: gain_t = max(alpha, 1/(t+1)), i.e. the running mean of the clock-shifted"
+    },
+    {
+     "name": "_kalman",
+     "sig": "_kalman(a, q, p0, R)",
+     "line": 69,
+     "doc": "Scalar Kalman filter, state x = RUL (s): x_t = x_{t-1} - dtau + w, w ~ N(0, q dtau/100);"
+    },
+    {
+     "name": "f_kalman",
+     "sig": "f_kalman(a, P)",
+     "line": 90,
+     "doc": "M7: homoscedastic Kalman with the fleet-life prior; params (q, p0) in s^2 units, R = 1e6 s^2 (1000 s)^2."
+    },
+    {
+     "name": "f_kalman_het",
+     "sig": "f_kalman_het(a, P)",
+     "line": 95,
+     "doc": "M8: Kalman whose measurement variance is the model's own predictive variance, scaled:"
+    },
+    {
+     "name": "tool_errors",
+     "sig": "tool_errors(tools, f, P)",
+     "line": 117,
+     "doc": "{tool: mean |err| per grid point (G,)}"
+    },
+    {
+     "name": "best",
+     "sig": "best(errs, keys)",
+     "line": 122,
+     "doc": ""
+    },
+    {
+     "name": "interval",
+     "sig": "interval(a, x, var, f_name, raw)",
+     "line": 128,
+     "doc": "Central 90% interval of a corrected forecast before recalibration (scale s=1)."
+    },
+    {
+     "name": "scaled",
+     "sig": "scaled(lo, hi, x, s)",
+     "line": 137,
+     "doc": ""
+    },
+    {
+     "name": "main",
+     "sig": "main()",
+     "line": 141,
+     "doc": ""
+    }
+   ],
+   "classes": [],
+   "constants": [
+    "OUT",
+    "ARM",
+    "Z90",
+    "LOG",
+    "METHODS"
+   ],
+   "entry_point": true,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [
+    "rca_analysis.a1rw_data"
+   ],
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "module": "rca_analysis.a1rw_report",
+   "path": "rca_analysis/a1rw_report.py",
+   "doc": "Full evaluation of the baseline A1rw (raw and post-hoc M3) against the matched elapsed-life baseline.",
+   "lines": 597,
+   "imports": [
+    "json",
+    "numpy",
+    "pathlib",
+    "pathlib.Path",
+    "rca_analysis.a1rw_data",
+    "rca_analysis.a1rw_data.ART",
+    "rca_analysis.a1rw_data.NATURAL",
+    "rca_analysis.a1rw_data.fit_meta",
+    "rca_analysis.a1rw_data.load",
+    "rca_analysis.svgplot",
+    "rca_analysis.svgplot.bar_chart",
+    "rca_analysis.svgplot.line_chart",
+    "sys"
+   ],
+   "functions": [
+    {
+     "name": "units",
+     "sig": "units(part)",
+     "line": 35,
+     "doc": ""
+    },
+    {
+     "name": "mondrian",
+     "sig": "mondrian(us_in, us_out, target)",
+     "line": 60,
+     "doc": "Floored Mondrian (band-conditional) conformal scale for the M3 interval: per outer fold k and per predicted-RUL band,"
+    },
+    {
+     "name": "stage_mask",
+     "sig": "stage_mask(un, st)",
+     "line": 92,
+     "doc": ""
+    },
+    {
+     "name": "point_metrics",
+     "sig": "point_metrics(y, x, T, el)",
+     "line": 100,
+     "doc": ""
+    },
+    {
+     "name": "interval_metrics",
+     "sig": "interval_metrics(y, lo, hi, T, alpha)",
+     "line": 123,
+     "doc": ""
+    },
+    {
+     "name": "quantile_metrics",
+     "sig": "quantile_metrics(y, q)",
+     "line": 131,
+     "doc": ""
+    },
+    {
+     "name": "aggregate",
+     "sig": "aggregate(per_unit, us)",
+     "line": 142,
+     "doc": "Equal-tool mean of unit metrics: average units of a tool, then tools. RMSE from per-tool MSE."
+    },
+    {
+     "name": "tool_level",
+     "sig": "tool_level(per_unit, us, key)",
+     "line": 167,
+     "doc": ""
+    },
+    {
+     "name": "abs_err_quantiles",
+     "sig": "abs_err_quantiles(us, model, st)",
+     "line": 175,
+     "doc": ""
+    },
+    {
+     "name": "cluster_boot",
+     "sig": "cluster_boot(tool_diff, n)",
+     "line": 194,
+     "doc": "Tool-level paired differences; resample tools (a tool's events stay together inside its value)."
+    },
+    {
+     "name": "spearman",
+     "sig": "spearman(a, b)",
+     "line": 206,
+     "doc": ""
+    },
+    {
+     "name": "evaluate",
+     "sig": "evaluate(us)",
+     "line": 212,
+     "doc": ""
+    },
+    {
+     "name": "masking",
+     "sig": "masking(us)",
+     "line": 333,
+     "doc": "Inference-time causal masking from the saved outage views (same fitted model, no retraining)."
+    },
+    {
+     "name": "operational",
+     "sig": "operational(us_in, us_out, model)",
+     "line": 366,
+     "doc": "Replace at the first event with predicted RUL <= h. h per outer fold from its inner OOF forecasts:"
+    },
+    {
+     "name": "inspection",
+     "sig": "inspection()",
+     "line": 405,
+     "doc": "Inspection-informed forecasters (measured wear / wear sensor), reported separately: point = median,"
+    },
+    {
+     "name": "model_internals",
+     "sig": "model_internals()",
+     "line": 439,
+     "doc": ""
+    },
+    {
+     "name": "figures",
+     "sig": "figures(res, us_out, us_in, mask_out, ph)",
+     "line": 458,
+     "doc": ""
+    },
+    {
+     "name": "main",
+     "sig": "main()",
+     "line": 564,
+     "doc": ""
+    }
+   ],
+   "classes": [],
+   "constants": [
+    "ROOT",
+    "OUT",
+    "FIG",
+    "ARM",
+    "M3",
+    "STAGES",
+    "MODELS",
+    "MASKS",
+    "BINS"
+   ],
+   "entry_point": true,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [
+    "rca_analysis.a1rw_data",
+    "rca_analysis.svgplot"
+   ],
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "module": "rca_analysis.a1rw_writeup",
+   "path": "rca_analysis/a1rw_writeup.py",
+   "doc": "Render docs/a1rw/A1RW_EVALUATION.md from docs/a1rw/metrics.json and posthoc.json (every number is computed).",
+   "lines": 569,
+   "imports": [
+    "json",
+    "numpy",
+    "pathlib",
+    "pathlib.Path",
+    "rca_analysis.a1rw_data",
+    "rca_analysis.a1rw_data.ART",
+    "rca_analysis.a1rw_data.NATURAL",
+    "rca_analysis.a1rw_data.load",
+    "sys"
+   ],
+   "functions": [
+    {
+     "name": "f",
+     "sig": "f(v, d)",
+     "line": 21,
+     "doc": ""
+    },
+    {
+     "name": "table",
+     "sig": "table(header, rows)",
+     "line": 27,
+     "doc": ""
+    },
+    {
+     "name": "point_tables",
+     "sig": "point_tables(part)",
+     "line": 33,
+     "doc": ""
+    },
+    {
+     "name": "per_tool",
+     "sig": "per_tool(part)",
+     "line": 64,
+     "doc": ""
+    },
+    {
+     "name": "per_tool_intervals",
+     "sig": "per_tool_intervals(part)",
+     "line": 86,
+     "doc": ""
+    },
+    {
+     "name": "paired",
+     "sig": "paired(part)",
+     "line": 95,
+     "doc": ""
+    },
+    {
+     "name": "intervals",
+     "sig": "intervals(part)",
+     "line": 106,
+     "doc": ""
+    },
+    {
+     "name": "masking",
+     "sig": "masking(part)",
+     "line": 117,
+     "doc": ""
+    },
+    {
+     "name": "inspection",
+     "sig": "inspection()",
+     "line": 129,
+     "doc": ""
+    },
+    {
+     "name": "wear_ablation",
+     "sig": "wear_ablation()",
+     "line": 137,
+     "doc": ""
+    },
+    {
+     "name": "main",
+     "sig": "main()",
+     "line": 165,
+     "doc": ""
+    }
+   ],
+   "classes": [],
+   "constants": [
+    "ROOT",
+    "OUT",
+    "M",
+    "PH",
+    "TEST",
+    "MODELS",
+    "STAGES"
+   ],
+   "entry_point": true,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [
+    "rca_analysis.a1rw_data"
+   ],
+   "imported_by": [],
+   "tests": []
+  },
+  {
    "module": "rca_analysis.baseline_report",
    "path": "rca_analysis/baseline_report.py",
    "doc": "Build the baseline documentation (docs/baseline/) from the harvested inner metrics of the RCA baseline run.",
@@ -72,6 +522,95 @@
    "env": [],
    "internal_imports": [],
    "imported_by": [],
+   "tests": []
+  },
+  {
+   "module": "rca_analysis.svgplot",
+   "path": "rca_analysis/svgplot.py",
+   "doc": "Dependency-free SVG charts (matplotlib is not installed on Ruche and nothing may be installed into p14).",
+   "lines": 155,
+   "imports": [
+    "html",
+    "html.escape",
+    "math"
+   ],
+   "functions": [
+    {
+     "name": "_ticks",
+     "sig": "_ticks(lo, hi, n)",
+     "line": 13,
+     "doc": ""
+    },
+    {
+     "name": "_fmt",
+     "sig": "_fmt(v)",
+     "line": 27,
+     "doc": ""
+    },
+    {
+     "name": "line_chart",
+     "sig": "line_chart(path, series, title, xlabel, ylabel, w, h, bands, hlines, legend)",
+     "line": 82,
+     "doc": "series: list of dict(name, x, y, color?, dash?, marker?); bands: dict(x, lo, hi, color); hlines: (y, label)."
+    },
+    {
+     "name": "bar_chart",
+     "sig": "bar_chart(path, categories, groups, title, ylabel, w, h, hlines, errors, rotate)",
+     "line": 115,
+     "doc": "categories: x labels; groups: list of (name, values) bars side by side; errors: list of (lo, hi) per group."
+    }
+   ],
+   "classes": [
+    {
+     "name": "_Canvas",
+     "line": 35,
+     "doc": "",
+     "bases": [],
+     "methods": [
+      {
+       "name": "__init__",
+       "sig": "__init__(self, w, h, title, xlabel, ylabel, x_range, y_range, margin)",
+       "line": 36,
+       "doc": ""
+      },
+      {
+       "name": "X",
+       "sig": "X(self, v)",
+       "line": 61,
+       "doc": ""
+      },
+      {
+       "name": "Y",
+       "sig": "Y(self, v)",
+       "line": 64,
+       "doc": ""
+      },
+      {
+       "name": "legend",
+       "sig": "legend(self, items, x, y)",
+       "line": 67,
+       "doc": ""
+      },
+      {
+       "name": "save",
+       "sig": "save(self, path)",
+       "line": 76,
+       "doc": ""
+      }
+     ]
+    }
+   ],
+   "constants": [
+    "PALETTE"
+   ],
+   "entry_point": false,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [],
+   "imported_by": [
+    "rca_analysis.a1rw_report"
+   ],
    "tests": []
   },
   {
@@ -14319,5 +14858,5 @@
    "wp09.train"
   ]
  },
- "structure_sha256": "e3eae768e77c9669d1a0e5ee83dd9047b4b1352bf8ad82d2b8781e4228842e95"
+ "structure_sha256": "f58ce1fa7ff04b0a678abcb69f1f9e874f1e2ad47674fb53c2bf53d6336498b3"
 }

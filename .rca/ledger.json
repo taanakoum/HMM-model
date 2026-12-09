@@ -3,9 +3,9 @@
  "created": "2026-12-08T00:36:42+01:00",
  "project": "Forecast remaining useful life (cutting seconds) of unseen tools on Nonastreda (later MATWI) with frozen-encoder multimodal fusion + factorial continuous-time HMM, beating the elapsed-life and constant controls on equal-tool MAE with honest uncertainty.",
  "loop": {
-  "status": "running",
-  "reason": "resumed by user",
-  "since": "2026-12-08T10:14:33+01:00"
+  "status": "paused",
+  "reason": "Owner: pause IT-002 (coded, committed c47b62b + candidate 3f711b4, not run: GPU budget) and extract full baseline documentation incl. inner and outer folds (owner permission), MAPE, HMM states, calibration, explainability, plots, research-gap evidence table.",
+  "since": "2026-12-09T16:30:58+01:00"
  },
  "baseline": {
   "commit": "437202036b5070d181cad813c4cf3e5d23a8d505",
@@ -379,7 +379,12 @@
    "commit_open": "8a179cde956fcd383035e66ca06b0618f1c61699",
    "commits": [],
    "runs": [],
-   "notes": [],
+   "notes": [
+    {
+     "t": "2026-12-09T17:25:55+01:00",
+     "text": "M-002 (owner request): full A1rw documentation in docs/a1rw (A1RW_EVALUATION.md, POSTHOC_OPTIMIZATION.md, metrics.json, posthoc.json, 32 SVG figures). CPU-only post-hoc M3 RUL-clock filter (steady-state Kalman, alpha per fold 0.05-0.2 fitted on inner OOF; chosen by nested inner LOTO 658->575 s) confirmed on outer 612->497 s (8/10 tools; last 600 s 661->228 s, 10/10). Floored Mondrian conformal intervals (inner-fitted): outer coverage 92% overall, 88% last third (raw 79% / 64%). Images are never fresh at forecast events (0%), supporting H-005. Outer-test peek 2 recorded in DECISIONS.md."
+    }
+   ],
    "files_changed": [],
    "wide": false
   }
@@ -392,9 +397,17 @@
    "opened": "2026-12-08T10:00:38+01:00",
    "confirmatory": false,
    "closed": "2026-12-08T10:01:08+01:00"
+  },
+  {
+   "id": "M-002",
+   "run_id": "IT-000-full-62330da-1208-074802",
+   "reason": "Owner request 2026-12-09: full baseline documentation for the report (inner and outer folds, MAPE, HMM states, calibration, explainability). Owner gave explicit permission. No selection or tuning follows from it.",
+   "opened": "2026-12-09T16:32:38+01:00",
+   "confirmatory": false,
+   "closed": "2026-12-09T17:25:57+01:00"
   }
  ],
- "test_peeks": 1,
+ "test_peeks": 2,
  "fidelity": [],
  "questions": [
   {
@@ -870,6 +883,30 @@
    "t": "2026-12-08T18:20:13+01:00",
    "cmd": "open",
    "iteration": "IT-002"
+  },
+  {
+   "t": "2026-12-09T16:30:58+01:00",
+   "cmd": "halt",
+   "reason": "paused"
+  },
+  {
+   "t": "2026-12-09T16:32:38+01:00",
+   "cmd": "milestone open",
+   "id": "M-002",
+   "run": "IT-000-full-62330da-1208-074802"
+  },
+  {
+   "t": "2026-12-09T17:25:55+01:00",
+   "cmd": "note",
+   "iteration": "IT-002"
+  },
+  {
+   "t": "2026-12-09T17:25:57+01:00",
+   "cmd": "milestone close"
+  },
+  {
+   "t": "2026-12-09T17:26:07+01:00",
+   "cmd": "milestone close"
   }
  ]
 }

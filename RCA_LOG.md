@@ -5,11 +5,11 @@
 
 ## Loop status
 
-- Status: **running** since 2026-12-08T10:14:33+01:00 (resumed by user)
+- Status: **paused** since 2026-12-09T16:30:58+01:00 (Owner: pause IT-002 (coded, committed c47b62b + candidate 3f711b4, not run: GPU budget) and extract full baseline documentation incl. inner and outer folds (owner permission), MAPE, HMM states, calibration, explainability, plots, research-gap evidence table.)
 - Open iteration: IT-002 patching: Joint fusion: carry the latest delivered modalities forward; F1 fires on >=2 distinct modalities
 - Baseline: {"commit": "437202036b5070d181cad813c4cf3e5d23a8d505", "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"}
 - References: proxy `None`, full `IT-000-full-62330da-1208-074802`
-- Outer-test peeks: 1 (milestones 1)
+- Outer-test peeks: 2 (milestones 2)
 
 ## Proxy calibration
 
@@ -72,6 +72,7 @@
 ## Milestones and exposure
 
 - M-001 run `IT-000-full-62330da-1208-074802` opened 2026-12-08T10:00:38+01:00 closed 2026-12-08T10:01:08+01:00: post-hoc, adaptively exposed. confirmatory baseline
+- M-002 run `IT-000-full-62330da-1208-074802` opened 2026-12-09T16:32:38+01:00 closed 2026-12-09T17:25:57+01:00: post-hoc, adaptively exposed. Owner request 2026-12-09: full baseline documentation for the report (inner and outer folds, MAPE, HMM states, calibration, explainability). Owner gave explicit permission. No selection or tuning follows from it.
 
 ## Iterations (newest first)
 
@@ -89,6 +90,10 @@
 **Prediction.** If true: f1 interaction > 0 on most events; A1 beats A0 and the baseline A1 by >= 30 s inner natural MAE with outage views no worse. If false: interaction fires but MAE moves < 15 s
 
 **Plan.** config switch fusion_carry_forward (default false = registered); wp05/fusion.py uses fresh-or-carried content in gate and F1; diagnostics count real F1 events; tests; proxy A0/A1/A1rw paired vs baseline; causality probe
+
+**Notes and reasoning log.**
+
+- 2026-12-09T17:25:55+01:00: M-002 (owner request): full A1rw documentation in docs/a1rw (A1RW_EVALUATION.md, POSTHOC_OPTIMIZATION.md, metrics.json, posthoc.json, 32 SVG figures). CPU-only post-hoc M3 RUL-clock filter (steady-state Kalman, alpha per fold 0.05-0.2 fitted on inner OOF; chosen by nested inner LOTO 658->575 s) confirmed on outer 612->497 s (8/10 tools; last 600 s 661->228 s, 10/10). Floored Mondrian conformal intervals (inner-fitted): outer coverage 92% overall, 88% last third (raw 79% / 64%). Images are never fresh at forecast events (0%), supporting H-005. Outer-test peek 2 recorded in DECISIONS.md.
 
 ### IT-001: Ablation: zero modality dropout (no training outage curriculum)
 
