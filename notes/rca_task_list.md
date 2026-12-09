@@ -20,3 +20,4 @@
    - fused run: staging A1rwTC folds 4 (inner0-3 + refit, single element) 18:16
    - IT-003: staging A1rwC folds 2,3 18:55
    - IT-003: staging A1rwC folds 2,3 19:08
+   - IT-003: staging A1rwC folds 4 19:09
