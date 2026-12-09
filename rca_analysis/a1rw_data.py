@@ -18,6 +18,8 @@ RUNS = RUN.parent
 # Optional per-(arm, fold) run sources for arms trained in other runs: env P14_FIT_SOURCES = JSON
 # {"arm": {"fold": "run_id", ...}}; anything not listed comes from the baseline run.
 SOURCES = json.loads(os.environ.get("P14_FIT_SOURCES", "{}"))
+# Optional fold restriction (env P14_FOLDS="0,1,2,3"): a common subset when one arm's fold is not trained yet
+FOLDS = [int(k) for k in os.environ.get("P14_FOLDS", "0,1,2,3,4").split(",")]
 ARMS = ("A0", "A1", "A1r", "A1rw", "A2")
 NATURAL = "feed/natural"
 NEAR_END_S = 600.0
@@ -65,7 +67,7 @@ def load(arm, role_kind, views=(NATURAL,)):
                     out[k][u][v] = e
         return out
     out = {}
-    for k in range(5):
+    for k in FOLDS:
         out[k] = {}
         roles = [f"inner{r}" for r in range(4)] if role_kind == "inner" else ["refit"]
         for role in roles:

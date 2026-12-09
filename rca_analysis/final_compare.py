@@ -36,7 +36,7 @@ def units(part):
     fb = forecasts(BASE)
     fc = {a: forecasts(FINAL / D.arm_dir(a)) for a in ARMS if (FINAL / D.arm_dir(a) / "posthoc_forecasts.json").exists()}
     out = []
-    for k in range(5):
+    for k in D.FOLDS:
         for u, views in base[k].items():
             a = views[D.NATURAL]
             T = float(np.median(a["y"] + a["tau_s"]))

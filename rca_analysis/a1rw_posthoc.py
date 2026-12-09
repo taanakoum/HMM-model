@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rca_analysis.a1rw_data import NATURAL, boot_ci, load  # noqa: E402
+from rca_analysis.a1rw_data import FOLDS, NATURAL, boot_ci, load  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / os.environ.get("REPORT_OUT", "docs/a1rw")
 ARM = os.environ.get("REPORT_ARM", "A1rw")
@@ -102,6 +102,20 @@ def f_kalman_het(a, P):
 
 
 LOG = lambda lo, hi, n: np.round(np.logspace(lo, hi, n), 6)  # noqa: E731
+def f_alpha_stretch(a, P):
+    """M10: M3 then a two-sided stretch about a pivot, x' = max(0, p + s (x - p)), s >= 1. Targets the compression
+    of the forecasts toward mid-life RUL (too low early, too high late). Params (alpha, s, p)."""
+    x, _ = f_alpha(a, P[:, :1])
+    return np.maximum(0.0, P[:, 2:3] + P[:, 1:2] * (x - P[:, 2:3])), None
+
+
+def f_alpha_late(a, P):
+    """M11: M3 then a one-sided late shrink, x' = max(0, x - beta * max(0, h - x)): only short forecasts are lowered
+    (late-life optimism), long ones are untouched. Params (alpha, beta, h)."""
+    x, _ = f_alpha(a, P[:, :1])
+    return np.maximum(0.0, x - P[:, 1:2] * np.maximum(0.0, P[:, 2:3] - x)), None
+
+
 METHODS = {
     "M0 raw": (f_raw, np.zeros((1, 1))),
     "M1 affine a*m+b": (f_affine, np.array(list(itertools.product(np.arange(0.5, 1.3001, 0.05),
@@ -109,6 +123,10 @@ METHODS = {
     "M2 blend with elapsed life": (f_blend, np.arange(0, 1.0001, 0.05)[:, None]),
     "M3 constant-gain RUL-clock filter": (f_alpha, np.arange(0.05, 1.0001, 0.05)[:, None]),
     "M9 RUL-clock filter, diffuse start": (f_alpha_warm, np.arange(0.05, 1.0001, 0.05)[:, None]),
+    "M10 RUL-clock filter + stretch about a pivot": (f_alpha_stretch, np.array(list(itertools.product(
+        np.arange(0.05, 0.5001, 0.05), np.arange(1.0, 1.6001, 0.05), np.arange(600, 2401, 200.0))))),
+    "M11 RUL-clock filter + late shrink": (f_alpha_late, np.array(list(itertools.product(
+        np.arange(0.05, 0.5001, 0.05), np.arange(0.0, 1.0001, 0.05), np.arange(300, 1801, 150.0))))),
     "M7 Kalman, fleet-life prior": (f_kalman, np.array(list(itertools.product(LOG(2, 7, 16), LOG(4, 8, 13))))),
     "M8 Kalman, fleet prior + model uncertainty": (
         f_kalman_het, np.array(list(itertools.product(LOG(2, 7, 11), LOG(4, 8, 9), LOG(-1, 1, 9))))),
@@ -143,13 +161,13 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     inner = load(ARM, "inner")
     # INNER_ONLY=1: never open outer-test (refit) files; outer fields are left empty (integrity guard, no milestone)
-    outer = {k: {} for k in range(5)} if os.environ.get("INNER_ONLY") else load(ARM, "outer", views=None)
+    outer = {k: {} for k in FOLDS} if os.environ.get("INNER_ONLY") else load(ARM, "outer", views=None)
     res = {"protocol": __doc__.strip().splitlines()[2:13], "methods": {}}
     corrected = {}
     for name, (f, P) in METHODS.items():
         loto, params, outer_tool, view_mae = [], {}, {}, {}
         inner_pred, outer_pred = {}, {}
-        for k in range(5):
+        for k in FOLDS:
             tools = {u: d[NATURAL] for u, d in inner[k].items()}
             errs = tool_errors(tools, f, P)
             for u in tools:
@@ -171,7 +189,7 @@ def main():
                                          float(np.mean(abs(av["mean"] - av["y"]))))
         # conformal interval scale per outer fold, fitted on that fold's inner LOTO-corrected forecasts
         scales = {}
-        for k in range(5):
+        for k in FOLDS:
             units = [(kk, u) for (kk, u) in inner_pred if kk == k]
             for s in np.round(np.arange(0.3, 6.001, 0.02), 2):
                 cov = np.mean([np.mean((inner[k][u][NATURAL]["y"] >= scaled(inner_pred[(k, u)]["lo"],
@@ -218,7 +236,7 @@ def main():
         rows = []
         for part, data in (("inner", inner), ("outer", outer)):
             per_tool = {}
-            for k in range(5):
+            for k in FOLDS:
                 for u, d in data[k].items():
                     a = d[NATURAL]
                     per_tool.setdefault(u, []).append(np.mean(abs(f(a, grid[:, None])[0] - a["y"][None]), 1))
