@@ -202,9 +202,14 @@ class RefFusion(Fusion):
 
 
 def make_fusion(arm, options, carry=False):
-    """carry: IT-002 fusion_carry_forward switch (False = registered fusion; see wp05.fusion.Fusion.carry)."""
+    """carry: IT-002 fusion_carry_forward switch (False = registered fusion; see wp05.fusion.Fusion.carry).
+    IT-004 options: independent_text (F1 on force+text), carry_decay (age-decayed carried embeddings)."""
     fusion = RefFusion(arm) if options.get("embedding_reference") else Fusion(arm)
     fusion.carry = bool(carry)
+    fusion.independent_text = bool(options.get("independent_text", False))
+    fusion.carry_decay = bool(options.get("carry_decay", False))
+    if fusion.carry_decay:  # only this arm gets the extra parameter (registered checkpoints keep their keys)
+        fusion.decay_log_tau = torch.nn.Parameter(torch.tensor(math.log(1740.0)))
     return fusion
 
 

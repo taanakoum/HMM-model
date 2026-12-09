@@ -1,6 +1,6 @@
 """Endpoint-anchored neural and first-passage remaining-life forecasts in seconds."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -45,10 +45,11 @@ class Stream:
 
 class Integrated(nn.Module):
     def __init__(
-        self, mean_lifetime, fallback, arm="F1", regimes=3, *, source_components=None
+        self, mean_lifetime, fallback, arm="F1", regimes=3, *, source_components=None, extra=0
     ):
         super().__init__()
         self.fallback = fallback
+        self.wear_state = None  # IT-004: optional wp09.wear_state.WearState (set after construction)
         if source_components is None:
             self.fusion = Fusion(arm)
             status = json.loads((OUT.parents[1] / "status/WP05.json").read_bytes())
@@ -69,8 +70,11 @@ class Integrated(nn.Module):
         self.fusion.requires_grad_(False).eval()
         self.hmm = FactorialHMM(CoreConfig(regimes=regimes), mean_lifetime)
         self.trunk = nn.Sequential(
-            nn.Linear(139, 64), nn.GELU(), nn.Dropout(0.1)
+            nn.Linear(139 + extra, 64), nn.GELU(), nn.Dropout(0.1)
         ).double()
+        if extra:  # IT-004: extra wear-state inputs start with zero weight (the registered trunk at init)
+            with torch.no_grad():
+                self.trunk[0].weight[:, 139:] = 0
         self.heads = nn.ModuleList(nn.Linear(64, 2).double() for _ in range(4))
 
     def train(self, mode=True):
@@ -103,17 +107,28 @@ class Integrated(nn.Module):
             f["fresh"],
             b.get("object_count", f["fresh"].sum(-1)),
         )
-        return (
+        encoded = (
             project(self.map, f["h"], f["active"]),
             pkt,
             ci,
             torch.diff(times, prepend=torch.full_like(times[:, :1], previous_time)),
             valid,
             f["readout_history"],
-        ), f["stream"]
+        )
+        if self.wear_state is not None:  # IT-004: inputs of the causal wear-state descriptors
+            if stream is not None:
+                raise NotImplementedError("wear-state descriptors need whole causal sequences, not streaming steps")
+            encoded = encoded + (f["h"], times, f["active"])
+        return encoded, f["stream"]
 
     def predict(self, encoded, prior=None):
-        z, p, ci, dt, valid, history = encoded
+        z, p, ci, dt, valid, history = encoded[:6]
+        if len(encoded) > 6:  # IT-004: wear-state descriptors shift the transition conditions and feed the trunk
+            desc = self.wear_state(*encoded[6:8], valid, encoded[8])
+            shift = self.wear_state.to_cond(desc)
+            ci = ci + shift.to(ci.dtype)
+            p = replace(p, conditions=p.conditions + shift.to(p.conditions.dtype))
+            history = torch.cat((history.double(), desc), -1)
         filtered, d, o, reg = self.hmm(z, p, ci, dt, valid, prior=prior)
         cfg = self.hmm.config
         e = self.hmm.o_embed.weight.expand(*valid.shape, -1, -1)

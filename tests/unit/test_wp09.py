@@ -19,6 +19,8 @@ class Scopes(unittest.TestCase):
         for ds in ("nonastreda", "matwi"):
             units = paths.all_units(ds)
             folds = rel.read(f"{ds}/folds.json")
+            loto = f"{ds}/folds.json" in paths.RELEASE_OVERLAY  # IT-004 leave-one-tool-out protocol (owner, Q-009)
+            validated = {u: 0 for u in units}
             for k, f in enumerate(folds):
                 seen = []
                 for role in train.ROLES:
@@ -34,8 +36,21 @@ class Scopes(unittest.TestCase):
                         self.assertFalse(set(sp["fit"] + sp["monitor"] + sp["predict"]) & set(f["test"]))
                         self.assertEqual(sp, train.roles_split(ds, k, f, role))  # deterministic
                         seen += sp["predict"]
-                self.assertEqual(sorted(seen), sorted(f["train"]))  # each training tool OOF once
+                        for u in sp["predict"]:
+                            validated[u] += 1
+                if loto:  # one test tool; 4 inner rotations validating one distinct training tool each; fit on 7
+                    self.assertEqual(len(f["test"]), 1)
+                    self.assertEqual(len(seen), 4)
+                    self.assertEqual(len(set(seen)), 4)
+                    self.assertTrue(set(seen) <= set(f["train"]))
+                    for role in train.ROLES[:4]:
+                        self.assertEqual(len(train.roles_split(ds, k, f, role)["fit"]), len(units) - 3)
+                else:
+                    self.assertEqual(sorted(seen), sorted(f["train"]))  # each training tool OOF once
             self.assertEqual(sorted(u for f in folds for u in f["test"]), units)
+            if loto:  # every tool is an inner validation tool equally often (4 times over the 10 folds)
+                self.assertEqual(set(validated.values()), {4})
+                self.assertEqual(len(folds), len(units))
 
     def test_all_tool_release_only_changes_scope(self):
         a, b = Release(), paths.AllToolRelease()
@@ -55,13 +70,17 @@ class Packing(unittest.TestCase):
         # seed (A1rw registered 2026-12-07, IT-002: A1r + training-only wear target)
         run = train.P["run_datasets"]
         # (A1rwT, A1rwTC registered 2026-12-09, IT-002 fused run: A1rw + clock-consistency/late terms [+ carry-forward];
-        #  A1rwC, A1rwCL registered 2026-12-09, IT-003: carry-forward [+ light terms])
-        self.assertEqual(len(cs), (len(run) * 5 * 9 + 5 * ("matwi" in run)) * len(train.P["seeds"]))
-        self.assertEqual(sum(c[2] == "A1rwC" for c in cs), len(run) * 5 * len(train.P["seeds"]))
-        self.assertEqual(sum(c[2] == "A1rwCL" for c in cs), len(run) * 5 * len(train.P["seeds"]))
-        self.assertEqual(sum(c[2] == "A1rw" for c in cs), len(run) * 5 * len(train.P["seeds"]))
-        self.assertEqual(sum(c[2] == "A1rwT" for c in cs), len(run) * 5 * len(train.P["seeds"]))
-        self.assertEqual(sum(c[2] == "A1rwTC" for c in cs), len(run) * 5 * len(train.P["seeds"]))
+        #  A1rwC, A1rwCL registered 2026-12-09, IT-003: carry-forward [+ light terms];
+        #  A1rwW registered 2026-12-09, IT-004: combined wear-rate arm; v8 protocol: 10 leave-one-tool-out folds)
+        nf = len(train.P["outer_folds"])
+        self.assertEqual(nf, 10)
+        self.assertEqual(len(cs), (len(run) * nf * 10 + nf * ("matwi" in run)) * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rw" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwT" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwTC" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwC" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwCL" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwW" for c in cs), len(run) * nf * len(train.P["seeds"]))
         self.assertEqual(train.P["seeds"], [0])  # user-authorized single-seed run (configs/wp09.json)
 
     def test_per_config_plan_puts_one_configuration_per_element(self):

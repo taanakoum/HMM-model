@@ -423,3 +423,17 @@ only (recorded in the RCA ledger): ENS(A1rw, A1rwC)+M3 has the lowest inner MAE 
 margin is below the pre-declared 20 s threshold, so A1rw+M3 stays the presented model. Outer numbers are for
 information only. Disclosure: an earlier analysis on 2026-12-09 (`rca_analysis/hmm_wear_poc.py`) loaded the
 already-published A1rw outer refit forecasts outside a milestone (no new model exposed).
+
+## 2026-12-09: Protocol v8, Nonastreda leave one tool out (owner's decision, RCA IT-004, ledger Q-009)
+
+The owner decided to split Nonastreda leave-one-tool-out: 10 outer folds, each refitting on 9 tools and testing on
+the 10th; 4 inner rotations per outer fold, each validating one tool, so inner fits train on 7 tools (v7: 5). The
+count of 4 inner rotations is kept because `wp09/score.py` and `tools/rca/metrics.py` read exactly 4. Folds are served
+from the pinned file `labelsets/nonastreda-loto-v1/folds.json` (sha256 61bea92b...), built by
+`rca_analysis/build_loto_folds.py`, through the release overlay (`wp09/paths.py check_folds`); the release itself
+is unchanged. `configs/wp09.json` `outer_folds` becomes 0-9 and the version
+`wp09-final-v8-nonastreda-loto-wear110-labels-unsealed-gpu-hmmlr-bag-ref`. The evaluation-key change is reported by
+`tools/rca/guard_tests.py` by design; this entry is the owner's approval. The owner also applies the split-audit
+change to `tools/rca/metrics.py` (reads the SHA-verified folds overlay). The baseline is not re-run as a whole; the
+reference arm A1rw runs under the same v8 folds in the same run as the new arm A1rwW, so the comparison is
+like-for-like. v7 and v8 numbers are not comparable. MATWI keeps the release folds.

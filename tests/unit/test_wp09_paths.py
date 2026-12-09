@@ -65,10 +65,32 @@ class LabelOverlay(unittest.TestCase):
                 self.assertEqual([pos[e] for e in release_rows], sorted(pos[e] for e in release_rows))
 
     def test_other_release_files_are_untouched(self):
-        for name in ("nonastreda/folds.json", "nonastreda/native-source-index.json", "nonastreda/physical-context.json",
+        for name in ("nonastreda/native-source-index.json", "nonastreda/physical-context.json",
                      "matwi/matwi-inclusive-ns-v1/targets.json", "matwi/matwi-inclusive-ns-v1/inputs.json"):
             self.assertNotIn(name, paths.RELEASE_OVERLAY)
             self.assertEqual(self.rel.read(name), paths._RELEASE_READ(self.rel, name))
+
+    def test_folds_overlay_is_leave_one_tool_out_and_checked(self):
+        # IT-004 (owner, Q-009): nonastreda folds come from the pinned leave-one-tool-out file; MATWI keeps the release
+        self.assertEqual(self.rel.read("matwi/folds.json"), paths._RELEASE_READ(self.rel, "matwi/folds.json"))
+        name = "nonastreda/folds.json"
+        self.assertIn(name, paths.RELEASE_OVERLAY)
+        folds, release = self.rel.read(name), paths._RELEASE_READ(self.rel, name)
+        tools = sorted(u for f in release for u in f["test"])
+        self.assertEqual([f["test"] for f in folds], [[u] for u in [f["test"][0] for f in folds]])
+        self.assertEqual(sorted(f["test"][0] for f in folds), tools)
+        bad = [dict(f) for f in folds]
+        bad[0] = dict(bad[0], test=[], train=tools)  # a tool never tested
+        with self.assertRaises(ValueError):
+            paths.check_folds(bad, release, "bad")
+        bad = [dict(f) for f in folds]
+        bad[1] = dict(bad[1], inner=bad[1]["inner"][:3])  # 3 inner rotations
+        with self.assertRaises(ValueError):
+            paths.check_folds(bad, release, "bad")
+        bad = [dict(f) for f in folds]
+        bad[2] = dict(bad[2], inner=[dict(r, validation=bad[2]["test"]) for r in bad[2]["inner"]])  # test tool validated
+        with self.assertRaises(ValueError):
+            paths.check_folds(bad, release, "bad")
 
     def test_overlay_may_only_replace_inputs_and_targets(self):
         self.assertTrue(all(n.rsplit("/", 1)[1] in paths.OVERLAY_FILES for n in paths.RELEASE_OVERLAY))

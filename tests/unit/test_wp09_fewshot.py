@@ -331,11 +331,15 @@ class Planning(unittest.TestCase):
             self.assertEqual(sorted(e for e in entries if e[0] != "study"), sorted(cs))
             self.assertEqual(sorted(e[1] for e in entries if e[0] == "study"), sorted(st))
             self.assertEqual(len(p["elements"]), n)
-            # 45 = 9 Nonastreda architectures x 5 folds (A1rwT, A1rwTC: IT-002; A1rwC, A1rwCL: IT-003, 2026-12-09)
-            self.assertEqual((p["configurations"], p["study_tasks"]), (45, 15))
-            self.assertEqual(sum(c[2] == "A1rw" for c in cs), 5)
-            for arch in ("A1rwT", "A1rwTC", "A1rwC", "A1rwCL"):
-                self.assertEqual(sum(c[2] == arch for c in cs), 5)
+            # 100 = 10 Nonastreda architectures x 10 leave-one-tool-out folds (A1rwT, A1rwTC: IT-002; A1rwC, A1rwCL:
+            # IT-003; A1rwW: IT-004, 2026-12-09); 30 = learning-curve study: 10 folds x 3 sizes
+            self.assertEqual((p["configurations"], p["study_tasks"]), (100, 30))
+            self.assertEqual(sum(c[2] == "A1rw" for c in cs), 10)
+            self.assertEqual(sum(c[2] == "A1rwT" for c in cs), 10)
+            self.assertEqual(sum(c[2] == "A1rwTC" for c in cs), 10)
+            self.assertEqual(sum(c[2] == "A1rwC" for c in cs), 10)
+            self.assertEqual(sum(c[2] == "A1rwCL" for c in cs), 10)
+            self.assertEqual(sum(c[2] == "A1rwW" for c in cs), 10)
             json.loads((Path(d) / "plan-t.json").read_text())
 
 

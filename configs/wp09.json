@@ -1,5 +1,5 @@
 {
- "version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref",
+ "version": "wp09-final-v8-nonastreda-loto-wear110-labels-unsealed-gpu-hmmlr-bag-ref",
  "registered": "2026-11-26",
  "contract": "Project14_Implementation_Prompt.md sections 9, 9.1, 12, 14, 18.4, 19, 20 stage H/J",
  "datasets": [
@@ -11,7 +11,12 @@
   1,
   2,
   3,
-  4
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
  ],
  "architectures": {
   "A0": [
@@ -95,6 +100,21 @@
     "carry_forward": true,
     "clock_consistency": 0.02,
     "late_overestimation": 0.03
+   }
+  ],
+  "A1rwW": [
+   "F1",
+   1,
+   {
+    "embedding_reference": true,
+    "wear_auxiliary": 0.2,
+    "wear_sensor": true,
+    "carry_forward": true,
+    "carry_decay": true,
+    "independent_text": true,
+    "wear_increment": 1.0,
+    "wear_state": true,
+    "stage_wear": 1.0
    }
   ]
  },
@@ -252,8 +272,13 @@
    "targets.json": {
     "file": "labelsets/nonastreda-wear-v1/overlay/targets.non-gap-v1.json",
     "sha256": "c22b510d2de1b316727cc4976928c07530658cc129720a508a32dfba023e001b"
+   },
+   "folds.json": {
+    "file": "labelsets/nonastreda-loto-v1/folds.json",
+    "sha256": "61bea92be82e49ed5dac3152b2753003806acd867f50889ac12ca66cd0534af6"
    }
-  }
+  },
+  "_decision_folds": "Owner's decision 2026-12-09 (RCA IT-004, Q-009): Nonastreda is split leave-one-tool-out. 10 outer folds, each testing one tool and refitting on the other 9; 4 inner rotations per outer fold (wp09/score.py and tools/rca/metrics.py read 4), each validating one tool, so inner fits train on 7 tools. Built by rca_analysis/build_loto_folds.py (fixed sha256 cycle; every tool validated exactly 4 times). Not comparable with v7 numbers: the reference arm A1rw runs under the same folds. Remove folds.json here to return to the release's 5x2 folds."
  },
  "device": {
   "training": "P14_DEVICE (cuda on gpua100, cpu otherwise); float64 HMM; several fits share one GPU (one process per fit, 1 CPU thread each)",

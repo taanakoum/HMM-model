@@ -29,6 +29,8 @@ class Fusion(nn.Module):
         # and F1 use, per modality, the fresh content or else the latest content delivered so far (its age and
         # fresh/seen flags enter the gate), and F1 fires whenever >= 2 distinct modalities are present.
         self.carry = False
+        self.independent_text = False  # IT-004 arm option independent_text
+        self.carry_decay = False  # IT-004 arm option carry_decay (parameter decay_log_tau added by make_fusion)
         self.adapters = TokenAdapters()
         self.qscale = nn.ModuleList([CoordinateScale(5) for _ in range(3)])
         self.queries = nn.Parameter(torch.randn(3, 2, 64) * 0.02)
@@ -206,6 +208,7 @@ class Fusion(nn.Module):
             zf = torch.where(fresh[..., None], z, post)
         else:
             present, zf = fresh, z
+        carried = present & ~fresh
         chi_pre = hist(pres, preages, before)
         chi_post = hist(posts, postages, ever)
         qa = torch.stack(qs, 2)
@@ -229,6 +232,10 @@ class Fusion(nn.Module):
                 (zf, qa, known, age[..., None], seen[..., None], fresh[..., None]), -1
             )
         ).squeeze(-1)
+        if self.carry and self.carry_decay:
+            # IT-004: older carried embeddings weigh less (post_age = log1p(age_s / 100))
+            tau = self.decay_log_tau.exp() + 60.0
+            g = g - torch.where(carried, torch.expm1(post_age) * 100.0 / tau, 0.0)
         active = fresh.any(-1)
         weights = torch.zeros_like(g)
         if active.any():
@@ -242,6 +249,10 @@ class Fusion(nn.Module):
             if self.carry:
                 cross = active & (present.sum(-1) >= 2)
                 vf = torch.where(fresh[..., None, None], v, post[..., None, :].expand_as(v))
+            elif self.independent_text:
+                # IT-004: maintenance-log text is its own source; F1 fires on any >= 2 fresh modalities
+                cross = active & (fresh.sum(-1) >= 2)
+                vf = v
             else:
                 cross = b["interaction"] & (fresh.sum(-1) >= 2)
                 vf = v
