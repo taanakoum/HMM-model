@@ -249,7 +249,7 @@ def fit_diagnostics(core, batch, get, train_tools, labels, predictions, life, wa
         active_n += int(active.sum())
         fresh_n += fresh[active].sum(0)
         multi_n += int(multi.sum())
-        cross_n += int((b["interaction"][0].cpu().numpy() & multi).sum())
+        cross_n += int(f["cross"][0].cpu().numpy().sum())  # events where F1 cross-attention actually ran
         w_sum += np.where(fresh[multi], weights[multi], 0.0).sum(0)
         w_n += fresh[multi].sum(0)
         if "ref" in b:
@@ -376,7 +376,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     out_labels = {**labels, **(report_labels or {})}
     fb = fallback_reference([s[u] for u in fit])
     cond = device_conditions([s[u].context for u in fit]).to(dev)
-    fusion = make_fusion(arm, options).to(dev)  # A1r: adapters also see each tool's early-life reference
+    fusion = make_fusion(arm, options, P.get("fusion_carry_forward", False)).to(dev)  # A1r: adapters also see each tool's early-life reference
     packer = pack_for(fusion)
     outer_d, fit_d = digest(fold["train"]), digest(fit)
 
@@ -731,6 +731,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         task=task_id(ds, k, arch, seed, role), dataset=ds, fold=k, architecture=arch, seed=seed, role=role,
         fit_scope=fit, monitor_scope=monitor, query_scope=sp["predict"], support_scope=[],
         sealed=sp["sealed"], label_scope=sorted(fold["train"]), history=history, life_s=life,
+        fusion_carry_forward=bool(P.get("fusion_carry_forward", False)),
         epochs=epochs, ceilings=ceilings, predictions=predictions, wall_s=time.monotonic() - start,
         device=str(dev), embedding_reference=isinstance(fusion, RefFusion),
         weights_sha256=hashlib.sha256(b"".join(v.cpu().numpy().tobytes() for v in core.state_dict().values()

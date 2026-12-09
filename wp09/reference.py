@@ -201,8 +201,11 @@ class RefFusion(Fusion):
             self.adapters._ref = None
 
 
-def make_fusion(arm, options):
-    return RefFusion(arm) if options.get("embedding_reference") else Fusion(arm)
+def make_fusion(arm, options, carry=False):
+    """carry: IT-002 fusion_carry_forward switch (False = registered fusion; see wp05.fusion.Fusion.carry)."""
+    fusion = RefFusion(arm) if options.get("embedding_reference") else Fusion(arm)
+    fusion.carry = bool(carry)
+    return fusion
 
 
 def pack_for(fusion):

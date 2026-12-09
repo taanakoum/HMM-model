@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="680" height="380" fill="white"/>
+<text x="340.0" y="16" text-anchor="middle" font-size="13" font-weight="bold">Per-tool MAE minus elapsed-baseline MAE (outer; negative = better)</text>
+<text x="340.0" y="374" text-anchor="middle"></text>
+<text x="14" y="190.0" text-anchor="middle" transform="rotate(-90 14 190.0)">s</text>
+<line x1="60" x2="660" y1="340.0" y2="340.0" stroke="#e5e7eb"/><text x="56" y="344.0" text-anchor="end">-1500</text>
+<line x1="60" x2="660" y1="265.0" y2="265.0" stroke="#e5e7eb"/><text x="56" y="269.0" text-anchor="end">-1000</text>
+<line x1="60" x2="660" y1="190.0" y2="190.0" stroke="#e5e7eb"/><text x="56" y="194.0" text-anchor="end">-500</text>
+<line x1="60" x2="660" y1="115.0" y2="115.0" stroke="#e5e7eb"/><text x="56" y="119.0" text-anchor="end">0</text>
+<line x1="60" x2="660" y1="40.0" y2="40.0" stroke="#e5e7eb"/><text x="56" y="44.0" text-anchor="end">500</text>
+<rect x="60" y="40" width="600" height="300" fill="none" stroke="#9ca3af"/>
+<rect x="66.0" y="115.0" width="24.0" height="10.3" fill="#2563eb"><title>A1rw T1: -68.9</title></rect>
+<rect x="126.0" y="51.1" width="24.0" height="63.9" fill="#2563eb"><title>A1rw T2: 426</title></rect>
+<rect x="186.0" y="115.0" width="24.0" height="97.4" fill="#2563eb"><title>A1rw T3: -650</title></rect>
+<rect x="246.0" y="61.6" width="24.0" height="53.4" fill="#2563eb"><title>A1rw T4: 356</title></rect>
+<rect x="306.0" y="115.0" width="24.0" height="106.5" fill="#2563eb"><title>A1rw T5: -710</title></rect>
+<rect x="366.0" y="115.0" width="24.0" height="25.0" fill="#2563eb"><title>A1rw T6: -166</title></rect>
+<rect x="426.0" y="115.0" width="24.0" height="42.9" fill="#2563eb"><title>A1rw T7: -286</title></rect>
+<rect x="486.0" y="87.4" width="24.0" height="27.6" fill="#2563eb"><title>A1rw T8: 184</title></rect>
+<rect x="546.0" y="55.3" width="24.0" height="59.7" fill="#2563eb"><title>A1rw T9: 398</title></rect>
+<rect x="606.0" y="115.0" width="24.0" height="83.6" fill="#2563eb"><title>A1rw T10: -557</title></rect>
+<rect x="90.0" y="115.0" width="24.0" height="68.6" fill="#dc2626"><title>A1rw+M3 T1: -457</title></rect>
+<rect x="150.0" y="74.4" width="24.0" height="40.6" fill="#dc2626"><title>A1rw+M3 T2: 270</title></rect>
+<rect x="210.0" y="115.0" width="24.0" height="138.3" fill="#dc2626"><title>A1rw+M3 T3: -922</title></rect>
+<rect x="270.0" y="20.9" width="24.0" height="94.1" fill="#dc2626"><title>A1rw+M3 T4: 627</title></rect>
+<rect x="330.0" y="115.0" width="24.0" height="167.9" fill="#dc2626"><title>A1rw+M3 T5: -1.12e+03</title></rect>
+<rect x="390.0" y="115.0" width="24.0" height="38.9" fill="#dc2626"><title>A1rw+M3 T6: -259</title></rect>
+<rect x="450.0" y="115.0" width="24.0" height="45.8" fill="#dc2626"><title>A1rw+M3 T7: -305</title></rect>
+<rect x="510.0" y="100.4" width="24.0" height="14.6" fill="#dc2626"><title>A1rw+M3 T8: 97.1</title></rect>
+<rect x="570.0" y="73.2" width="24.0" height="41.8" fill="#dc2626"><title>A1rw+M3 T9: 278</title></rect>
+<rect x="630.0" y="115.0" width="24.0" height="65.0" fill="#dc2626"><title>A1rw+M3 T10: -433</title></rect>
+<text x="90.0" y="354" text-anchor="middle">T1</text>
+<text x="150.0" y="354" text-anchor="middle">T2</text>
+<text x="210.0" y="354" text-anchor="middle">T3</text>
+<text x="270.0" y="354" text-anchor="middle">T4</text>
+<text x="330.0" y="354" text-anchor="middle">T5</text>
+<text x="390.0" y="354" text-anchor="middle">T6</text>
+<text x="450.0" y="354" text-anchor="middle">T7</text>
+<text x="510.0" y="354" text-anchor="middle">T8</text>
+<text x="570.0" y="354" text-anchor="middle">T9</text>
+<text x="630.0" y="354" text-anchor="middle">T10</text>
+<line x1="490" x2="508" y1="48" y2="48" stroke="#2563eb" stroke-width="2"/><text x="512" y="52">A1rw</text>
+<line x1="490" x2="508" y1="62" y2="62" stroke="#dc2626" stroke-width="2"/><text x="512" y="66">A1rw+M3</text>
+</svg>

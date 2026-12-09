@@ -30,7 +30,7 @@ def rebuild(result, saved, series):
     arm, regimes, options = arch_spec(result["architecture"])
     fb = fallback_reference([series[u] for u in result["fit_scope"]])
     obs = saved["observation_map"]
-    core = Integrated(result["life_s"], fb, arm=arm, regimes=regimes, source_components=(make_fusion(arm, options), obs))
+    core = Integrated(result["life_s"], fb, arm=arm, regimes=regimes, source_components=(make_fusion(arm, options, result.get("fusion_carry_forward", False)), obs))
     core.load_state_dict(saved["weights"])
     cond = device_conditions([series[u].context for u in result["fit_scope"]])
     cond.load_state_dict(saved["conditions"])

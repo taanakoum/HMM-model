@@ -1,0 +1,202 @@
+{
+ "run_id": "IT-001-proxy-d0664f2-1208-115153",
+ "iteration": "IT-001",
+ "mode": "proxy",
+ "commit": "d0664f29d670ad1726b552dd409712c32f78bf2a",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rw"
+  ],
+  "folds": [
+   1,
+   2
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 8,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.09,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802",
+ "justify": "IT-001 completion: A1rw folds 1-2 (first run timed out at the 01:30 proxy limit)",
+ "jobs": {
+  "prepare": "3027908",
+  "tests": "3027909",
+  "train": "3027910",
+  "harvest": "3027911"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-08T11:51:58+01:00",
+ "submitted_epoch": 1796727118.8345594,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [
+  {
+   "t": "2026-12-08T12:24:17+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-proxy-3027910_0.out",
+   "line": "FAILED nonastreda/fold1/A1rw/seed0/inner0 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": "File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp09/train.py\", line 902, in _run_locked ||     result, core = fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, epochs, ceilings, ||                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp09/train.py\", line 655, in fit_and_forecast ||     run_phase(phase, [(core.hmm, lr[\"hmm\"]), (core.trunk, lr[\"trunk\"]), (core.heads, lr[\"heads\"])], [core], step, ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp09/train.py\", line 504, in run_phase ||     raise RuntimeError(f\"{task_id(ds, k, arch, seed, role)} phase {phase} epoch {epoch} \" || RuntimeError: nonastreda/fold1/A1rw/seed0/inner0 phase hmm epoch 23 tools [np.str_('T8')] (views from training_view(seed=0, epoch=23)): CUDA error: unspecified launch failure || Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information. || CUDA kernel errors might be asynchronously reported at some other API call, so th..."
+  },
+  {
+   "t": "2026-12-08T12:24:17+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-proxy-3027910_0.out",
+   "line": "FAILED nonastreda/fold1/A1rw/seed0/inner1 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": "return forward_call(*args, **kwargs) ||            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/model.py\", line 216, in forward ||     filtered = filter_sequence(pi, q, dt_s, log_b, valid, fresh=active) ||                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/core.py\", line 179, in filter_sequence ||     if idx.any(): || torch.AcceleratorError: CUDA error: unspecified launch failure || Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information. || CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect. || For debugging consider passing CUDA_LAUNCH_BLOCKING=1 ||"
+  },
+  {
+   "t": "2026-12-08T12:24:17+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-proxy-3027910_0.out",
+   "line": "FAILED nonastreda/fold2/A1rw/seed0/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": "File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp09/train.py\", line 902, in _run_locked ||     result, core = fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, epochs, ceilings, ||                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp09/train.py\", line 655, in fit_and_forecast ||     run_phase(phase, [(core.hmm, lr[\"hmm\"]), (core.trunk, lr[\"trunk\"]), (core.heads, lr[\"heads\"])], [core], step, ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp09/train.py\", line 504, in run_phase ||     raise RuntimeError(f\"{task_id(ds, k, arch, seed, role)} phase {phase} epoch {epoch} \" || RuntimeError: nonastreda/fold2/A1rw/seed0/inner2 phase expert epoch 6 tools [np.str_('T2'), np.str_('T7')] (views from training_view(seed=0, epoch=6)): CUDA error: unspecified launch failure || Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information. || CUDA kernel errors might be asynchronously reported at some other..."
+  },
+  {
+   "t": "2026-12-08T12:24:17+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-proxy-3027910_0.out",
+   "line": "FAILED nonastreda/fold2/A1rw/seed0/inner3 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/model.py\", line 216, in forward ||     filtered = filter_sequence(pi, q, dt_s, log_b, valid, fresh=active) ||                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/core.py\", line 184, in filter_sequence ||     current = current.index_copy(0, idx.nonzero().flatten(), v - c[:, None]) ||                                     ^^^^^^^^^^^^^ || torch.AcceleratorError: CUDA error: unspecified launch failure || Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information. || CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect. || For debugging consider passing CUDA_LAUNCH_BLOCKING=1 ||"
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-proxy-3027910_0.out",
+   "line": "FAILED nonastreda/fold1/A1rw/seed0/inner3 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/model.py\", line 216, in forward ||     filtered = filter_sequence(pi, q, dt_s, log_b, valid, fresh=active) ||                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/core.py\", line 180, in filter_sequence ||     v = lse(current[idx, :, None] + kernels[idx, i], -2) + emissions[idx, i] ||                                                            ~~~~~~~~~^^^^^^^^ || torch.AcceleratorError: CUDA error: unspecified launch failure || Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information. || CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect. || For debugging consider passing CUDA_LAUNCH_BLOCKING=1 ||"
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-proxy-3027910_0.out",
+   "line": "FAILED nonastreda/fold2/A1rw/seed0/inner0 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/model.py\", line 216, in forward ||     filtered = filter_sequence(pi, q, dt_s, log_b, valid, fresh=active) ||                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/core.py\", line 180, in filter_sequence ||     v = lse(current[idx, :, None] + kernels[idx, i], -2) + emissions[idx, i] ||                                                            ~~~~~~~~~^^^^^^^^ || torch.AcceleratorError: CUDA error: unspecified launch failure || Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information. || CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect. || For debugging consider passing CUDA_LAUNCH_BLOCKING=1 ||"
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-proxy-3027910_0.out",
+   "line": "FAILED nonastreda/fold2/A1rw/seed0/inner1 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/model.py\", line 216, in forward ||     filtered = filter_sequence(pi, q, dt_s, log_b, valid, fresh=active) ||                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/core.py\", line 180, in filter_sequence ||     v = lse(current[idx, :, None] + kernels[idx, i], -2) + emissions[idx, i] ||                                                            ~~~~~~~~~^^^^^^^^ || torch.AcceleratorError: CUDA error: unspecified launch failure || Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information. || CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect. || For debugging consider passing CUDA_LAUNCH_BLOCKING=1 ||"
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-proxy-3027910_0.out",
+   "line": "FAILED nonastreda/fold1/A1rw/seed0/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": "return forward_call(*args, **kwargs) ||            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/model.py\", line 216, in forward ||     filtered = filter_sequence(pi, q, dt_s, log_b, valid, fresh=active) ||                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ||   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp03/core.py\", line 182, in filter_sequence ||     if not torch.isfinite(c).all(): || torch.AcceleratorError: CUDA error: unspecified launch failure || Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information. || CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect. || For debugging consider passing CUDA_LAUNCH_BLOCKING=1 ||"
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-001-tests-3027909.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/tests/unit/test_wp09.py\", line 237, in test_hub_snapshot_verifies_every_file |     self.assertTrue(paths.hub_snapshot(kind).is_dir()) |                     ^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/wp09/paths.py\", line 123, in hub_snapshot |     raise ValueError(f\"{f} differs from the audited checkpoint bytes\") | ValueError: /gpfs/workdir/alakoummo/hf_cache/hub/models--paris-noah--Mantis-8M/snapshots/bc7d5ab40c02133386a28e2c127f35c17c86901d/config.json differs from the audited checkpoint bytes |  | ====================================================================== | ERROR: test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes (test_wp09.RucheEncoders.test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes) | ---------------------------------------------------------------------- | Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-001-proxy-d0664f2-1208-115153/tests/unit/test_wp09.py\", line 255, in test_prefetch_requests_exact_pinned_files_and_r..."
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "cache/encoder checksum mismatch",
+   "log": "rca-it-001-tests-3027909.out",
+   "line": "raise ValueError(f\"{f} differs from the audited checkpoint bytes\")",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "cache/encoder checksum mismatch",
+   "log": "rca-it-001-tests-3027909.out",
+   "line": "ValueError: /gpfs/workdir/alakoummo/hf_cache/hub/models--paris-noah--Mantis-8M/snapshots/bc7d5ab40c02133386a28e2c127f35c17c86901d/config.json differs from the audited checkpoint bytes",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-tests-3027909.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  },
+  {
+   "t": "2026-12-08T12:24:18+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-001-tests-3027909.out",
+   "line": "FAILED (failures=1, errors=2, skipped=4)",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.361,
+ "wall_minutes": 32.0,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [
+  "07d25ac17e5e",
+  "0a6f1c671e7a",
+  "1128547ced85",
+  "33d84dab316c",
+  "477c233bf9e3",
+  "51c1ef7ea2ae",
+  "68b1b785d515",
+  "a19cb1cdcaef",
+  "afd185a55934",
+  "cbd852c7a114",
+  "d6b2dec03e45",
+  "e42f025e1a22",
+  "f169d355b14d"
+ ],
+ "last_monitor": "2026-12-08T12:24:18+01:00 IT-001-proxy-d0664f2-1208-115153 [failed] prepare:COMPLETED, tests:FAILED, train:FAILED, harvest:FAILED | fits 23/8 failed 10 | errors 13",
+ "progress": {
+  "done": 23,
+  "total": 8,
+  "failed": 10,
+  "started": 8,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796728968.7954717,
+  "eta_minutes": null
+ },
+ "train_queue_minutes": 9.2,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-08T12:24:18+01:00"
+}

@@ -5,11 +5,11 @@
 
 ## Loop status
 
-- Status: **running** since 2026-12-08T10:14:33+01:00 (resumed by user)
-- Open iteration: IT-001 running: Ablation: zero modality dropout (no training outage curriculum)
+- Status: **paused** since 2026-12-09T16:30:58+01:00 (Owner: pause IT-002 (coded, committed c47b62b + candidate 3f711b4, not run: GPU budget) and extract full baseline documentation incl. inner and outer folds (owner permission), MAPE, HMM states, calibration, explainability, plots, research-gap evidence table.)
+- Open iteration: IT-002 patching: Joint fusion: carry the latest delivered modalities forward; F1 fires on >=2 distinct modalities
 - Baseline: {"commit": "437202036b5070d181cad813c4cf3e5d23a8d505", "protocol_version": "wp09-final-v7-nonastreda-wear110-labels-unsealed-gpu-hmmlr-bag-ref"}
 - References: proxy `None`, full `IT-000-full-62330da-1208-074802`
-- Outer-test peeks: 1 (milestones 1)
+- Outer-test peeks: 2 (milestones 2)
 
 ## Proxy calibration
 
@@ -27,7 +27,14 @@
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1r | 666.4 | 1638.8 | 713.8 | 0.066 | 746.8 | 8.373 | 0.897 | 1.60 | 105 | 6.12 | 124 min |
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A1rw | 657.7 | 1706.3 | 713.8 | 0.079 | 624.0 | 8.299 | 0.895 | 1.93 | 105 | 6.12 | 124 min |
 | IT-000-full-62330da-1208-074802 | IT-000 | full | 62330dad | harvested | A2 | 717.4 | 1505.9 | 713.8 | -0.005 | 900.0 | 8.330 | 0.899 | 1.94 | 105 | 6.12 | 124 min |
-| IT-001-proxy-f77645c-1208-101624 | IT-001 | proxy | f77645c4 | submitted | – | – | – | – | – | – | – | – | – | – | – | – |
+| IT-001-proxy-41a5a46-1208-122507 | IT-001 | proxy | 41a5a46e | failed | – | – | – | – | – | – | – | – | – | – | 0.03 | 34 min |
+| IT-001-proxy-8a061cd-1208-115245 | IT-001 | proxy | 8a061cd7 | failed | – | – | – | – | – | – | – | – | – | – | 0.34 | 31 min |
+| IT-001-proxy-8d43c09-1208-125945 | IT-001 | proxy | 8d43c094 | harvested | A1rw | 714.6 | 1529.7 | 748.9 | 0.046 | 701.3 | 8.746 | 0.788 | 1.73 | 9 | 0.50 | 313 min |
+| IT-001-proxy-ced0299-1208-122556 | IT-001 | proxy | ced02999 | failed | – | – | – | – | – | – | – | – | – | – | 0.03 | 33 min |
+| IT-001-proxy-d0664f2-1208-115153 | IT-001 | proxy | d0664f29 | failed | – | – | – | – | – | – | – | – | – | – | 0.36 | 32 min |
+| IT-001-proxy-f66110b-1208-125921 | IT-001 | proxy | f66110bb | harvested | A1rw | 568.7 | 1651.1 | 648.7 | 0.123 | 519.7 | 8.600 | 0.772 | 1.96 | 8 | 0.55 | 220 min |
+| IT-001-proxy-f77645c-1208-101624 | IT-001 | proxy | f77645c4 | harvested | A1 | 728.2 | 1513.2 | 713.8 | -0.020 | 886.3 | 8.715 | 0.808 | 2.24 | 29 | 4.50 | 102 min |
+| IT-001-proxy-f77645c-1208-101624 | IT-001 | proxy | f77645c4 | harvested | A1rw | 677.8 | 1740.0 | 557.9 | -0.215 | 659.5 | 8.966 | 0.788 | 2.21 | 29 | 4.50 | 102 min |
 
 ## Root-cause board
 
@@ -48,6 +55,7 @@
 | S-005 | 150.0 | open | CALIBRATION_UNCERTAINTY | Shrink neural RUL toward elapsed life with an inner-OOF blend weight | Offline cross-fold blend (w ~0.6): A0 667->648, A1 673->658, A1r 666->645, A1rw 658->630, A2 717->690 s inner. | -15..-28 s inner MAE (about the MDE) | 0.10 | Small gain; owner asked to skip small gains for now |
 | S-004 | 106.7 | open | ARCHITECTURE | Train first-passage timing: add a fit-tool passage loss or OOF scale calibration of the HMM time scale | H-003: absorption times are ~6x too short; offline cross-fold scale gives -40..-48% passage MAE and lowers J by ~0.25*(passage gap). | passage MAE below 1000 s for A1rw; primary MAE unchanged | 1.50 | Post-hoc scale is label-scoped calibration (inner OOF only); a trained loss may perturb the HMM |
 | S-003 | 60.0 | open | EVALUATION | Isotonic label sensitivity: rescore with the isotonic wear-threshold variant | Laptop IT-000 chose power-law smoothing of the wear readings (endpoint SD 36 s against 93 s for isotonic) and ships an isotonic variant. Conclusions must not hinge on the smoother: score the same fits | Ranking against elapsed and constant controls unchanged and MAE shift below the MDE; otherwise label smoothing is a conf | 0.05 | Sensitivity report only; scoring stays on the registered labels (invariant) |
+| S-007 | 30.0 | open | FUSION | Photo of a pass present on every reading of that pass (same tau, dt 0) and carried forward with its age to later readings | Owner request 2026-12-08. Each pass has pass_end (force, maintenance-log text) and inspection (tool photo) at the same cutting time (dt_s 0, ordinal_after_pass). Today the scored pass-end forecast nev | Every pass-end state fuses force+text+image; F1 interaction > 0; A1 beats A0 by > MDE; outage views not worse | 1.00 | Forecast issue time moves after the inspection; outage views must still hide the photo when the image modality is out |
 | S-006 | 22.5 | open | FUSION | Joint fusion with carried-forward modalities: gate over every seen modality (latest released embedding + age), so pass-end states include the latest photo and F1 interaction can fire | H-005: no fused state ever contains image with force/text. Causal: a carried photo was released by its own earlier inspection. The gate already takes age/seen inputs; the change masks by seen instead  | F1 interaction > 0; A1 below A0 by > MDE; HMM observations carry wear-photo evidence at every pass end | 1.00 | Stale images could dominate; outage robustness must be rechecked |
 
 ## Questions for the user
@@ -59,19 +67,40 @@
 - Q-005 [open] Zero-modality-dropout comparison needs a code change (no overlay key controls the outage curriculum in wp05/replay.py:training_view); code changes need an iteration in 'patching', and IT-000 is 'running'. Close IT-000 now (accepted baseline) and run the comparison as IT-001? Options: A: close IT-000, run ablation as IT-001 (recommended) | B: keep IT-000 open (needs a ledger tool change by the owner). Why: Owner asked for the ablation before closing IT-000
 - Q-006 [answered] Close IT-000 now so code changes can start? Then IT-001 = zero modality dropout ablation, IT-002 = first-passage timing fix (H-003). Options: A: close IT-000; run IT-001 dropout ablation then IT-002 passage fix | B: other order. Why: No overlay can do either; code changes need a new iteration **Answer (2026-12-08T10:10:29+01:00):** Owner: close IT-000, run IT-001 zero modality dropout; assess whether IT-002 will give a significant improvement.
 - Q-007 [answered] IT-000 cannot close: tools/rca/guard_tests.py (lines 155-157) refuses any artifacts/wp01 diff between IT-000's open commit 4372020 and HEAD, which includes the owner-authorised byte-exact release restore 62330da (Q-001). Owner to exempt 62330da in guard_tests.py (protected). Options: A: owner patches guard_tests.py and commits; agent closes IT-000 and runs IT-001. Why: close refuses even with --override **Answer (2026-12-08T10:14:33+01:00):** Owner patched guard_tests.py to exempt 62330da.
+- Q-008 [open] Publish the IT-001 dropout report and 34 other local commits to origin/rca-loop by re-publishing IT-000 with publish.py? Options: yes: re-publish IT-000 (pushes report, switch, bad-node notes, ledger) | no: wait until IT-002 is accepted and publish with it. Why: publish.py refuses rejected iterations; pushing via the accepted baseline is the owner's call
 
 ## Milestones and exposure
 
 - M-001 run `IT-000-full-62330da-1208-074802` opened 2026-12-08T10:00:38+01:00 closed 2026-12-08T10:01:08+01:00: post-hoc, adaptively exposed. confirmatory baseline
+- M-002 run `IT-000-full-62330da-1208-074802` opened 2026-12-09T16:32:38+01:00 closed 2026-12-09T17:25:57+01:00: post-hoc, adaptively exposed. Owner request 2026-12-09: full baseline documentation for the report (inner and outer folds, MAPE, HMM states, calibration, explainability). Owner gave explicit permission. No selection or tuning follows from it.
 
 ## Iterations (newest first)
 
-### IT-001: Ablation: zero modality dropout (no training outage curriculum)
+### IT-002: Joint fusion: carry the latest delivered modalities forward; F1 fires on >=2 distinct modalities
 
-- Class: TRAINING_SETUP; status **running**; decision **-**
-- Opened 2026-12-08T10:15:09+01:00 at `98b28470d6`; commits -
+- Class: FUSION; status **patching**; decision **-**
+- Opened 2026-12-08T18:20:13+01:00 at `8a179cde95`; commits -
 - Hypotheses: -; suggestion: -
 - Files changed: -
+
+**Hypothesis.** H-005: F1 cross-attention never fires on Nonastreda (photos arrive on their own inspection events; report text shares the force root), and the fusion gate never weighs a photo against force, so A1 = A0. Carrying the latest delivered content of each modality forward (with its age in the gate) and letting F1 fire on >=2 distinct present modalities (force+text count as distinct) lets the model fuse each pass's photo with force and text on every later reading
+
+**Evidence before the change.** IT-000-full-62330da-1208-074802: f1_interaction_events 0 on every A1/A1r/A1rw fit; gate_weight_when_competing image null; A1 673 vs A0 667 inner MAE
+
+**Prediction.** If true: f1 interaction > 0 on most events; A1 beats A0 and the baseline A1 by >= 30 s inner natural MAE with outage views no worse. If false: interaction fires but MAE moves < 15 s
+
+**Plan.** config switch fusion_carry_forward (default false = registered); wp05/fusion.py uses fresh-or-carried content in gate and F1; diagnostics count real F1 events; tests; proxy A0/A1/A1rw paired vs baseline; causality probe
+
+**Notes and reasoning log.**
+
+- 2026-12-09T17:25:55+01:00: M-002 (owner request): full A1rw documentation in docs/a1rw (A1RW_EVALUATION.md, POSTHOC_OPTIMIZATION.md, metrics.json, posthoc.json, 32 SVG figures). CPU-only post-hoc M3 RUL-clock filter (steady-state Kalman, alpha per fold 0.05-0.2 fitted on inner OOF; chosen by nested inner LOTO 658->575 s) confirmed on outer 612->497 s (8/10 tools; last 600 s 661->228 s, 10/10). Floored Mondrian conformal intervals (inner-fitted): outer coverage 92% overall, 88% last third (raw 79% / 64%). Images are never fresh at forecast events (0%), supporting H-005. Outer-test peek 2 recorded in DECISIONS.md.
+
+### IT-001: Ablation: zero modality dropout (no training outage curriculum)
+
+- Class: TRAINING_SETUP; status **closed**; decision **rejected**
+- Opened 2026-12-08T10:15:09+01:00 at `98b28470d6`; commits -
+- Hypotheses: -; suggestion: -
+- Files changed: configs/wp09.json, tests/unit/test_wp09_training_outages.py, wp09/train.py
 
 **Hypothesis.** The training outage curriculum (wp05.replay.training_view, up to 60% outage views) buys robustness to missing modalities at little natural-view cost
 
@@ -83,12 +112,33 @@
 
 **Runs.**
 
-- `IT-001-proxy-f77645c-1208-101624` proxy submitted scope {'dataset': 'nonastreda', 'archs': ['A1', 'A1rw'], 'folds': [0, 1, 2, 3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3026203', 'tests': '3026204', 'train': '3026225', 'harvest': '3026226'} GPU-h – wall – min errors 0
+- `IT-001-proxy-f77645c-1208-101624` proxy harvested scope {'dataset': 'nonastreda', 'archs': ['A1', 'A1rw'], 'folds': [0, 1, 2, 3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3026203', 'tests': '3026204', 'train': '3026225', 'harvest': '3026226'} GPU-h 4.50 wall 102 min errors 8
+- `IT-001-proxy-d0664f2-1208-115153` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3027908', 'tests': '3027909', 'train': '3027910', 'harvest': '3027911'} GPU-h 0.36 wall 32 min errors 13
+- `IT-001-proxy-8a061cd-1208-115245` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3027918', 'tests': '3027919', 'train': '3027920', 'harvest': '3027921'} GPU-h 0.34 wall 31 min errors 9
+- `IT-001-proxy-41a5a46-1208-122507` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028432', 'tests': '3028433', 'train': '3028434', 'harvest': '3028435'} GPU-h 0.03 wall 34 min errors 7
+- `IT-001-proxy-ced0299-1208-122556` proxy failed scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028439', 'tests': '3028440', 'train': '3028441', 'harvest': '3028442'} GPU-h 0.03 wall 33 min errors 8
+- `IT-001-proxy-f66110b-1208-125921` proxy harvested scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [1, 2], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028510', 'tests': '3028511', 'train': '3028512', 'harvest': '3028513'} GPU-h 0.55 wall 220 min errors 5
+- `IT-001-proxy-8d43c09-1208-125945` proxy harvested scope {'dataset': 'nonastreda', 'archs': ['A1rw'], 'folds': [3, 4], 'seeds': [0], 'roles': ['inner0', 'inner1', 'inner2', 'inner3']} jobs {'prepare': '3028514', 'tests': '3028515', 'train': '3028516', 'harvest': '3028517'} GPU-h 0.50 wall 313 min errors 5
 
 **Notes and reasoning log.**
 
 - 2026-12-08T10:16:28+01:00: staged IT-001-proxy-f77645c-1208-101624 (proxy, 40 fits, est 0.52 GPU-h, jobs {'prepare': '3026203', 'tests': '3026204', 'train': '3026225', 'harvest': '3026226'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
 - 2026-12-08T10:18:39+01:00: Life-third decomposition (baseline inner OOF, run IT-000-full-62330da-1208-074802, natural view, equal-tool MAE s; third = tau/(tau+RUL)). Early: neural 742-827 vs elapsed 761 (skill -0.09..+0.02; data-limited, no arm beats elapsed). Mid: neural 632-685 vs elapsed 760 (skill +0.10..+0.17; where the model earns its gain). Late: neural 557 (A1rw) - 797 (A2) vs elapsed 618; raw first passage 412-483. First passage is 2500-2800 s early. Gating test: using first passage when the filtered last-stage probability exceeds a cross-fold threshold never helps (chosen threshold 1.01 = never, all arms): the HMM posterior does not identify late life, and first passage looks good late only because it is uniformly short (passage/y median 0.164). Decision: rescaling (S-004) cannot add stage information; next architectural step (IT-002) = physics-tied HMM stages supervised by wear bands from fit-tool readings (last band ends at the 110 um threshold), training-only labels, CT-HMM invariants kept.
+- 2026-12-08T11:51:58+01:00: staged IT-001-proxy-d0664f2-1208-115153 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3027908', 'tests': '3027909', 'train': '3027910', 'harvest': '3027911'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T11:52:53+01:00: staged IT-001-proxy-8a061cd-1208-115245 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3027918', 'tests': '3027919', 'train': '3027920', 'harvest': '3027921'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T12:25:16+01:00: staged IT-001-proxy-41a5a46-1208-122507 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028432', 'tests': '3028433', 'train': '3028434', 'harvest': '3028435'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T12:26:08+01:00: staged IT-001-proxy-ced0299-1208-122556 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028439', 'tests': '3028440', 'train': '3028441', 'harvest': '3028442'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T12:59:25+01:00: staged IT-001-proxy-f66110b-1208-125921 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028510', 'tests': '3028511', 'train': '3028512', 'harvest': '3028513'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T12:59:49+01:00: staged IT-001-proxy-8d43c09-1208-125945 (proxy, 8 fits, est 0.09 GPU-h, jobs {'prepare': '3028514', 'tests': '3028515', 'train': '3028516', 'harvest': '3028517'}; caches: caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802)
+- 2026-12-08T18:14:59+01:00: IT-001 RESULT (40 paired fits; runs IT-001-proxy-f77645c-1208-101624, IT-001-proxy-f66110b-1208-125921, IT-001-proxy-8d43c09-1208-125945 vs IT-000-full-62330da-1208-074802; inner OOF equal-tool MAE s). Zero dropout: A1 natural 673->728 (+55, worse on 8/10 tools), A1rw 658->655 (-3); mean outage view A1 774->865, A1rw 773->826; worst view A1 992->1064, A1rw 1038->1076; IT view A1 745->1064, T view A1 809->1061; first passage A1 1594->1513, A1rw 1706->1580 (10/10). Fits 2.8x slower (median 3444 vs 1234 s). Prediction 'if true' confirmed: dropout buys robustness at no natural cost (and helps A1 natural). Keep the curriculum. Report: docs/baseline/IT001_DROPOUT_ABLATION.md.
+
+**Decision: rejected** (2026-12-08T18:16:38+01:00).
+
+Reasoning: Zero modality dropout is not adopted: it degrades robustness (mean outage view +91 s A1, +53 s A1rw) and A1 natural MAE (+55 s, 8/10 tools); A1rw natural unchanged. Hypothesis that the curriculum buys robustness at no natural cost is supported. The training_outages switch stays at the registered default (true); the ablation commits were reverted at HEAD.
+
+Proof: 40 paired inner fits: IT-001-proxy-f77645c-1208-101624, IT-001-proxy-f66110b-1208-125921, IT-001-proxy-8d43c09-1208-125945 vs IT-000-full-62330da-1208-074802; docs/baseline/IT001_DROPOUT_ABLATION.md.
+
+Sensitive files justification: tests/unit/test_wp09_training_outages.py is a new test (adds checks only): default switch reproduces wp05.replay.training_view exactly; switch off gives natural views with identical sampler draws. No existing test changed.
 
 ### IT-000: Baseline: registered v6 protocol, unchanged
 

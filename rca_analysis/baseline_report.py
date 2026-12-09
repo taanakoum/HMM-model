@@ -165,6 +165,10 @@ def main():
           "events and the neural readout through history summaries (chi_post).",
           "6. Interval under-coverage on unseen tools (outer raw 0.67-0.82 vs inner 0.85-0.90).",
           "7. Missing modalities cost up to ~400 s (worst outage view).", ""]
+    if (OUT / "IT001_DROPOUT_ABLATION.md").exists():
+        L += ["## 6. Extensions", "",
+              "- IT-001 zero modality dropout ablation: see `IT001_DROPOUT_ABLATION.md` (dropout kept: removing it "
+              "raises the mean outage-view MAE by 53-91 s and A1 natural MAE by 55 s).", ""]
     (OUT / "BASELINE_REPORT.md").write_text("\n".join(L) + "\n")
     print("wrote", OUT / "BASELINE_REPORT.md", OUT / "baseline_inner_metrics.json")
 

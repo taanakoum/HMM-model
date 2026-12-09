@@ -1,0 +1,15 @@
+# RCA task list (owner instructions, 2026-12-08) — keep until every item is done
+
+1. [done] IT-001 zero modality dropout: dropout kept (docs/baseline/IT001_DROPOUT_ABLATION.md).
+2. [planned] IT-002 fusion (H-005, S-006, S-007), behind a config switch whose default is unchanged:
+   a. F1 gate: >= 2 distinct modalities fire interaction (force + maintenance-log text count as distinct sources;
+      no independent-root requirement).
+   b. Photo of a pass present on every reading of that pass (same tau, dt 0) and carried forward with its age
+      (learned age decay) to later readings; still hidden when the image modality is out in an outage view.
+   c. Implement in wp05/fusion.py (+ batch/packet plumbing), not in the evaluation outage views; causality probe.
+   d. Proxy A0, A1, A1rw paired vs baseline; F1 interaction rate > 0; A1 vs A0; outage views.
+3. [planned] IT-003 physics-tied HMM stages (H-003, H-004): stages supervised by fit-tool wear bands, last band at
+   110 um, so first passage = time to threshold (rescaling fix S-004 rejected: no stage information).
+4. [backlog] test isolation under SLURM (HF_HUB_CACHE, SLURM task lock) without weakening asserts;
+   wear-sensor bias (S-002); isotonic label sensitivity (S-003); neural/elapsed blend (S-005, small).
+5. [owner] tools fixes noted: monitor cache-source rule for failed extractions; stage.py ARCH_FACTOR for A1rw.

@@ -154,7 +154,8 @@ Role: independent reconstruction of sampler decisions and scoring of frozen WP05
 
 ## wp05.fusion
 `Fusion(arm)` F0 (softmax gate over fresh modalities) / F1 (4 bottleneck queries cross-attend to fresh tokens; interaction only when >=2 fresh modalities from different physical sources); causal history (latest summary per modality, age, observed-ever flag) conditions each new evidence vector; direct and 3 auxiliary lognormal heads (`distribution`, `losses`: direct NLL + 0.1 Huber + 0.2 x auxiliary NLL). `fit_scales` fits all CoordinateScales on fit tools. Output `h` is the 64-d fusion state reused by the observation map and the A1rw wear head.
-Invariants: old photo is never fresh evidence; padded events supply no evidence; no endpoint enters forward. Pitfalls: on Nonastreda force+report share one source and the photo is its own inspection event, so F1 cross-attention fires only in delay views (A0 vs A1 differ little by construction). Tests: tests.test_wp05, tests.unit.test_missing_modality_fusion. RCA classes: FUSION, ARCHITECTURE, OVERFITTING.
+Invariants: old photo is never fresh evidence; padded events supply no evidence; no endpoint enters forward. Pitfalls: on Nonastreda force+report share one source and the photo is its own inspection event, so F1 cross-attention fires only in delay views (A0 vs A1 differ little by construction). Tests: tests.test_wp05, tests.unit.test_missing_modality_fusion, tests.unit.test_wp05_fusion_carry. RCA classes: FUSION, ARCHITECTURE, OVERFITTING.
+IT-002 switch `Fusion.carry` (config `fusion_carry_forward`, default false = registered; set via `wp09.reference.make_fusion(arm, options, carry)`, recorded in each fit result and honoured by `wp09.reforecast.rebuild`): gate and F1 use fresh content or else the latest delivered content (`post`, age in the gate), F1 fires on >=2 distinct present modalities; output `cross` = events where F1 actually ran (counted by wp09.train diagnostics as f1_interaction_events).
 
 ## wp05.observation
 `fit_map(groups, units, width=16)`: whitened PCA of fusion output `h` on fresh events of the FIT tools across all outage views, tool/view-balanced weights, SVD, sign-fixed basis; raises on insufficient rank. `project` maps `h` of fresh events. Invariants: fit scope = declared fit tools (checked). Pitfalls: fusion must be in eval mode and finished; map is saved in the .pt (`observation_map`). Tests: tests.test_wp05. RCA classes: FUSION, ENCODING, PREPROCESSING.
@@ -439,3 +440,26 @@ Lab study package for the wear-threshold labels (`rca_analysis/tool_lab`); not i
 
 ## rca_analysis.tool_lab
 Label construction and lab experiments (`labels_build`, `labels_alt`, `labels_eval`, `wear`, `smoothing`, `chip_work`, `dino_wear`, `log_text`, ...). Uses outer-fold-0 inner rotations only. Source of the wear-threshold label set, the maintenance-log evidence and the sensor idea; not part of any fit. RCA classes: DATA_LIMITS.
+
+## rca_analysis.baseline_report
+Builds docs/baseline/BASELINE_REPORT.md and baseline_inner_metrics.json from a harvested run's rca_metrics.json and
+inner fit files (life thirds, wear-sensor validation). Outer-test numbers are copied from the M-001 record, never read
+from test files. Login-node safe (JSON only).
+
+## tests.unit.test_wp05_fusion_carry
+IT-002 checks for `Fusion.carry`: off by default (also through make_fusion), a past photo is weighed with later force and F1 fires, carry is causal, never-delivered (outage) content has no influence/gradient, force+text in one event fire F1 without the independent-root flag. Reuses the batch helpers of tests.unit.test_missing_modality_fusion.
+
+## rca_analysis.a1rw_data
+Loader of the baseline run per-event forecasts (inner OOF over inner0..3, outer refit), elapsed control from each fit life_s, per-tool metric helpers. Documentation only (docs/a1rw); no pipeline effect.
+
+## rca_analysis.a1rw_posthoc
+CPU-only post-hoc corrections of A1rw (affine, elapsed blend, RUL-clock filter M3/M9, Kalman M7/M8), fitted per outer fold on inner OOF, chosen by nested inner LOTO; conformal interval scales from inner data. Writes docs/a1rw/posthoc.json.
+
+## rca_analysis.a1rw_report
+Full A1rw evaluation (point, percentage, tolerance, stage, per-tool, cluster bootstrap, intervals, quantile calibration, masking, inspection variants, operational policy, internals) and SVG figures into docs/a1rw.
+
+## rca_analysis.a1rw_writeup
+Renders docs/a1rw/A1RW_EVALUATION.md from metrics.json and posthoc.json.
+
+## rca_analysis.svgplot
+Dependency-free SVG line and bar charts (matplotlib is unavailable on Ruche).
