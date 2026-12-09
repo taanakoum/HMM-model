@@ -99,6 +99,35 @@ class LoRA(unittest.TestCase):
         self.assertEqual(tools, ["T1", "T1"])
         self.assertEqual([it[0] for it in items], ["T1R1/end", "T1R2/end"])
 
+    def test_increment_partners_come_from_the_same_tool(self):
+        groups = torch.tensor([0, 0, 0, 1, 1, 2])
+        gen = torch.Generator().manual_seed(0)
+        idx = torch.arange(6)
+        for _ in range(20):
+            j = WS.partners(groups, idx, gen)
+            self.assertTrue(torch.equal(groups[j], groups))  # same tool
+            self.assertTrue(all(int(a) != int(b) for a, b in zip(j[:5], idx[:5])))  # another photo when there is one
+            self.assertEqual(int(j[5]), 5)  # a tool with one photo pairs with itself (zero increment)
+
+    def test_increment_term_enters_the_sensor_loss(self):
+        torch.manual_seed(0)
+        x = torch.randn(16, 3, 4, 4)
+        groups = torch.tensor([0] * 8 + [1] * 8)
+        y = (groups.float() * 0.8 + x.mean((1, 2, 3)) * 0.5 + 1.0).float()
+        w = torch.ones(16)
+        old = WS.CFG["increment"]
+        try:
+            losses = {}
+            for inc in (0.0, 1.0):
+                WS.CFG["increment"] = inc
+                _, _, _, curve = WS.train_sensor(x, y, w, None, None, torch.device("cpu"), max_epochs=1,
+                                                 log=lambda s: None, backbone=TinyViT(), groups=groups)
+                losses[inc] = curve[0]["train"]
+        finally:
+            WS.CFG["increment"] = old
+        self.assertGreater(losses[1.0], losses[0.0])  # one batch: same level term plus a positive increment term
+        self.assertGreater(WS.CFG["increment"], 0)  # the registered sensor trains on increments (IT-004)
+
 
 if __name__ == "__main__":
     unittest.main()

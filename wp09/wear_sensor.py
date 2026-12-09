@@ -40,7 +40,10 @@ from . import inspection, paths
 OUT = ROOT / "artifacts/wp09/wear_sensor"
 ROLES = ("inner0", "inner1", "inner2", "inner3", "refit")
 CFG = dict(rank=8, alpha=16.0, lr_lora=1e-4, lr_head=1e-3, weight_decay=0.01, batch=16, max_epochs=30, patience=5,
-           jitter_px=8, seed=0)
+           jitter_px=8, seed=0, increment=1.0)
+# IT-004: weight of the within-tool increment term. Each photo is paired with a random photo of the same tool and the
+# predicted wear difference is fitted to the measured difference, which cancels per-tool appearance offsets and
+# teaches the wear rate (held-out slope ratios of the level-only sensor ranged -3.5..+4.2 over the first 1500 s).
 TARGETS = ("q_proj", "v_proj", "query", "value")  # attention query/value projections across transformers versions
 
 
@@ -147,8 +150,20 @@ def predict(model, x, dev, bs=32):
     return torch.cat([model(x[i:i + bs].to(dev)).cpu() for i in range(0, len(x), bs)]) * 100
 
 
-def train_sensor(x_fit, y_fit, w_fit, x_mon, y_mon, dev, max_epochs, fixed_epochs=None, log=print, backbone=None):
-    """Tool-balanced Huber regression of wear/100; early stopping on the monitor MAE unless fixed_epochs."""
+def partners(groups, idx, gen):
+    """IT-004: for each index in idx, a random index of another photo of the same group (tool); itself if alone."""
+    out = []
+    for i in idx.tolist():
+        same = (groups == groups[i]).nonzero().flatten()
+        same = same[same != i]
+        out.append(int(same[torch.randint(len(same), (1,), generator=gen)]) if len(same) else i)
+    return torch.tensor(out, dtype=torch.long)
+
+
+def train_sensor(x_fit, y_fit, w_fit, x_mon, y_mon, dev, max_epochs, fixed_epochs=None, log=print, backbone=None,
+                 groups=None):
+    """Tool-balanced Huber regression of wear/100; early stopping on the monitor MAE unless fixed_epochs.
+    With groups (the tool of each fit photo) and CFG increment > 0, adds the within-tool increment term (IT-004)."""
     torch.manual_seed(CFG["seed"])
     gen = torch.Generator().manual_seed(CFG["seed"])
     model = Sensor(backbone if backbone is not None else load_backbone()).to(dev)
@@ -165,7 +180,12 @@ def train_sensor(x_fit, y_fit, w_fit, x_mon, y_mon, dev, max_epochs, fixed_epoch
         for i in range(0, len(order), CFG["batch"]):
             idx = order[i:i + CFG["batch"]]
             xb = jitter(x_fit[idx], CFG["jitter_px"], gen).to(dev)
-            loss = torch.nn.functional.huber_loss(model(xb), y_fit[idx].to(dev))
+            z = model(xb)
+            loss = torch.nn.functional.huber_loss(z, y_fit[idx].to(dev))
+            if groups is not None and CFG["increment"] > 0:
+                jdx = partners(groups, idx, gen)
+                zj = model(jitter(x_fit[jdx], CFG["jitter_px"], gen).to(dev))
+                loss = loss + CFG["increment"] * torch.nn.functional.huber_loss(z - zj, (y_fit[idx] - y_fit[jdx]).to(dev))
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_([p for g in opt.param_groups for p in g["params"]], 1.0)
@@ -208,6 +228,8 @@ def run_role(ds, k, role, readings, pics, dev, max_epochs, fixed_epochs=None, lo
     fit, monitor, predict_tools = role_scopes(ds, k, role)
     fit_items, fit_tools = labelled(fit, pics, readings)  # training targets: FIT tools only
     counts = {u: fit_tools.count(u) for u in set(fit_tools)}
+    tool_index = {u: i for i, u in enumerate(sorted(counts))}
+    groups = torch.tensor([tool_index[u] for u in fit_tools], dtype=torch.long)  # IT-004: increment pairs
     w = torch.tensor([1.0 / counts[u] for u in fit_tools])
     y = torch.tensor([readings[u][it[0]] / 100 for it, u in zip(fit_items, fit_tools)], dtype=torch.float32)
     mon_items, mon_tools = labelled(monitor, pics, readings)  # early stopping only (as the neural monitor)
@@ -216,7 +238,7 @@ def run_role(ds, k, role, readings, pics, dev, max_epochs, fixed_epochs=None, lo
     t0 = time.monotonic()
     log(f"  {ds} fold {k} {role}: {len(fit_items)} fit photos ({len(counts)} tools), {len(mon_items)} monitor photos")
     model, best_epoch, mon_mae, curve = train_sensor(pixels_of(fit_items), y, w, x_mon, y_mon, dev, max_epochs,
-                                                     fixed_epochs, log, backbone)
+                                                     fixed_epochs, log, backbone, groups=groups)
     estimates, errors = {}, {}
     for u in sorted(set(fit) | set(monitor) | set(predict_tools)):
         items = pics.get(u, [])

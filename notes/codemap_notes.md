@@ -51,6 +51,8 @@ Data flow for one WP09 fit (PIPELINE.md §3; protocol `configs/wp09.json`, versi
      `wp09.train.maybe_run_sensor` runs it INSIDE every A1rw fit (same dataset/fold/role scopes) after the forecasts are final; skipped on CPU unless
      `P14_SENSOR_CPU=1`; failure only warns. Outputs `artifacts/wp09/wear_sensor/<ds>/fold<k>/<role>.json` (not under `fits/`, no freeze tag). Hyper-parameters
      are hard-coded in `wear_sensor.CFG` (not in the config).
+     RCA IT-004 (2026-12-09): `CFG['increment']` = 1.0 adds a within-tool increment Huber term (each fit photo paired with a random
+     photo of the same tool via `partners`; predicted vs measured wear difference); `run_role` passes `groups` (tool index per photo).
 8. Separately reported settings, never pooled with the label-free model: `wp09.inspection` (Bayesian random-drift Wiener degradation, inverse-Gaussian first
    passage to `threshold_um`; modes `measured` = inspection-informed and `sensor` = sensor-informed; readings released by the inspection event strictly
    before each pass end) and the studies in `wp09.fewshot` (target-exposed adaptation, cross-material and learning-curve few-shot).
