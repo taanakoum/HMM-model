@@ -54,8 +54,11 @@ class Packing(unittest.TestCase):
         # run datasets x 5 folds x (A0, A1, A1r, A1rw, A2), + MATWI-only A1c x 5 folds when MATWI is in the run, per
         # seed (A1rw registered 2026-12-07, IT-002: A1r + training-only wear target)
         run = train.P["run_datasets"]
-        # (A1rwT, A1rwTC registered 2026-12-09, IT-002 fused run: A1rw + clock-consistency/late terms [+ carry-forward])
-        self.assertEqual(len(cs), (len(run) * 5 * 7 + 5 * ("matwi" in run)) * len(train.P["seeds"]))
+        # (A1rwT, A1rwTC registered 2026-12-09, IT-002 fused run: A1rw + clock-consistency/late terms [+ carry-forward];
+        #  A1rwC, A1rwCL registered 2026-12-09, IT-003: carry-forward [+ light terms])
+        self.assertEqual(len(cs), (len(run) * 5 * 9 + 5 * ("matwi" in run)) * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwC" for c in cs), len(run) * 5 * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwCL" for c in cs), len(run) * 5 * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rw" for c in cs), len(run) * 5 * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rwT" for c in cs), len(run) * 5 * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rwTC" for c in cs), len(run) * 5 * len(train.P["seeds"]))

@@ -37,7 +37,7 @@ Data flow for one WP09 fit (PIPELINE.md §3; protocol `configs/wp09.json`, versi
    (smallest interval scale in 0.50..3.00 step 0.05 with >=90% equal-tool inner-OOF coverage; capped at 3.0) and warning thresholds come from inner OOF;
    equal-weight bag of the 4 inner fits + refit (`wp09.ensemble`, reported as `<arch>+bag`).
    Unsealed run (`seal_test=false`): test labels are attached after training for reporting (`report_labels_for`) and per-tool adaptation diagnostics.
-7. Arms (`configs/wp09.json` architectures): A0 F0/K1, A1 F1/K1, A1r F1/K1 + embedding_reference, A2 F1/K3, A1c F1/K1 + condition_dropout 0.3 (MATWI only),
+7. Arms (`configs/wp09.json` architectures): A0 F0/K1, A1 F1/K1, A1r F1/K1 + embedding_reference, A2 F1/K3, A1c F1/K1 + condition_dropout 0.3 (MATWI only), A1rwT/A1rwTC (IT-002, rejected: terms 0.2/0.3 [+ carry]), A1rwC (IT-003: A1rw + carry_forward), A1rwCL (IT-003: A1rwC + clock_consistency 0.02, late_overestimation 0.03),
    A1rw = A1r + `wear_auxiliary` 0.2 + `wear_sensor`. Nonastreda runs A0, A1, A1r, A2, A1rw (25 configurations x 5 fits) + 15 learning-curve study fits
    (`run_datasets=["nonastreda"]`).
    - A1rw wear head (IT-002): linear head on the fusion state `h`, Huber on raw measured wear/100 of FIT tools' readings (`wp09.paths.wear_readings`,
@@ -69,7 +69,7 @@ Cross-cutting facts: encoders frozen on CPU extraction; HMM float64; fold-local 
 | Source-development evaluation (WP07) | wp07/, wp07_repair/ | 11 | 1542 | wp07.audit, wp07.nested, wp07.verify, wp07_repair.evaluate, wp07_repair.forecast, wp07_repair.geometry, wp07_repair.train, wp07_repair.warning |
 | Final run: extract, freeze, train, jobs, score, diagnose, bag, references (WP09) | wp09/ | 19 | 4112 | wp09.diagnose, wp09.ensemble, wp09.extract, wp09.fewshot, wp09.freeze, wp09.inspection, wp09.jobs, wp09.life_thirds, wp09.pack_data, wp09.prefetch, wp09.recompute, wp09.reforecast, wp09.score, wp09.train, wp09.wear_sensor |
 | Ruche job scripts | slurm/, scripts/ | 12 | 63 | scripts.wp09_gate |
-| Tests | tests/ | 26 | 3855 | tests.test_wp01, tests.test_wp02, tests.unit.test_missing_modality_fusion, tests.unit.test_slurm_memory, tests.unit.test_wp03_forward_only, tests.unit.test_wp05_fusion_carry, tests.unit.test_wp06_objective_terms, tests.unit.test_wp09, tests.unit.test_wp09_diagnostics, tests.unit.test_wp09_e2e, tests |
+| Tests | tests/ | 26 | 3861 | tests.test_wp01, tests.test_wp02, tests.unit.test_missing_modality_fusion, tests.unit.test_slurm_memory, tests.unit.test_wp03_forward_only, tests.unit.test_wp05_fusion_carry, tests.unit.test_wp06_objective_terms, tests.unit.test_wp09, tests.unit.test_wp09_diagnostics, tests.unit.test_wp09_e2e, tests |
 | RCA loop tools | tools/ | 16 | 3311 | tools.rca.calibrate, tools.rca.codemap, tools.rca.compare, tools.rca.guard_tests, tools.rca.leakage_probe, tools.rca.ledger, tools.rca.metrics, tools.rca.monitor, tools.rca.prune, tools.rca.publish, tools.rca.run_fits, tools.rca.search, tools.rca.stage |
 
 ## Package dependency graph
@@ -159,7 +159,7 @@ Free-zone analyses that read the pipeline but never change it.
 **Notes:** Lab study package for the wear-threshold labels (`rca_analysis/tool_lab`); not imported by the WP09 pipeline; not frozen. `labelsets/nonastreda-wear-v1/VERIFY.json` and `rca_analysis/tool_lab/LABEL_REGISTRATION.md` describe its outputs.
 
 
-### rca_analysis.a1rw_data (`rca_analysis/a1rw_data.py`, 111 lines)
+### rca_analysis.a1rw_data (`rca_analysis/a1rw_data.py`, 118 lines)
 
 Load the baseline run's per-event forecasts (inner out-of-fold and outer test) for documentation and post-hoc study.
 
@@ -167,60 +167,63 @@ Load the baseline run's per-event forecasts (inner out-of-fold and outer test) f
 
 - imported by: rca_analysis.a1rw_posthoc, rca_analysis.a1rw_report, rca_analysis.a1rw_writeup
 - artifacts: artifacts/wp09
-- `fit_path(k, arm, role)` L22
-- `_tool(pred, life)` L26
-- `load(arm, role_kind, views)` L38: {fold: {tool: {view: arrays}}}; role_kind 'inner' (OOF over r=0..3) or 'outer' (refit).
-- `fit_meta(k, arm, role)` L57
-- `metrics(a, scale, mean)` L61: Per-tool point and interval metrics (score.py definitions plus MAPE family and quantile reliability).
-- `equal_tool(per_tool)` L94: Equal-tool mean of each metric over tools (None-safe).
-- `boot_ci(diffs, n, seed)` L105
+- env: P14_FIT_SOURCES
+- `fit_path(k, arm, role)` L27
+- `_tool(pred, life)` L33
+- `load(arm, role_kind, views)` L45: {fold: {tool: {view: arrays}}}; role_kind 'inner' (OOF over r=0..3) or 'outer' (refit).
+- `fit_meta(k, arm, role)` L64
+- `metrics(a, scale, mean)` L68: Per-tool point and interval metrics (score.py definitions plus MAPE family and quantile reliability).
+- `equal_tool(per_tool)` L101: Equal-tool mean of each metric over tools (None-safe).
+- `boot_ci(diffs, n, seed)` L112
 
-### rca_analysis.a1rw_posthoc (`rca_analysis/a1rw_posthoc.py`, 233 lines, CLI)
+### rca_analysis.a1rw_posthoc (`rca_analysis/a1rw_posthoc.py`, 234 lines, CLI)
 
 CPU-only post-hoc corrections of the baseline A1rw forecasts (no retraining, no GPU).
 
 **Notes:** CPU-only post-hoc corrections of A1rw (affine, elapsed blend, RUL-clock filter M3/M9, Kalman M7/M8), fitted per outer fold on inner OOF, chosen by nested inner LOTO; conformal interval scales from inner data. Writes docs/a1rw/posthoc.json.
 
 - imports: rca_analysis.a1rw_data
-- `f_raw(a, P)` L31
-- `f_affine(a, P)` L35
-- `f_blend(a, P)` L39
-- `f_alpha(a, P)` L44: M3: constant-gain filter on the RUL clock, started at the first forecast.
-- `f_alpha_warm(a, P)` L56: M9: M3 with a diffuse start: gain_t = max(alpha, 1/(t+1)), i.e. the running mean of the clock-shifted
-- `_kalman(a, q, p0, R)` L69: Scalar Kalman filter, state x = RUL (s): x_t = x_{t-1} - dtau + w, w ~ N(0, q dtau/100);
-- `f_kalman(a, P)` L90: M7: homoscedastic Kalman with the fleet-life prior; params (q, p0) in s^2 units, R = 1e6 s^2 (1000 s)^2.
-- `f_kalman_het(a, P)` L95: M8: Kalman whose measurement variance is the model's own predictive variance, scaled:
-- `tool_errors(tools, f, P)` L117: {tool: mean |err| per grid point (G,)}
-- `best(errs, keys)` L122
-- `interval(a, x, var, f_name, raw)` L128: Central 90% interval of a corrected forecast before recalibration (scale s=1).
-- `scaled(lo, hi, x, s)` L137
-- `main()` L141
+- env: REPORT_ARM, REPORT_OUT
+- `f_raw(a, P)` L32
+- `f_affine(a, P)` L36
+- `f_blend(a, P)` L40
+- `f_alpha(a, P)` L45: M3: constant-gain filter on the RUL clock, started at the first forecast.
+- `f_alpha_warm(a, P)` L57: M9: M3 with a diffuse start: gain_t = max(alpha, 1/(t+1)), i.e. the running mean of the clock-shifted
+- `_kalman(a, q, p0, R)` L70: Scalar Kalman filter, state x = RUL (s): x_t = x_{t-1} - dtau + w, w ~ N(0, q dtau/100);
+- `f_kalman(a, P)` L91: M7: homoscedastic Kalman with the fleet-life prior; params (q, p0) in s^2 units, R = 1e6 s^2 (1000 s)^2.
+- `f_kalman_het(a, P)` L96: M8: Kalman whose measurement variance is the model's own predictive variance, scaled:
+- `tool_errors(tools, f, P)` L118: {tool: mean |err| per grid point (G,)}
+- `best(errs, keys)` L123
+- `interval(a, x, var, f_name, raw)` L129: Central 90% interval of a corrected forecast before recalibration (scale s=1).
+- `scaled(lo, hi, x, s)` L138
+- `main()` L142
 
-### rca_analysis.a1rw_report (`rca_analysis/a1rw_report.py`, 597 lines, CLI)
+### rca_analysis.a1rw_report (`rca_analysis/a1rw_report.py`, 604 lines, CLI)
 
 Full evaluation of the baseline A1rw (raw and post-hoc M3) against the matched elapsed-life baseline.
 
 **Notes:** Full A1rw evaluation (point, percentage, tolerance, stage, per-tool, cluster bootstrap, intervals, quantile calibration, masking, inspection variants, operational policy, internals) and SVG figures into docs/a1rw.
 
 - imports: rca_analysis.a1rw_data, rca_analysis.svgplot
-- `units(part)` L35
-- `mondrian(us_in, us_out, target)` L60: Floored Mondrian (band-conditional) conformal scale for the M3 interval: per outer fold k and per predicted-RUL band,
-- `stage_mask(un, st)` L92
-- `point_metrics(y, x, T, el)` L100
-- `interval_metrics(y, lo, hi, T, alpha)` L123
-- `quantile_metrics(y, q)` L131
-- `aggregate(per_unit, us)` L142: Equal-tool mean of unit metrics: average units of a tool, then tools. RMSE from per-tool MSE.
-- `tool_level(per_unit, us, key)` L167
-- `abs_err_quantiles(us, model, st)` L175
-- `cluster_boot(tool_diff, n)` L194: Tool-level paired differences; resample tools (a tool's events stay together inside its value).
-- `spearman(a, b)` L206
-- `evaluate(us)` L212
-- `masking(us)` L333: Inference-time causal masking from the saved outage views (same fitted model, no retraining).
-- `operational(us_in, us_out, model)` L366: Replace at the first event with predicted RUL <= h. h per outer fold from its inner OOF forecasts:
-- `inspection()` L405: Inspection-informed forecasters (measured wear / wear sensor), reported separately: point = median,
-- `model_internals()` L439
-- `figures(res, us_out, us_in, mask_out, ph)` L458
-- `main()` L564
+- env: REPORT_ARM, REPORT_OUT
+- `units(part)` L41
+- `mondrian(us_in, us_out, target)` L66: Floored Mondrian (band-conditional) conformal scale for the M3 interval: per outer fold k and per predicted-RUL band,
+- `stage_mask(un, st)` L98
+- `point_metrics(y, x, T, el)` L106
+- `interval_metrics(y, lo, hi, T, alpha)` L129
+- `quantile_metrics(y, q)` L137
+- `aggregate(per_unit, us)` L148: Equal-tool mean of unit metrics: average units of a tool, then tools. RMSE from per-tool MSE.
+- `tool_level(per_unit, us, key)` L173
+- `abs_err_quantiles(us, model, st)` L181
+- `cluster_boot(tool_diff, n)` L200: Tool-level paired differences; resample tools (a tool's events stay together inside its value).
+- `spearman(a, b)` L212
+- `evaluate(us)` L218
+- `masking(us)` L339: Inference-time causal masking from the saved outage views (same fitted model, no retraining).
+- `operational(us_in, us_out, model)` L372: Replace at the first event with predicted RUL <= h. h per outer fold from its inner OOF forecasts:
+- `inspection()` L411: Inspection-informed forecasters (measured wear / wear sensor), reported separately: point = median,
+- `model_internals()` L445
+- `figures(res, us_out, us_in, mask_out, ph)` L464
+- `main()` L571
 
 ### rca_analysis.a1rw_writeup (`rca_analysis/a1rw_writeup.py`, 569 lines, CLI)
 
@@ -963,7 +966,7 @@ IT-002 fused run: clock-consistency and late-overestimation terms of wp06.model.
   - `test_objective_adds_exactly_extra_terms(self)` L65
 - `series(errors, y)` L17
 
-### tests.unit.test_wp09 (`tests/unit/test_wp09.py`, 320 lines, CLI)
+### tests.unit.test_wp09 (`tests/unit/test_wp09.py`, 323 lines, CLI)
 
 WP09 machinery: scopes, sealing, packing, scheduling, calibration, scoring lock and metrics.
 
@@ -976,36 +979,36 @@ WP09 machinery: scopes, sealing, packing, scheduling, calibration, scoring lock 
   - `test_all_tool_release_only_changes_scope(self)` L40
 - class `Packing`(unittest.TestCase) L48: 
   - `test_lpt_balance_and_coverage(self)` L49
-  - `test_per_config_plan_puts_one_configuration_per_element(self)` L64
-  - `test_refit_waits_for_its_inner_fits(self)` L70
-  - `test_failed_fit_propagates_and_blocks_its_refit(self)` L88
-- class `Calibration`(unittest.TestCase) L103: 
-  - `test_interval_scale_reaches_nominal_coverage(self)` L104
-- class `Scoring`(unittest.TestCase) L122: 
-  - `test_test_scope_is_locked_without_unlock(self)` L123: With seal_test on, test scoring refuses without an unlock record.
-  - `test_unlock_must_name_current_freeze(self)` L129
-  - `test_unsealed_run_scores_without_unlock(self)` L137: seal_test=false (user instruction 2026-11-28): scoring needs no unlock and says so.
-  - `test_rmse_is_root_of_mean_tool_mse(self)` L142: Contract 18.5: tools with errors (3, 3) and (0, 4) give sqrt((9 + 8) / 2), not mean(3, sqrt(8)).
-  - `test_mixture_nll_matches_scipy(self)` L152
-  - `test_tool_metrics_hand_values(self)` L160
-- class `Freeze`(unittest.TestCase) L169: 
-  - `test_check_freeze_detects_any_change(self)` L170
-- class `ReviewFixes`(unittest.TestCase) L181: reviews/WP09-review-01.md findings 1 and 2.
-  - `test_per_fit_lock_is_exclusive(self)` L184
-  - `test_inner_results_from_another_freeze_are_rejected(self)` L192
-  - `test_resume_counts_only_current_freeze(self)` L202
-  - `test_named_plans_are_immutable(self)` L209
-- class `RucheEncoders`(unittest.TestCase) L217: Encoders are fetched on the Ruche login node and verified against audited checksums.
-  - `_fake_cache(self, corrupt)` L220
-  - `test_hub_snapshot_verifies_every_file(self)` L236
-  - `test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes(self)` L249
-  - `test_pinned_revisions_match_the_audited_encoder_contract(self)` L266
-  - `test_raw_root_follows_p14_data(self)` L273
-- class `ReviewTwoFixes`(unittest.TestCase) L278: reviews/WP09-review-02.md findings.
-  - `test_requeued_element_takes_over_its_own_lock_only(self)` L281
-  - `test_only_missing_plan_skips_complete_configurations(self)` L289: jobs.missing (the --only-missing path) keeps a configuration unless all 5 of its fits are finished under
-  - `test_recompute_completeness_uses_registered_seeds(self)` L308
-  - `test_freeze_identity_is_content_only(self)` L313
+  - `test_per_config_plan_puts_one_configuration_per_element(self)` L67
+  - `test_refit_waits_for_its_inner_fits(self)` L73
+  - `test_failed_fit_propagates_and_blocks_its_refit(self)` L91
+- class `Calibration`(unittest.TestCase) L106: 
+  - `test_interval_scale_reaches_nominal_coverage(self)` L107
+- class `Scoring`(unittest.TestCase) L125: 
+  - `test_test_scope_is_locked_without_unlock(self)` L126: With seal_test on, test scoring refuses without an unlock record.
+  - `test_unlock_must_name_current_freeze(self)` L132
+  - `test_unsealed_run_scores_without_unlock(self)` L140: seal_test=false (user instruction 2026-11-28): scoring needs no unlock and says so.
+  - `test_rmse_is_root_of_mean_tool_mse(self)` L145: Contract 18.5: tools with errors (3, 3) and (0, 4) give sqrt((9 + 8) / 2), not mean(3, sqrt(8)).
+  - `test_mixture_nll_matches_scipy(self)` L155
+  - `test_tool_metrics_hand_values(self)` L163
+- class `Freeze`(unittest.TestCase) L172: 
+  - `test_check_freeze_detects_any_change(self)` L173
+- class `ReviewFixes`(unittest.TestCase) L184: reviews/WP09-review-01.md findings 1 and 2.
+  - `test_per_fit_lock_is_exclusive(self)` L187
+  - `test_inner_results_from_another_freeze_are_rejected(self)` L195
+  - `test_resume_counts_only_current_freeze(self)` L205
+  - `test_named_plans_are_immutable(self)` L212
+- class `RucheEncoders`(unittest.TestCase) L220: Encoders are fetched on the Ruche login node and verified against audited checksums.
+  - `_fake_cache(self, corrupt)` L223
+  - `test_hub_snapshot_verifies_every_file(self)` L239
+  - `test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes(self)` L252
+  - `test_pinned_revisions_match_the_audited_encoder_contract(self)` L269
+  - `test_raw_root_follows_p14_data(self)` L276
+- class `ReviewTwoFixes`(unittest.TestCase) L281: reviews/WP09-review-02.md findings.
+  - `test_requeued_element_takes_over_its_own_lock_only(self)` L284
+  - `test_only_missing_plan_skips_complete_configurations(self)` L292: jobs.missing (the --only-missing path) keeps a configuration unless all 5 of its fits are finished under
+  - `test_recompute_completeness_uses_registered_seeds(self)` L311
+  - `test_freeze_identity_is_content_only(self)` L316
 
 ### tests.unit.test_wp09_diagnostics (`tests/unit/test_wp09_diagnostics.py`, 48 lines, CLI)
 
@@ -1056,7 +1059,7 @@ End-to-end WP09 fit lifecycle on synthetic tools (review 2026-11-28, finding 3),
   - `test_a1r_gpu_fit_is_reproducible(self)` L339: A1r adds masked index assignments on the GPU; two identical A1r GPU fits still give identical weights.
   - `test_a1r_fit_and_bag_run_on_gpu_and_match_cpu(self)` L351: A1r trains on CUDA (reference buffers and relative tokens on the device), and the bag computed on the
 
-### tests.unit.test_wp09_fewshot (`tests/unit/test_wp09_fewshot.py`, 341 lines, CLI)
+### tests.unit.test_wp09_fewshot (`tests/unit/test_wp09_fewshot.py`, 344 lines, CLI)
 
 WP09 few-shot studies, A1c condition dropout, adaptation diagnostic and the RUL-Fuse audit items.
 
@@ -2412,7 +2415,7 @@ Invariants: priors from the role's training tools only (readings up to their end
 
 WP09 job planning and execution for Ruche (or any machine).
 
-**Notes:** Planning/execution: `configs()` = run_datasets x folds x architectures (A1c only MATWI) x seeds = 25 Nonastreda configurations; `plan` (LPT packing, `ARCH_FACTOR` A1rw 1.2 = A1r + wear head, `REFIT_FACTOR` 1.4, `CONTENTION` 1.3, immutable named plans), `missing` (`--only-missing`), `run_fit`, `run_element` (resume: skips fits finished under the current freeze), `pilot`, `status`. Env `P14_DEVICE`, `P14_THREADS`, `SLURM_ARRAY_TASK_ID`. `PRIORITY` A1, A1r, A1rw, A2, A0, A1c.
+**Notes:** Planning/execution: `configs()` = run_datasets x folds x architectures (A1c only MATWI) x seeds = 45 Nonastreda configurations (9 arms since IT-003); `plan` (LPT packing, `ARCH_FACTOR` A1rw 1.2 = A1r + wear head, `REFIT_FACTOR` 1.4, `CONTENTION` 1.3, immutable named plans), `missing` (`--only-missing`), `run_fit`, `run_element` (resume: skips fits finished under the current freeze), `pilot`, `status`. Env `P14_DEVICE`, `P14_THREADS`, `SLURM_ARRAY_TASK_ID`. `PRIORITY` A1, A1r, A1rw, A2, A0, A1c.
 Pitfalls: cost model does not include the in-fit LoRA sensor (GPU time of A1rw inner/refit fits) while `slurm/wp09_gpu.sbatch` has `--time=04:00:00` with 8 fits per A100. Tests: tests.unit.test_wp09 Packing, test_wp09_fewshot Planning (25 configurations incl. A1rw). RCA classes: INFRASTRUCTURE.
 
 - imports: wp09.fewshot, wp09.paths, wp09.train

@@ -42,7 +42,7 @@ Data flow for one WP09 fit (PIPELINE.md §3; protocol `configs/wp09.json`, versi
    (smallest interval scale in 0.50..3.00 step 0.05 with >=90% equal-tool inner-OOF coverage; capped at 3.0) and warning thresholds come from inner OOF;
    equal-weight bag of the 4 inner fits + refit (`wp09.ensemble`, reported as `<arch>+bag`).
    Unsealed run (`seal_test=false`): test labels are attached after training for reporting (`report_labels_for`) and per-tool adaptation diagnostics.
-7. Arms (`configs/wp09.json` architectures): A0 F0/K1, A1 F1/K1, A1r F1/K1 + embedding_reference, A2 F1/K3, A1c F1/K1 + condition_dropout 0.3 (MATWI only),
+7. Arms (`configs/wp09.json` architectures): A0 F0/K1, A1 F1/K1, A1r F1/K1 + embedding_reference, A2 F1/K3, A1c F1/K1 + condition_dropout 0.3 (MATWI only), A1rwT/A1rwTC (IT-002, rejected: terms 0.2/0.3 [+ carry]), A1rwC (IT-003: A1rw + carry_forward), A1rwCL (IT-003: A1rwC + clock_consistency 0.02, late_overestimation 0.03),
    A1rw = A1r + `wear_auxiliary` 0.2 + `wear_sensor`. Nonastreda runs A0, A1, A1r, A2, A1rw (25 configurations x 5 fits) + 15 learning-curve study fits
    (`run_datasets=["nonastreda"]`).
    - A1rw wear head (IT-002): linear head on the fusion state `h`, Huber on raw measured wear/100 of FIT tools' readings (`wp09.paths.wear_readings`,
@@ -290,7 +290,7 @@ Separately reported inspection-informed first passage (IT-003) and, with `predic
 Invariants: priors from the role's training tools only (readings up to their endpoint); predicted tools contribute only their own past readings; `y` stored for refits only if `seal_test=false`. Pitfalls: reads full `targets.json` (including test-tool labels) to attach `y`; `summary --outer` is not guarded in code (milestone rule is procedural); output not tagged by freeze. Tests: tests.unit.test_wp09_inspection. RCA classes: DATA_LIMITS, MODEL.
 
 ## wp09.jobs
-Planning/execution: `configs()` = run_datasets x folds x architectures (A1c only MATWI) x seeds = 25 Nonastreda configurations; `plan` (LPT packing, `ARCH_FACTOR` A1rw 1.2 = A1r + wear head, `REFIT_FACTOR` 1.4, `CONTENTION` 1.3, immutable named plans), `missing` (`--only-missing`), `run_fit`, `run_element` (resume: skips fits finished under the current freeze), `pilot`, `status`. Env `P14_DEVICE`, `P14_THREADS`, `SLURM_ARRAY_TASK_ID`. `PRIORITY` A1, A1r, A1rw, A2, A0, A1c.
+Planning/execution: `configs()` = run_datasets x folds x architectures (A1c only MATWI) x seeds = 45 Nonastreda configurations (9 arms since IT-003); `plan` (LPT packing, `ARCH_FACTOR` A1rw 1.2 = A1r + wear head, `REFIT_FACTOR` 1.4, `CONTENTION` 1.3, immutable named plans), `missing` (`--only-missing`), `run_fit`, `run_element` (resume: skips fits finished under the current freeze), `pilot`, `status`. Env `P14_DEVICE`, `P14_THREADS`, `SLURM_ARRAY_TASK_ID`. `PRIORITY` A1, A1r, A1rw, A2, A0, A1c.
 Pitfalls: cost model does not include the in-fit LoRA sensor (GPU time of A1rw inner/refit fits) while `slurm/wp09_gpu.sbatch` has `--time=04:00:00` with 8 fits per A100. Tests: tests.unit.test_wp09 Packing, test_wp09_fewshot Planning (25 configurations incl. A1rw). RCA classes: INFRASTRUCTURE.
 
 ## wp09.life_thirds
