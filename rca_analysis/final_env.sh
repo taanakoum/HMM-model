@@ -1,0 +1,3 @@
+# Fit sources of the IT-003 arms (which run trained which fold); sourced by run_final_inner.sh / run_final_outer.sh
+export P14_FIT_SOURCES='{"A1rwC": {"0": "IT-003-proxy-41dd0fc-1209-190803", "1": "IT-003-proxy-41dd0fc-1209-190803", "2": "IT-003-proxy-5497d20-1209-191707", "3": "IT-003-proxy-5497d20-1209-191707", "4": "IT-003-proxy-680bb8f-1209-191914"}, "A1rwCL": {"0": "IT-003-proxy-0c65923-1209-192105", "1": "IT-003-proxy-0c65923-1209-192105", "2": "IT-003-proxy-966e0cf-1209-192300", "3": "IT-003-proxy-966e0cf-1209-192300", "4": "IT-003-proxy-9434af5-1209-192619"}}'
+export FINAL_ARMS=${FINAL_ARMS:-A1rwC,A1rwCL}

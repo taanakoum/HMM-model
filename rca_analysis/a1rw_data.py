@@ -7,12 +7,17 @@ control of wp09/score.py:baselines for the outer refit.
 """
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
 RUN = Path("/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802")
 ART = RUN / "artifacts/wp09"
+RUNS = RUN.parent
+# Optional per-(arm, fold) run sources for arms trained in other runs: env P14_FIT_SOURCES = JSON
+# {"arm": {"fold": "run_id", ...}}; anything not listed comes from the baseline run.
+SOURCES = json.loads(os.environ.get("P14_FIT_SOURCES", "{}"))
 ARMS = ("A0", "A1", "A1r", "A1rw", "A2")
 NATURAL = "feed/natural"
 NEAR_END_S = 600.0
@@ -20,7 +25,9 @@ KEYS = ("tau_s", "y", "mean", "passage", "lo", "median", "hi")
 
 
 def fit_path(k, arm, role):
-    return ART / f"fits/nonastreda/fold{k}/{arm}/seed0/{role}.json"
+    src = SOURCES.get(arm, {}).get(str(k))
+    art = RUNS / src / "artifacts/wp09" if src else ART
+    return art / f"fits/nonastreda/fold{k}/{arm}/seed0/{role}.json"
 
 
 def _tool(pred, life):

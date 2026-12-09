@@ -471,3 +471,6 @@ IT-002 fused run: wp06.model.extra_terms (clock-consistency Huber on consecutive
 
 ## rca_analysis.hmm_wear_poc
 Labels-only proof of concept (2026-12-09, owner request): would anchoring CT-HMM stages to wear progress help RUL? Converts relative wear (w-w0)/(w_end-w0) (oracle: own final wear) and absolute wear (fleet mean final wear) to RUL by ratio (tau/p) and fleet-linear ((1-p)*fleet life) maps; compares with elapsed and A1rw outer on the same events. Writes docs/a1rw/hmm_wear_poc.json. No training, no compute beyond numpy.
+
+## rca_analysis.final_compare / final_writeup / run_final_inner.sh / run_final_outer.sh / final_env.sh
+IT-003 final evaluation. final_env.sh maps each arm fold to its proxy run (P14_FIT_SOURCES). run_final_inner.sh (lead): INNER_ONLY post hoc per arm (never opens refit files) + final_compare inner (selection table: candidate+M3 must beat A1rw+M3 inner MAE). run_final_outer.sh (OWNER-RUN, outer-test peek): full a1rw_posthoc + a1rw_report per arm into docs/final/<arm>/, final_compare all (paired tool bootstrap, per-tool, figures docs/final/fig), final_writeup -> docs/final/FINAL_MODEL.md. a1rw_posthoc/a1rw_report/a1rw_data are parameterised by REPORT_ARM, REPORT_OUT, P14_FIT_SOURCES, INNER_ONLY.
