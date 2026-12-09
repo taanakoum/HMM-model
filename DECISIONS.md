@@ -412,3 +412,14 @@ was used only to confirm it (A1rw 612 -> 497 s). Disclosed: (1) a finer alpha gr
 outer numbers of the 0.05 grid were seen; inner LOTO prefers the 0.05 grid (575 vs 590 s), and both are reported;
 (2) A1rw is named the focus model partly after seeing outer results (it is also the best arm on inner OOF, 658 s).
 No change to the registered protocol, the scoring or the release.
+
+## 2026-12-09: Outer-test exposure, IT-003 candidates (owner-run, outside a ledger milestone; test peek 3)
+
+The IT-003 arms (A1rwC, A1rwCL) were trained in single-element proxy runs, and the ledger opens milestones on full runs
+only. At the owner's explicit decision, the owner runs `rca_analysis/run_final_outer.sh` personally to read the outer
+refit forecasts of A1rwC, A1rwCL and their equal-weight ensembles with A1rw, for the final report
+(`docs/final/`). This is counted as outer-test peek 3. The candidate was selected beforehand on inner out-of-fold data
+only (recorded in the RCA ledger): ENS(A1rw, A1rwC)+M3 has the lowest inner MAE (568 vs 575 s for A1rw+M3), but the
+margin is below the pre-declared 20 s threshold, so A1rw+M3 stays the presented model. Outer numbers are for
+information only. Disclosure: an earlier analysis on 2026-12-09 (`rca_analysis/hmm_wear_poc.py`) loaded the
+already-published A1rw outer refit forecasts outside a milestone (no new model exposed).
