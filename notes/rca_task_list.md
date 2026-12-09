@@ -14,3 +14,4 @@
    wear-sensor bias (S-002); isotonic label sensitivity (S-003); neural/elapsed blend (S-005, small).
 5. [owner] tools fixes noted: monitor cache-source rule for failed extractions; stage.py ARCH_FACTOR for A1rw.
    - fused run: staging A1rwT folds 2,3 (inner0-3 + refit, single element) 18:07
+   - fused run: staging A1rwT folds 4 (inner0-3 + refit, single element) 18:09
