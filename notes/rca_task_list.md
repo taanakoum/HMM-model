@@ -24,3 +24,4 @@
    - IT-003: staging A1rwCL folds 0,1 19:10
    - IT-003: staging A1rwCL folds 2,3 19:12
    - IT-003: staging A1rwCL folds 4 19:13
+   - IT-003: staging A1rwC folds 4 19:17
