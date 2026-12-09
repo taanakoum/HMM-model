@@ -3573,6 +3573,49 @@
    "tests": []
   },
   {
+   "module": "rca_analysis.v8_compare",
+   "path": "rca_analysis/v8_compare.py",
+   "doc": "Protocol v8 (leave one tool out) inner comparison of IT-005: A1rwW and A1rwWF vs the same-folds reference A1rw.",
+   "lines": 78,
+   "imports": [
+    "a1rw_data",
+    "json",
+    "numpy",
+    "sys"
+   ],
+   "functions": [
+    {
+     "name": "per_tool",
+     "sig": "per_tool(arm)",
+     "line": 18,
+     "doc": ""
+    },
+    {
+     "name": "stats",
+     "sig": "stats(recs)",
+     "line": 38,
+     "doc": ""
+    },
+    {
+     "name": "main",
+     "sig": "main()",
+     "line": 49,
+     "doc": ""
+    }
+   ],
+   "classes": [],
+   "constants": [
+    "ARMS"
+   ],
+   "entry_point": true,
+   "configs": [],
+   "artifacts": [],
+   "env": [],
+   "internal_imports": [],
+   "imported_by": [],
+   "tests": []
+  },
+  {
    "module": "reference.maintenance_logs",
    "path": "reference/maintenance_logs.py",
    "doc": "Reference generator for synthetic maintenance logs (VLT-HMM spec \u00a746). Stdlib only.",
@@ -15640,5 +15683,5 @@
    "wp09.train"
   ]
  },
- "structure_sha256": "6fb439180a60dff91a3676807815a1279ff2e7d979268c2ff71426d2d7dfdd81"
+ "structure_sha256": "41864463f45d486b7bbc594f5dc05d94a5e5916f79b36bcc93d6881e1370724e"
 }
