@@ -468,3 +468,6 @@ Dependency-free SVG line and bar charts (matplotlib is unavailable on Ruche).
 
 ## tests.unit.test_wp06_objective_terms
 IT-002 fused run: wp06.model.extra_terms (clock-consistency Huber on consecutive error differences of labelled events; asymmetric late-overestimation Huber for y <= late_s) and its exact addition to objective (expert/joint phases only; zero weights = registered objective).
+
+## rca_analysis.hmm_wear_poc
+Labels-only proof of concept (2026-12-09, owner request): would anchoring CT-HMM stages to wear progress help RUL? Converts relative wear (w-w0)/(w_end-w0) (oracle: own final wear) and absolute wear (fleet mean final wear) to RUL by ratio (tau/p) and fleet-linear ((1-p)*fleet life) maps; compares with elapsed and A1rw outer on the same events. Writes docs/a1rw/hmm_wear_poc.json. No training, no compute beyond numpy.
