@@ -376,7 +376,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     out_labels = {**labels, **(report_labels or {})}
     fb = fallback_reference([s[u] for u in fit])
     cond = device_conditions([s[u].context for u in fit]).to(dev)
-    fusion = make_fusion(arm, options, P.get("fusion_carry_forward", False)).to(dev)  # A1r: adapters also see each tool's early-life reference
+    fusion = make_fusion(arm, options, options.get("carry_forward", P.get("fusion_carry_forward", False))).to(dev)  # A1r: adapters also see each tool's early-life reference
     packer = pack_for(fusion)
     outer_d, fit_d = digest(fold["train"]), digest(fit)
 
@@ -650,7 +650,9 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
 
         def step(opt, sched, units, trs, b, y, phase=phase):
             o = core.forward_sequence(b)
-            return upd(opt, sched, objective(o, y, b["query"], gap(units, trs), phase)[0])
+            return upd(opt, sched, objective(o, y, b["query"], gap(units, trs), phase,
+                                             consistency=float(options.get("clock_consistency", 0.0)),
+                                             late=float(options.get("late_overestimation", 0.0)))[0])
 
         run_phase(phase, [(core.hmm, lr["hmm"]), (core.trunk, lr["trunk"]), (core.heads, lr["heads"])], [core], step,
                   ["hmm", "trunk", "heads"])
@@ -731,7 +733,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         task=task_id(ds, k, arch, seed, role), dataset=ds, fold=k, architecture=arch, seed=seed, role=role,
         fit_scope=fit, monitor_scope=monitor, query_scope=sp["predict"], support_scope=[],
         sealed=sp["sealed"], label_scope=sorted(fold["train"]), history=history, life_s=life,
-        fusion_carry_forward=bool(P.get("fusion_carry_forward", False)),
+        fusion_carry_forward=bool(fusion.carry),
         epochs=epochs, ceilings=ceilings, predictions=predictions, wall_s=time.monotonic() - start,
         device=str(dev), embedding_reference=isinstance(fusion, RefFusion),
         weights_sha256=hashlib.sha256(b"".join(v.cpu().numpy().tobytes() for v in core.state_dict().values()

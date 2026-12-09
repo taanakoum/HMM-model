@@ -196,6 +196,8 @@ Evaluates a real-force development checkpoint on a chronological prefix without 
 `Integrated(mean_lifetime, fallback, arm, regimes, source_components=(fusion, basis))`: fusion frozen and eval (`requires_grad_(False)`), `hmm` = FactorialHMM, `trunk` (Linear 139->64, GELU, dropout 0.1, float64), 4 `heads` (lognormal mixture params per state), `forward_sequence`, online `step`/`start_tool`/`close_tool`. `objective(out, remaining, mask, gap, phase)`: hmm = observation NLL + exact endpoint likelihood + 1e-4 x regulariser; expert = mixture NLL + 0.1 Huber; joint = hmm + expert. `quantiles`, `passage_summary`. Mean lifetime for rate init = mean fit-tool endpoint (`life` in wp09.train).
 Invariants: targets enter the loss only after causal inference; endpoint kinds exact/interval/censored. Pitfalls: `Integrated(source_components=None)` loads pinned WP05 artifacts (not used by WP09). Tests: tests.test_wp06. RCA classes: MODEL, ARCHITECTURE, CALIBRATION_UNCERTAINTY.
 
+IT-002 fused run: `objective(..., consistency=0, late=0, late_s=600)` adds `extra_terms` to the expert loss (expert and joint phases): consistency x Huber(change in point error between consecutive labelled events) = Huber(yhat_t - yhat_{t-1} + dtau) and late x Huber(max(0, yhat - y)) for y <= late_s. Arms A1rwT/A1rwTC set them via options clock_consistency/late_overestimation (wp09.train step); A1rwTC also carry_forward (wp05.fusion.Fusion.carry).
+
 ## wp06.multimodal_features
 Development extraction of image and report embeddings (`report_text(log_rms)`: force sentence of per-axis RMS ranges, `canonical`, `main`); `configs/real-multimodal-history.json`, OUT `artifacts/real-multimodal-history` (rebound to `artifacts/wp09-multimodal` by wp09.paths). `report_text` is the "reviewed force sentence" that `wp09.maintenance_log.rewrite_reports` must reproduce before replacing reports. RCA classes: ENCODING, PREPROCESSING.
 
@@ -463,3 +465,6 @@ Renders docs/a1rw/A1RW_EVALUATION.md from metrics.json and posthoc.json.
 
 ## rca_analysis.svgplot
 Dependency-free SVG line and bar charts (matplotlib is unavailable on Ruche).
+
+## tests.unit.test_wp06_objective_terms
+IT-002 fused run: wp06.model.extra_terms (clock-consistency Huber on consecutive error differences of labelled events; asymmetric late-overestimation Huber for y <= late_s) and its exact addition to objective (expert/joint phases only; zero weights = registered objective).

@@ -54,8 +54,11 @@ class Packing(unittest.TestCase):
         # run datasets x 5 folds x (A0, A1, A1r, A1rw, A2), + MATWI-only A1c x 5 folds when MATWI is in the run, per
         # seed (A1rw registered 2026-12-07, IT-002: A1r + training-only wear target)
         run = train.P["run_datasets"]
-        self.assertEqual(len(cs), (len(run) * 5 * 5 + 5 * ("matwi" in run)) * len(train.P["seeds"]))
+        # (A1rwT, A1rwTC registered 2026-12-09, IT-002 fused run: A1rw + clock-consistency/late terms [+ carry-forward])
+        self.assertEqual(len(cs), (len(run) * 5 * 7 + 5 * ("matwi" in run)) * len(train.P["seeds"]))
         self.assertEqual(sum(c[2] == "A1rw" for c in cs), len(run) * 5 * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwT" for c in cs), len(run) * 5 * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwTC" for c in cs), len(run) * 5 * len(train.P["seeds"]))
         self.assertEqual(train.P["seeds"], [0])  # user-authorized single-seed run (configs/wp09.json)
 
     def test_per_config_plan_puts_one_configuration_per_element(self):

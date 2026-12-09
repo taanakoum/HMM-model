@@ -219,8 +219,14 @@ class Integrated(nn.Module):
 
 
 def objective(
-    out, remaining, mask, gap, phase, endpoint_kind="exact", lower_s=None, upper_s=None
+    out, remaining, mask, gap, phase, endpoint_kind="exact", lower_s=None, upper_s=None,
+    consistency=0.0, late=0.0, late_s=600.0,
 ):
+    """consistency, late (IT-002 fused run; 0 = registered objective):
+    consistency * Huber of the change in point error between consecutive labelled events of a tool. Because the true
+    RUL falls exactly with the clock (y_t = y_{t-1} - dtau), this equals Huber(yhat_t - yhat_{t-1} + dtau): it
+    penalises forecasts that move against the RUL clock (jitter and compression toward mid-life RUL).
+    late * Huber of the overestimation max(0, yhat - y) on events with y <= late_s: asymmetric late-life penalty."""
     f = out["filtered"]
     valid = f.valid
     lengths = valid.sum(1)
@@ -274,8 +280,36 @@ def objective(
         if eligible.any()
         else out["mu"].sum() * 0
     )
+    if consistency or late:
+        expert = expert + extra_terms(out["mean"] / 100, y, keep, consistency, late, late_s / 100)
     hmm = obs + endpoint + 1e-4 * out["regularizer"]
     return {"hmm": hmm, "expert": expert, "joint": hmm + expert}[phase], obs + endpoint
+
+
+def extra_terms(mean, y, keep, consistency, late, late_scaled):
+    """Per-tool means of the clock-consistency and late-overestimation terms (scaled units: 100 s), averaged over
+    tools that have the terms. mean, y: [B, N]; keep: labelled events."""
+    total = mean.sum() * 0
+    e = mean - y
+    if consistency:
+        n = keep.shape[1]
+        idx = torch.arange(n, device=keep.device).expand_as(keep)
+        last = torch.where(keep, idx, -1).cummax(1).values
+        prev = F.pad(last[:, :-1], (1, 0), value=-1)
+        pair = keep & (prev >= 0)
+        d = e - torch.gather(e, 1, prev.clamp_min(0))
+        c = F.huber_loss(d, torch.zeros_like(d), reduction="none")
+        cnt = pair.sum(1)
+        if (cnt > 0).any():
+            total = total + consistency * (torch.where(pair, c, 0.0).sum(1) / cnt.clamp_min(1))[cnt > 0].mean()
+    if late:
+        near = keep & (y <= late_scaled)
+        over = F.relu(e)
+        c = F.huber_loss(over, torch.zeros_like(over), reduction="none")
+        cnt = near.sum(1)
+        if (cnt > 0).any():
+            total = total + late * (torch.where(near, c, 0.0).sum(1) / cnt.clamp_min(1))[cnt > 0].mean()
+    return total
 
 
 def passage_summary(gamma, q, horizon_s=100.0):
