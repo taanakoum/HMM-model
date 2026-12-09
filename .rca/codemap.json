@@ -245,7 +245,7 @@
    "module": "rca_analysis.a1rw_report",
    "path": "rca_analysis/a1rw_report.py",
    "doc": "Full evaluation of the baseline A1rw (raw and post-hoc M3) against the matched elapsed-life baseline.",
-   "lines": 606,
+   "lines": 607,
    "imports": [
     "json",
     "numpy",
@@ -254,7 +254,9 @@
     "pathlib.Path",
     "rca_analysis.a1rw_data",
     "rca_analysis.a1rw_data.ART",
+    "rca_analysis.a1rw_data.FOLDS",
     "rca_analysis.a1rw_data.NATURAL",
+    "rca_analysis.a1rw_data.SOURCES",
     "rca_analysis.a1rw_data.fit_meta",
     "rca_analysis.a1rw_data.load",
     "rca_analysis.svgplot",
@@ -362,13 +364,13 @@
     {
      "name": "figures",
      "sig": "figures(res, us_out, us_in, mask_out, ph)",
-     "line": 466,
+     "line": 467,
      "doc": ""
     },
     {
      "name": "main",
      "sig": "main()",
-     "line": 573,
+     "line": 574,
      "doc": ""
     }
    ],
@@ -723,7 +725,9 @@
    "configs": [],
    "artifacts": [],
    "env": [
-    "FINAL_ARMS"
+    "FINAL_ARMS",
+    "FINAL_BASE",
+    "FINAL_DIR"
    ],
    "internal_imports": [],
    "imported_by": [],

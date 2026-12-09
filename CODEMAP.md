@@ -203,7 +203,7 @@ CPU-only post-hoc corrections of the baseline A1rw forecasts (no retraining, no 
 - `scaled(lo, hi, x, s)` L156
 - `main()` L160
 
-### rca_analysis.a1rw_report (`rca_analysis/a1rw_report.py`, 606 lines, CLI)
+### rca_analysis.a1rw_report (`rca_analysis/a1rw_report.py`, 607 lines, CLI)
 
 Full evaluation of the baseline A1rw (raw and post-hoc M3) against the matched elapsed-life baseline.
 
@@ -227,8 +227,8 @@ Full evaluation of the baseline A1rw (raw and post-hoc M3) against the matched e
 - `operational(us_in, us_out, model)` L372: Replace at the first event with predicted RUL <= h. h per outer fold from its inner OOF forecasts:
 - `inspection()` L411: Inspection-informed forecasters (measured wear / wear sensor), reported separately: point = median,
 - `model_internals()` L447
-- `figures(res, us_out, us_in, mask_out, ph)` L466
-- `main()` L573
+- `figures(res, us_out, us_in, mask_out, ph)` L467
+- `main()` L574
 
 ### rca_analysis.a1rw_writeup (`rca_analysis/a1rw_writeup.py`, 569 lines, CLI)
 
@@ -277,7 +277,7 @@ Build the leave-one-tool-out fold file for Nonastreda (owner's decision 2026-12-
 
 Final comparison: candidate arms (IT-003: A1rwC, A1rwCL) vs the baseline A1rw, raw and with the M3 RUL-clock filter.
 
-- env: FINAL_ARMS
+- env: FINAL_ARMS, FINAL_BASE, FINAL_DIR
 - `forecasts(d)` L30
 - `units(part)` L34
 - `models_of(us)` L58

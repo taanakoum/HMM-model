@@ -20,8 +20,8 @@ from a1rw_report import STAGES, cluster_boot, point_metrics, stage_mask  # noqa:
 from svgplot import bar_chart  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "docs/a1rw"
-FINAL = ROOT / "docs/final"
+BASE = ROOT / os.environ.get("FINAL_BASE", "docs/a1rw")  # v8 (IT-005): the same-folds A1rw report directory
+FINAL = ROOT / os.environ.get("FINAL_DIR", "docs/final")
 M3 = "M3 constant-gain RUL-clock filter"
 ARMS = [a for a in os.environ.get("FINAL_ARMS", "A1rwC,A1rwCL").split(",") if a]
 KEYS = ("mae_s", "mape_pct", "nmae_pct", "mdape_pct", "wape_pct", "bias_s", "within20pct_y_pct")

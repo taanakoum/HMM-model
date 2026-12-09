@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rca_analysis.a1rw_data import ART, NATURAL, fit_meta, load  # noqa: E402
+from rca_analysis.a1rw_data import ART, FOLDS, NATURAL, SOURCES, fit_meta, load  # noqa: E402
 from rca_analysis.svgplot import bar_chart, line_chart  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +42,7 @@ def units(part):
     raw = load(ARM, part, views=None)
     ph = json.loads((OUT / "posthoc_forecasts.json").read_text())
     out = []
-    for k in range(5):
+    for k in FOLDS:
         for u, views in raw[k].items():
             a = views[NATURAL]
             T = float(np.median(a["y"] + a["tau_s"]))
@@ -70,7 +70,7 @@ def mondrian(us_in, us_out, target=0.90):
     scales = {}
     floor = {int(k): v for k, v in json.loads((OUT / "posthoc.json").read_text())["methods"][M3]
              ["interval_scale_by_fold"].items()}
-    for k in range(5):
+    for k in FOLDS:
         inn = [un for un in us_in if un["fold"] == k]
         for b in range(len(BINS) - 1):
             best = 6.0
@@ -303,7 +303,7 @@ def evaluate(us):
         res["paired"][f"{a_name} minus {b_name}"] = rec
     # fold variation
     res["by_fold"] = {}
-    for k in range(5):
+    for k in FOLDS:
         fu = [un for un in us if un["fold"] == k]
         res["by_fold"][k] = {model: float(np.mean([np.mean(abs(un["pred"][model] - un["y"])) for un in fu]))
                              for model in MODELS}
@@ -379,7 +379,7 @@ def operational(us_in, us_out, model):
             return dict(missed=True, lead_s=float(y[hit[0]]) if len(hit) else 0.0)
         return dict(missed=False, lead_s=float(y[hit[0]]), premature=bool(y[hit[0]] > 900))
     res = {}
-    for k in range(5):
+    for k in FOLDS:
         inn = [un for un in us_in if un["fold"] == k]
         h_sel = None
         for h in range(0, 3001, 25):
@@ -412,12 +412,12 @@ def inspection():
     """Inspection-informed forecasters (measured wear / wear sensor), reported separately: point = median,
     interval = q10..q90 (nominal 80%). Only the baseline run has inspection jobs (A1rw); other arms report none."""
     out = {}
-    if ARM != "A1rw":
+    if ARM != "A1rw" or ARM in SOURCES:  # inspection jobs exist only in the v7 baseline run
         return out
     for mode in ("measured", "sensor"):
         for part, roles in (("inner", [f"inner{r}" for r in range(4)]), ("outer", ["refit"])):
             per = {}
-            for k in range(5):
+            for k in FOLDS:
                 for role in roles:
                     f = ART / f"inspection/{mode}/nonastreda/fold{k}/{role}.json"
                     if not f.exists():
@@ -446,11 +446,12 @@ def inspection():
 
 def model_internals():
     out = {"hmm": {}, "fusion": {}, "learning": {}, "nll_outer": {}, "warning_outer": {}}
-    test = json.loads((ART / "score/test.json").read_text())["datasets"]["nonastreda"]
-    for u, d in test["per_seed"].get(ARM, {}).get("0", {}).items():
+    # v8 arms (fit sources set): proxy runs have no scored outer file; NLL/warning outer are not reported for them
+    test = {} if ARM in SOURCES else json.loads((ART / "score/test.json").read_text())["datasets"]["nonastreda"]
+    for u, d in (test.get("per_seed", {}).get(ARM, {}).get("0", {}) if test else {}).items():
         out["nll_outer"][u] = d.get("nll")
         out["warning_outer"][u] = dict(ctmc=d.get("warning_ctmc"), neural=d.get("warning_neural"))
-    for k in range(5):
+    for k in FOLDS:
         r = fit_meta(k, ARM)
         for u, h in r["diagnostics"]["hmm"].items():
             out["hmm"][u] = dict(h, fold=k)
@@ -573,7 +574,7 @@ def figures(res, us_out, us_in, mask_out, ph):
 def main():
     us_in, us_out = units("inner"), units("outer")
     checked = 0
-    for k in range(5):  # elapsed baseline = the fit's own life_s; it must come from training tools only
+    for k in FOLDS:  # elapsed baseline = the fit's own life_s; it must come from training tools only
         for role in ("inner0", "inner1", "inner2", "inner3", "refit"):
             r = fit_meta(k, ARM, role)
             assert not set(r["query_scope"]) & set(r["fit_scope"]), (k, role)
