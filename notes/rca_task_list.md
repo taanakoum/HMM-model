@@ -70,3 +70,4 @@
 - IT-006 stage v8 fold 4 refit-capable run A (A1rw,A1rwW, inner0-3 + refit) 10:10
 - IT-006 stage v8 fold 4 refit-capable run B (A1rwWF, inner0-3 + refit) 10:11
 - IT-006 stage v8 fold 5 refit-capable run A (A1rw,A1rwW, inner0-3 + refit) 10:12
+- IT-006 stage v8 fold 5 refit-capable run B (A1rwWF, inner0-3 + refit) 10:14
