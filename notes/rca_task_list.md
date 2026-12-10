@@ -41,3 +41,4 @@
 - IT-006 stage v8 fold 0 refit: A1rw, A1rwW, A1rwWF 03:57
 - IT-006 stage v8 fold 1 inner: A1rw, A1rwW, A1rwWF 03:57
 - IT-006 stage v8 fold 1 refit: A1rw, A1rwW, A1rwWF 03:58
+- IT-006 stage v8 fold 2 inner: A1rw, A1rwW, A1rwWF 03:58
