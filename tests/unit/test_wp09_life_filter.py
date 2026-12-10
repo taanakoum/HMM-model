@@ -71,5 +71,37 @@ class LifeFilterTests(unittest.TestCase):
         self.assertTrue(math.isfinite(float(filt.sum())))
 
 
+    def test_padded_batch_has_finite_gradients(self):
+        """IT-006 regression: padding events (times 0 -> large negative dt, zero variance) must not send NaN back.
+
+        IT-005 A1rwWF fits failed at the first expert step: log1p(dt/100) was NaN at padding, torch.where hid it in
+        the forward but the backward multiplied the unselected branch's zero gradient by NaN.
+        """
+        torch.manual_seed(0)
+        f = LifeFilter(4, 5, 3000.0)
+        with torch.no_grad():
+            f.gain[-1].weight.normal_()  # a trained gain: features matter
+        times = torch.tensor([[100.0 * (i + 1) for i in range(10)],
+                              [100.0 * (i + 1) for i in range(6)] + [0.0] * 4], dtype=torch.float64)
+        dt = torch.diff(times, prepend=torch.zeros_like(times[:, :1]))
+        valid = times > 0
+        raw = torch.full((2, 10), 2500.0, dtype=torch.float64, requires_grad=True)
+        var = torch.where(valid, (0.3 * raw.detach()) ** 2, torch.zeros(()).double()).requires_grad_()
+        gamma = torch.full((2, 10, 4), 0.25, dtype=torch.float64)
+        fresh = torch.ones(2, 10, 3, dtype=torch.bool)
+        desc = torch.where(valid[..., None], torch.zeros(2, 10, 5).double(), torch.full((2, 10, 5), float("nan")).double())
+        filt, g = f(raw, var, gamma, fresh, dt, valid, desc)
+        self.assertTrue(bool(torch.isfinite(filt).all()) and bool(torch.isfinite(g).all()))
+        self.assertTrue(bool((g[~valid] == 0).all()))
+        (filt[valid].log().sum() + g[valid].sum()).backward()
+        self.assertTrue(bool(torch.isfinite(raw.grad).all()))
+        self.assertTrue(bool(raw.grad[valid].abs().sum() > 0))
+        for name, prm in f.named_parameters():
+            self.assertTrue(bool(torch.isfinite(prm.grad).all()), name)
+        a, _ = f(raw.detach()[1:, :6], var.detach()[1:, :6], gamma[1:, :6], fresh[1:, :6], dt[1:, :6], valid[1:, :6],
+                 desc[1:, :6])
+        torch.testing.assert_close(filt.detach()[1:, :6], a, rtol=0, atol=1e-9)  # padding does not change the tool
+
+
 if __name__ == "__main__":
     unittest.main()

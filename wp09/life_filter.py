@@ -32,13 +32,23 @@ class LifeFilter(nn.Module):
         nn.init.constant_(self.gain[-1].bias, math.log(gain / (1 - gain)))
 
     def forward(self, raw_mean_s, raw_var, gamma, fresh, dt_s, valid, desc=None):
-        """All (B, N, ...) tensors -> (filtered RUL (B, N) s, gain (B, N))."""
-        tau = dt_s.double().cumsum(1)
-        cv = (raw_var.clamp_min(0).sqrt() / raw_mean_s.clamp_min(1.0)).clamp_min(1e-3)
-        parts = [fresh.double(), gamma.double(), cv.log()[..., None], torch.log1p(dt_s.double() / 100)[..., None]]
+        """All (B, N, ...) tensors -> (filtered RUL (B, N) s, gain (B, N)).
+
+        Padding events (valid False) may carry any values, including a large negative dt (times are 0 there): every
+        feature is made finite at them and their gain is 0, because torch.where passes NaN back from the branch it
+        does not select (IT-006: NaN gradients at the first expert step of IT-005).
+        """
+        dt = torch.nan_to_num(dt_s.double(), nan=0.0, posinf=0.0, neginf=0.0).clamp_min(0)  # padding: times 0, dt < 0
+        tau = dt.cumsum(1)
+        mean_d = torch.where(valid, raw_mean_s.detach().double(), torch.ones_like(raw_mean_s, dtype=torch.float64))
+        var_d = torch.where(valid, raw_var.detach().double(), torch.ones_like(raw_var, dtype=torch.float64))
+        cv = (var_d.clamp_min(1.0).sqrt() / mean_d.clamp_min(1.0)).clamp_min(1e-3)  # gain feature: no gradient
+        parts = [fresh.double(), gamma.double(), cv.log()[..., None], torch.log1p(dt / 100)[..., None]]
         if self.descriptors:
             parts.append(desc.double())
-        g = torch.sigmoid(self.gain(torch.cat(parts, -1)).squeeze(-1))
+        x = torch.where(valid[..., None], torch.cat(parts, -1), 0.0)
+        g = torch.where(valid, torch.sigmoid(self.gain(x).squeeze(-1)), 0.0)
+        raw_mean_s = torch.where(valid, raw_mean_s.double(), 0.0)
         raw_life = tau + raw_mean_s
         life = self.prior.expand(raw_mean_s.shape[0])
         out = []

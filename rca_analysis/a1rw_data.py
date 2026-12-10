@@ -16,7 +16,8 @@ RUN = Path("/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802
 ART = RUN / "artifacts/wp09"
 RUNS = RUN.parent
 # Optional per-(arm, fold) run sources for arms trained in other runs: env P14_FIT_SOURCES = JSON
-# {"arm": {"fold": "run_id", ...}}; anything not listed comes from the baseline run.
+# {"arm": {"fold": "run_id", "fold/refit": "run_id", ...}}; "k/refit" (optional) names the run of fold k's refit when
+# it was trained apart from the inner fits; anything not listed comes from the baseline run.
 SOURCES = json.loads(os.environ.get("P14_FIT_SOURCES", "{}"))
 # Optional fold restriction (env P14_FOLDS="0,1,2,3"): a common subset when one arm's fold is not trained yet
 FOLDS = [int(k) for k in os.environ.get("P14_FOLDS", "0,1,2,3,4").split(",")]
@@ -27,7 +28,8 @@ KEYS = ("tau_s", "y", "mean", "passage", "lo", "median", "hi")
 
 
 def fit_path(k, arm, role):
-    src = SOURCES.get(arm, {}).get(str(k))
+    s = SOURCES.get(arm, {})
+    src = s.get(f"{k}/{role}", s.get(str(k)))
     art = RUNS / src / "artifacts/wp09" if src else ART
     return art / f"fits/nonastreda/fold{k}/{arm}/seed0/{role}.json"
 
