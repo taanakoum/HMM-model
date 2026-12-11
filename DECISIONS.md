@@ -437,3 +437,14 @@ is unchanged. `configs/wp09.json` `outer_folds` becomes 0-9 and the version
 change to `tools/rca/metrics.py` (reads the SHA-verified folds overlay). The baseline is not re-run as a whole; the
 reference arm A1rw runs under the same v8 folds in the same run as the new arm A1rwW, so the comparison is
 like-for-like. v7 and v8 numbers are not comparable. MATWI keeps the release folds.
+
+## 2026-12-11: Outer-test exposure, IT-006 A1rwWF under protocol v8 (owner-authorised; test peek 4)
+
+The owner authorised the outer read of the IT-005 wear-rate experiment (continued as IT-006 after the life-filter
+padding fix) and, on 2026-12-10, kept only the A1rwWF runs. After the inner decision was recorded in the RCA ledger
+(paired inner OOF, folds 0-6: A1rwWF 488 s vs A1rw 615 s, -127 s [-191, -61], 9/10 tools; rule >= 20 s and >= 6/10
+met), the outer refit forecasts of A1rwWF for all 10 v8 folds (runs IT-006-proxy-656c16a ... a9b4f39, listed in
+`rca_analysis/v8_env.sh`) were read once with `rca_analysis/a1rw_posthoc.py` and `a1rw_report.py` into
+`docs/v8/A1rwWF/` (counted outer-test peek 4). Inner-chosen A1rwWF+M3: outer 520 s vs elapsed 701 s (-181 [-360, +14],
+6/10 tools); raw A1rwWF 503 s. No A1rw or A1rwW outer refits exist under v8, and nothing was selected on outer numbers.
+Report: `docs/v8/V8_A1RWWF_REPORT.md`.

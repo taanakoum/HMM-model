@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="680" height="380" fill="white"/>
+<text x="340.0" y="16" text-anchor="middle" font-size="13" font-weight="bold">Lifetime-normalised MAE by stage (inner, equal-tool)</text>
+<text x="340.0" y="374" text-anchor="middle"></text>
+<text x="14" y="190.0" text-anchor="middle" transform="rotate(-90 14 190.0)">100 mean(|e|/T_u) (%)</text>
+<line x1="60" x2="660" y1="340.0" y2="340.0" stroke="#e5e7eb"/><text x="56" y="344.0" text-anchor="end">0</text>
+<line x1="60" x2="660" y1="265.0" y2="265.0" stroke="#e5e7eb"/><text x="56" y="269.0" text-anchor="end">5</text>
+<line x1="60" x2="660" y1="190.0" y2="190.0" stroke="#e5e7eb"/><text x="56" y="194.0" text-anchor="end">10</text>
+<line x1="60" x2="660" y1="115.0" y2="115.0" stroke="#e5e7eb"/><text x="56" y="119.0" text-anchor="end">15</text>
+<line x1="60" x2="660" y1="40.0" y2="40.0" stroke="#e5e7eb"/><text x="56" y="44.0" text-anchor="end">20</text>
+<rect x="60" y="40" width="600" height="300" fill="none" stroke="#9ca3af"/>
+<rect x="75.0" y="44.0" width="40.0" height="296.0" fill="#2563eb"><title>A1rwWF first third: 19.7</title></rect>
+<rect x="225.0" y="128.2" width="40.0" height="211.8" fill="#2563eb"><title>A1rwWF middle third: 14.1</title></rect>
+<rect x="375.0" y="161.2" width="40.0" height="178.8" fill="#2563eb"><title>A1rwWF last third: 11.9</title></rect>
+<rect x="525.0" y="138.8" width="40.0" height="201.2" fill="#2563eb"><title>A1rwWF last 600 s: 13.4</title></rect>
+<rect x="115.0" y="41.6" width="40.0" height="298.4" fill="#dc2626"><title>A1rwWF+M3 first third: 19.9</title></rect>
+<rect x="265.0" y="118.9" width="40.0" height="221.1" fill="#dc2626"><title>A1rwWF+M3 middle third: 14.7</title></rect>
+<rect x="415.0" y="172.2" width="40.0" height="167.8" fill="#dc2626"><title>A1rwWF+M3 last third: 11.2</title></rect>
+<rect x="565.0" y="170.0" width="40.0" height="170.0" fill="#dc2626"><title>A1rwWF+M3 last 600 s: 11.3</title></rect>
+<rect x="155.0" y="-6.9" width="40.0" height="346.9" fill="#16a34a"><title>Elapsed first third: 23.1</title></rect>
+<rect x="305.0" y="-6.7" width="40.0" height="346.7" fill="#16a34a"><title>Elapsed middle third: 23.1</title></rect>
+<rect x="455.0" y="41.1" width="40.0" height="298.9" fill="#16a34a"><title>Elapsed last third: 19.9</title></rect>
+<rect x="605.0" y="79.5" width="40.0" height="260.5" fill="#16a34a"><title>Elapsed last 600 s: 17.4</title></rect>
+<text x="135.0" y="354" text-anchor="middle">first third</text>
+<text x="285.0" y="354" text-anchor="middle">middle third</text>
+<text x="435.0" y="354" text-anchor="middle">last third</text>
+<text x="585.0" y="354" text-anchor="middle">last 600 s</text>
+<line x1="490" x2="508" y1="48" y2="48" stroke="#2563eb" stroke-width="2"/><text x="512" y="52">A1rwWF</text>
+<line x1="490" x2="508" y1="62" y2="62" stroke="#dc2626" stroke-width="2"/><text x="512" y="66">A1rwWF+M3</text>
+<line x1="490" x2="508" y1="76" y2="76" stroke="#16a34a" stroke-width="2"/><text x="512" y="80">Elapsed</text>
+</svg>
