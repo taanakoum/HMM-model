@@ -205,12 +205,21 @@ class ReviewFixes(unittest.TestCase):
     """reviews/WP09-review-01.md findings 1 and 2."""
 
     def test_per_fit_lock_is_exclusive(self):
+        # IT-007: pin the caller's SLURM task so the test means the same inside a SLURM job (where both calls would
+        # otherwise share one task and acquire() rightly lets a requeued element reclaim its own lock).
         dest = Path(tempfile.mkdtemp()) / "x" / "inner0.json"
-        first = train.acquire(dest)
+        with mock.patch.object(train, "slurm_task", return_value="100_0"):
+            first = train.acquire(dest)
         self.assertIsNotNone(first)
-        self.assertIsNone(train.acquire(dest))  # a second process cannot take it
+        with mock.patch.object(train, "slurm_task", return_value="100_1"):
+            self.assertIsNone(train.acquire(dest))  # a second process cannot take it
+        with mock.patch.object(train, "slurm_task", return_value="-"):
+            self.assertIsNone(train.acquire(dest))  # nor can a process outside SLURM
+        with mock.patch.object(train, "slurm_task", return_value="100_0"):
+            self.assertIsNotNone(train.acquire(dest))  # the same (requeued) array element reclaims it
         first.unlink()
-        self.assertIsNotNone(train.acquire(dest))
+        with mock.patch.object(train, "slurm_task", return_value="100_1"):
+            self.assertIsNotNone(train.acquire(dest))
 
     def test_inner_results_from_another_freeze_are_rejected(self):
         tmp = Path(tempfile.mkdtemp())
@@ -240,6 +249,18 @@ class ReviewFixes(unittest.TestCase):
 class RucheEncoders(unittest.TestCase):
     """Encoders are fetched on the Ruche login node and verified against audited checksums."""
 
+    @staticmethod
+    @__import__("contextlib").contextmanager
+    def _only_hf_home(home):
+        """IT-007: point the hub at the fake cache through HF_HOME alone. slurm/env.sh also exports HF_HUB_CACHE,
+        which paths.hub_snapshot reads first, so inside a SLURM job the fake digests were compared with the real
+        encoder files."""
+        import os
+
+        with mock.patch.dict("os.environ", {"HF_HOME": str(home)}):
+            os.environ.pop("HF_HUB_CACHE", None)  # restored when patch.dict exits
+            yield
+
     def _fake_cache(self, corrupt=None):
         home = Path(tempfile.mkdtemp())
         spec = json.loads(paths.ENCODERS.read_bytes())["encoders"]
@@ -258,14 +279,14 @@ class RucheEncoders(unittest.TestCase):
 
     def test_hub_snapshot_verifies_every_file(self):
         home, cfg = self._fake_cache()
-        with mock.patch.dict("os.environ", {"HF_HOME": str(home)}), mock.patch.object(paths, "ENCODERS", cfg):
+        with self._only_hf_home(home), mock.patch.object(paths, "ENCODERS", cfg):
             for kind in ("force", "image", "text"):
                 self.assertTrue(paths.hub_snapshot(kind).is_dir())
         home, cfg = self._fake_cache(corrupt=("text", "model.safetensors"))
-        with mock.patch.dict("os.environ", {"HF_HOME": str(home)}), mock.patch.object(paths, "ENCODERS", cfg):
+        with self._only_hf_home(home), mock.patch.object(paths, "ENCODERS", cfg):
             with self.assertRaises(ValueError):
                 paths.hub_snapshot("text")
-        with mock.patch.dict("os.environ", {"HF_HOME": str(Path(tempfile.mkdtemp()))}):
+        with self._only_hf_home(Path(tempfile.mkdtemp())):
             with self.assertRaises(FileNotFoundError):
                 paths.hub_snapshot("force")
 
@@ -275,7 +296,7 @@ class RucheEncoders(unittest.TestCase):
         home, cfg = self._fake_cache()
         calls = []
         fake_hub = mock.MagicMock(hf_hub_download=lambda **kw: calls.append(kw))
-        with mock.patch.dict("sys.modules", {"huggingface_hub": fake_hub}),                 mock.patch.dict("os.environ", {"HF_HOME": str(home)}, clear=False), mock.patch.object(paths, "ENCODERS", cfg):
+        with mock.patch.dict("sys.modules", {"huggingface_hub": fake_hub}),                 self._only_hf_home(home), mock.patch.object(paths, "ENCODERS", cfg):
             import os
             os.environ.pop("SLURM_JOB_ID", None)
             prefetch.main()
