@@ -255,3 +255,32 @@ accuracy, not the end-of-life decision.
 - It was owner-authorised for the IT-005 experiment, which continues as IT-006.
 - It was read after the inner decision note was recorded in the RCA ledger (2026-12-11).
 - No model, filter or threshold was selected on outer numbers. M3 was chosen by nested inner LOTO.
+
+## 7. Independent review (rca-reviewer, `reviews/RCA-IT-006.md`): NEEDS_MORE
+
+**What the reviewer confirmed:**
+- Recomputed from the raw fit files, the numbers match: A1rw 614.9, A1rwW 523.6, A1rwWF 488.3.
+- Pairing is like-for-like: same run, commit, seed and GPU model.
+- Leaving out any one tool keeps the gain between −107 and −151 s.
+- The sign test gives p = 0.011.
+- A1rwWF beats A1rw on every modality view and on J.
+- No selection used outer data.
+
+**Why it did not approve:**
+1. The causality probe flags LEAK on 6 of 7 paired runs, all on the reference arm A1rw (see §2), and H-007 is
+   still unproven.
+2. No tests job completed. One of the 3 "environment" failures is a checksum mismatch on the Mantis-8M encoder
+   against the audited checkpoint. It has been present since IT-000 and bears on the pinned-encoder invariant.
+3. Nothing logged shows the new test failing before the fix.
+
+**Its other concerns:**
+- **Claim scope:** the claim should be narrowed. The robust gain is the wear-rate pathway, and the learned filter
+  is not shown to beat post-hoc M3 (§3.3).
+- **Mechanism:** the predicted weaker bias~life correlation did not appear. It got stronger (−0.83 → −0.93), so
+  H-006 is not confirmed.
+- **Unreviewed code:** accepting A1rwWF bundles the IT-004/IT-005 code (ab1bbb2, 8daf846), which was never
+  reviewed. The padding fix also changes behaviour on valid events: the gain features are detached and the
+  variance clamp moves from 0 to 1.
+- **Evidence limits:** one seed, and A1rw is missing on folds 7-9.
+
+**Status:** this report documents the measurements. **IT-006 is not accepted.**
