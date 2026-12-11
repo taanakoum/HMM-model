@@ -21,7 +21,7 @@
    "module": "rca_analysis.a1rw_data",
    "path": "rca_analysis/a1rw_data.py",
    "doc": "Load the baseline run's per-event forecasts (inner out-of-fold and outer test) for documentation and post-hoc study.",
-   "lines": 148,
+   "lines": 150,
    "imports": [
     "json",
     "numpy",
@@ -33,49 +33,49 @@
     {
      "name": "fit_path",
      "sig": "fit_path(k, arm, role)",
-     "line": 29,
+     "line": 30,
      "doc": ""
     },
     {
      "name": "_tool",
      "sig": "_tool(pred, life)",
-     "line": 35,
+     "line": 37,
      "doc": ""
     },
     {
      "name": "load",
      "sig": "load(arm, role_kind, views)",
-     "line": 47,
+     "line": 49,
      "doc": "{fold: {tool: {view: arrays}}}; role_kind 'inner' (OOF over r=0..3) or 'outer' (refit)."
     },
     {
      "name": "fit_meta",
      "sig": "fit_meta(k, arm, role)",
-     "line": 86,
+     "line": 88,
      "doc": "ENS arms: the first member's metadata (scopes are identical; internals then describe that member)."
     },
     {
      "name": "arm_dir",
      "sig": "arm_dir(arm)",
-     "line": 93,
+     "line": 95,
      "doc": "Folder name of an arm under docs/final ('ENS:A1rw+A1rwC' -> 'ENS_A1rw_A1rwC')."
     },
     {
      "name": "metrics",
      "sig": "metrics(a, scale, mean)",
-     "line": 98,
+     "line": 100,
      "doc": "Per-tool point and interval metrics (score.py definitions plus MAPE family and quantile reliability)."
     },
     {
      "name": "equal_tool",
      "sig": "equal_tool(per_tool)",
-     "line": 131,
+     "line": 133,
      "doc": "Equal-tool mean of each metric over tools (None-safe)."
     },
     {
      "name": "boot_ci",
      "sig": "boot_ci(diffs, n, seed)",
-     "line": 142,
+     "line": 144,
      "doc": ""
     }
    ],
@@ -5113,7 +5113,7 @@
    "module": "tests.unit.test_wp09",
    "path": "tests/unit/test_wp09.py",
    "doc": "WP09 machinery: scopes, sealing, packing, scheduling, calibration, scoring lock and metrics.",
-   "lines": 343,
+   "lines": 364,
    "imports": [
     "json",
     "numpy",
@@ -5287,66 +5287,72 @@
       {
        "name": "test_inner_results_from_another_freeze_are_rejected",
        "sig": "test_inner_results_from_another_freeze_are_rejected(self)",
-       "line": 215,
+       "line": 224,
        "doc": ""
       },
       {
        "name": "test_resume_counts_only_current_freeze",
        "sig": "test_resume_counts_only_current_freeze(self)",
-       "line": 225,
+       "line": 234,
        "doc": ""
       },
       {
        "name": "test_named_plans_are_immutable",
        "sig": "test_named_plans_are_immutable(self)",
-       "line": 232,
+       "line": 241,
        "doc": ""
       }
      ]
     },
     {
      "name": "RucheEncoders",
-     "line": 240,
+     "line": 249,
      "doc": "Encoders are fetched on the Ruche login node and verified against audited checksums.",
      "bases": [
       "unittest.TestCase"
      ],
      "methods": [
       {
+       "name": "_only_hf_home",
+       "sig": "_only_hf_home(home)",
+       "line": 254,
+       "doc": "IT-007: point the hub at the fake cache through HF_HOME alone. slurm/env.sh also exports HF_HUB_CACHE,"
+      },
+      {
        "name": "_fake_cache",
        "sig": "_fake_cache(self, corrupt)",
-       "line": 243,
+       "line": 264,
        "doc": ""
       },
       {
        "name": "test_hub_snapshot_verifies_every_file",
        "sig": "test_hub_snapshot_verifies_every_file(self)",
-       "line": 259,
+       "line": 280,
        "doc": ""
       },
       {
        "name": "test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes",
        "sig": "test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes(self)",
-       "line": 272,
+       "line": 293,
        "doc": ""
       },
       {
        "name": "test_pinned_revisions_match_the_audited_encoder_contract",
        "sig": "test_pinned_revisions_match_the_audited_encoder_contract(self)",
-       "line": 289,
+       "line": 310,
        "doc": ""
       },
       {
        "name": "test_raw_root_follows_p14_data",
        "sig": "test_raw_root_follows_p14_data(self)",
-       "line": 296,
+       "line": 317,
        "doc": ""
       }
      ]
     },
     {
      "name": "ReviewTwoFixes",
-     "line": 301,
+     "line": 322,
      "doc": "reviews/WP09-review-02.md findings.",
      "bases": [
       "unittest.TestCase"
@@ -5355,25 +5361,25 @@
       {
        "name": "test_requeued_element_takes_over_its_own_lock_only",
        "sig": "test_requeued_element_takes_over_its_own_lock_only(self)",
-       "line": 304,
+       "line": 325,
        "doc": ""
       },
       {
        "name": "test_only_missing_plan_skips_complete_configurations",
        "sig": "test_only_missing_plan_skips_complete_configurations(self)",
-       "line": 312,
+       "line": 333,
        "doc": "jobs.missing (the --only-missing path) keeps a configuration unless all 5 of its fits are finished under"
       },
       {
        "name": "test_recompute_completeness_uses_registered_seeds",
        "sig": "test_recompute_completeness_uses_registered_seeds(self)",
-       "line": 331,
+       "line": 352,
        "doc": ""
       },
       {
        "name": "test_freeze_identity_is_content_only",
        "sig": "test_freeze_identity_is_content_only(self)",
-       "line": 336,
+       "line": 357,
        "doc": ""
       }
      ]
@@ -6303,7 +6309,7 @@
    "module": "tests.unit.test_wp09_life_filter",
    "path": "tests/unit/test_wp09_life_filter.py",
    "doc": "IT-005 learned recursive life filter (owner's options 1 + 2).",
-   "lines": 76,
+   "lines": 108,
    "imports": [
     "math",
     "torch",
@@ -6351,6 +6357,12 @@
        "sig": "test_noisy_raw_forecasts_are_smoothed(self)",
        "line": 62,
        "doc": ""
+      },
+      {
+       "name": "test_padded_batch_has_finite_gradients",
+       "sig": "test_padded_batch_has_finite_gradients(self)",
+       "line": 74,
+       "doc": "IT-006 regression: padding events (times 0 -> large negative dt, zero variance) must not send NaN back."
       }
      ]
     }
@@ -13896,7 +13908,7 @@
    "module": "wp09.life_filter",
    "path": "wp09/life_filter.py",
    "doc": "Learned recursive life filter (RCA IT-005, owner's options 1 + 2, 2026-12-09).",
-   "lines": 51,
+   "lines": 61,
    "imports": [
     "math",
     "torch",
@@ -15687,5 +15699,5 @@
    "wp09.train"
   ]
  },
- "structure_sha256": "41864463f45d486b7bbc594f5dc05d94a5e5916f79b36bcc93d6881e1370724e"
+ "structure_sha256": "eed34093c77828b748ac048bacd9adcaf47b6a83ce759254348f96db4ab4923f"
 }

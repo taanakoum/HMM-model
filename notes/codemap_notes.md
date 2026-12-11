@@ -381,6 +381,7 @@ One GPU array element (gpua100, 8 CPUs, 4 h): `P14_DEVICE=cuda`, `P14_THREADS=1`
 
 ## tests
 Package marker. Run: `python -B -m unittest discover -s tests/unit` and `-s tests` (the prepare job runs both after the freeze).
+Pitfall (IT-007): tests run inside SLURM jobs whose environment comes from `slurm/env.sh` (HF_HOME, HF_HUB_CACHE, SLURM_JOB_ID/ARRAY_TASK_ID). A test that fakes the HF cache must clear HF_HUB_CACHE (hub_snapshot reads it first), and a test of `wp09.train.acquire` must pin `train.slurm_task` (one task reclaims its own lock as a requeue).
 
 ## tests.test_real_readout
 `wp06.lifetime_readout` units in seconds and calibration group exclusion. RCA classes: CALIBRATION_UNCERTAINTY.
