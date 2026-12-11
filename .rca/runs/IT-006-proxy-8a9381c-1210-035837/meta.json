@@ -1,0 +1,91 @@
+{
+ "run_id": "IT-006-proxy-8a9381c-1210-035837",
+ "iteration": "IT-006",
+ "mode": "proxy",
+ "commit": "8a9381c767f64d52f752530f4cc76b570636a54c",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-006-proxy-8a9381c-1210-035837",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rw",
+   "A1rwW",
+   "A1rwWF"
+  ],
+  "folds": [
+   3
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "refit"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 3,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.09,
+ "caches": "extract",
+ "cache_note": "extraction-sensitive files changed since 62330dad40: ['wp09/paths.py']",
+ "justify": "IT-006 v8 fold 3 refit: A1rwW, A1rwWF vs same-protocol reference A1rw",
+ "jobs": {
+  "extract": "3056895",
+  "prepare": "3056896",
+  "tests": "3056897",
+  "train": "3056898",
+  "harvest": "3056899"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-10T03:58:39+01:00",
+ "submitted_epoch": 1796871519.281302,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [],
+ "errors": [],
+ "gpu_hours": 0.0,
+ "wall_minutes": 195.5,
+ "_states": {
+  "extract": "COMPLETED",
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [],
+ "last_monitor": "2026-12-10T07:14:31+01:00 IT-006-proxy-8a9381c-1210-035837 [failed] extract:COMPLETED, prepare:COMPLETED, tests:FAILED, train:FAILED, harvest:FAILED | fits 0/3 failed 0",
+ "progress": {
+  "done": 0,
+  "total": 3,
+  "failed": 0,
+  "started": 0,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796874681.6887577,
+  "eta_minutes": null
+ },
+ "train_queue_minutes": null,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-10T07:14:31+01:00"
+}

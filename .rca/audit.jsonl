@@ -74,3 +74,135 @@
 {"t": "2026-12-09T17:25:57+01:00", "cmd": "milestone close"}
 {"t": "2026-12-09T17:26:07+01:00", "cmd": "milestone close"}
 {"t": "2026-12-09T17:32:11+01:00", "cmd": "publish", "iteration": "IT-000", "sha": "99c33fe306446e770b110f9e0cdab3b318dd3aad"}
+{"t": "2026-12-09T17:34:35+01:00", "cmd": "publish", "iteration": "IT-000", "sha": "cd701ed90c282c7939e106f968bf1c32ab9f1910"}
+{"t": "2026-12-09T17:45:33+01:00", "cmd": "resume"}
+{"t": "2026-12-09T17:46:01+01:00", "cmd": "widen", "iteration": "IT-002"}
+{"t": "2026-12-09T17:46:02+01:00", "cmd": "note", "iteration": "IT-002"}
+{"t": "2026-12-09T17:55:25+01:00", "cmd": "stage", "run": "IT-002-proxy-e51aeb0-1209-175449", "mode": "proxy"}
+{"t": "2026-12-09T18:09:36+01:00", "cmd": "stage", "run": "IT-002-proxy-49129be-1209-180851", "mode": "proxy"}
+{"t": "2026-12-09T18:12:01+01:00", "cmd": "stage", "run": "IT-002-proxy-6d4c155-1209-181128", "mode": "proxy"}
+{"t": "2026-12-09T18:14:41+01:00", "cmd": "stage", "run": "IT-002-proxy-fc24703-1209-181415", "mode": "proxy"}
+{"t": "2026-12-09T18:16:47+01:00", "cmd": "stage", "run": "IT-002-proxy-44e7b4d-1209-181607", "mode": "proxy"}
+{"t": "2026-12-09T18:19:35+01:00", "cmd": "stage", "run": "IT-002-proxy-e7163e2-1209-181901", "mode": "proxy"}
+{"t": "2026-12-09T18:27:38+01:00", "cmd": "note", "iteration": "IT-002"}
+{"t": "2026-12-09T18:48:31+01:00", "cmd": "close", "iteration": "IT-002", "decision": "rejected"}
+{"t": "2026-12-09T18:49:42+01:00", "cmd": "open", "iteration": "IT-003"}
+{"t": "2026-12-09T18:49:53+01:00", "cmd": "widen", "iteration": "IT-003"}
+{"t": "2026-12-09T18:55:29+01:00", "cmd": "stage", "run": "IT-003-proxy-28ee6ea-1209-185453", "mode": "proxy"}
+{"t": "2026-12-09T19:06:19+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T19:06:54+01:00", "cmd": "suggest add", "id": "S-008"}
+{"t": "2026-12-09T19:08:38+01:00", "cmd": "stage", "run": "IT-003-proxy-41dd0fc-1209-190803", "mode": "proxy"}
+{"t": "2026-12-09T19:16:44+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T19:17:29+01:00", "cmd": "stage", "run": "IT-003-proxy-5497d20-1209-191707", "mode": "proxy"}
+{"t": "2026-12-09T19:19:46+01:00", "cmd": "stage", "run": "IT-003-proxy-680bb8f-1209-191914", "mode": "proxy"}
+{"t": "2026-12-09T19:21:32+01:00", "cmd": "stage", "run": "IT-003-proxy-0c65923-1209-192105", "mode": "proxy"}
+{"t": "2026-12-09T19:23:34+01:00", "cmd": "stage", "run": "IT-003-proxy-966e0cf-1209-192300", "mode": "proxy"}
+{"t": "2026-12-09T19:27:02+01:00", "cmd": "stage", "run": "IT-003-proxy-9434af5-1209-192619", "mode": "proxy"}
+{"t": "2026-12-09T20:17:46+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T20:19:16+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T20:51:03+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T20:54:04+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T21:01:14+01:00", "cmd": "hypo add", "id": "H-006"}
+{"t": "2026-12-09T21:01:14+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T21:35:05+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T21:50:38+01:00", "cmd": "note", "iteration": "IT-003"}
+{"t": "2026-12-09T21:50:53+01:00", "cmd": "ask", "id": "Q-009"}
+{"t": "2026-12-09T21:50:53+01:00", "cmd": "ask", "id": "Q-010"}
+{"t": "2026-12-09T21:53:08+01:00", "cmd": "evaluate", "iteration": "IT-003", "cand": "IT-003-proxy-41dd0fc-1209-190803", "ref": "IT-000-full-62330da-1208-074802", "verdict": "INVALID"}
+{"t": "2026-12-09T21:53:09+01:00", "cmd": "evaluate", "iteration": "IT-003", "cand": "IT-003-proxy-5497d20-1209-191707", "ref": "IT-000-full-62330da-1208-074802", "verdict": "INVALID"}
+{"t": "2026-12-09T21:53:10+01:00", "cmd": "evaluate", "iteration": "IT-003", "cand": "IT-003-proxy-680bb8f-1209-191914", "ref": "IT-000-full-62330da-1208-074802", "verdict": "INVALID"}
+{"t": "2026-12-09T21:53:10+01:00", "cmd": "evaluate", "iteration": "IT-003", "cand": "IT-003-proxy-0c65923-1209-192105", "ref": "IT-000-full-62330da-1208-074802", "verdict": "INVALID"}
+{"t": "2026-12-09T21:53:11+01:00", "cmd": "evaluate", "iteration": "IT-003", "cand": "IT-003-proxy-966e0cf-1209-192300", "ref": "IT-000-full-62330da-1208-074802", "verdict": "INVALID"}
+{"t": "2026-12-09T21:53:12+01:00", "cmd": "evaluate", "iteration": "IT-003", "cand": "IT-003-proxy-9434af5-1209-192619", "ref": "IT-000-full-62330da-1208-074802", "verdict": "INVALID"}
+{"t": "2026-12-09T21:53:28+01:00", "cmd": "close", "iteration": "IT-003", "decision": "rejected"}
+{"t": "2026-12-09T21:56:14+01:00", "cmd": "open", "iteration": "IT-004"}
+{"t": "2026-12-09T22:00:30+01:00", "cmd": "answer", "id": "Q-009"}
+{"t": "2026-12-09T22:00:30+01:00", "cmd": "answer", "id": "Q-010"}
+{"t": "2026-12-09T22:00:30+01:00", "cmd": "note", "iteration": "IT-004"}
+{"t": "2026-12-09T22:01:25+01:00", "cmd": "widen", "iteration": "IT-004"}
+{"t": "2026-12-09T22:15:32+01:00", "cmd": "note", "iteration": "IT-004"}
+{"t": "2026-12-09T22:23:45+01:00", "cmd": "stage", "run": "IT-004-smoke-ab1bbb2-1209-222338", "mode": "smoke"}
+{"t": "2026-12-09T23:15:14+01:00", "cmd": "close", "iteration": "IT-004", "decision": "superseded"}
+{"t": "2026-12-09T23:15:27+01:00", "cmd": "open", "iteration": "IT-005"}
+{"t": "2026-12-09T23:17:12+01:00", "cmd": "note", "iteration": "IT-005"}
+{"t": "2026-12-09T23:17:13+01:00", "cmd": "suggest add", "id": "S-009"}
+{"t": "2026-12-09T23:19:25+01:00", "cmd": "stage", "run": "IT-005-proxy-70cc7bc-1209-231920", "mode": "proxy"}
+{"t": "2026-12-09T23:19:30+01:00", "cmd": "stage", "run": "IT-005-proxy-f0810a0-1209-231928", "mode": "proxy"}
+{"t": "2026-12-09T23:19:35+01:00", "cmd": "stage", "run": "IT-005-proxy-dd5062b-1209-231933", "mode": "proxy"}
+{"t": "2026-12-09T23:19:39+01:00", "cmd": "stage", "run": "IT-005-proxy-f71befa-1209-231937", "mode": "proxy"}
+{"t": "2026-12-09T23:19:43+01:00", "cmd": "stage", "run": "IT-005-proxy-9605283-1209-231941", "mode": "proxy"}
+{"t": "2026-12-09T23:19:58+01:00", "cmd": "stage", "run": "IT-005-proxy-cc34cc4-1209-231953", "mode": "proxy"}
+{"t": "2026-12-09T23:20:05+01:00", "cmd": "stage", "run": "IT-005-proxy-0485e02-1209-232002", "mode": "proxy"}
+{"t": "2026-12-09T23:20:12+01:00", "cmd": "stage", "run": "IT-005-proxy-650966a-1209-232010", "mode": "proxy"}
+{"t": "2026-12-09T23:20:18+01:00", "cmd": "stage", "run": "IT-005-proxy-aba1307-1209-232016", "mode": "proxy"}
+{"t": "2026-12-09T23:20:26+01:00", "cmd": "stage", "run": "IT-005-proxy-c88716a-1209-232024", "mode": "proxy"}
+{"t": "2026-12-09T23:27:30+01:00", "cmd": "note", "iteration": "IT-005"}
+{"t": "2026-12-10T03:54:10+01:00", "cmd": "close", "iteration": "IT-005", "decision": "superseded"}
+{"t": "2026-12-10T03:54:17+01:00", "cmd": "open", "iteration": "IT-006"}
+{"t": "2026-12-10T03:57:27+01:00", "cmd": "stage", "run": "IT-006-proxy-69ad3ee-1210-035719", "mode": "proxy"}
+{"t": "2026-12-10T03:57:49+01:00", "cmd": "stage", "run": "IT-006-proxy-f3d88a6-1210-035746", "mode": "proxy"}
+{"t": "2026-12-10T03:58:00+01:00", "cmd": "stage", "run": "IT-006-proxy-cb49292-1210-035757", "mode": "proxy"}
+{"t": "2026-12-10T03:58:06+01:00", "cmd": "stage", "run": "IT-006-proxy-d58b84f-1210-035803", "mode": "proxy"}
+{"t": "2026-12-10T03:58:13+01:00", "cmd": "stage", "run": "IT-006-proxy-cd273a7-1210-035811", "mode": "proxy"}
+{"t": "2026-12-10T03:58:24+01:00", "cmd": "stage", "run": "IT-006-proxy-2365347-1210-035819", "mode": "proxy"}
+{"t": "2026-12-10T03:58:35+01:00", "cmd": "stage", "run": "IT-006-proxy-4dd1669-1210-035833", "mode": "proxy"}
+{"t": "2026-12-10T03:58:39+01:00", "cmd": "stage", "run": "IT-006-proxy-8a9381c-1210-035837", "mode": "proxy"}
+{"t": "2026-12-10T03:58:45+01:00", "cmd": "stage", "run": "IT-006-proxy-1c97069-1210-035842", "mode": "proxy"}
+{"t": "2026-12-10T03:59:00+01:00", "cmd": "stage", "run": "IT-006-proxy-f290c0f-1210-035855", "mode": "proxy"}
+{"t": "2026-12-10T03:59:12+01:00", "cmd": "stage", "run": "IT-006-proxy-24aef00-1210-035909", "mode": "proxy"}
+{"t": "2026-12-10T03:59:23+01:00", "cmd": "stage", "run": "IT-006-proxy-620a194-1210-035920", "mode": "proxy"}
+{"t": "2026-12-10T03:59:33+01:00", "cmd": "stage", "run": "IT-006-proxy-9265f68-1210-035931", "mode": "proxy"}
+{"t": "2026-12-10T03:59:46+01:00", "cmd": "stage", "run": "IT-006-proxy-1fa4017-1210-035943", "mode": "proxy"}
+{"t": "2026-12-10T03:59:58+01:00", "cmd": "stage", "run": "IT-006-proxy-8bf6920-1210-035953", "mode": "proxy"}
+{"t": "2026-12-10T04:00:03+01:00", "cmd": "stage", "run": "IT-006-proxy-a1327f9-1210-040001", "mode": "proxy"}
+{"t": "2026-12-10T04:00:13+01:00", "cmd": "stage", "run": "IT-006-proxy-adf2742-1210-040008", "mode": "proxy"}
+{"t": "2026-12-10T04:00:32+01:00", "cmd": "stage", "run": "IT-006-proxy-d622eee-1210-040029", "mode": "proxy"}
+{"t": "2026-12-10T04:00:43+01:00", "cmd": "stage", "run": "IT-006-proxy-6c7e21e-1210-040040", "mode": "proxy"}
+{"t": "2026-12-10T04:00:49+01:00", "cmd": "stage", "run": "IT-006-proxy-8a664bc-1210-040045", "mode": "proxy"}
+{"t": "2026-12-10T04:01:10+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-10T06:02:50+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-10T06:21:24+01:00", "cmd": "hypo add", "id": "H-007"}
+{"t": "2026-12-10T07:14:22+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-10T09:48:42+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-10T09:52:08+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-10T09:55:37+01:00", "cmd": "ask", "id": "Q-011"}
+{"t": "2026-12-10T09:58:08+01:00", "cmd": "answer", "id": "Q-011"}
+{"t": "2026-12-10T10:00:06+01:00", "cmd": "stage", "run": "IT-006-proxy-5370849-1210-095937", "mode": "proxy"}
+{"t": "2026-12-10T10:02:00+01:00", "cmd": "stage", "run": "IT-006-proxy-656c16a-1210-100133", "mode": "proxy"}
+{"t": "2026-12-10T10:03:54+01:00", "cmd": "stage", "run": "IT-006-proxy-0345fe1-1210-100332", "mode": "proxy"}
+{"t": "2026-12-10T10:05:26+01:00", "cmd": "stage", "run": "IT-006-proxy-e2a93fc-1210-100502", "mode": "proxy"}
+{"t": "2026-12-10T10:06:43+01:00", "cmd": "stage", "run": "IT-006-proxy-d740df4-1210-100623", "mode": "proxy"}
+{"t": "2026-12-10T10:08:04+01:00", "cmd": "stage", "run": "IT-006-proxy-e859c40-1210-100748", "mode": "proxy"}
+{"t": "2026-12-10T10:09:04+01:00", "cmd": "stage", "run": "IT-006-proxy-0fd7d31-1210-100849", "mode": "proxy"}
+{"t": "2026-12-10T10:10:04+01:00", "cmd": "stage", "run": "IT-006-proxy-c3bc2e7-1210-100947", "mode": "proxy"}
+{"t": "2026-12-10T10:11:08+01:00", "cmd": "stage", "run": "IT-006-proxy-d0e6658-1210-101049", "mode": "proxy"}
+{"t": "2026-12-10T10:12:24+01:00", "cmd": "stage", "run": "IT-006-proxy-b5272fd-1210-101202", "mode": "proxy"}
+{"t": "2026-12-10T10:13:46+01:00", "cmd": "stage", "run": "IT-006-proxy-ce70d55-1210-101326", "mode": "proxy"}
+{"t": "2026-12-10T10:15:13+01:00", "cmd": "stage", "run": "IT-006-proxy-0ae1af1-1210-101459", "mode": "proxy"}
+{"t": "2026-12-10T10:16:21+01:00", "cmd": "stage", "run": "IT-006-proxy-6ffa5ea-1210-101603", "mode": "proxy"}
+{"t": "2026-12-10T10:17:32+01:00", "cmd": "stage", "run": "IT-006-proxy-d969298-1210-101709", "mode": "proxy"}
+{"t": "2026-12-10T10:19:09+01:00", "cmd": "stage", "run": "IT-006-proxy-083672f-1210-101836", "mode": "proxy"}
+{"t": "2026-12-10T10:20:26+01:00", "cmd": "stage", "run": "IT-006-proxy-4de04e5-1210-102005", "mode": "proxy"}
+{"t": "2026-12-10T10:21:31+01:00", "cmd": "stage", "run": "IT-006-proxy-15740f5-1210-102120", "mode": "proxy"}
+{"t": "2026-12-10T10:23:07+01:00", "cmd": "stage", "run": "IT-006-proxy-b896fc6-1210-102222", "mode": "proxy"}
+{"t": "2026-12-10T10:25:33+01:00", "cmd": "stage", "run": "IT-006-proxy-3a0b7eb-1210-102458", "mode": "proxy"}
+{"t": "2026-12-10T10:27:25+01:00", "cmd": "stage", "run": "IT-006-proxy-a9b4f39-1210-102645", "mode": "proxy"}
+{"t": "2026-12-10T10:29:01+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-10T10:29:17+01:00", "cmd": "answer", "id": "Q-011"}
+{"t": "2026-12-10T17:25:29+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-11T08:20:25+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-11T08:22:38+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-11T08:23:08+01:00", "cmd": "evaluate", "iteration": "IT-006", "cand": "IT-006-proxy-69ad3ee-1210-035719", "ref": "IT-000-full-62330da-1208-074802", "verdict": "INVALID"}
+{"t": "2026-12-11T08:23:44+01:00", "cmd": "note", "iteration": "IT-006"}
+{"t": "2026-12-11T08:26:41+01:00", "cmd": "review", "iteration": "IT-006", "verdict": "NEEDS_MORE"}
+{"t": "2026-12-11T08:27:00+01:00", "cmd": "ask", "id": "Q-012"}
+{"t": "2026-12-11T11:01:41+01:00", "cmd": "answer", "id": "Q-012"}
+{"t": "2026-12-11T11:02:17+01:00", "cmd": "ask", "id": "Q-013"}
+{"t": "2026-12-11T11:02:18+01:00", "cmd": "halt", "reason": "escalated"}
+{"t": "2026-12-11T11:03:18+01:00", "cmd": "answer", "id": "Q-013"}
+{"t": "2026-12-11T11:03:23+01:00", "cmd": "resume"}
+{"t": "2026-12-11T11:05:46+01:00", "cmd": "close", "iteration": "IT-006", "decision": "inconclusive"}
+{"t": "2026-12-11T11:05:57+01:00", "cmd": "open", "iteration": "IT-007"}
+{"t": "2026-12-11T11:07:12+01:00", "cmd": "stage", "run": "IT-007-proxy-bdeefef-1211-110704", "mode": "proxy"}
+{"t": "2026-12-11T14:25:20+01:00", "cmd": "note", "iteration": "IT-007"}
+{"t": "2026-12-11T14:26:07+01:00", "cmd": "close", "iteration": "IT-007", "decision": "accepted"}

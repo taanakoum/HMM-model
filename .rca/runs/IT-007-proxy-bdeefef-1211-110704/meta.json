@@ -1,0 +1,113 @@
+{
+ "run_id": "IT-007-proxy-bdeefef-1211-110704",
+ "iteration": "IT-007",
+ "mode": "proxy",
+ "commit": "bdeefef9a481d482cf94a0758680d66b27199842",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-007-proxy-bdeefef-1211-110704",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rwWF"
+  ],
+  "folds": [
+   0
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 4,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.09,
+ "caches": "extract",
+ "cache_note": "extraction-sensitive files changed since 62330dad40: ['wp09/paths.py']",
+ "justify": "IT-007: tests job must complete after test-isolation fix; A1rwWF fold 0 inner replays IT-006 (expect MAE 484.9)",
+ "jobs": {
+  "extract": "3068125",
+  "prepare": "3068126",
+  "tests": "3068127",
+  "train": "3068128",
+  "harvest": "3068129"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-11T11:07:12+01:00",
+ "submitted_epoch": 1796983632.6425037,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [],
+ "errors": [
+  {
+   "t": "2026-12-11T11:43:00+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-007-tests-3068127.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.357,
+ "wall_minutes": 196.9,
+ "_states": {
+  "extract": "COMPLETED",
+  "prepare": "COMPLETED",
+  "tests": "COMPLETED",
+  "train": "COMPLETED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [
+  "f256d78c7bff"
+ ],
+ "last_monitor": "2026-12-11T14:24:50+01:00 IT-007-proxy-bdeefef-1211-110704 [harvested] extract:COMPLETED, prepare:COMPLETED, tests:COMPLETED, train:COMPLETED, harvest:COMPLETED | fits 27/4 failed 1 | median fit 1192s | errors 1",
+ "progress": {
+  "done": 27,
+  "total": 4,
+  "failed": 1,
+  "started": 4,
+  "fit_wall_median_s": 1192.5,
+  "fit_wall_max_s": 1195,
+  "last_activity_epoch": 1796995447.9984348,
+  "eta_minutes": 0.0
+ },
+ "train_queue_minutes": 165.1,
+ "harvest": {
+  "mode": "proxy",
+  "finished": "2026-12-11T14:24:07+01:00",
+  "fits_ok_lines": 27,
+  "fits_failed": 1,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": "COMPLETED",
+ "finished_at": "2026-12-11T14:24:50+01:00"
+}

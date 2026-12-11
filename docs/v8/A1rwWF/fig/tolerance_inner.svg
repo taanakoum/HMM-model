@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="680" height="380" fill="white"/>
+<text x="340.0" y="16" text-anchor="middle" font-size="13" font-weight="bold">Late-life tolerance rates (inner, equal-tool, descriptive)</text>
+<text x="340.0" y="374" text-anchor="middle"></text>
+<text x="14" y="190.0" text-anchor="middle" transform="rotate(-90 14 190.0)">% of events</text>
+<line x1="60" x2="660" y1="340.0" y2="340.0" stroke="#e5e7eb"/><text x="56" y="344.0" text-anchor="end">0</text>
+<line x1="60" x2="660" y1="240.0" y2="240.0" stroke="#e5e7eb"/><text x="56" y="244.0" text-anchor="end">20</text>
+<line x1="60" x2="660" y1="140.0" y2="140.0" stroke="#e5e7eb"/><text x="56" y="144.0" text-anchor="end">40</text>
+<line x1="60" x2="660" y1="40.0" y2="40.0" stroke="#e5e7eb"/><text x="56" y="44.0" text-anchor="end">60</text>
+<rect x="60" y="40" width="600" height="300" fill="none" stroke="#9ca3af"/>
+<rect x="75.0" y="105.9" width="40.0" height="234.1" fill="#2563eb"><title>A1rwWF late: within 300 s: 46.8</title></rect>
+<rect x="225.0" y="43.8" width="40.0" height="296.2" fill="#2563eb"><title>A1rwWF late: within 10% T: 59.2</title></rect>
+<rect x="375.0" y="145.4" width="40.0" height="194.6" fill="#2563eb"><title>A1rwWF last 600: within 300 s: 38.9</title></rect>
+<rect x="525.0" y="36.4" width="40.0" height="303.6" fill="#2563eb"><title>A1rwWF last 600: e &gt; +300 s: 60.7</title></rect>
+<rect x="115.0" y="74.6" width="40.0" height="265.4" fill="#dc2626"><title>A1rwWF+M3 late: within 300 s: 53.1</title></rect>
+<rect x="265.0" y="23.9" width="40.0" height="316.1" fill="#dc2626"><title>A1rwWF+M3 late: within 10% T: 63.2</title></rect>
+<rect x="415.0" y="77.7" width="40.0" height="262.3" fill="#dc2626"><title>A1rwWF+M3 last 600: within 300 s: 52.5</title></rect>
+<rect x="565.0" y="119.9" width="40.0" height="220.1" fill="#dc2626"><title>A1rwWF+M3 last 600: e &gt; +300 s: 44</title></rect>
+<rect x="155.0" y="182.5" width="40.0" height="157.5" fill="#16a34a"><title>Elapsed late: within 300 s: 31.5</title></rect>
+<rect x="305.0" y="117.1" width="40.0" height="222.9" fill="#16a34a"><title>Elapsed late: within 10% T: 44.6</title></rect>
+<rect x="455.0" y="132.5" width="40.0" height="207.5" fill="#16a34a"><title>Elapsed last 600: within 300 s: 41.5</title></rect>
+<rect x="605.0" y="165.0" width="40.0" height="175.0" fill="#16a34a"><title>Elapsed last 600: e &gt; +300 s: 35</title></rect>
+<text x="135.0" y="354" text-anchor="middle">late: within 300 s</text>
+<text x="285.0" y="354" text-anchor="middle">late: within 10% T</text>
+<text x="435.0" y="354" text-anchor="middle">last 600: within 300 s</text>
+<text x="585.0" y="354" text-anchor="middle">last 600: e &gt; +300 s</text>
+<line x1="490" x2="508" y1="48" y2="48" stroke="#2563eb" stroke-width="2"/><text x="512" y="52">A1rwWF</text>
+<line x1="490" x2="508" y1="62" y2="62" stroke="#dc2626" stroke-width="2"/><text x="512" y="66">A1rwWF+M3</text>
+<line x1="490" x2="508" y1="76" y2="76" stroke="#16a34a" stroke-width="2"/><text x="512" y="80">Elapsed</text>
+</svg>

@@ -1,0 +1,147 @@
+{
+ "run_id": "IT-002-proxy-e51aeb0-1209-175449",
+ "iteration": "IT-002",
+ "mode": "proxy",
+ "commit": "e51aeb05a06540aae56bd333e14532269e503047",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-002-proxy-e51aeb0-1209-175449",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rwT"
+  ],
+  "folds": [
+   0,
+   1
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3",
+   "refit"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 10,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.17,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802",
+ "justify": "IT-002 fused final run: A1rwT folds 0,1 (inner + refit)",
+ "jobs": {
+  "prepare": "3051577",
+  "tests": "3051578",
+  "train": "3051579",
+  "harvest": "3051580"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-09T17:55:25+01:00",
+ "submitted_epoch": 1796835325.478555,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [
+  {
+   "t": "2026-12-09T18:26:29+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-002-tests-3051578.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-002-proxy-e51aeb0-1209-175449/tests/unit/test_wp09.py\", line 240, in test_hub_snapshot_verifies_every_file |     self.assertTrue(paths.hub_snapshot(kind).is_dir()) |                     ^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-002-proxy-e51aeb0-1209-175449/wp09/paths.py\", line 123, in hub_snapshot |     raise ValueError(f\"{f} differs from the audited checkpoint bytes\") | ValueError: /gpfs/workdir/alakoummo/hf_cache/hub/models--paris-noah--Mantis-8M/snapshots/bc7d5ab40c02133386a28e2c127f35c17c86901d/config.json differs from the audited checkpoint bytes |  | ====================================================================== | ERROR: test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes (test_wp09.RucheEncoders.test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes) | ---------------------------------------------------------------------- | Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-002-proxy-e51aeb0-1209-175449/tests/unit/test_wp09.py\", line 258, in test_prefetch_requests_exact_pinned_files_and_r..."
+  },
+  {
+   "t": "2026-12-09T18:26:29+01:00",
+   "kind": "cache/encoder checksum mismatch",
+   "log": "rca-it-002-tests-3051578.out",
+   "line": "raise ValueError(f\"{f} differs from the audited checkpoint bytes\")",
+   "context": ""
+  },
+  {
+   "t": "2026-12-09T18:26:29+01:00",
+   "kind": "cache/encoder checksum mismatch",
+   "log": "rca-it-002-tests-3051578.out",
+   "line": "ValueError: /gpfs/workdir/alakoummo/hf_cache/hub/models--paris-noah--Mantis-8M/snapshots/bc7d5ab40c02133386a28e2c127f35c17c86901d/config.json differs from the audited checkpoint bytes",
+   "context": ""
+  },
+  {
+   "t": "2026-12-09T18:26:30+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-002-tests-3051578.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  },
+  {
+   "t": "2026-12-09T18:26:30+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-002-tests-3051578.out",
+   "line": "FAILED (failures=2, errors=2, skipped=4)",
+   "context": ""
+  },
+  {
+   "t": "2026-12-09T18:46:25+01:00",
+   "kind": "job cancelled",
+   "log": "rca-it-002-proxy-3051579_0.out",
+   "line": "[2026-12-09T18:46:07.576] error: *** JOB 3051579 ON ruche-gpu17 CANCELLED AT 2026-12-09T18:46:07 DUE to SIGNAL Terminated ***",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.391,
+ "wall_minutes": 50.7,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [
+  "01ee83c813af",
+  "2260b4868a84",
+  "628511a06fda",
+  "79496a54d008",
+  "dc5541db1572",
+  "f9de23fe2656"
+ ],
+ "last_monitor": "2026-12-09T18:46:25+01:00 IT-002-proxy-e51aeb0-1209-175449 [failed] prepare:COMPLETED, tests:FAILED, train:FAILED, harvest:FAILED | fits 23/10 failed 2 | errors 6",
+ "progress": {
+  "done": 23,
+  "total": 10,
+  "failed": 2,
+  "started": 8,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796838367.587311,
+  "eta_minutes": null
+ },
+ "train_queue_minutes": 27.2,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-09T18:46:25+01:00"
+}

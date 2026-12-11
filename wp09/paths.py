@@ -7,7 +7,8 @@ wp07_repair.inputs derives ROOT from OUT.parents[1].
 
 Release overlay (configs/wp09.json "release_overlay", owner's decisions 2026-12-07): when set, Release.read
 serves pinned replacements for a dataset's inputs.json (events extended past the old closure, IT-001) and
-targets.json (wear-threshold labels, IT-000), with integrity checks; nothing else is overlaid.
+targets.json (wear-threshold labels, IT-000) and, per dataset, folds.json (leave-one-tool-out protocol,
+IT-004), with integrity checks; nothing else is overlaid.
 """
 
 import json
@@ -18,7 +19,7 @@ LABELSETS = ROOT / "labelsets"
 _RELEASE_READ = Release.read  # the reviewed, hash-locked reader (kept for everything not overlaid)
 
 
-OVERLAY_FILES = ("inputs.json", "targets.json")
+OVERLAY_FILES = ("inputs.json", "targets.json", "folds.json")  # folds.json: leave-one-tool-out protocol (IT-004)
 
 
 def release_overlay():
@@ -28,7 +29,8 @@ def release_overlay():
     SHA-256 pinned in the config and frozen by wp09.freeze. Integrity is checked at every read:
       inputs  - every release event is present and byte-identical; only later events of the same tools are added;
       targets - one landmark row per (overlaid) input event, in order, and the release's tools.
-    Folds, native index, features and scoring code are untouched."""
+    folds  - every release tool tested once, partitions, 4 inner rotations (check_folds).
+    Native index, features and scoring code are untouched."""
     spec = json.loads((ROOT / "configs/wp09.json").read_bytes()).get("release_overlay") or {}
     out = {}
     for ds, files in spec.items():
@@ -37,7 +39,8 @@ def release_overlay():
         for fname, s in files.items():
             if fname not in OVERLAY_FILES:
                 raise ValueError(f"release_overlay may only replace {OVERLAY_FILES}, not {fname}")
-            out[f"{ds}/{CLOCK[ds]}/{fname}"] = (ROOT / s["file"], s["sha256"])
+            key = f"{ds}/{fname}" if fname == "folds.json" else f"{ds}/{CLOCK[ds]}/{fname}"  # folds are per dataset
+            out[key] = (ROOT / s["file"], s["sha256"])
     return out
 
 
@@ -52,7 +55,9 @@ def _read_with_overlay(self, name):
         raise ValueError(f"Overlay {path} differs from its pinned SHA-256 in configs/wp09.json")
     content = json.loads(path.read_bytes())["content"]
     release = _RELEASE_READ(self, name)
-    if name.endswith("inputs.json"):
+    if name.endswith("folds.json"):
+        check_folds(content, release, path)
+    elif name.endswith("inputs.json"):
         mine = {e["event_id"]: e for e in content}
         if any(mine.get(e["event_id"]) != e for e in release) or {e["tool"] for e in content} != {e["tool"] for e in release}:
             raise ValueError(f"Overlay {path} changes or drops release events (only later events may be added)")
@@ -62,6 +67,20 @@ def _read_with_overlay(self, name):
                 or sorted(t["tool"] for t in content["tails"]) != sorted(t["tool"] for t in release["tails"]):
             raise ValueError(f"Overlay {path} does not give one landmark per input event for the release's tools")
     return content
+
+
+def check_folds(content, release, path):
+    """IT-004 folds overlay: the same tools as the release, each tested exactly once, train/test a partition in
+    every fold, and 4 inner rotations whose validation tools are outer-training tools (score.py reads 4)."""
+    tools = sorted({u for f in release for u in f["test"]})
+    if sorted(u for f in content for u in f["test"]) != tools:
+        raise ValueError(f"Folds overlay {path}: each release tool must be tested exactly once")
+    for f in content:
+        if set(f["train"]) | set(f["test"]) != set(tools) or set(f["train"]) & set(f["test"]):
+            raise ValueError(f"Folds overlay {path}: fold {f.get('fold')} does not partition the tools")
+        if len(f["inner"]) != 4 or any(not r["validation"] or not set(r["validation"]) <= set(f["train"])
+                                       for r in f["inner"]):
+            raise ValueError(f"Folds overlay {path}: fold {f.get('fold')} needs 4 inner rotations inside its training tools")
 
 
 def wear_readings(ds):

@@ -1,0 +1,9 @@
+{"t": "2026-12-10T10:25:33+01:00", "event": "submitted", "jobs": {"extract": "3059265", "prepare": "3059266", "tests": "3059267", "train": "3059268", "harvest": "3059269"}}
+{"t": "2026-12-10T17:22:23+01:00", "event": "state", "job": "extract", "frm": null, "to": "COMPLETED", "tasks": {"3059265": "COMPLETED"}}
+{"t": "2026-12-10T17:22:23+01:00", "event": "state", "job": "prepare", "frm": null, "to": "COMPLETED", "tasks": {"3059266": "COMPLETED"}}
+{"t": "2026-12-10T17:22:23+01:00", "event": "state", "job": "tests", "frm": null, "to": "FAILED", "tasks": {"3059267": "CANCELLED"}}
+{"t": "2026-12-10T17:22:23+01:00", "event": "state", "job": "train", "frm": null, "to": "PENDING", "tasks": {"3059268_[0]": "PENDING"}}
+{"t": "2026-12-10T17:22:23+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3059269": "PENDING"}}
+{"t": "2026-12-10T17:24:55+01:00", "event": "state", "job": "train", "frm": "PENDING", "to": "FAILED", "tasks": {"3059268_[0]": "CANCELLED"}}
+{"t": "2026-12-10T17:24:55+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "FAILED", "tasks": {"3059269": "CANCELLED"}}
+{"t": "2026-12-10T17:24:56+01:00", "event": "finished", "status": "failed", "gpu_hours": 0.0, "wall_minutes": 419.1}

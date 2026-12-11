@@ -1,0 +1,101 @@
+{
+ "run_id": "IT-006-proxy-d58b84f-1210-035803",
+ "iteration": "IT-006",
+ "mode": "proxy",
+ "commit": "d58b84f1e3d789fbad19b8854e6a6bcfc1d8b318",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-006-proxy-d58b84f-1210-035803",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rw",
+   "A1rwW",
+   "A1rwWF"
+  ],
+  "folds": [
+   1
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "refit"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 3,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.09,
+ "caches": "extract",
+ "cache_note": "extraction-sensitive files changed since 62330dad40: ['wp09/paths.py']",
+ "justify": "IT-006 v8 fold 1 refit: A1rwW, A1rwWF vs same-protocol reference A1rw",
+ "jobs": {
+  "extract": "3056875",
+  "prepare": "3056876",
+  "tests": "3056877",
+  "train": "3056878",
+  "harvest": "3056879"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-10T03:58:06+01:00",
+ "submitted_epoch": 1796871486.8011572,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [],
+ "errors": [
+  {
+   "t": "2026-12-10T07:14:32+01:00",
+   "kind": "job cancelled",
+   "log": "rca-it-006-proxy-3056878_0.out",
+   "line": "[2026-12-10T07:14:11.425] error: *** JOB 3056878 ON ruche-gpu12 CANCELLED AT 2026-12-10T07:14:11 DUE to SIGNAL Terminated ***",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.01,
+ "wall_minutes": 196.1,
+ "_states": {
+  "extract": "COMPLETED",
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [
+  "6aed6f0994e6"
+ ],
+ "last_monitor": "2026-12-10T07:14:32+01:00 IT-006-proxy-d58b84f-1210-035803 [failed] extract:COMPLETED, prepare:COMPLETED, tests:FAILED, train:FAILED, harvest:FAILED | fits 0/3 failed 0 | errors 1",
+ "progress": {
+  "done": 0,
+  "total": 3,
+  "failed": 0,
+  "started": 0,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796883251.4282289,
+  "eta_minutes": null
+ },
+ "train_queue_minutes": 195.5,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-10T07:14:32+01:00"
+}

@@ -1,0 +1,96 @@
+{
+ "run_id": "IT-002-proxy-e7163e2-1209-181901",
+ "iteration": "IT-002",
+ "mode": "proxy",
+ "commit": "e7163e29b3555b988de1595f8cf8c281b861389d",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-002-proxy-e7163e2-1209-181901",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rwTC"
+  ],
+  "folds": [
+   4
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3",
+   "refit"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 5,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.09,
+ "caches": "linked",
+ "cache_note": "caches linked from /gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802",
+ "justify": "IT-002 fused final run: A1rwTC folds 4 (inner + refit)",
+ "jobs": {
+  "prepare": "3051818",
+  "tests": "3051819",
+  "train": "3051820",
+  "harvest": "3051821"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-09T18:19:35+01:00",
+ "submitted_epoch": 1796836775.0377476,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [
+  "artifacts/wp09-descriptors",
+  "artifacts/wp09-multimodal",
+  "artifacts/wp09-mantis",
+  "artifacts/wp09-features.json"
+ ],
+ "errors": [],
+ "gpu_hours": 0.0,
+ "wall_minutes": 26.6,
+ "_states": {
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [],
+ "last_monitor": "2026-12-09T18:46:26+01:00 IT-002-proxy-e7163e2-1209-181901 [failed] prepare:COMPLETED, tests:FAILED, train:FAILED, harvest:FAILED | fits 0/5 failed 0",
+ "progress": {
+  "done": 0,
+  "total": 5,
+  "failed": 0,
+  "started": 0,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796837538.7602804,
+  "eta_minutes": null
+ },
+ "train_queue_minutes": null,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-09T18:46:26+01:00"
+}

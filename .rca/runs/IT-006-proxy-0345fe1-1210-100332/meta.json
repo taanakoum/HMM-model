@@ -1,0 +1,94 @@
+{
+ "run_id": "IT-006-proxy-0345fe1-1210-100332",
+ "iteration": "IT-006",
+ "mode": "proxy",
+ "commit": "0345fe177b63fab64594ccf16487f9dadb740465",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-006-proxy-0345fe1-1210-100332",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rw",
+   "A1rwW"
+  ],
+  "folds": [
+   1
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3",
+   "refit"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 10,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.17,
+ "caches": "extract",
+ "cache_note": "extraction-sensitive files changed since 62330dad40: ['wp09/paths.py']",
+ "justify": "IT-006 v8 fold 1 refit-capable run A (A1rw,A1rwW) for the owner-authorised outer read; GPU limit overridden by the owner 2026-12-10",
+ "jobs": {
+  "extract": "3059000",
+  "prepare": "3059001",
+  "tests": "3059002",
+  "train": "3059003",
+  "harvest": "3059004"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-10T10:03:54+01:00",
+ "submitted_epoch": 1796893434.193351,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [],
+ "errors": [],
+ "gpu_hours": 0.0,
+ "wall_minutes": 440.7,
+ "_states": {
+  "extract": "COMPLETED",
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [],
+ "last_monitor": "2026-12-10T17:24:52+01:00 IT-006-proxy-0345fe1-1210-100332 [failed] extract:COMPLETED, prepare:COMPLETED, tests:FAILED, train:FAILED, harvest:FAILED | fits 0/10 failed 0",
+ "progress": {
+  "done": 0,
+  "total": 10,
+  "failed": 0,
+  "started": 0,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796895810.5127144,
+  "eta_minutes": null
+ },
+ "train_queue_minutes": null,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-10T17:24:52+01:00"
+}

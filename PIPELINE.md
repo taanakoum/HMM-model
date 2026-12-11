@@ -260,3 +260,26 @@ The encoders (Mantis-8M, DINOv2-small 22M, Qwen3-Embedding 0.6B) are frozen and 
 - **Result:** an epoch takes well under a second, and a fit at most 230 epochs.
 
 The data are small relative to the parameter count: about 300k parameters against 5–8 independent lifetimes per fit. Early stopping on a separate monitor tool, weight decay, dropout, the outage curriculum and equal tool weighting are what keep this honest. The learning curve study measures how far the data limit the model.
+
+### 7.3 Protocol v8: leave one tool out, and the wear-rate arms (RCA IT-005/IT-006, owner decision 2026-12-09)
+
+**Why.** Root cause H-006 (`docs/final/ROOT_CAUSE.md`): the model cannot tell a fast-wearing tool from a slow one, so every forecast regresses toward the fleet's mean life. The per-tool bias explains about half of the squared error, and the outer bias falls with the true life at r = −0.97. With 8 training tools per fold the fleet spread of lives is thin. Leaving one tool out gives 9 training tools and 10 single-tool test folds.
+
+**Splits (v8).** The folds are served through a release overlay of `folds.json` (`labelsets/nonastreda-loto-v1/folds.json`, sha-checked by `wp09/paths.check_folds`):
+- **Outer folds:** 10 outer folds, each with 1 test tool (fold → tool: 0 T9, 1 T10, 2 T3, 3 T2, 4 T6, 5 T4, 6 T1, 7 T7, 8 T5, 9 T8).
+- **Inner rotations:** 4 per fold. Each has 1 validation tool, 1 monitor tool and 7 fit tools.
+- **Refit:** trains on all 9 training tools.
+
+v8 is a new registered protocol. Its results are not comparable with v7 numbers, so every v8 comparison includes the same-folds reference arm A1rw.
+
+**Arms.**
+- **A1rw:** the v7 reference arm (A1r + wear auxiliary + wear sensor), run on the v8 folds.
+- **A1rwW:** A1rw plus the wear-rate pathway:
+  - **Wear increments:** a Huber term on consecutive measured-wear differences, in the wear auxiliary and in the wear sensor.
+  - **Causal wear state** (`wp09/wear_state.py`): online forgetting least squares on the frozen wear head. It gives a level, a rate shrunk toward the fleet rate, a time-to-110 µm and a learned cumulative damage. The 5 descriptors enter the trunk through zero-initialised columns, and shift the HMM conditions through a zero-initialised map, so transitions speed up for fast-wearing tools.
+  - **Wear-defined stages:** the 4 HMM stages are banded by the fit tools' wear quartiles below 110 µm, with a `−log D[band]` loss in the hmm and joint phases.
+  - **Text fix:** report text is fused independently, so cross-attention runs only when ≥ 2 modalities are fresh.
+  - **Photo age weighting:** carried (not fresh) modalities are down-weighted by their age, with a learned time constant (initially 1740 s).
+- **A1rwWF:** A1rwW plus the learned recursive life filter (`wp09/life_filter.py`, §3 notes). It is a trainable version of the post-hoc M3 clock filter.
+
+**Decision rule (pre-declared).** An arm beats A1rw if it improves the inner equal-tool MAE by ≥ 20 s and improves ≥ 6 of the 10 tools. The outer read of IT-005/IT-006 is a counted test peek, authorised by the owner.

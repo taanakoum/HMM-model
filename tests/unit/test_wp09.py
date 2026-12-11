@@ -19,6 +19,8 @@ class Scopes(unittest.TestCase):
         for ds in ("nonastreda", "matwi"):
             units = paths.all_units(ds)
             folds = rel.read(f"{ds}/folds.json")
+            loto = f"{ds}/folds.json" in paths.RELEASE_OVERLAY  # IT-004 leave-one-tool-out protocol (owner, Q-009)
+            validated = {u: 0 for u in units}
             for k, f in enumerate(folds):
                 seen = []
                 for role in train.ROLES:
@@ -34,8 +36,21 @@ class Scopes(unittest.TestCase):
                         self.assertFalse(set(sp["fit"] + sp["monitor"] + sp["predict"]) & set(f["test"]))
                         self.assertEqual(sp, train.roles_split(ds, k, f, role))  # deterministic
                         seen += sp["predict"]
-                self.assertEqual(sorted(seen), sorted(f["train"]))  # each training tool OOF once
+                        for u in sp["predict"]:
+                            validated[u] += 1
+                if loto:  # one test tool; 4 inner rotations validating one distinct training tool each; fit on 7
+                    self.assertEqual(len(f["test"]), 1)
+                    self.assertEqual(len(seen), 4)
+                    self.assertEqual(len(set(seen)), 4)
+                    self.assertTrue(set(seen) <= set(f["train"]))
+                    for role in train.ROLES[:4]:
+                        self.assertEqual(len(train.roles_split(ds, k, f, role)["fit"]), len(units) - 3)
+                else:
+                    self.assertEqual(sorted(seen), sorted(f["train"]))  # each training tool OOF once
             self.assertEqual(sorted(u for f in folds for u in f["test"]), units)
+            if loto:  # every tool is an inner validation tool equally often (4 times over the 10 folds)
+                self.assertEqual(set(validated.values()), {4})
+                self.assertEqual(len(folds), len(units))
 
     def test_all_tool_release_only_changes_scope(self):
         a, b = Release(), paths.AllToolRelease()
@@ -54,8 +69,19 @@ class Packing(unittest.TestCase):
         # run datasets x 5 folds x (A0, A1, A1r, A1rw, A2), + MATWI-only A1c x 5 folds when MATWI is in the run, per
         # seed (A1rw registered 2026-12-07, IT-002: A1r + training-only wear target)
         run = train.P["run_datasets"]
-        self.assertEqual(len(cs), (len(run) * 5 * 5 + 5 * ("matwi" in run)) * len(train.P["seeds"]))
-        self.assertEqual(sum(c[2] == "A1rw" for c in cs), len(run) * 5 * len(train.P["seeds"]))
+        # (A1rwT, A1rwTC registered 2026-12-09, IT-002 fused run: A1rw + clock-consistency/late terms [+ carry-forward];
+        #  A1rwC, A1rwCL registered 2026-12-09, IT-003: carry-forward [+ light terms];
+        #  A1rwW registered 2026-12-09, IT-004: combined wear-rate arm; v8 protocol: 10 leave-one-tool-out folds)
+        nf = len(train.P["outer_folds"])
+        self.assertEqual(nf, 10)
+        self.assertEqual(len(cs), (len(run) * nf * 11 + nf * ("matwi" in run)) * len(train.P["seeds"]))  # + A1rwWF (IT-005)
+        self.assertEqual(sum(c[2] == "A1rw" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwT" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwTC" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwC" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwCL" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwW" for c in cs), len(run) * nf * len(train.P["seeds"]))
+        self.assertEqual(sum(c[2] == "A1rwWF" for c in cs), len(run) * nf * len(train.P["seeds"]))
         self.assertEqual(train.P["seeds"], [0])  # user-authorized single-seed run (configs/wp09.json)
 
     def test_per_config_plan_puts_one_configuration_per_element(self):
@@ -179,12 +205,21 @@ class ReviewFixes(unittest.TestCase):
     """reviews/WP09-review-01.md findings 1 and 2."""
 
     def test_per_fit_lock_is_exclusive(self):
+        # IT-007: pin the caller's SLURM task so the test means the same inside a SLURM job (where both calls would
+        # otherwise share one task and acquire() rightly lets a requeued element reclaim its own lock).
         dest = Path(tempfile.mkdtemp()) / "x" / "inner0.json"
-        first = train.acquire(dest)
+        with mock.patch.object(train, "slurm_task", return_value="100_0"):
+            first = train.acquire(dest)
         self.assertIsNotNone(first)
-        self.assertIsNone(train.acquire(dest))  # a second process cannot take it
+        with mock.patch.object(train, "slurm_task", return_value="100_1"):
+            self.assertIsNone(train.acquire(dest))  # a second process cannot take it
+        with mock.patch.object(train, "slurm_task", return_value="-"):
+            self.assertIsNone(train.acquire(dest))  # nor can a process outside SLURM
+        with mock.patch.object(train, "slurm_task", return_value="100_0"):
+            self.assertIsNotNone(train.acquire(dest))  # the same (requeued) array element reclaims it
         first.unlink()
-        self.assertIsNotNone(train.acquire(dest))
+        with mock.patch.object(train, "slurm_task", return_value="100_1"):
+            self.assertIsNotNone(train.acquire(dest))
 
     def test_inner_results_from_another_freeze_are_rejected(self):
         tmp = Path(tempfile.mkdtemp())
@@ -214,6 +249,18 @@ class ReviewFixes(unittest.TestCase):
 class RucheEncoders(unittest.TestCase):
     """Encoders are fetched on the Ruche login node and verified against audited checksums."""
 
+    @staticmethod
+    @__import__("contextlib").contextmanager
+    def _only_hf_home(home):
+        """IT-007: point the hub at the fake cache through HF_HOME alone. slurm/env.sh also exports HF_HUB_CACHE,
+        which paths.hub_snapshot reads first, so inside a SLURM job the fake digests were compared with the real
+        encoder files."""
+        import os
+
+        with mock.patch.dict("os.environ", {"HF_HOME": str(home)}):
+            os.environ.pop("HF_HUB_CACHE", None)  # restored when patch.dict exits
+            yield
+
     def _fake_cache(self, corrupt=None):
         home = Path(tempfile.mkdtemp())
         spec = json.loads(paths.ENCODERS.read_bytes())["encoders"]
@@ -232,14 +279,14 @@ class RucheEncoders(unittest.TestCase):
 
     def test_hub_snapshot_verifies_every_file(self):
         home, cfg = self._fake_cache()
-        with mock.patch.dict("os.environ", {"HF_HOME": str(home)}), mock.patch.object(paths, "ENCODERS", cfg):
+        with self._only_hf_home(home), mock.patch.object(paths, "ENCODERS", cfg):
             for kind in ("force", "image", "text"):
                 self.assertTrue(paths.hub_snapshot(kind).is_dir())
         home, cfg = self._fake_cache(corrupt=("text", "model.safetensors"))
-        with mock.patch.dict("os.environ", {"HF_HOME": str(home)}), mock.patch.object(paths, "ENCODERS", cfg):
+        with self._only_hf_home(home), mock.patch.object(paths, "ENCODERS", cfg):
             with self.assertRaises(ValueError):
                 paths.hub_snapshot("text")
-        with mock.patch.dict("os.environ", {"HF_HOME": str(Path(tempfile.mkdtemp()))}):
+        with self._only_hf_home(Path(tempfile.mkdtemp())):
             with self.assertRaises(FileNotFoundError):
                 paths.hub_snapshot("force")
 
@@ -249,7 +296,7 @@ class RucheEncoders(unittest.TestCase):
         home, cfg = self._fake_cache()
         calls = []
         fake_hub = mock.MagicMock(hf_hub_download=lambda **kw: calls.append(kw))
-        with mock.patch.dict("sys.modules", {"huggingface_hub": fake_hub}),                 mock.patch.dict("os.environ", {"HF_HOME": str(home)}, clear=False), mock.patch.object(paths, "ENCODERS", cfg):
+        with mock.patch.dict("sys.modules", {"huggingface_hub": fake_hub}),                 self._only_hf_home(home), mock.patch.object(paths, "ENCODERS", cfg):
             import os
             os.environ.pop("SLURM_JOB_ID", None)
             prefetch.main()

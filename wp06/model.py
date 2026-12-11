@@ -1,6 +1,6 @@
 """Endpoint-anchored neural and first-passage remaining-life forecasts in seconds."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -45,10 +45,12 @@ class Stream:
 
 class Integrated(nn.Module):
     def __init__(
-        self, mean_lifetime, fallback, arm="F1", regimes=3, *, source_components=None
+        self, mean_lifetime, fallback, arm="F1", regimes=3, *, source_components=None, extra=0
     ):
         super().__init__()
         self.fallback = fallback
+        self.wear_state = None  # IT-004: optional wp09.wear_state.WearState (set after construction)
+        self.life_filter = None  # IT-005: optional wp09.life_filter.LifeFilter (set after construction)
         if source_components is None:
             self.fusion = Fusion(arm)
             status = json.loads((OUT.parents[1] / "status/WP05.json").read_bytes())
@@ -69,8 +71,11 @@ class Integrated(nn.Module):
         self.fusion.requires_grad_(False).eval()
         self.hmm = FactorialHMM(CoreConfig(regimes=regimes), mean_lifetime)
         self.trunk = nn.Sequential(
-            nn.Linear(139, 64), nn.GELU(), nn.Dropout(0.1)
+            nn.Linear(139 + extra, 64), nn.GELU(), nn.Dropout(0.1)
         ).double()
+        if extra:  # IT-004: extra wear-state inputs start with zero weight (the registered trunk at init)
+            with torch.no_grad():
+                self.trunk[0].weight[:, 139:] = 0
         self.heads = nn.ModuleList(nn.Linear(64, 2).double() for _ in range(4))
 
     def train(self, mode=True):
@@ -103,17 +108,29 @@ class Integrated(nn.Module):
             f["fresh"],
             b.get("object_count", f["fresh"].sum(-1)),
         )
-        return (
+        encoded = (
             project(self.map, f["h"], f["active"]),
             pkt,
             ci,
             torch.diff(times, prepend=torch.full_like(times[:, :1], previous_time)),
             valid,
             f["readout_history"],
-        ), f["stream"]
+        )
+        if self.wear_state is not None:  # IT-004: inputs of the causal wear-state descriptors
+            if stream is not None:
+                raise NotImplementedError("wear-state descriptors need whole causal sequences, not streaming steps")
+            encoded = encoded + (f["h"], times, f["active"])
+        return encoded, f["stream"]
 
     def predict(self, encoded, prior=None):
-        z, p, ci, dt, valid, history = encoded
+        z, p, ci, dt, valid, history = encoded[:6]
+        desc = None
+        if len(encoded) > 6:  # IT-004: wear-state descriptors shift the transition conditions and feed the trunk
+            desc = self.wear_state(*encoded[6:8], valid, encoded[8])
+            shift = self.wear_state.to_cond(desc)
+            ci = ci + shift.to(ci.dtype)
+            p = replace(p, conditions=p.conditions + shift.to(p.conditions.dtype))
+            history = torch.cat((history.double(), desc), -1)
         filtered, d, o, reg = self.hmm(z, p, ci, dt, valid, prior=prior)
         cfg = self.hmm.config
         e = self.hmm.o_embed.weight.expand(*valid.shape, -1, -1)
@@ -136,6 +153,12 @@ class Integrated(nn.Module):
         q = self.hmm.generator(p.conditions)
         t = q[..., :-1, :-1]
         stage = torch.linalg.solve(-t, torch.ones_like(mu).unsqueeze(-1)).squeeze(-1)
+        gain = None
+        if self.life_filter is not None:  # IT-005: learned recursive life filter; mixture shifted in log space
+            raw_mean = 100 * (lg.exp() * (mu + sd.square() / 2).exp()).sum(-1)
+            raw_var = 10000 * (lg.exp() * (2 * mu + 2 * sd.square()).exp()).sum(-1) - raw_mean.square()
+            filt, gain = self.life_filter(raw_mean, raw_var, lg.exp(), p.fresh, dt, valid, desc)
+            mu = mu + (filt / raw_mean.clamp_min(1e-6)).log()[..., None]
         mean = 100 * (lg.exp() * (mu + sd.square() / 2).exp()).sum(-1)
         second = 10000 * (lg.exp() * (2 * mu + 2 * sd.square()).exp()).sum(-1)
         return dict(
@@ -151,7 +174,7 @@ class Integrated(nn.Module):
             passage_mean=100 * (lg.exp() * stage).sum(-1),
             q=q,
             regularizer=reg,
-        )
+        ) | ({} if gain is None else dict(life_gain=gain))
 
     def forward_sequence(self, inputs):
         return self.predict(self.encode(inputs))
@@ -219,8 +242,14 @@ class Integrated(nn.Module):
 
 
 def objective(
-    out, remaining, mask, gap, phase, endpoint_kind="exact", lower_s=None, upper_s=None
+    out, remaining, mask, gap, phase, endpoint_kind="exact", lower_s=None, upper_s=None,
+    consistency=0.0, late=0.0, late_s=600.0,
 ):
+    """consistency, late (IT-002 fused run; 0 = registered objective):
+    consistency * Huber of the change in point error between consecutive labelled events of a tool. Because the true
+    RUL falls exactly with the clock (y_t = y_{t-1} - dtau), this equals Huber(yhat_t - yhat_{t-1} + dtau): it
+    penalises forecasts that move against the RUL clock (jitter and compression toward mid-life RUL).
+    late * Huber of the overestimation max(0, yhat - y) on events with y <= late_s: asymmetric late-life penalty."""
     f = out["filtered"]
     valid = f.valid
     lengths = valid.sum(1)
@@ -274,8 +303,36 @@ def objective(
         if eligible.any()
         else out["mu"].sum() * 0
     )
+    if consistency or late:
+        expert = expert + extra_terms(out["mean"] / 100, y, keep, consistency, late, late_s / 100)
     hmm = obs + endpoint + 1e-4 * out["regularizer"]
     return {"hmm": hmm, "expert": expert, "joint": hmm + expert}[phase], obs + endpoint
+
+
+def extra_terms(mean, y, keep, consistency, late, late_scaled):
+    """Per-tool means of the clock-consistency and late-overestimation terms (scaled units: 100 s), averaged over
+    tools that have the terms. mean, y: [B, N]; keep: labelled events."""
+    total = mean.sum() * 0
+    e = mean - y
+    if consistency:
+        n = keep.shape[1]
+        idx = torch.arange(n, device=keep.device).expand_as(keep)
+        last = torch.where(keep, idx, -1).cummax(1).values
+        prev = F.pad(last[:, :-1], (1, 0), value=-1)
+        pair = keep & (prev >= 0)
+        d = e - torch.gather(e, 1, prev.clamp_min(0))
+        c = F.huber_loss(d, torch.zeros_like(d), reduction="none")
+        cnt = pair.sum(1)
+        if (cnt > 0).any():
+            total = total + consistency * (torch.where(pair, c, 0.0).sum(1) / cnt.clamp_min(1))[cnt > 0].mean()
+    if late:
+        near = keep & (y <= late_scaled)
+        over = F.relu(e)
+        c = F.huber_loss(over, torch.zeros_like(over), reduction="none")
+        cnt = near.sum(1)
+        if (cnt > 0).any():
+            total = total + late * (torch.where(near, c, 0.0).sum(1) / cnt.clamp_min(1))[cnt > 0].mean()
+    return total
 
 
 def passage_summary(gamma, q, horizon_s=100.0):

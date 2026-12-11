@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="680" height="380" fill="white"/>
+<text x="340.0" y="16" text-anchor="middle" font-size="13" font-weight="bold">90% interval coverage by stage (outer)</text>
+<text x="340.0" y="374" text-anchor="middle"></text>
+<text x="14" y="190.0" text-anchor="middle" transform="rotate(-90 14 190.0)">%</text>
+<line x1="60" x2="660" y1="340.0" y2="340.0" stroke="#e5e7eb"/><text x="56" y="344.0" text-anchor="end">0</text>
+<line x1="60" x2="660" y1="265.0" y2="265.0" stroke="#e5e7eb"/><text x="56" y="269.0" text-anchor="end">20</text>
+<line x1="60" x2="660" y1="190.0" y2="190.0" stroke="#e5e7eb"/><text x="56" y="194.0" text-anchor="end">40</text>
+<line x1="60" x2="660" y1="115.0" y2="115.0" stroke="#e5e7eb"/><text x="56" y="119.0" text-anchor="end">60</text>
+<line x1="60" x2="660" y1="40.0" y2="40.0" stroke="#e5e7eb"/><text x="56" y="44.0" text-anchor="end">80</text>
+<rect x="60" y="40" width="600" height="300" fill="none" stroke="#9ca3af"/>
+<rect x="75.0" y="-28.6" width="30.0" height="368.6" fill="#2563eb"><title>A1rwWF q05-q95 (raw) first third: 98.3</title></rect>
+<rect x="225.0" y="-26.6" width="30.0" height="366.6" fill="#2563eb"><title>A1rwWF q05-q95 (raw) middle third: 97.8</title></rect>
+<rect x="375.0" y="45.2" width="30.0" height="294.8" fill="#2563eb"><title>A1rwWF q05-q95 (raw) last third: 78.6</title></rect>
+<rect x="525.0" y="58.8" width="30.0" height="281.2" fill="#2563eb"><title>A1rwWF q05-q95 (raw) last 600 s: 75</title></rect>
+<rect x="105.0" y="11.5" width="30.0" height="328.5" fill="#dc2626"><title>A1rwWF conformal (inner-fitted) first third: 87.6</title></rect>
+<rect x="255.0" y="12.5" width="30.0" height="327.5" fill="#dc2626"><title>A1rwWF conformal (inner-fitted) middle third: 87.3</title></rect>
+<rect x="405.0" y="89.6" width="30.0" height="250.4" fill="#dc2626"><title>A1rwWF conformal (inner-fitted) last third: 66.8</title></rect>
+<rect x="555.0" y="110.4" width="30.0" height="229.6" fill="#dc2626"><title>A1rwWF conformal (inner-fitted) last 600 s: 61.2</title></rect>
+<rect x="135.0" y="3.4" width="30.0" height="336.6" fill="#16a34a"><title>A1rwWF+M3 conformal (inner-fitted) first third: 89.7</title></rect>
+<rect x="285.0" y="12.4" width="30.0" height="327.6" fill="#16a34a"><title>A1rwWF+M3 conformal (inner-fitted) middle third: 87.4</title></rect>
+<rect x="435.0" y="101.5" width="30.0" height="238.5" fill="#16a34a"><title>A1rwWF+M3 conformal (inner-fitted) last third: 63.6</title></rect>
+<rect x="585.0" y="100.5" width="30.0" height="239.5" fill="#16a34a"><title>A1rwWF+M3 conformal (inner-fitted) last 600 s: 63.9</title></rect>
+<rect x="165.0" y="3.4" width="30.0" height="336.6" fill="#9333ea"><title>A1rwWF+M3 Mondrian conformal, floored (inner-fitted) first third: 89.7</title></rect>
+<rect x="315.0" y="7.7" width="30.0" height="332.3" fill="#9333ea"><title>A1rwWF+M3 Mondrian conformal, floored (inner-fitted) middle third: 88.6</title></rect>
+<rect x="465.0" y="60.8" width="30.0" height="279.2" fill="#9333ea"><title>A1rwWF+M3 Mondrian conformal, floored (inner-fitted) last third: 74.5</title></rect>
+<rect x="615.0" y="55.2" width="30.0" height="284.8" fill="#9333ea"><title>A1rwWF+M3 Mondrian conformal, floored (inner-fitted) last 600 s: 76</title></rect>
+<text x="135.0" y="354" text-anchor="middle">first third</text>
+<text x="285.0" y="354" text-anchor="middle">middle third</text>
+<text x="435.0" y="354" text-anchor="middle">last third</text>
+<text x="585.0" y="354" text-anchor="middle">last 600 s</text>
+<line x1="60" x2="660" y1="2.5" y2="2.5" stroke="#111827" stroke-dasharray="4,3"/><text x="656" y="-0.5" text-anchor="end">nominal 90%</text>
+<line x1="490" x2="508" y1="48" y2="48" stroke="#2563eb" stroke-width="2"/><text x="512" y="52">A1rwWF q05-q95 (raw)</text>
+<line x1="490" x2="508" y1="62" y2="62" stroke="#dc2626" stroke-width="2"/><text x="512" y="66">A1rwWF conformal (inner-fitted)</text>
+<line x1="490" x2="508" y1="76" y2="76" stroke="#16a34a" stroke-width="2"/><text x="512" y="80">A1rwWF+M3 conformal (inner-fitted)</text>
+<line x1="490" x2="508" y1="90" y2="90" stroke="#9333ea" stroke-width="2"/><text x="512" y="94">A1rwWF+M3 Mondrian conformal, floored (inner-fitted)</text>
+</svg>

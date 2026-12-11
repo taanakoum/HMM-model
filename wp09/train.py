@@ -356,6 +356,10 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         raise ValueError(f"{arch} is not registered for {ds}")
     drop_p = float(options.get("condition_dropout", 0.0))
     wear_w = float(options.get("wear_auxiliary", 0.0))  # IT-002: weight of the training-only wear target
+    inc_w = float(options.get("wear_increment", 0.0))  # IT-004: weight of the within-tool wear increment term
+    stage_w = float(options.get("stage_wear", 0.0))  # IT-004: weight of the wear-band stage supervision
+    if (inc_w or stage_w or options.get("wear_state")) and not wear_w:
+        raise ValueError(f"{arch}: wear_increment, stage_wear and wear_state need wear_auxiliary > 0")
     sp = split or roles_split(ds, k, fold, role)
     fit, monitor = sp["fit"], sp["monitor"]
     tid = task_id(ds, k, arch, seed, role)
@@ -376,7 +380,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
     out_labels = {**labels, **(report_labels or {})}
     fb = fallback_reference([s[u] for u in fit])
     cond = device_conditions([s[u].context for u in fit]).to(dev)
-    fusion = make_fusion(arm, options, P.get("fusion_carry_forward", False)).to(dev)  # A1r: adapters also see each tool's early-life reference
+    fusion = make_fusion(arm, options, options.get("carry_forward", P.get("fusion_carry_forward", False))).to(dev)  # A1r: adapters also see each tool's early-life reference
     packer = pack_for(fusion)
     outer_d, fit_d = digest(fold["train"]), digest(fit)
 
@@ -586,7 +590,18 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         m = wy.isfinite() & o["active"]
         if not m.any():
             return o["h"].sum() * 0
-        return torch.nn.functional.huber_loss(wear_head(o["h"]).squeeze(-1)[m], wy[m])
+        pred = wear_head(o["h"]).squeeze(-1)
+        loss = torch.nn.functional.huber_loss(pred[m], wy[m])
+        if inc_w:  # IT-004: consecutive labelled readings of the same tool: predicted vs measured increment
+            dp, dy = [], []
+            for i in range(len(traces)):
+                idx = m[i].nonzero().flatten()
+                if len(idx) > 1:
+                    dp.append(torch.diff(pred[i, idx]))
+                    dy.append(torch.diff(wy[i, idx]))
+            if dp:
+                loss = loss + inc_w * torch.nn.functional.huber_loss(torch.cat(dp), torch.cat(dy))
+        return loss
 
     def fusion_step(opt, sched, units, trs, b, y):
         o = fusion(b, b["c_event"])
@@ -635,8 +650,43 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         basis = fit_map(groups, fit)
     cond.requires_grad_(False)
     life = float(np.mean([tails[u]["endpoint_s"] for u in fit]))
-    core = Integrated(life, fb, arm=arm, regimes=regimes, source_components=(fusion, basis)).to(dev)
+    extra = 0
+    if options.get("wear_state"):
+        from .wear_state import DESCRIPTORS, WearState
+
+        extra = DESCRIPTORS
+    core = Integrated(life, fb, arm=arm, regimes=regimes, source_components=(fusion, basis), extra=extra).to(dev)
     core.__dict__["condition_module"] = cond  # saved with the weights; not a registered submodule
+    if extra:  # IT-004: causal wear-state descriptors (fleet prior rate = mean measured slope of the FIT tools)
+        slopes = []
+        for u in fit:
+            pts = [(p.time, wear_fit[p.event]) for p in get(u, View("physical"), train=True) if p.event in wear_fit]
+            if len(pts) >= 3:
+                tt, ww = np.array(pts, dtype=float).T
+                slopes.append(float(np.polyfit(tt / 1000.0, ww, 1)[0]))
+        r0 = float(np.mean(slopes)) if slopes else 20.0
+        core.wear_state = WearState(wear_head, d_h, r0).to(dev)
+        trace(tid, f"wear state: fleet prior rate {r0:.1f} um/ks from {len(slopes)} fit tools")
+    if options.get("life_filter"):  # IT-005: learned recursive life filter, prior = mean life of the FIT tools
+        from .life_filter import LifeFilter
+
+        core.life_filter = LifeFilter(core.hmm.config.states, extra, life).to(dev)
+        trace(tid, f"life filter: prior life {life:.0f} s, initial gain 0.3")
+    stage_edges = None
+    if stage_w:  # IT-004: stage s <-> wear band s, band edges = quartiles of the FIT tools' readings below 110 um
+        below = [w for w in wear_fit.values() if w < 110.0]
+        stage_edges = torch.tensor(np.quantile(below, [0.25, 0.5, 0.75]), dtype=torch.float32, device=dev)
+        trace(tid, f"stage wear bands: edges {[round(float(e), 1) for e in stage_edges]} um")
+
+    def stage_loss(o, traces, b):
+        wy = wear_targets(traces, b) * 100
+        m = wy.isfinite()
+        if not m.any():
+            return o["D"].sum() * 0
+        band = torch.bucketize(wy[m], stage_edges)
+        d = o["D"][m].clamp_min(1e-9)
+        return -(d.gather(-1, band[:, None].to(torch.long)).squeeze(-1) / d.sum(-1)).log().mean()
+
     if core.hmm.config.states != 4 * regimes:
         raise AssertionError("Unexpected factorial state count")
     for head in core.heads:
@@ -647,13 +697,29 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         core.hmm.requires_grad_(phase != "expert")
         core.trunk.requires_grad_(phase != "hmm")
         core.heads.requires_grad_(phase != "hmm")
+        if core.wear_state is not None:
+            core.wear_state.requires_grad_(True)
+            core.wear_state.wear_head.requires_grad_(False)
 
         def step(opt, sched, units, trs, b, y, phase=phase):
             o = core.forward_sequence(b)
-            return upd(opt, sched, objective(o, y, b["query"], gap(units, trs), phase)[0])
+            v = objective(o, y, b["query"], gap(units, trs), phase,
+                          consistency=float(options.get("clock_consistency", 0.0)),
+                          late=float(options.get("late_overestimation", 0.0)))[0]
+            if stage_w and phase != "expert":
+                v = v + stage_w * stage_loss(o, trs, b)
+            return upd(opt, sched, v)
 
-        run_phase(phase, [(core.hmm, lr["hmm"]), (core.trunk, lr["trunk"]), (core.heads, lr["heads"])], [core], step,
-                  ["hmm", "trunk", "heads"])
+        mods = [(core.hmm, lr["hmm"]), (core.trunk, lr["trunk"]), (core.heads, lr["heads"])]
+        names = ["hmm", "trunk", "heads"]
+        if core.wear_state is not None:
+            mods.append((core.wear_state, lr["trunk"]))
+            names.append("wear_state")
+        if core.life_filter is not None:
+            core.life_filter.requires_grad_(phase != "hmm")
+            mods.append((core.life_filter, lr["trunk"]))
+            names.append("life_filter")
+        run_phase(phase, mods, [core], step, names)
     core.eval()
 
     @torch.no_grad()
@@ -731,7 +797,7 @@ def fit_and_forecast(ds, k, arch, seed, role, fold, s, tails, labels, events, ep
         task=task_id(ds, k, arch, seed, role), dataset=ds, fold=k, architecture=arch, seed=seed, role=role,
         fit_scope=fit, monitor_scope=monitor, query_scope=sp["predict"], support_scope=[],
         sealed=sp["sealed"], label_scope=sorted(fold["train"]), history=history, life_s=life,
-        fusion_carry_forward=bool(P.get("fusion_carry_forward", False)),
+        fusion_carry_forward=bool(fusion.carry),
         epochs=epochs, ceilings=ceilings, predictions=predictions, wall_s=time.monotonic() - start,
         device=str(dev), embedding_reference=isinstance(fusion, RefFusion),
         weights_sha256=hashlib.sha256(b"".join(v.cpu().numpy().tobytes() for v in core.state_dict().values()

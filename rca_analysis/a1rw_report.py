@@ -9,22 +9,28 @@ Writes docs/a1rw/metrics.json, docs/a1rw/fig/*.svg and docs/a1rw/A1RW_EVALUATION
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rca_analysis.a1rw_data import ART, NATURAL, fit_meta, load  # noqa: E402
+from rca_analysis.a1rw_data import ART, FOLDS, NATURAL, SOURCES, fit_meta, load  # noqa: E402
 from rca_analysis.svgplot import bar_chart, line_chart  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs/a1rw"
+OUT = ROOT / os.environ.get("REPORT_OUT", "docs/a1rw")
 FIG = OUT / "fig"
-ARM = "A1rw"
+ARM = os.environ.get("REPORT_ARM", "A1rw")
+AM3 = ARM + "+M3"
+RAWI = f"{ARM} q05-q95 (raw)"
+CONFI = f"{ARM} conformal (inner-fitted)"
+M3CONF = f"{AM3} conformal (inner-fitted)"
+M3MOND = f"{AM3} Mondrian conformal, floored (inner-fitted)"
 M3 = "M3 constant-gain RUL-clock filter"
 STAGES = ("overall", "first third", "middle third", "last third", "last 600 s", "last 300 s")
-MODELS = ("A1rw", "A1rw+M3", "Elapsed")
+MODELS = (ARM, AM3, "Elapsed")
 MASKS = {"all (FIT)": "feed/subset/FIT", "no image (FT)": "feed/subset/FT", "no text (FI)": "feed/subset/FI",
          "no force (IT)": "feed/subset/IT", "force only": "feed/subset/F", "image only": "feed/subset/I",
          "text only": "feed/subset/T", "nothing": "feed/empty"}
@@ -36,20 +42,20 @@ def units(part):
     raw = load(ARM, part, views=None)
     ph = json.loads((OUT / "posthoc_forecasts.json").read_text())
     out = []
-    for k in range(5):
+    for k in FOLDS:
         for u, views in raw[k].items():
             a = views[NATURAL]
             T = float(np.median(a["y"] + a["tau_s"]))
             c = ph[M3][part][f"{k}|{u}"]
-            c0 = ph["M0 raw A1rw"][part][f"{k}|{u}"]
+            c0 = ph["M0 raw"][part][f"{k}|{u}"]
             out.append(dict(
                 fold=k, tool=u, y=a["y"], tau=a["tau_s"], T=T, frac=a["tau_s"] / T, life_fit=a["life_fit"],
                 views=views, realized=a["realized"],
-                pred={"A1rw": a["mean"], "A1rw+M3": np.asarray(c["x"]), "Elapsed": a["elapsed"]},
+                pred={ARM: a["mean"], AM3: np.asarray(c["x"]), "Elapsed": a["elapsed"]},
                 passage=a["passage"], q={"lo": a["lo"], "median": a["median"], "hi": a["hi"]},
-                intervals={"A1rw q05-q95 (raw)": (a["lo"], a["hi"]),
-                           "A1rw conformal (inner-fitted)": (np.asarray(c0["lo_cal"]), np.asarray(c0["hi_cal"])),
-                           "A1rw+M3 conformal (inner-fitted)": (np.asarray(c["lo_cal"]), np.asarray(c["hi_cal"]))},
+                intervals={RAWI: (a["lo"], a["hi"]),
+                           CONFI: (np.asarray(c0["lo_cal"]), np.asarray(c0["hi_cal"])),
+                           M3CONF: (np.asarray(c["lo_cal"]), np.asarray(c["hi_cal"]))},
                 m3_band=(np.asarray(c["lo"]), np.asarray(c["hi"]))))
     return out
 
@@ -64,14 +70,14 @@ def mondrian(us_in, us_out, target=0.90):
     scales = {}
     floor = {int(k): v for k, v in json.loads((OUT / "posthoc.json").read_text())["methods"][M3]
              ["interval_scale_by_fold"].items()}
-    for k in range(5):
+    for k in FOLDS:
         inn = [un for un in us_in if un["fold"] == k]
         for b in range(len(BINS) - 1):
             best = 6.0
             for sc in np.round(np.arange(0.3, 6.001, 0.02), 2):
                 covs = []
                 for un in inn:
-                    x = un["pred"]["A1rw+M3"]
+                    x = un["pred"][AM3]
                     m = (x >= BINS[b]) & (x < BINS[b + 1])
                     if m.any():
                         lo, hi = un["m3_band"]
@@ -82,10 +88,10 @@ def mondrian(us_in, us_out, target=0.90):
                     break
             scales[(k, b)] = max(best, floor[k])  # never narrower than the fold's global conformal scale
     for un in us_in + us_out:
-        x = un["pred"]["A1rw+M3"]
+        x = un["pred"][AM3]
         lo, hi = un["m3_band"]
         sc = np.array([scales[(un["fold"], int(np.searchsorted(BINS, v, side="right") - 1))] for v in x])
-        un["intervals"]["A1rw+M3 Mondrian conformal, floored (inner-fitted)"] = (x - sc * (x - lo), x + sc * (hi - x))
+        un["intervals"][M3MOND] = (x - sc * (x - lo), x + sc * (hi - x))
     return {f"fold{k}|band{b}": v for (k, b), v in scales.items()}
 
 
@@ -277,7 +283,7 @@ def evaluate(us):
     res["actual_rul_below_60s"] = int((yall < 60).sum())
     # paired differences (cluster bootstrap over tools)
     res["paired"] = {}
-    for a_name, b_name in (("A1rw", "Elapsed"), ("A1rw+M3", "Elapsed"), ("A1rw+M3", "A1rw")):
+    for a_name, b_name in ((ARM, "Elapsed"), (AM3, "Elapsed"), (AM3, ARM)):
         rec = {}
         for st, key in (("overall", "mae_s"), ("last third", "mae_s"), ("last 600 s", "mae_s"), ("overall", "nmae_pct"),
                         ("overall", "within300_pct"), ("overall", "within10life_pct"), ("overall", "over_pct"),
@@ -297,14 +303,14 @@ def evaluate(us):
         res["paired"][f"{a_name} minus {b_name}"] = rec
     # fold variation
     res["by_fold"] = {}
-    for k in range(5):
+    for k in FOLDS:
         fu = [un for un in us if un["fold"] == k]
         res["by_fold"][k] = {model: float(np.mean([np.mean(abs(un["pred"][model] - un["y"])) for un in fu]))
                              for model in MODELS}
     # uncertainty vs error
     res["uncertainty_vs_error"] = {}
-    for iname in ("A1rw q05-q95 (raw)", "A1rw+M3 conformal (inner-fitted)"):
-        model = "A1rw" if iname.startswith("A1rw q") else "A1rw+M3"
+    for iname in (RAWI, M3CONF, M3MOND):
+        model = ARM if iname == RAWI else AM3
         rho = {}
         for un in us:
             lo, hi = un["intervals"][iname]
@@ -373,7 +379,7 @@ def operational(us_in, us_out, model):
             return dict(missed=True, lead_s=float(y[hit[0]]) if len(hit) else 0.0)
         return dict(missed=False, lead_s=float(y[hit[0]]), premature=bool(y[hit[0]] > 900))
     res = {}
-    for k in range(5):
+    for k in FOLDS:
         inn = [un for un in us_in if un["fold"] == k]
         h_sel = None
         for h in range(0, 3001, 25):
@@ -404,12 +410,14 @@ def operational(us_in, us_out, model):
 
 def inspection():
     """Inspection-informed forecasters (measured wear / wear sensor), reported separately: point = median,
-    interval = q10..q90 (nominal 80%)."""
+    interval = q10..q90 (nominal 80%). Only the baseline run has inspection jobs (A1rw); other arms report none."""
     out = {}
+    if ARM != "A1rw" or ARM in SOURCES:  # inspection jobs exist only in the v7 baseline run
+        return out
     for mode in ("measured", "sensor"):
         for part, roles in (("inner", [f"inner{r}" for r in range(4)]), ("outer", ["refit"])):
             per = {}
-            for k in range(5):
+            for k in FOLDS:
                 for role in roles:
                     f = ART / f"inspection/{mode}/nonastreda/fold{k}/{role}.json"
                     if not f.exists():
@@ -438,11 +446,12 @@ def inspection():
 
 def model_internals():
     out = {"hmm": {}, "fusion": {}, "learning": {}, "nll_outer": {}, "warning_outer": {}}
-    test = json.loads((ART / "score/test.json").read_text())["datasets"]["nonastreda"]
-    for u, d in test["per_seed"][ARM]["0"].items():
+    # v8 arms (fit sources set): proxy runs have no scored outer file; NLL/warning outer are not reported for them
+    test = {} if ARM in SOURCES else json.loads((ART / "score/test.json").read_text())["datasets"]["nonastreda"]
+    for u, d in (test.get("per_seed", {}).get(ARM, {}).get("0", {}) if test else {}).items():
         out["nll_outer"][u] = d.get("nll")
         out["warning_outer"][u] = dict(ctmc=d.get("warning_ctmc"), neural=d.get("warning_neural"))
-    for k in range(5):
+    for k in FOLDS:
         r = fit_meta(k, ARM)
         for u, h in r["diagnostics"]["hmm"].items():
             out["hmm"][u] = dict(h, fold=k)
@@ -458,11 +467,11 @@ def model_internals():
 def figures(res, us_out, us_in, mask_out, ph):
     FIG.mkdir(parents=True, exist_ok=True)
     for un in us_out:
-        lo, hi = un["intervals"]["A1rw+M3 conformal (inner-fitted)"]
+        lo, hi = un["intervals"][M3MOND]
         line_chart(FIG / f"rul_{un['tool']}.svg",
                    [dict(name="actual RUL", x=un["tau"], y=un["y"], color="#111827"),
-                    dict(name="A1rw", x=un["tau"], y=un["pred"]["A1rw"], color="#dc2626"),
-                    dict(name="A1rw+M3", x=un["tau"], y=un["pred"]["A1rw+M3"], color="#2563eb"),
+                    dict(name=ARM, x=un["tau"], y=un["pred"][ARM], color="#dc2626"),
+                    dict(name=AM3, x=un["tau"], y=un["pred"][AM3], color="#2563eb"),
                     dict(name="elapsed-life baseline", x=un["tau"], y=un["pred"]["Elapsed"], color="#6b7280",
                          dash=True)],
                    bands=[dict(x=un["tau"], lo=lo, hi=hi)],
@@ -470,7 +479,7 @@ def figures(res, us_out, us_in, mask_out, ph):
                    xlabel="elapsed cutting time tau (s)", ylabel="RUL (s)", w=560, h=330)
     for part, us in (("outer", us_out), ("inner", us_in)):
         ser = []
-        for model, color in (("A1rw", "#dc2626"), ("A1rw+M3", "#2563eb")):
+        for model, color in ((ARM, "#dc2626"), (AM3, "#2563eb")):
             xs = np.concatenate([un["frac"] for un in us])
             es = np.concatenate([un["pred"][model] - un["y"] for un in us])
             o = np.argsort(xs)
@@ -489,10 +498,10 @@ def figures(res, us_out, us_in, mask_out, ph):
                   [(m, [p["last third"][m]["within300_pct"], p["last third"][m]["within10life_pct"],
                         p["last 600 s"][m]["within300_pct"], p["last 600 s"][m]["over300_pct"]]) for m in MODELS],
                   title=f"Late-life tolerance rates ({part}, equal-tool, descriptive)", ylabel="% of events")
-        tools = sorted(res[part]["per_tool"]["A1rw"]["mae_s"], key=lambda t: int(t[1:]))
+        tools = sorted(res[part]["per_tool"][ARM]["mae_s"], key=lambda t: int(t[1:]))
         bar_chart(FIG / f"per_tool_vs_elapsed_{part}.svg", tools,
                   [(m, [res[part]["per_tool"][m]["mae_s"][t] - res[part]["per_tool"]["Elapsed"]["mae_s"][t]
-                        for t in tools]) for m in ("A1rw", "A1rw+M3")],
+                        for t in tools]) for m in (ARM, AM3)],
                   title=f"Per-tool MAE minus elapsed-baseline MAE ({part}; negative = better)", ylabel="s")
         st = ["first third", "middle third", "last third", "last 600 s"]
         iv = res[part]["intervals"]
@@ -502,9 +511,9 @@ def figures(res, us_out, us_in, mask_out, ph):
         qc = res[part]["quantile_calibration"]["overall"]
         line_chart(FIG / f"quantile_calibration_{part}.svg",
                    [dict(name="ideal", x=[0, 100], y=[0, 100], color="#6b7280", dash=True),
-                    dict(name="A1rw predictive quantiles", x=[5, 50, 95],
+                    dict(name=f"{ARM} predictive quantiles", x=[5, 50, 95],
                          y=[qc["obs_le_q05_pct"], qc["obs_le_q50_pct"], qc["obs_le_q95_pct"]], marker=True)],
-                   title=f"Quantile calibration, raw A1rw ({part})", xlabel="nominal p (%)",
+                   title=f"Quantile calibration, raw {ARM} ({part})", xlabel="nominal p (%)",
                    ylabel="observed % y <= q_p", w=420, h=380)
         rc = res[part]["uncertainty_vs_error"]
         line_chart(FIG / f"risk_coverage_{part}.svg",
@@ -515,36 +524,37 @@ def figures(res, us_out, us_in, mask_out, ph):
                    xlabel="retained forecasts (%)", ylabel="MAE of retained (s)")
     xs, ys = [], []
     for un in us_out:
-        lo, hi = un["intervals"]["A1rw q05-q95 (raw)"]
+        lo, hi = un["intervals"][RAWI]
         xs.append(hi - lo)
-        ys.append(abs(un["pred"]["A1rw"] - un["y"]))
+        ys.append(abs(un["pred"][ARM] - un["y"]))
     xs, ys = np.concatenate(xs), np.concatenate(ys)
     o = np.argsort(xs)
     line_chart(FIG / "error_vs_uncertainty_outer.svg",
-               [dict(name="raw A1rw events", x=xs[o], y=ys[o], marker=True, marker_only=True)],
-               title="Absolute error vs 90% interval width (raw A1rw, outer)", xlabel="interval width (s)",
+               [dict(name=f"raw {ARM} events", x=xs[o], y=ys[o], marker=True, marker_only=True)],
+               title=f"Absolute error vs 90% interval width (raw {ARM}, outer)", xlabel="interval width (s)",
                ylabel="|error| (s)")
     labels = list(mask_out)
     bar_chart(FIG / "masking_outer.svg", labels,
               [("MAE", [mask_out[k]["mae_s"] for k in labels]), ("last-third MAE", [mask_out[k]["late_mae_s"] for k in labels])],
-              title="Inference-time modality masking, A1rw outer test (same model)", ylabel="s", rotate=True)
+              title=f"Inference-time modality masking, {ARM} outer test (same model)", ylabel="s", rotate=True)
     s = ph["alpha_sensitivity"]["M3"]
     line_chart(FIG / "alpha_sensitivity.svg",
                [dict(name="inner OOF (all tools)", x=s["alpha"], y=s["inner_mae_s"]),
                 dict(name="outer test", x=s["alpha"], y=s["outer_mae_s"])],
-               hlines=((612, "raw A1rw outer 612 s"), (658, "raw A1rw inner 658 s")),
-               title="M3 filter: MAE vs a single global gain alpha (alpha = 1 is raw A1rw)",
+               hlines=((s["outer_mae_s"][-1], f"raw {ARM} outer {s['outer_mae_s'][-1]:.0f} s"),
+                       (s["inner_mae_s"][-1], f"raw {ARM} inner {s['inner_mae_s'][-1]:.0f} s")),
+               title=f"M3 filter: MAE vs a single global gain alpha (alpha = 1 is raw {ARM})",
                xlabel="gain alpha", ylabel="equal-tool MAE (s)")
     names = list(ph["methods"])
     bar_chart(FIG / "posthoc_methods.svg", [n.split(" ")[0] for n in names],
               [("inner LOTO (selection)", [ph["methods"][n]["inner_loto_mae_s"] for n in names]),
                ("outer test (confirmation)", [ph["methods"][n]["outer_mae_s"] for n in names])],
               hlines=((719, "outer elapsed baseline 719 s"),),
-              title="Post-hoc corrections of A1rw: equal-tool MAE", ylabel="s")
+              title=f"Post-hoc corrections of {ARM}: equal-tool MAE", ylabel="s")
     learn = res["internals"]["learning"]
     ser = [dict(name=f"fold {k}", x=list(range(1, len(v["joint"]["curve"]) + 1)), y=v["joint"]["curve"])
            for k, v in learn.items()]
-    line_chart(FIG / "learning_joint.svg", ser, title="A1rw refits: joint-phase training loss per epoch",
+    line_chart(FIG / "learning_joint.svg", ser, title=f"{ARM} refits: joint-phase training loss per epoch",
                xlabel="epoch", ylabel="training loss")
     # case studies: masking trajectories
     for un in us_out:
@@ -556,7 +566,7 @@ def figures(res, us_out, us_in, mask_out, ph):
             a = un["views"][v]
             ser.append(dict(name=label, x=a["tau_s"], y=a["mean"], color=color))
         line_chart(FIG / f"case_{un['tool']}.svg", ser,
-                   title=f"Case {un['tool']} ({res['cases'][un['tool']]}): raw A1rw under causal masking",
+                   title=f"Case {un['tool']} ({res['cases'][un['tool']]}): raw {ARM} under causal masking",
                    xlabel="tau (s)", ylabel="RUL (s)", w=560, h=330)
 
 
@@ -564,7 +574,7 @@ def figures(res, us_out, us_in, mask_out, ph):
 def main():
     us_in, us_out = units("inner"), units("outer")
     checked = 0
-    for k in range(5):  # elapsed baseline = the fit's own life_s; it must come from training tools only
+    for k in FOLDS:  # elapsed baseline = the fit's own life_s; it must come from training tools only
         for role in ("inner0", "inner1", "inner2", "inner3", "refit"):
             r = fit_meta(k, ARM, role)
             assert not set(r["query_scope"]) & set(r["fit_scope"]), (k, role)
@@ -578,8 +588,8 @@ def main():
     res["training_scope_checks"] = checked
     res["inspection_variants"] = inspection()
     # transparent case selection on the outer test: typical (median raw MAE), best, largest optimistic error
-    mae = res["outer"]["per_tool"]["A1rw"]["mae_s"]
-    bias = res["outer"]["per_tool"]["A1rw"]["bias_s"]
+    mae = res["outer"]["per_tool"][ARM]["mae_s"]
+    bias = res["outer"]["per_tool"][ARM]["bias_s"]
     srt = sorted(mae, key=mae.get)
     res["cases"] = {srt[0]: "best tool (lowest MAE)", srt[len(srt) // 2]: "typical tool (median MAE)",
                     max(bias, key=bias.get): "largest optimistic bias"}

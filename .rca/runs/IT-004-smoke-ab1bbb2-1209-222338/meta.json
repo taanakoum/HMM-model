@@ -1,0 +1,140 @@
+{
+ "run_id": "IT-004-smoke-ab1bbb2-1209-222338",
+ "iteration": "IT-004",
+ "mode": "smoke",
+ "commit": "ab1bbb2c2db2c98593a62d5e0437b9dedb6b1117",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-004-smoke-ab1bbb2-1209-222338",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rwW"
+  ],
+  "folds": [
+   0
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "00:30:00",
+ "n_fits": 2,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.09,
+ "caches": "extract",
+ "cache_note": "extraction-sensitive files changed since 62330dad40: ['wp09/paths.py']",
+ "justify": "IT-004 smoke: combined wear-rate arm under protocol v8 runs end to end (+ tests)",
+ "jobs": {
+  "extract": "3055779",
+  "prepare": "3055780",
+  "tests": "3055781",
+  "train": "3055782",
+  "harvest": "3055783"
+ },
+ "status": "failed",
+ "submitted_at": "2026-12-09T22:23:45+01:00",
+ "submitted_epoch": 1796851425.1823707,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [],
+ "errors": [
+  {
+   "t": "2026-12-09T23:01:37+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-004-tests-3055781.out",
+   "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)",
+   "context": ""
+  },
+  {
+   "t": "2026-12-09T23:10:00+01:00",
+   "kind": "python traceback",
+   "log": "rca-it-004-tests-3055781.out",
+   "line": "Traceback (most recent call last):",
+   "context": "Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-004-smoke-ab1bbb2-1209-222338/tests/unit/test_wp09.py\", line 262, in test_hub_snapshot_verifies_every_file |     self.assertTrue(paths.hub_snapshot(kind).is_dir()) |                     ^^^^^^^^^^^^^^^^^^^^^^^^ |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-004-smoke-ab1bbb2-1209-222338/wp09/paths.py\", line 142, in hub_snapshot |     raise ValueError(f\"{f} differs from the audited checkpoint bytes\") | ValueError: /gpfs/workdir/alakoummo/hf_cache/hub/models--paris-noah--Mantis-8M/snapshots/bc7d5ab40c02133386a28e2c127f35c17c86901d/config.json differs from the audited checkpoint bytes |  | ====================================================================== | ERROR: test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes (test_wp09.RucheEncoders.test_prefetch_requests_exact_pinned_files_and_refuses_compute_nodes) | ---------------------------------------------------------------------- | Traceback (most recent call last): |   File \"/gpfs/workdir/alakoummo/p14-rca/runs/IT-004-smoke-ab1bbb2-1209-222338/tests/unit/test_wp09.py\", line 280, in test_prefetch_requests_exact_pinned_files_and_r..."
+  },
+  {
+   "t": "2026-12-09T23:10:00+01:00",
+   "kind": "cache/encoder checksum mismatch",
+   "log": "rca-it-004-tests-3055781.out",
+   "line": "raise ValueError(f\"{f} differs from the audited checkpoint bytes\")",
+   "context": ""
+  },
+  {
+   "t": "2026-12-09T23:10:00+01:00",
+   "kind": "cache/encoder checksum mismatch",
+   "log": "rca-it-004-tests-3055781.out",
+   "line": "ValueError: /gpfs/workdir/alakoummo/hf_cache/hub/models--paris-noah--Mantis-8M/snapshots/bc7d5ab40c02133386a28e2c127f35c17c86901d/config.json differs from the audited checkpoint bytes",
+   "context": ""
+  },
+  {
+   "t": "2026-12-09T23:10:00+01:00",
+   "kind": "fit failed",
+   "log": "rca-it-004-tests-3055781.out",
+   "line": "FAILED (failures=3, errors=2, skipped=4)",
+   "context": ""
+  },
+  {
+   "t": "2026-12-09T23:14:36+01:00",
+   "kind": "job cancelled",
+   "log": "rca-it-004-smoke-3055782_0.out",
+   "line": "[2026-12-09T23:13:21.288] error: *** JOB 3055782 ON ruche-gpu12 CANCELLED AT 2026-12-09T23:13:21 DUE to SIGNAL Terminated ***",
+   "context": ""
+  }
+ ],
+ "gpu_hours": 0.246,
+ "wall_minutes": 49.6,
+ "_states": {
+  "extract": "COMPLETED",
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "FAILED",
+  "harvest": "FAILED"
+ },
+ "_seen_errors": [
+  "08323333624a",
+  "1daedb314926",
+  "96f59935d0f2",
+  "c1e8a9a4debd",
+  "c3366c549c59",
+  "e1095fb74338"
+ ],
+ "last_monitor": "2026-12-09T23:14:36+01:00 IT-004-smoke-ab1bbb2-1209-222338 [failed] extract:COMPLETED, prepare:COMPLETED, tests:FAILED, train:FAILED, harvest:FAILED | fits 23/2 failed 2 | errors 6",
+ "progress": {
+  "done": 23,
+  "total": 2,
+  "failed": 2,
+  "started": 2,
+  "fit_wall_median_s": null,
+  "fit_wall_max_s": null,
+  "last_activity_epoch": 1796854401.289578,
+  "eta_minutes": null
+ },
+ "train_queue_minutes": 34.8,
+ "harvest": {},
+ "tests": "FAILED",
+ "finished_at": "2026-12-09T23:14:36+01:00"
+}

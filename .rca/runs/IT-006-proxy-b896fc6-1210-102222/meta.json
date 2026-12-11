@@ -1,0 +1,104 @@
+{
+ "run_id": "IT-006-proxy-b896fc6-1210-102222",
+ "iteration": "IT-006",
+ "mode": "proxy",
+ "commit": "b896fc62cca0cf39a9ee0087dc17b10287313d0b",
+ "run_dir": "/gpfs/workdir/alakoummo/p14-rca/runs/IT-006-proxy-b896fc6-1210-102222",
+ "scope": {
+  "dataset": "nonastreda",
+  "archs": [
+   "A1rwWF"
+  ],
+  "folds": [
+   8
+  ],
+  "seeds": [
+   0
+  ],
+  "roles": [
+   "inner0",
+   "inner1",
+   "inner2",
+   "inner3",
+   "refit"
+  ]
+ },
+ "device": "cuda",
+ "partition": "gpua100",
+ "time_limit": "01:30:00",
+ "n_fits": 5,
+ "elements": 1,
+ "workers": 8,
+ "est_gpu_hours": 0.09,
+ "caches": "extract",
+ "cache_note": "extraction-sensitive files changed since 62330dad40: ['wp09/paths.py']",
+ "justify": "IT-006 v8 fold 8 refit-capable run B (A1rwWF) for the owner-authorised outer read; GPU limit overridden by the owner 2026-12-10",
+ "jobs": {
+  "extract": "3059248",
+  "prepare": "3059249",
+  "tests": "3059250",
+  "train": "3059251",
+  "harvest": "3059252"
+ },
+ "status": "harvested",
+ "submitted_at": "2026-12-10T10:23:07+01:00",
+ "submitted_epoch": 1796894587.4257016,
+ "overlay": {
+  "before": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  },
+  "after": {
+   "seeds": [
+    0
+   ],
+   "run_datasets": [
+    "nonastreda"
+   ]
+  }
+ },
+ "tag": "",
+ "tests_skipped": false,
+ "linked_caches": [],
+ "errors": [],
+ "gpu_hours": 0.466,
+ "wall_minutes": 1293.7,
+ "_states": {
+  "extract": "COMPLETED",
+  "prepare": "COMPLETED",
+  "tests": "FAILED",
+  "train": "COMPLETED",
+  "harvest": "COMPLETED"
+ },
+ "_seen_errors": [],
+ "last_monitor": "2026-12-11T07:57:29+01:00 IT-006-proxy-b896fc6-1210-102222 [harvested] extract:COMPLETED, prepare:COMPLETED, tests:FAILED, train:COMPLETED, harvest:COMPLETED | fits 5/5 failed 0 | median fit 923s",
+ "progress": {
+  "done": 5,
+  "total": 5,
+  "failed": 0,
+  "started": 5,
+  "fit_wall_median_s": 923,
+  "fit_wall_max_s": 1103,
+  "last_activity_epoch": 1796972207.8004396,
+  "eta_minutes": 0.0
+ },
+ "train_queue_minutes": 1260.7,
+ "harvest": {
+  "mode": "proxy",
+  "finished": "2026-12-11T07:56:47+01:00",
+  "fits_ok_lines": 5,
+  "fits_failed": 0,
+  "steps": {
+   "diagnose": 0,
+   "score_inner": 0,
+   "leakage_probe": 0,
+   "metrics": 0
+  }
+ },
+ "tests": "FAILED",
+ "finished_at": "2026-12-11T07:57:29+01:00"
+}

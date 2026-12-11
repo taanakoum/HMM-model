@@ -1,0 +1,14 @@
+{"t": "2026-12-09T18:09:36+01:00", "event": "submitted", "jobs": {"prepare": "3051751", "tests": "3051752", "train": "3051753", "harvest": "3051754"}}
+{"t": "2026-12-09T18:26:28+01:00", "event": "state", "job": "prepare", "frm": null, "to": "RUNNING", "tasks": {"3051751": "RUNNING"}}
+{"t": "2026-12-09T18:26:28+01:00", "event": "state", "job": "tests", "frm": null, "to": "PENDING", "tasks": {"3051752": "PENDING"}}
+{"t": "2026-12-09T18:26:28+01:00", "event": "state", "job": "train", "frm": null, "to": "PENDING", "tasks": {"3051753_[0]": "PENDING"}}
+{"t": "2026-12-09T18:26:28+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3051754": "PENDING"}}
+{"t": "2026-12-09T18:27:47+01:00", "event": "state", "job": "prepare", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3051751": "COMPLETED"}}
+{"t": "2026-12-09T18:28:50+01:00", "event": "state", "job": "train", "frm": "PENDING", "to": "RUNNING", "tasks": {"3051753_0": "RUNNING"}}
+{"t": "2026-12-09T18:33:00+01:00", "event": "state", "job": "tests", "frm": "PENDING", "to": "RUNNING", "tasks": {"3051752": "RUNNING"}}
+{"t": "2026-12-09T18:33:00+01:00", "event": "state", "job": "tests", "frm": "PENDING", "to": "RUNNING", "tasks": {"3051752": "RUNNING"}}
+{"t": "2026-12-09T18:46:23+01:00", "event": "state", "job": "train", "frm": "RUNNING", "to": "FAILED", "tasks": {"3051753_0": "CANCELLED"}}
+{"t": "2026-12-09T18:46:24+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "FAILED", "tasks": {"3051754": "CANCELLED"}}
+{"event": "error", "t": "2026-12-09T18:46:24+01:00", "kind": "job cancelled", "log": "rca-it-002-proxy-3051753_0.out", "line": "[2026-12-09T18:46:08.241] error: *** JOB 3051753 ON ruche-gpu18 CANCELLED AT 2026-12-09T18:46:08 DUE to SIGNAL Terminated ***", "context": ""}
+{"event": "error", "t": "2026-12-09T18:46:24+01:00", "kind": "fit failed", "log": "rca-it-002-tests-3051752.out", "line": "FAILED nonastreda/fold1/A2/seed2/inner2 exit 1 (log artifacts/wp09/jobs/logs)", "context": ""}
+{"t": "2026-12-09T18:46:24+01:00", "event": "finished", "status": "failed", "gpu_hours": 0.299, "wall_minutes": 36.5}

@@ -1,0 +1,15 @@
+{"t": "2026-12-10T03:58:35+01:00", "event": "submitted", "jobs": {"extract": "3056890", "prepare": "3056891", "tests": "3056892", "train": "3056893", "harvest": "3056894"}}
+{"t": "2026-12-10T04:04:43+01:00", "event": "state", "job": "extract", "frm": null, "to": "RUNNING", "tasks": {"3056890": "RUNNING"}}
+{"t": "2026-12-10T04:04:43+01:00", "event": "state", "job": "prepare", "frm": null, "to": "PENDING", "tasks": {"3056891": "PENDING"}}
+{"t": "2026-12-10T04:04:43+01:00", "event": "state", "job": "tests", "frm": null, "to": "PENDING", "tasks": {"3056892": "PENDING"}}
+{"t": "2026-12-10T04:04:43+01:00", "event": "state", "job": "train", "frm": null, "to": "PENDING", "tasks": {"3056893_[0]": "PENDING"}}
+{"t": "2026-12-10T04:04:43+01:00", "event": "state", "job": "harvest", "frm": null, "to": "PENDING", "tasks": {"3056894": "PENDING"}}
+{"t": "2026-12-10T04:43:07+01:00", "event": "state", "job": "extract", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3056890": "COMPLETED"}}
+{"t": "2026-12-10T04:50:39+01:00", "event": "state", "job": "prepare", "frm": "PENDING", "to": "RUNNING", "tasks": {"3056891": "RUNNING"}}
+{"t": "2026-12-10T04:51:41+01:00", "event": "state", "job": "prepare", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3056891": "COMPLETED"}}
+{"t": "2026-12-10T06:02:57+01:00", "event": "state", "job": "tests", "frm": "PENDING", "to": "FAILED", "tasks": {"3056892": "CANCELLED"}}
+{"t": "2026-12-10T07:14:38+01:00", "event": "state", "job": "train", "frm": "PENDING", "to": "RUNNING", "tasks": {"3056893_0": "RUNNING"}}
+{"t": "2026-12-10T08:14:24+01:00", "event": "state", "job": "train", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3056893_0": "COMPLETED"}}
+{"t": "2026-12-10T08:19:41+01:00", "event": "state", "job": "harvest", "frm": "PENDING", "to": "RUNNING", "tasks": {"3056894": "RUNNING"}}
+{"t": "2026-12-10T08:34:40+01:00", "event": "state", "job": "harvest", "frm": "RUNNING", "to": "COMPLETED", "tasks": {"3056894": "COMPLETED"}}
+{"t": "2026-12-10T08:34:42+01:00", "event": "finished", "status": "harvested", "gpu_hours": 0.983, "wall_minutes": 273.8}

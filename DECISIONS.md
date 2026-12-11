@@ -412,3 +412,50 @@ was used only to confirm it (A1rw 612 -> 497 s). Disclosed: (1) a finer alpha gr
 outer numbers of the 0.05 grid were seen; inner LOTO prefers the 0.05 grid (575 vs 590 s), and both are reported;
 (2) A1rw is named the focus model partly after seeing outer results (it is also the best arm on inner OOF, 658 s).
 No change to the registered protocol, the scoring or the release.
+
+## 2026-12-09: Outer-test exposure, IT-003 candidates (owner-run, outside a ledger milestone; test peek 3)
+
+The IT-003 arms (A1rwC, A1rwCL) were trained in single-element proxy runs, and the ledger opens milestones on full runs
+only. At the owner's explicit decision, the owner runs `rca_analysis/run_final_outer.sh` personally to read the outer
+refit forecasts of A1rwC, A1rwCL and their equal-weight ensembles with A1rw, for the final report
+(`docs/final/`). This is counted as outer-test peek 3. The candidate was selected beforehand on inner out-of-fold data
+only (recorded in the RCA ledger): ENS(A1rw, A1rwC)+M3 has the lowest inner MAE (568 vs 575 s for A1rw+M3), but the
+margin is below the pre-declared 20 s threshold, so A1rw+M3 stays the presented model. Outer numbers are for
+information only. Disclosure: an earlier analysis on 2026-12-09 (`rca_analysis/hmm_wear_poc.py`) loaded the
+already-published A1rw outer refit forecasts outside a milestone (no new model exposed).
+
+## 2026-12-09: Protocol v8, Nonastreda leave one tool out (owner's decision, RCA IT-004, ledger Q-009)
+
+The owner decided to split Nonastreda leave-one-tool-out: 10 outer folds, each refitting on 9 tools and testing on
+the 10th; 4 inner rotations per outer fold, each validating one tool, so inner fits train on 7 tools (v7: 5). The
+count of 4 inner rotations is kept because `wp09/score.py` and `tools/rca/metrics.py` read exactly 4. Folds are served
+from the pinned file `labelsets/nonastreda-loto-v1/folds.json` (sha256 61bea92b...), built by
+`rca_analysis/build_loto_folds.py`, through the release overlay (`wp09/paths.py check_folds`); the release itself
+is unchanged. `configs/wp09.json` `outer_folds` becomes 0-9 and the version
+`wp09-final-v8-nonastreda-loto-wear110-labels-unsealed-gpu-hmmlr-bag-ref`. The evaluation-key change is reported by
+`tools/rca/guard_tests.py` by design; this entry is the owner's approval. The owner also applies the split-audit
+change to `tools/rca/metrics.py` (reads the SHA-verified folds overlay). The baseline is not re-run as a whole; the
+reference arm A1rw runs under the same v8 folds in the same run as the new arm A1rwW, so the comparison is
+like-for-like. v7 and v8 numbers are not comparable. MATWI keeps the release folds.
+
+## 2026-12-11: Outer-test exposure, IT-006 A1rwWF under protocol v8 (owner-authorised; test peek 4)
+
+The owner authorised the outer read of the IT-005 wear-rate experiment (continued as IT-006 after the life-filter
+padding fix) and, on 2026-12-10, kept only the A1rwWF runs. After the inner decision was recorded in the RCA ledger
+(paired inner OOF, folds 0-6: A1rwWF 488 s vs A1rw 615 s, -127 s [-191, -61], 9/10 tools; rule >= 20 s and >= 6/10
+met), the outer refit forecasts of A1rwWF for all 10 v8 folds (runs IT-006-proxy-656c16a ... a9b4f39, listed in
+`rca_analysis/v8_env.sh`) were read once with `rca_analysis/a1rw_posthoc.py` and `a1rw_report.py` into
+`docs/v8/A1rwWF/` (counted outer-test peek 4). Inner-chosen A1rwWF+M3: outer 520 s vs elapsed 701 s (-181 [-360, +14],
+6/10 tools); raw A1rwWF 503 s. No A1rw or A1rwW outer refits exist under v8, and nothing was selected on outer numbers.
+Report: `docs/v8/V8_A1RWWF_REPORT.md`.
+
+## 2026-12-11: A1rwWF adopted as the new baseline (owner's decision, RCA IT-006, ledger Q-012)
+
+The owner adopted A1rwWF (A1rw + wear-rate pathway + learned life filter, `wp09/life_filter.py` with the padding fix
+69ad3ee; IT-004/IT-005 code ab1bbb2, 8daf846) as the new baseline model under protocol v8, "because the others use
+a post-hoc filter while it doesn't". Evidence: paired inner OOF folds 0-6, A1rwWF 488 s vs A1rw 615 s (-127 s
+[-191, -61], 9/10 tools); outer (peek 4) 503 s vs elapsed life 701 s. The rca-reviewer verdict was NEEDS_MORE
+(reviews/RCA-IT-006.md): causality-probe flags on the reference arm A1rw (H-007 unresolved), no completed tests job
+(including a Mantis-8M checksum mismatch present since IT-000), learned filter not shown better than post-hoc M3
+(A1rwW+M3 456 s), H-006 mechanism not confirmed. The owner waived these for the adoption; they stay open as
+follow-up work. Report: `docs/v8/V8_A1RWWF_REPORT.md`.

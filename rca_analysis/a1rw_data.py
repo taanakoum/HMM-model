@@ -7,12 +7,20 @@ control of wp09/score.py:baselines for the outer refit.
 """
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
 RUN = Path("/gpfs/workdir/alakoummo/p14-rca/runs/IT-000-full-62330da-1208-074802")
 ART = RUN / "artifacts/wp09"
+RUNS = RUN.parent
+# Optional per-(arm, fold) run sources for arms trained in other runs: env P14_FIT_SOURCES = JSON
+# {"arm": {"fold": "run_id", "fold/refit": "run_id", ...}}; "k/refit" (optional) names the run of fold k's refit when
+# it was trained apart from the inner fits; anything not listed comes from the baseline run.
+SOURCES = json.loads(os.environ.get("P14_FIT_SOURCES", "{}"))
+# Optional fold restriction (env P14_FOLDS="0,1,2,3"): a common subset when one arm's fold is not trained yet
+FOLDS = [int(k) for k in os.environ.get("P14_FOLDS", "0,1,2,3,4").split(",")]
 ARMS = ("A0", "A1", "A1r", "A1rw", "A2")
 NATURAL = "feed/natural"
 NEAR_END_S = 600.0
@@ -20,7 +28,10 @@ KEYS = ("tau_s", "y", "mean", "passage", "lo", "median", "hi")
 
 
 def fit_path(k, arm, role):
-    return ART / f"fits/nonastreda/fold{k}/{arm}/seed0/{role}.json"
+    s = SOURCES.get(arm, {})
+    src = s.get(f"{k}/{role}", s.get(str(k)))
+    art = RUNS / src / "artifacts/wp09" if src else ART
+    return art / f"fits/nonastreda/fold{k}/{arm}/seed0/{role}.json"
 
 
 def _tool(pred, life):
@@ -36,9 +47,29 @@ def _tool(pred, life):
 
 
 def load(arm, role_kind, views=(NATURAL,)):
-    """{fold: {tool: {view: arrays}}}; role_kind 'inner' (OOF over r=0..3) or 'outer' (refit)."""
+    """{fold: {tool: {view: arrays}}}; role_kind 'inner' (OOF over r=0..3) or 'outer' (refit).
+    arm 'ENS:A+B[+C]' = equal-weight average of the members' mean/median/lo/hi/passage on identical events."""
+    if arm.startswith("ENS:"):
+        members = [load(m, role_kind, views) for m in arm[4:].split("+")]
+        out = {}
+        for k, tools in members[0].items():
+            out[k] = {}
+            for u, vs in tools.items():
+                out[k][u] = {}
+                for v, a in vs.items():
+                    parts = [m[k][u][v] for m in members if u in m[k] and v in m[k][u]]
+                    if len(parts) != len(members):
+                        continue
+                    for b in parts[1:]:
+                        if not np.allclose(b["tau_s"], a["tau_s"]) or not np.allclose(b["y"], a["y"]):
+                            raise ValueError(f"{arm}: members not aligned for fold {k} {u} {v}")
+                    e = dict(a)
+                    for key in ("mean", "median", "lo", "hi", "passage"):
+                        e[key] = np.mean([b[key] for b in parts], 0)
+                    out[k][u][v] = e
+        return out
     out = {}
-    for k in range(5):
+    for k in FOLDS:
         out[k] = {}
         roles = [f"inner{r}" for r in range(4)] if role_kind == "inner" else ["refit"]
         for role in roles:
@@ -55,7 +86,15 @@ def load(arm, role_kind, views=(NATURAL,)):
 
 
 def fit_meta(k, arm, role="refit"):
+    """ENS arms: the first member's metadata (scopes are identical; internals then describe that member)."""
+    if arm.startswith("ENS:"):
+        arm = arm[4:].split("+")[0]
     return json.loads(fit_path(k, arm, role).read_text())
+
+
+def arm_dir(arm):
+    """Folder name of an arm under docs/final ('ENS:A1rw+A1rwC' -> 'ENS_A1rw_A1rwC')."""
+    return arm.replace("ENS:", "ENS_").replace("+", "_")
 
 
 def metrics(a, scale=1.0, mean=None):

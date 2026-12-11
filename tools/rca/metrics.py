@@ -116,6 +116,15 @@ def release_folds(run_dir, ds):
         try:
             rel = json.loads((run_dir / "artifacts/wp01/CURRENT.json").read_bytes())["release"]
             raw = json.loads((run_dir / f"artifacts/wp01/releases/{rel}/{ds}/folds.json").read_bytes())
+            # owner 2026-12-09: a pinned folds overlay (configs/wp09.json release_overlay[ds]["folds.json"]) replaces
+            # the release folds for the split audit, after its SHA-256 is verified
+            spec = (json.loads((run_dir / "configs/wp09.json").read_bytes()).get("release_overlay") or {}).get(ds, {})
+            if "folds.json" in spec:
+                import hashlib
+                path = run_dir / spec["folds.json"]["file"]
+                if hashlib.sha256(path.read_bytes()).hexdigest() != spec["folds.json"]["sha256"]:
+                    raise ValueError(f"folds overlay {path} differs from its pinned SHA-256")
+                raw = json.loads(path.read_bytes())
             _FOLDS[ds] = raw["content"] if isinstance(raw, dict) else raw  # wp02.data.Release.read returns "content"
         except (OSError, KeyError, ValueError):
             _FOLDS[ds] = None
