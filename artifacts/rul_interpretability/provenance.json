@@ -1,0 +1,34 @@
+{
+  "inspection_improvement_pct": 9.086396996046675,
+  "inspection_tools_improved": 5,
+  "inspection_paired_delta_s": -64.42684956527589,
+  "inspection_descriptive_ci95_s": [
+    -375.94168065849476,
+    227.5410297606624
+  ],
+  "unique_labelled_pass_ends": 357,
+  "source_files": {
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold0\\inner0.json": "cb8ed267906bd123ccd3b3a7e79b67027b3477f53e8ef64cd78cbef566893339",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold0\\inner1.json": "9a87b6aac7a44b1edb05e777db8496dd9f270b0e1ecab7a306be48dfb6ba253d",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold0\\inner2.json": "65c72de1e0f68514bf54f269a326e52d12c8446bbb96299ae0f4c590f3c77f55",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold0\\inner3.json": "9e1ea8a5cc3d1b44147573eb67743c3612c15ced211ae69cf8d124a6f7dbc944",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold1\\inner0.json": "f0a71836ad5d0ab0a2ad74ff7e22b2904cce84207949940b655913f8199450f0",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold1\\inner1.json": "c54cdbab00a9aabe5a0af91bb32e105340b6e0e5d5a7d37fd350bcdcf2de6a77",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold1\\inner2.json": "c45eefcbfce1b77f7d85c91f0239b9c0f3f4ec6133c1df3492ab8a30ecdca320",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold1\\inner3.json": "58a2a6dbfaa05645237f508919e2c448e2edfa52b345ce50e06e63faba90f671",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold2\\inner0.json": "4605a6a8bf86b6cd5e9fa19b21b00a5644dfc6cf62e4945f5cc946e64c14bebd",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold2\\inner1.json": "9e34534a2942052d6114aa8541c27afdfe5993da4a012472c68a7be6c5515301",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold2\\inner2.json": "b52ffc3097ceec0d3d7e2ca49eea3a66455f34b28a70cee1e233e8c2c9627dac",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold2\\inner3.json": "84c30d52f579f2f9ff41d3d13bd4ed30b2ecf00bc8b7ff39cce26026a2d6d30c",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold3\\inner0.json": "d49433b675c27d67897743a341daf33766cd2f532cc58304935efd69414bef3d",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold3\\inner1.json": "91649f7e501b09cbfb077da3095576c6d5e6e10128670730070db9731f5d82ab",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold3\\inner2.json": "554cffc8a3ed08096cbc131f44ed7b44c7f9eb22483e730bc429ae39eefae3bf",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold3\\inner3.json": "e9a053e5156b1fcad94392b3baa032e99dec68b3030ca8bc1dac29f219cd99ff",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold4\\inner0.json": "2ff565b3f01b020bbeab61a844a87adeba2268fc4e7fa9486d13a890ce6b7d1e",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold4\\inner1.json": "87f3bd0c8bfee2c7281d8fd5e5c92bbd0f64dce9e68fad5ecf97627ad078524d",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold4\\inner2.json": "079850181306e412188f9f2d53145ff6c33ab6208b6933d1d2ecccbe2337a75f",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\artifacts\\wp09\\inspection\\measured\\nonastreda\\fold4\\inner3.json": "e519ee6672f7de15686fdbc4dbfe1445d7eb2250764b89bfb1f32d9c3d199d2a",
+    "C:\\Users\\ali_a\\OneDrive\\Desktop\\HMM model\\labelsets\\nonastreda-wear-v1\\targets.json": "7d9827a54575e79690a570238804122a7618f8271aaedf1d99acb7dbceddb65c"
+  },
+  "latest_v7_forecasts_supplied": false
+}
