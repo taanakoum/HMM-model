@@ -1,0 +1,44 @@
+fold 0 inner0
+fold 0 inner1
+fold 0 inner2
+fold 0 inner3
+fold 1 inner0
+fold 1 inner1
+fold 1 inner2
+fold 1 inner3
+fold 2 inner0
+fold 2 inner1
+fold 2 inner2
+fold 2 inner3
+fold 3 inner0
+fold 3 inner1
+fold 3 inner2
+fold 3 inner3
+fold 4 inner0
+fold 4 inner1
+fold 4 inner2
+fold 4 inner3
+fold 5 inner0
+fold 5 inner1
+fold 5 inner2
+fold 5 inner3
+fold 6 inner0
+fold 6 inner1
+fold 6 inner2
+fold 6 inner3
+fold 7 inner0
+fold 7 inner1
+fold 7 inner2
+fold 7 inner3
+fold 8 inner0
+fold 8 inner1
+fold 8 inner2
+fold 8 inner3
+fold 9 inner0
+fold 9 inner1
+fold 9 inner2
+fold 9 inner3
+WI {'mae_mean': 684.326, 'mae_median': 684.326, 'elapsed_mae': 707.912, 'cov90': 0.631, 'bias': 266.181, 'jitter': 165.614}
+   thirds {'early': {'mae': 774.424, 'elapsed': 752.717, 'cov90': 0.859}, 'mid': {'mae': 865.613, 'elapsed': 752.575, 'cov90': 0.545}, 'late': {'mae': 359.513, 'elapsed': 615.477, 'cov90': 0.502}}
+GP {'mae_mean': 444.547, 'mae_median': 477.355, 'elapsed_mae': 707.912, 'cov90': 0.84, 'bias': -80.136, 'jitter': 127.373}
+   thirds {'early': {'mae': 670.97, 'elapsed': 752.717, 'cov90': 0.892}, 'mid': {'mae': 427.396, 'elapsed': 752.575, 'cov90': 0.868}, 'late': {'mae': 224.45, 'elapsed': 615.477, 'cov90': 0.692}}

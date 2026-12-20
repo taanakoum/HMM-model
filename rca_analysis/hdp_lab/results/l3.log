@@ -1,0 +1,45 @@
+fold 0 inner0 base: 19.0um id 0.84 | xtool: 23.1um id 0.83 | within: 25.3um id 0.79 | within+: 25.2um id 0.80
+fold 0 inner1 base: 24.9um id 0.84 | xtool: 38.7um id 0.79 | within: 36.7um id 0.83 | within+: 34.8um id 0.83
+fold 0 inner2 base: 22.9um id 0.84 | xtool: 26.9um id 0.80 | within: 27.1um id 0.78 | within+: 26.1um id 0.78
+fold 0 inner3 base: 12.5um id 0.87 | xtool: 13.6um id 0.82 | within: 13.9um id 0.79 | within+: 15.1um id 0.83
+fold 1 inner0 base: 25.1um id 0.87 | xtool: 28.9um id 0.83 | within: 30.4um id 0.83 | within+: 29.7um id 0.81
+fold 1 inner1 base: 19.3um id 0.87 | xtool: 23.3um id 0.80 | within: 24.3um id 0.79 | within+: 23.6um id 0.80
+fold 1 inner2 base: 13.0um id 0.87 | xtool: 25.0um id 0.74 | within: 16.1um id 0.78 | within+: 24.8um id 0.73
+fold 1 inner3 base: 33.7um id 0.88 | xtool: 46.3um id 0.72 | within: 44.1um id 0.73 | within+: 44.1um id 0.72
+fold 2 inner0 base: 21.5um id 0.87 | xtool: 27.7um id 0.84 | within: 27.5um id 0.83 | within+: 27.4um id 0.83
+fold 2 inner1 base: 12.8um id 0.85 | xtool: 16.7um id 0.82 | within: 16.2um id 0.80 | within+: 16.0um id 0.83
+fold 2 inner2 base: 37.0um id 0.90 | xtool: 39.1um id 0.85 | within: 37.7um id 0.81 | within+: 37.6um id 0.81
+fold 2 inner3 base: 19.4um id 0.82 | xtool: 26.4um id 0.82 | within: 25.1um id 0.77 | within+: 23.5um id 0.78
+fold 3 inner0 base: 13.4um id 0.84 | xtool: 21.0um id 0.79 | within: 20.5um id 0.78 | within+: 18.0um id 0.78
+fold 3 inner1 base: 36.6um id 0.84 | xtool: 37.4um id 0.87 | within: 35.6um id 0.80 | within+: 35.3um id 0.81
+fold 3 inner2 base: 13.5um id 0.89 | xtool: 17.6um id 0.82 | within: 19.9um id 0.79 | within+: 17.4um id 0.79
+fold 3 inner3 base: 15.3um id 0.88 | xtool: 13.8um id 0.81 | within: 12.8um id 0.83 | within+: 11.5um id 0.86
+fold 4 inner0 base: 41.9um id 0.87 | xtool: 32.5um id 0.84 | within: 34.0um id 0.79 | within+: 32.2um id 0.79
+fold 4 inner1 base: 18.1um id 0.85 | xtool: 19.0um id 0.70 | within: 18.6um id 0.73 | within+: 17.6um id 0.71
+fold 4 inner2 base: 15.5um id 0.87 | xtool: 14.2um id 0.85 | within: 14.4um id 0.78 | within+: 14.0um id 0.79
+fold 4 inner3 base: 46.3um id 0.88 | xtool: 55.2um id 0.81 | within: 46.5um id 0.81 | within+: 48.9um id 0.82
+fold 5 inner0 base: 17.0um id 0.89 | xtool: 15.8um id 0.78 | within: 16.1um id 0.79 | within+: 19.5um id 0.75
+fold 5 inner1 base: 14.3um id 0.94 | xtool: 13.2um id 0.86 | within: 14.0um id 0.82 | within+: 14.7um id 0.82
+fold 5 inner2 base: 40.8um id 0.90 | xtool: 45.3um id 0.80 | within: 44.0um id 0.80 | within+: 51.8um id 0.81
+fold 5 inner3 base: 14.6um id 0.90 | xtool: 20.9um id 0.82 | within: 21.8um id 0.80 | within+: 21.4um id 0.80
+fold 6 inner0 base: 15.4um id 0.86 | xtool: 15.5um id 0.81 | within: 14.8um id 0.80 | within+: 13.9um id 0.81
+fold 6 inner1 base: 46.6um id 0.85 | xtool: 49.2um id 0.82 | within: 52.2um id 0.77 | within+: 48.8um id 0.76
+fold 6 inner2 base: 16.2um id 0.88 | xtool: 17.2um id 0.80 | within: 19.2um id 0.79 | within+: 18.7um id 0.81
+fold 6 inner3 base: 14.7um id 0.84 | xtool: 16.1um id 0.76 | within: 13.1um id 0.75 | within+: 16.8um id 0.77
+fold 7 inner0 base: 42.8um id 0.87 | xtool: 64.7um id 0.83 | within: 64.8um id 0.81 | within+: 64.4um id 0.82
+fold 7 inner1 base: 19.6um id 0.92 | xtool: 21.0um id 0.86 | within: 23.6um id 0.83 | within+: 19.0um id 0.82
+fold 7 inner2 base: 14.4um id 0.88 | xtool: 13.7um id 0.83 | within: 15.3um id 0.81 | within+: 15.1um id 0.83
+fold 7 inner3 base: 17.5um id 0.92 | xtool: 21.0um id 0.84 | within: 19.8um id 0.79 | within+: 17.5um id 0.84
+fold 8 inner0 base: 16.0um id 0.90 | xtool: 18.0um id 0.85 | within: 15.8um id 0.78 | within+: 17.6um id 0.80
+fold 8 inner1 base: 15.3um id 0.90 | xtool: 23.2um id 0.81 | within: 20.5um id 0.81 | within+: 21.9um id 0.83
+fold 8 inner2 base: 17.4um id 0.89 | xtool: 24.7um id 0.81 | within: 18.9um id 0.80 | within+: 20.1um id 0.82
+fold 8 inner3 base: 33.1um id 0.86 | xtool: 25.9um id 0.75 | within: 24.8um id 0.76 | within+: 28.6um id 0.78
+fold 9 inner0 base: 15.6um id 0.92 | xtool: 21.1um id 0.91 | within: 15.5um id 0.85 | within+: 15.0um id 0.80
+fold 9 inner1 base: 17.9um id 0.91 | xtool: 21.4um id 0.81 | within: 20.8um id 0.80 | within+: 19.4um id 0.80
+fold 9 inner2 base: 27.1um id 0.92 | xtool: 32.5um id 0.85 | within: 31.1um id 0.83 | within+: 32.9um id 0.85
+fold 9 inner3 base: 23.6um id 0.89 | xtool: 29.8um id 0.81 | within: 20.5um id 0.81 | within+: 25.7um id 0.79
+base {'wear_mae': 22.546, 'inc_corr': 0.047, 'tool_id': 0.877, 'chance': 0.143}
+xtool {'wear_mae': 26.417, 'inc_corr': -0.052, 'tool_id': 0.814, 'chance': 0.143}
+within {'wear_mae': 25.331, 'inc_corr': -0.035, 'tool_id': 0.797, 'chance': 0.143}
+within+ {'wear_mae': 25.639, 'inc_corr': -0.056, 'tool_id': 0.8, 'chance': 0.143}
+exit 0

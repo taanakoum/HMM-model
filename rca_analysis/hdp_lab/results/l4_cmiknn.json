@@ -1,0 +1,81 @@
+{
+ "test": "cmiknn",
+ "tau_max": 3,
+ "variables": [
+  "dW",
+  "dFrms",
+  "dFspec",
+  "Ichg"
+ ],
+ "full_graph": {
+  "dW(t-1) --> dW": {
+   "p": 0.004975124378109453,
+   "val": 0.041561505603496585
+  },
+  "dW(t-3) --> dW": {
+   "p": 0.004975124378109453,
+   "val": 0.041317166654877724
+  },
+  "dFrms(t-3) --> dFrms": {
+   "p": 0.004975124378109453,
+   "val": 0.03687370494672404
+  },
+  "dFrms(t-0) o-o dFspec": {
+   "p": 0.004975124378109453,
+   "val": 0.06837283598331112
+  },
+  "dFspec(t-1) --> dFrms": {
+   "p": 0.029850746268656716,
+   "val": 0.018565796473964724
+  },
+  "dFspec(t-1) --> dFspec": {
+   "p": 0.004975124378109453,
+   "val": 0.020456146858357727
+  },
+  "dFspec(t-2) --> dFspec": {
+   "p": 0.04477611940298507,
+   "val": 0.0202754909383156
+  },
+  "dFspec(t-3) --> dFspec": {
+   "p": 0.0845771144278607,
+   "val": 0.023549472052430076
+  },
+  "Ichg(t-1) --> Ichg": {
+   "p": 0.01990049751243781,
+   "val": 0.02212031926187219
+  }
+ },
+ "stable_edges": {
+  "dW(t-1) --> dW": {
+   "p": 0.004975124378109453,
+   "val": 0.041561505603496585,
+   "loto_frequency": 1.0
+  },
+  "dW(t-3) --> dW": {
+   "p": 0.004975124378109453,
+   "val": 0.041317166654877724,
+   "loto_frequency": 1.0
+  },
+  "dFrms(t-3) --> dFrms": {
+   "p": 0.004975124378109453,
+   "val": 0.03687370494672404,
+   "loto_frequency": 1.0
+  },
+  "dFspec(t-1) --> dFspec": {
+   "p": 0.004975124378109453,
+   "val": 0.020456146858357727,
+   "loto_frequency": 1.0
+  },
+  "dFspec(t-2) --> dFspec": {
+   "p": 0.04477611940298507,
+   "val": 0.0202754909383156,
+   "loto_frequency": 0.9
+  },
+  "dFspec(t-3) --> dFspec": {
+   "p": 0.0845771144278607,
+   "val": 0.023549472052430076,
+   "loto_frequency": 0.9
+  }
+ },
+ "note": "hypotheses only: few units, nonstationary wear, possible latent confounders; time step = consecutive force-bearing events (3 of every 4 events, irregular)"
+}

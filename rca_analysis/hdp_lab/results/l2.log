@@ -1,0 +1,47 @@
+fold 0 inner0 val T10: wear MAE F 40.8 I 32.8 um
+fold 0 inner1 val T3: wear MAE F 93.8 I 47.7 um
+fold 0 inner2 val T2: wear MAE F 81.4 I 64.4 um
+fold 0 inner3 val T6: wear MAE F 38.7 I 26.2 um
+fold 1 inner0 val T3: wear MAE F 37.4 I 43.3 um
+fold 1 inner1 val T2: wear MAE F 51.1 I 34.8 um
+fold 1 inner2 val T6: wear MAE F 107.6 I 25.7 um
+fold 1 inner3 val T4: wear MAE F 44.1 I 46.5 um
+fold 2 inner0 val T2: wear MAE F 48.5 I 47.5 um
+fold 2 inner1 val T6: wear MAE F 158.8 I 66.9 um
+fold 2 inner2 val T4: wear MAE F 61.8 I 45.5 um
+fold 2 inner3 val T1: wear MAE F 193.2 I 41.2 um
+fold 3 inner0 val T6: wear MAE F 81.9 I 28.2 um
+fold 3 inner1 val T4: wear MAE F 55.2 I 33.3 um
+fold 3 inner2 val T1: wear MAE F 194.8 I 35.5 um
+fold 3 inner3 val T7: wear MAE F 40.4 I 51.0 um
+fold 4 inner0 val T4: wear MAE F 208.6 I 63.1 um
+fold 4 inner1 val T1: wear MAE F 309.2 I 46.9 um
+fold 4 inner2 val T7: wear MAE F 68.1 I 45.9 um
+fold 4 inner3 val T5: wear MAE F 96.4 I 101.7 um
+fold 5 inner0 val T1: wear MAE F 265.9 I 71.1 um
+fold 5 inner1 val T7: wear MAE F 34.2 I 39.7 um
+fold 5 inner2 val T5: wear MAE F 80.8 I 62.5 um
+fold 5 inner3 val T8: wear MAE F 41.4 I 40.5 um
+fold 6 inner0 val T7: wear MAE F 68.2 I 29.0 um
+fold 6 inner1 val T5: wear MAE F 91.0 I 83.1 um
+fold 6 inner2 val T8: wear MAE F 71.6 I 36.7 um
+fold 6 inner3 val T9: wear MAE F 42.1 I 50.2 um
+fold 7 inner0 val T5: wear MAE F 80.2 I 84.0 um
+fold 7 inner1 val T8: wear MAE F 44.0 I 32.6 um
+fold 7 inner2 val T9: wear MAE F 22.5 I 70.0 um
+fold 7 inner3 val T10: wear MAE F 44.7 I 28.7 um
+fold 8 inner0 val T8: wear MAE F 23.3 I 94.0 um
+fold 8 inner1 val T9: wear MAE F 68.8 I 62.9 um
+fold 8 inner2 val T10: wear MAE F 27.9 I 27.3 um
+fold 8 inner3 val T3: wear MAE F 96.7 I 40.2 um
+fold 9 inner0 val T9: wear MAE F 19.1 I 65.0 um
+fold 9 inner1 val T10: wear MAE F 33.5 I 26.9 um
+fold 9 inner2 val T3: wear MAE F 34.3 I 51.2 um
+fold 9 inner3 val T2: wear MAE F 47.4 I 70.9 um
+validation wear MAE (um): {'F': 81.2, 'I': 49.9}
+F {'mae_mean': 763.542, 'mae_median': 807.923, 'elapsed_mae': 707.912, 'cov90': 0.742, 'bias': -40.842, 'jitter': 77.825}
+   thirds {'early': {'mae': 776.066, 'elapsed': 752.717, 'cov90': 0.866}, 'mid': {'mae': 829.71, 'elapsed': 752.575, 'cov90': 0.751}, 'late': {'mae': 741.072, 'elapsed': 615.477, 'cov90': 0.61}}
+I {'mae_mean': 771.231, 'mae_median': 797.848, 'elapsed_mae': 707.912, 'cov90': 0.773, 'bias': 4.046, 'jitter': 100.834}
+   thirds {'early': {'mae': 811.025, 'elapsed': 752.717, 'cov90': 0.872}, 'mid': {'mae': 836.125, 'elapsed': 752.575, 'cov90': 0.827}, 'late': {'mae': 703.81, 'elapsed': 615.477, 'cov90': 0.627}}
+FI {'mae_mean': 770.133, 'mae_median': 800.504, 'elapsed_mae': 707.912, 'cov90': 0.725, 'bias': -91.713, 'jitter': 110.495}
+   thirds {'early': {'mae': 804.214, 'elapsed': 752.717, 'cov90': 0.869}, 'mid': {'mae': 880.321, 'elapsed': 752.575, 'cov90': 0.753}, 'late': {'mae': 685.295, 'elapsed': 615.477, 'cov90': 0.559}}

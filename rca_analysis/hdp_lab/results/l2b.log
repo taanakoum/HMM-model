@@ -1,0 +1,61 @@
+fold 0 inner0 val T10: wear MAE mlp-F 40.8 mlp-I 32.8 ridge-F 25.9 ridge-I 22.0 | ridge-FI+cal 1226s
+fold 0 inner1 val T3: wear MAE mlp-F 93.8 mlp-I 47.7 ridge-F 23.2 ridge-I 33.6 | ridge-FI+cal 492s
+fold 0 inner2 val T2: wear MAE mlp-F 81.4 mlp-I 64.4 ridge-F 31.0 ridge-I 33.5 | ridge-FI+cal 589s
+fold 0 inner3 val T6: wear MAE mlp-F 38.7 mlp-I 26.2 ridge-F 74.4 ridge-I 23.6 | ridge-FI+cal 994s
+fold 1 inner0 val T3: wear MAE mlp-F 37.4 mlp-I 43.3 ridge-F 22.0 ridge-I 20.6 | ridge-FI+cal 559s
+fold 1 inner1 val T2: wear MAE mlp-F 51.1 mlp-I 34.8 ridge-F 24.8 ridge-I 32.7 | ridge-FI+cal 1032s
+fold 1 inner2 val T6: wear MAE mlp-F 107.6 mlp-I 25.7 ridge-F 16.6 ridge-I 25.8 | ridge-FI+cal 580s
+fold 1 inner3 val T4: wear MAE mlp-F 44.1 mlp-I 46.5 ridge-F 52.1 ridge-I 47.4 | ridge-FI+cal 196s
+fold 2 inner0 val T2: wear MAE mlp-F 48.5 mlp-I 47.5 ridge-F 43.8 ridge-I 41.7 | ridge-FI+cal 450s
+fold 2 inner1 val T6: wear MAE mlp-F 158.8 mlp-I 66.9 ridge-F 70.2 ridge-I 32.3 | ridge-FI+cal 828s
+fold 2 inner2 val T4: wear MAE mlp-F 61.8 mlp-I 45.5 ridge-F 48.2 ridge-I 35.2 | ridge-FI+cal 443s
+fold 2 inner3 val T1: wear MAE mlp-F 193.2 mlp-I 41.2 ridge-F 39.6 ridge-I 36.7 | ridge-FI+cal 815s
+fold 3 inner0 val T6: wear MAE mlp-F 81.9 mlp-I 28.2 ridge-F 67.9 ridge-I 18.3 | ridge-FI+cal 912s
+fold 3 inner1 val T4: wear MAE mlp-F 55.2 mlp-I 33.3 ridge-F 49.0 ridge-I 42.4 | ridge-FI+cal 419s
+fold 3 inner2 val T1: wear MAE mlp-F 194.8 mlp-I 35.5 ridge-F 131.4 ridge-I 31.5 | ridge-FI+cal 638s
+fold 3 inner3 val T7: wear MAE mlp-F 40.4 mlp-I 51.0 ridge-F 24.3 ridge-I 35.2 | ridge-FI+cal 1032s
+fold 4 inner0 val T4: wear MAE mlp-F 208.6 mlp-I 63.1 ridge-F 40.1 ridge-I 48.3 | ridge-FI+cal 326s
+fold 4 inner1 val T1: wear MAE mlp-F 309.2 mlp-I 46.9 ridge-F 214.9 ridge-I 55.0 | ridge-FI+cal 837s
+fold 4 inner2 val T7: wear MAE mlp-F 68.1 mlp-I 45.9 ridge-F 26.9 ridge-I 22.2 | ridge-FI+cal 1239s
+fold 4 inner3 val T5: wear MAE mlp-F 96.4 mlp-I 101.7 ridge-F 57.8 ridge-I 50.2 | ridge-FI+cal 870s
+fold 5 inner0 val T1: wear MAE mlp-F 265.9 mlp-I 71.1 ridge-F 102.1 ridge-I 52.5 | ridge-FI+cal 560s
+fold 5 inner1 val T7: wear MAE mlp-F 34.2 mlp-I 39.7 ridge-F 19.7 ridge-I 21.1 | ridge-FI+cal 888s
+fold 5 inner2 val T5: wear MAE mlp-F 80.8 mlp-I 62.5 ridge-F 32.7 ridge-I 49.6 | ridge-FI+cal 832s
+fold 5 inner3 val T8: wear MAE mlp-F 41.4 mlp-I 40.5 ridge-F 28.6 ridge-I 21.0 | ridge-FI+cal 345s
+fold 6 inner0 val T7: wear MAE mlp-F 68.2 mlp-I 29.0 ridge-F 22.7 ridge-I 17.4 | ridge-FI+cal 755s
+fold 6 inner1 val T5: wear MAE mlp-F 91.0 mlp-I 83.1 ridge-F 29.1 ridge-I 58.3 | ridge-FI+cal 726s
+fold 6 inner2 val T8: wear MAE mlp-F 71.6 mlp-I 36.7 ridge-F 21.7 ridge-I 20.8 | ridge-FI+cal 285s
+fold 6 inner3 val T9: wear MAE mlp-F 42.1 mlp-I 50.2 ridge-F 18.5 ridge-I 34.8 | ridge-FI+cal 704s
+fold 7 inner0 val T5: wear MAE mlp-F 80.2 mlp-I 84.0 ridge-F 35.1 ridge-I 51.5 | ridge-FI+cal 662s
+fold 7 inner1 val T8: wear MAE mlp-F 44.0 mlp-I 32.6 ridge-F 30.4 ridge-I 21.0 | ridge-FI+cal 386s
+fold 7 inner2 val T9: wear MAE mlp-F 22.5 mlp-I 70.0 ridge-F 24.5 ridge-I 54.9 | ridge-FI+cal 774s
+fold 7 inner3 val T10: wear MAE mlp-F 44.7 mlp-I 28.7 ridge-F 39.6 ridge-I 28.2 | ridge-FI+cal 1112s
+fold 8 inner0 val T8: wear MAE mlp-F 23.3 mlp-I 94.0 ridge-F 17.1 ridge-I 22.1 | ridge-FI+cal 189s
+fold 8 inner1 val T9: wear MAE mlp-F 68.8 mlp-I 62.9 ridge-F 10.4 ridge-I 44.8 | ridge-FI+cal 920s
+fold 8 inner2 val T10: wear MAE mlp-F 27.9 mlp-I 27.3 ridge-F 24.4 ridge-I 18.5 | ridge-FI+cal 981s
+fold 8 inner3 val T3: wear MAE mlp-F 96.7 mlp-I 40.2 ridge-F 27.3 ridge-I 36.0 | ridge-FI+cal 1153s
+fold 9 inner0 val T9: wear MAE mlp-F 19.1 mlp-I 65.0 ridge-F 21.1 ridge-I 48.7 | ridge-FI+cal 859s
+fold 9 inner1 val T10: wear MAE mlp-F 33.5 mlp-I 26.9 ridge-F 23.8 ridge-I 20.2 | ridge-FI+cal 1164s
+fold 9 inner2 val T3: wear MAE mlp-F 34.3 mlp-I 51.2 ridge-F 26.1 ridge-I 32.6 | ridge-FI+cal 765s
+fold 9 inner3 val T2: wear MAE mlp-F 47.4 mlp-I 70.9 ridge-F 23.6 ridge-I 26.5 | ridge-FI+cal 440s
+validation wear MAE (um): {'mlp-F': 81.2, 'mlp-I': 49.9, 'ridge-F': 41.6, 'ridge-I': 34.2}
+ridge-F              {'mae_mean': 837.223, 'mae_median': 866.493, 'elapsed_mae': 707.912, 'cov90': 0.791, 'bias': -111.71, 'jitter': 106.333}
+   thirds {'early': {'mae': 803.98, 'elapsed': 752.717, 'cov90': 0.957}, 'mid': {'mae': 1031.335, 'elapsed': 752.575, 'cov90': 0.731}, 'late': {'mae': 739.935, 'elapsed': 615.477, 'cov90': 0.691}}
+ridge-F+cal          {'mae_mean': 837.223, 'mae_median': 866.493, 'elapsed_mae': 707.912, 'cov90': 0.882, 'bias': -111.71, 'jitter': 106.333}
+   thirds {'early': {'mae': 803.98, 'elapsed': 752.717, 'cov90': 0.939}, 'mid': {'mae': 1031.335, 'elapsed': 752.575, 'cov90': 0.891}, 'late': {'mae': 739.935, 'elapsed': 615.477, 'cov90': 0.817}}
+ridge-I              {'mae_mean': 718.829, 'mae_median': 755.638, 'elapsed_mae': 707.912, 'cov90': 0.8, 'bias': -97.649, 'jitter': 143.384}
+   thirds {'early': {'mae': 836.28, 'elapsed': 752.717, 'cov90': 0.943}, 'mid': {'mae': 797.809, 'elapsed': 752.575, 'cov90': 0.81}, 'late': {'mae': 512.796, 'elapsed': 615.477, 'cov90': 0.664}}
+ridge-I+cal          {'mae_mean': 718.829, 'mae_median': 755.638, 'elapsed_mae': 707.912, 'cov90': 0.852, 'bias': -97.649, 'jitter': 143.384}
+   thirds {'early': {'mae': 836.28, 'elapsed': 752.717, 'cov90': 0.929}, 'mid': {'mae': 797.809, 'elapsed': 752.575, 'cov90': 0.929}, 'late': {'mae': 512.796, 'elapsed': 615.477, 'cov90': 0.712}}
+ridge-FI             {'mae_mean': 724.449, 'mae_median': 769.176, 'elapsed_mae': 707.912, 'cov90': 0.735, 'bias': -268.817, 'jitter': 138.182}
+   thirds {'early': {'mae': 819.748, 'elapsed': 752.717, 'cov90': 0.954}, 'mid': {'mae': 874.681, 'elapsed': 752.575, 'cov90': 0.682}, 'late': {'mae': 486.339, 'elapsed': 615.477, 'cov90': 0.589}}
+ridge-FI+cal         {'mae_mean': 724.449, 'mae_median': 769.176, 'elapsed_mae': 707.912, 'cov90': 0.846, 'bias': -268.817, 'jitter': 138.182}
+   thirds {'early': {'mae': 819.748, 'elapsed': 752.717, 'cov90': 0.951}, 'mid': {'mae': 874.681, 'elapsed': 752.575, 'cov90': 0.894}, 'late': {'mae': 486.339, 'elapsed': 615.477, 'cov90': 0.707}}
+ridge-FI-normal      {'mae_mean': 713.389, 'mae_median': 759.162, 'elapsed_mae': 707.912, 'cov90': 0.727, 'bias': -279.82, 'jitter': 114.963}
+   thirds {'early': {'mae': 831.716, 'elapsed': 752.717, 'cov90': 0.868}, 'mid': {'mae': 862.674, 'elapsed': 752.575, 'cov90': 0.706}, 'late': {'mae': 454.458, 'elapsed': 615.477, 'cov90': 0.628}}
+ridge-FI-normal+cal  {'mae_mean': 713.389, 'mae_median': 759.162, 'elapsed_mae': 707.912, 'cov90': 0.845, 'bias': -279.82, 'jitter': 114.963}
+   thirds {'early': {'mae': 831.716, 'elapsed': 752.717, 'cov90': 0.915}, 'mid': {'mae': 862.674, 'elapsed': 752.575, 'cov90': 0.899}, 'late': {'mae': 454.458, 'elapsed': 615.477, 'cov90': 0.732}}
+mlp-FI               {'mae_mean': 846.006, 'mae_median': 864.448, 'elapsed_mae': 707.912, 'cov90': 0.77, 'bias': 36.063, 'jitter': 159.458}
+   thirds {'early': {'mae': 821.998, 'elapsed': 752.717, 'cov90': 0.951}, 'mid': {'mae': 1000.282, 'elapsed': 752.575, 'cov90': 0.775}, 'late': {'mae': 790.575, 'elapsed': 615.477, 'cov90': 0.591}}
+mlp-FI+cal           {'mae_mean': 846.006, 'mae_median': 864.448, 'elapsed_mae': 707.912, 'cov90': 0.826, 'bias': 36.063, 'jitter': 159.458}
+   thirds {'early': {'mae': 821.998, 'elapsed': 752.717, 'cov90': 0.944}, 'mid': {'mae': 1000.282, 'elapsed': 752.575, 'cov90': 0.867}, 'late': {'mae': 790.575, 'elapsed': 615.477, 'cov90': 0.667}}

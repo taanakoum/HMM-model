@@ -1,0 +1,9 @@
+stable edges (>= 8/10 LOTO):
+  dW(t-1) --> dW: freq 1.0 val -0.38 p 0.000
+  dW(t-3) --> dW: freq 1.0 val +0.37 p 0.000
+  dFrms(t-1) --> dFrms: freq 1.0 val -0.57 p 0.000
+  dFrms(t-2) --> dFrms: freq 1.0 val -0.37 p 0.000
+  dFspec(t-1) --> dFspec: freq 1.0 val -0.24 p 0.000
+  dFspec(t-2) --> dFspec: freq 1.0 val -0.34 p 0.000
+  Ichg(t-1) --> Ichg: freq 1.0 val +0.26 p 0.000
+  dFrms(t-0) x-x dFspec: freq 0.8 val -0.64 p 0.000
