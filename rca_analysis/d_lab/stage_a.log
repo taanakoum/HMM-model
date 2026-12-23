@@ -1,0 +1,26 @@
+D00 {'units': 40, 'events': 1428, 'want_units': 40, 'want_events': 1428, 'mae': 526.0322979677957, 'want_mae': 526.0322979677957, 'bias': 15.853925445188015, 'want_bias': 15.853925445188015, 'max_abs_tool_dev_s': 0.0, 'elapsed_variants': {'mean_rest8': 707.9123007736869, 'mean_fit7': 747.6288783363406}, 'want_elapsed': 747.6288783363404, 'reproduced': True}
+
+wear (equal-tool, validation):
+  ridge   mae_F 41.6 mae_I 34.2 mae_all 37.3 cov90 0.8 rho_F 0.4 rho_I 0.2 sigma_F 49.3 sigma_I 35.5 inc1_F 24.7 inc1_I 25.5 inc4_F 21.6 inc4_I 25.5
+  robust  mae_F 44.8 mae_I 34.0 mae_all 38.5 cov90 0.8 rho_F 0.5 rho_I 0.2 sigma_F 48.3 sigma_I 36.0 inc1_F 23.0 inc1_I 26.4 inc4_F 20.8 inc4_I 26.6
+  lag1    mae_F 48.2 mae_I 37.1 mae_all 41.7 cov90 0.8 rho_F 0.4 rho_I 0.3 sigma_F 52.7 sigma_I 38.0 inc1_F 32.3 inc1_I 27.9 inc4_F 26.0 inc4_I 28.3
+  phase   mae_F 45.6 mae_I 36.9 mae_all 40.5 cov90 0.9 rho_F 0.5 rho_I 0.3 sigma_F 56.5 sigma_I 38.3 inc1_F 26.6 inc1_I 27.0 inc4_F 23.1 inc4_I 27.3
+  lag8    mae_F 46.1 mae_I 39.1 mae_all 42.0 cov90 0.9 rho_F 0.4 rho_I 0.2 sigma_F 59.7 sigma_I 40.6 inc1_F 32.8 inc1_I 31.3 inc4_F 25.5 inc4_I 31.5
+
+RUL (equal-tool inner OOF):
+  A1rwWF+M3                  MAE 525 bias -11 cov 0.91 nll nan | last 368 (+129) l600 361 (+290)
+  A1rwWF                     MAE 526 bias +16 cov 0.91 nll nan | last 389 (+208) l600 434 (+409)
+  median_clock               MAE 723 bias +55 cov nan nll nan | last 633 (+145) l600 514 (+265)
+  D04-eb[ridge]              MAE 738 bias -170 cov 0.81 nll 29598.46 | last 625 (+107) l600 589 (+292)
+  elapsed                    MAE 748 bias +32 cov nan nll nan | last 641 (+138) l600 519 (+260)
+  D04-eb[robust]             MAE 755 bias -172 cov 0.78 nll 21643.26 | last 625 (+92) l600 568 (+279)
+  D04-eb_nodisc[ridge]       MAE 760 bias -164 cov 0.76 nll 38170.29 | last 697 (+153) l600 659 (+349)
+  D04-population[ridge]      MAE 821 bias -236 cov nan nll nan | last 620 (-35) l600 454 (+131)
+  D04-eb[lag1]               MAE 887 bias -99 cov 0.73 nll 31370.41 | last 846 (+348) l600 827 (+553)
+  D04-eb[phase]              MAE 904 bias +115 cov 0.78 nll 23568.11 | last 1039 (+564) l600 1011 (+730)
+  D04-eb[lag8]               MAE 920 bias +187 cov 0.76 nll 22143.80 | last 1043 (+607) l600 973 (+710)
+  D04-pc32[ridge]            MAE 973 bias -184 cov nan nll nan | last 483 (-148) l600 346 (+27)
+  D04-pc16[ridge]            MAE 1310 bias +74 cov nan nll nan | last 551 (-38) l600 450 (+152)
+  D04-pc8[ridge]             MAE 1655 bias +329 cov nan nll nan | last 658 (+64) l600 571 (+264)
+  D04-pc4[ridge]             MAE 1912 bias +519 cov nan nll nan | last 739 (+138) l600 657 (+343)
+  D04-unshrunk[ridge]        MAE 2329 bias +848 cov nan nll nan | last 846 (+238) l600 766 (+449)

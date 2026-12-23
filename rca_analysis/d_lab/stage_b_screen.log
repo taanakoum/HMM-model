@@ -1,0 +1,60 @@
+fold 0 inner0 T10: SF 1028 HMM 947 A1rwWF 904
+fold 0 inner1 T3: SF 564 HMM 1124 A1rwWF 314
+fold 0 inner2 T2: SF 456 HMM 480 A1rwWF 292
+fold 0 inner3 T6: SF 819 HMM 593 A1rwWF 430
+fold 1 inner0 T3: SF 392 HMM 395 A1rwWF 288
+fold 1 inner1 T2: SF 973 HMM 1143 A1rwWF 615
+fold 1 inner2 T6: SF 541 HMM 649 A1rwWF 490
+fold 1 inner3 T4: SF 378 HMM 426 A1rwWF 229
+fold 2 inner0 T2: SF 457 HMM 632 A1rwWF 389
+fold 2 inner1 T6: SF 687 HMM 732 A1rwWF 537
+fold 2 inner2 T4: SF 211 HMM 358 A1rwWF 420
+fold 2 inner3 T1: SF 603 HMM 627 A1rwWF 779
+fold 3 inner0 T6: SF 770 HMM 605 A1rwWF 387
+fold 3 inner1 T4: SF 609 HMM 728 A1rwWF 322
+fold 3 inner2 T1: SF 424 HMM 280 A1rwWF 509
+fold 3 inner3 T7: SF 902 HMM 893 A1rwWF 579
+fold 4 inner0 T4: SF 443 HMM 284 A1rwWF 189
+fold 4 inner1 T1: SF 205 HMM 287 A1rwWF 605
+fold 4 inner2 T7: SF 1007 HMM 842 A1rwWF 369
+fold 4 inner3 T5: SF 953 HMM 1033 A1rwWF 757
+fold 5 inner0 T1: SF 708 HMM 609 A1rwWF 814
+fold 5 inner1 T7: SF 838 HMM 561 A1rwWF 258
+fold 5 inner2 T5: SF 900 HMM 917 A1rwWF 759
+fold 5 inner3 T8: SF 343 HMM 479 A1rwWF 287
+fold 6 inner0 T7: SF 933 HMM 703 A1rwWF 546
+fold 6 inner1 T5: SF 1245 HMM 1210 A1rwWF 817
+fold 6 inner2 T8: SF 213 HMM 573 A1rwWF 278
+fold 6 inner3 T9: SF 158 HMM 215 A1rwWF 321
+fold 7 inner0 T5: SF 937 HMM 1030 A1rwWF 1158
+fold 7 inner1 T8: SF 368 HMM 449 A1rwWF 366
+fold 7 inner2 T9: SF 508 HMM 519 A1rwWF 239
+fold 7 inner3 T10: SF 1034 HMM 908 A1rwWF 891
+fold 8 inner0 T8: SF 244 HMM 220 A1rwWF 388
+fold 8 inner1 T9: SF 137 HMM 278 A1rwWF 314
+fold 8 inner2 T10: SF 1199 HMM 980 A1rwWF 1062
+fold 8 inner3 T3: SF 581 HMM 1103 A1rwWF 923
+fold 9 inner0 T9: SF 353 HMM 428 A1rwWF 337
+fold 9 inner1 T10: SF 1332 HMM 1032 A1rwWF 1199
+fold 9 inner2 T3: SF 615 HMM 567 A1rwWF 384
+fold 9 inner3 T2: SF 691 HMM 778 A1rwWF 299
+
+finalist: D05-statefree
+  A1rwWF+M3                        MAE 525 bias -11 cov 0.91 nll nan | last600 361 (+290)
+  A1rwWF                           MAE 526 bias +16 cov 0.91 nll nan | last600 434 (+409)
+  D05-statefree                    MAE 644 bias -157 cov 0.80 nll 8.76 | last600 582 (+519)
+  D06-shared[ct]                   MAE 663 bias -15 cov 0.77 nll 8.72 | last600 566 (+504)
+  D06-hmm[fixed]                   MAE 664 bias +12 cov 0.78 nll 8.61 | last600 806 (+749)
+  D06-hmm[ct]                      MAE 665 bias -0 cov 0.77 nll 8.58 | last600 580 (+519)
+  D09-tail                         MAE 665 bias -188 cov 0.79 nll 8.80 | last600 524 (+431)
+  D10-M3[D05-statefree]            MAE 674 bias -146 cov nan nll nan | last600 367 (+230)
+  D10-kalman[D06-hmm[ct]]          MAE 685 bias -41 cov nan nll nan | last600 492 (+230)
+  D10-M3[D06-hmm[ct]]              MAE 689 bias -41 cov nan nll nan | last600 543 (+373)
+  D10-kalman[D05-statefree]        MAE 699 bias -129 cov nan nll nan | last600 425 (+144)
+  population-clock                 MAE 720 bias +134 cov 0.67 nll nan | last600 661 (+580)
+  D08-pe                           MAE 740 bias -140 cov 0.85 nll 8.43 | last600 615 (+582)
+  elapsed                          MAE 748 bias +32 cov nan nll nan | last600 519 (+260)
+primary (Holm): {'finalist_vs_A1rwWF': 0.266, 'finalist_vs_A1rwWF+M3': 0.266, 'finalist_vs_elapsed': 0.68, 'mechanism_hmm_vs_statefree': 0.68}
+HMM predictive loglik/obs: {'ct': -5.195686171687472, 'fixed': -5.200623734924787, 'statefree_line': -5.33641540737088} entropy {'ct': 1.052335339431546, 'fixed': 1.0393127331947856}
+alarms: {'D05-statefree': {'two': {'premature': 21, 'miss': 16, 'good': 3}, 'one': {'premature': 25, 'miss': 10, 'late': 2, 'good': 3}}, 'D06-hmm[ct]': {'two': {'miss': 18, 'good': 7, 'premature': 14, 'late': 1}, 'one': {'premature': 17, 'miss': 13, 'good': 8, 'late': 2}}, 'elapsed': {'two': {'premature': 17, 'miss': 12, 'good': 7, 'late': 4}, 'one': {'premature': 17, 'miss': 12, 'good': 7, 'late': 4}}}
+M07 signature: {'D05-statefree': {'raw_vs_pop_rel': 13.010201242327696, 'routed_vs_pop_rel': 0.0, 'raw_endpoint_sd_ratio': 3.527792594597554, 'routed_endpoint_sd_ratio': 0.6652287844769652}, 'D06-hmm[ct]': {'raw_vs_pop_rel': 4.719643076173142, 'routed_vs_pop_rel': 0.0, 'raw_endpoint_sd_ratio': 28.384021584948734, 'routed_endpoint_sd_ratio': 0.6652287844769652}} M16 invariant: {'D05-statefree': True, 'D06-hmm[ct]': True}
