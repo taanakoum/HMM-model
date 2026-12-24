@@ -1,0 +1,133 @@
+fold 0 inner0 T10: M00 1028 M07 1332 M08-90 1877
+fold 0 inner1 T3: M00 564 M07 1215 M08-90 1304
+fold 0 inner2 T2: M00 456 M07 305 M08-90 442
+fold 0 inner3 T6: M00 819 M07 721 M08-90 480
+fold 1 inner0 T3: M00 392 M07 845 M08-90 919
+fold 1 inner1 T2: M00 973 M07 179 M08-90 566
+fold 1 inner2 T6: M00 541 M07 660 M08-90 642
+fold 1 inner3 T4: M00 378 M07 74 M08-90 1342
+fold 2 inner0 T2: M00 457 M07 294 M08-90 295
+fold 2 inner1 T6: M00 687 M07 529 M08-90 728
+fold 2 inner2 T4: M00 211 M07 223 M08-90 758
+fold 2 inner3 T1: M00 588 M07 1104 M08-90 1617
+fold 3 inner0 T6: M00 770 M07 598 M08-90 539
+fold 3 inner1 T4: M00 609 M07 91 M08-90 1548
+fold 3 inner2 T1: M00 418 M07 804 M08-90 1845
+fold 3 inner3 T7: M00 902 M07 691 M08-90 599
+fold 4 inner0 T4: M00 443 M07 223 M08-90 1644
+fold 4 inner1 T1: M00 224 M07 886 M08-90 1083
+fold 4 inner2 T7: M00 1007 M07 792 M08-90 749
+fold 4 inner3 T5: M00 953 M07 1475 M08-90 1894
+fold 5 inner0 T1: M00 708 M07 889 M08-90 667
+fold 5 inner1 T7: M00 838 M07 688 M08-90 902
+fold 5 inner2 T5: M00 900 M07 1671 M08-90 2141
+fold 5 inner3 T8: M00 343 M07 322 M08-90 433
+fold 6 inner0 T7: M00 933 M07 668 M08-90 1538
+fold 6 inner1 T5: M00 1245 M07 1475 M08-90 1619
+fold 6 inner2 T8: M00 213 M07 344 M08-90 1316
+fold 6 inner3 T9: M00 158 M07 428 M08-90 1451
+fold 7 inner0 T5: M00 937 M07 1475 M08-90 2044
+fold 7 inner1 T8: M00 368 M07 367 M08-90 446
+fold 7 inner2 T9: M00 508 M07 209 M08-90 259
+fold 7 inner3 T10: M00 1034 M07 1371 M08-90 1640
+fold 8 inner0 T8: M00 244 M07 210 M08-90 294
+fold 8 inner1 T9: M00 137 M07 438 M08-90 1744
+fold 8 inner2 T10: M00 1199 M07 1335 M08-90 1175
+fold 8 inner3 T3: M00 581 M07 1179 M08-90 1489
+fold 9 inner0 T9: M00 353 M07 285 M08-90 457
+fold 9 inner1 T10: M00 1332 M07 1358 M08-90 1604
+fold 9 inner2 T3: M00 615 M07 845 M08-90 1234
+fold 9 inner3 T2: M00 691 M07 208 M08-90 527
+  M00                        raw    644 | routed    644 cov 0.80 l600   582 d    +0
+  M01-no-force               raw    724 | routed    719 cov 0.76 l600   827 d   +75
+  M02-no-image               raw    812 | routed    812 cov 0.82 l600  1080 d  +168
+  M07-none                   raw   1410 | routed    720 cov 0.67 l600   661 d   +76
+  M09-burst1-s0              raw    645 | routed    645 cov 0.80 l600   589 d    +1
+  M09-burst1-s1              raw    646 | routed    646 cov 0.80 l600   613 d    +2
+  M09-burst1-s2              raw    644 | routed    644 cov 0.80 l600   582 d    +0
+  M09-burst3-s0              raw    662 | routed    662 cov 0.79 l600   630 d   +18
+  M09-burst3-s1              raw    685 | routed    664 cov 0.79 l600   718 d   +20
+  M09-burst3-s2              raw    645 | routed    645 cov 0.80 l600   614 d    +1
+  M09-burst5-s0              raw    654 | routed    654 cov 0.79 l600   677 d   +10
+  M09-burst5-s1              raw    648 | routed    648 cov 0.79 l600   605 d    +4
+  M09-burst5-s2              raw    651 | routed    651 cov 0.80 l600   643 d    +7
+  M09-prefix25               raw    870 | routed    742 cov 0.72 l600   998 d   +98
+  M09-prefix50               raw   1197 | routed    745 cov 0.70 l600  1134 d  +101
+  M10-informative30          raw    654 | routed    654 cov 0.79 l600   675 d   +10
+  M11-photo-delay1           raw    651 | routed    651 cov 0.80 l600   603 d    +8
+  M12-force-noise10dB        raw    636 | routed    636 cov 0.81 l600   567 d    -8
+  M13-force-gain+20          raw    673 | routed    673 cov 0.80 l600   459 d   +30
+  M15-stale-image8           raw    698 | routed    698 cov 0.74 l600   689 d   +54
+  M16-duplicates             raw    644 | routed    644 cov 0.80 l600   582 d    +0
+  M17-burst+drift+delay      raw    692 | routed    691 cov 0.80 l600   630 d   +48
+  M08-random10-s0            raw    644 | routed    644 cov 0.80 l600   583 d    +0
+  M08-random10-s1            raw    633 | routed    628 cov 0.80 l600   606 d   -16
+  M08-random10-s2            raw    654 | routed    654 cov 0.80 l600   633 d   +10
+  M08-random10-s3            raw    641 | routed    641 cov 0.80 l600   598 d    -3
+  M08-random10-s4            raw    656 | routed    656 cov 0.80 l600   676 d   +12
+  M08-random10-s5            raw    667 | routed    667 cov 0.79 l600   708 d   +23
+  M08-random10-s6            raw    643 | routed    643 cov 0.81 l600   625 d    -1
+  M08-random10-s7            raw    648 | routed    648 cov 0.80 l600   614 d    +4
+  M08-random10-s8            raw    648 | routed    648 cov 0.80 l600   609 d    +4
+  M08-random10-s9            raw    640 | routed    640 cov 0.80 l600   586 d    -4
+  M08-random30-s0            raw    687 | routed    681 cov 0.78 l600   742 d   +37
+  M08-random30-s1            raw    678 | routed    672 cov 0.79 l600   754 d   +28
+  M08-random30-s2            raw    694 | routed    694 cov 0.79 l600   795 d   +50
+  M08-random30-s3            raw    706 | routed    706 cov 0.79 l600   807 d   +62
+  M08-random30-s4            raw    684 | routed    679 cov 0.79 l600   749 d   +35
+  M08-random30-s5            raw    697 | routed    691 cov 0.79 l600   841 d   +47
+  M08-random30-s6            raw    717 | routed    717 cov 0.78 l600   764 d   +73
+  M08-random30-s7            raw    695 | routed    689 cov 0.79 l600   835 d   +45
+  M08-random30-s8            raw    736 | routed    736 cov 0.78 l600   856 d   +92
+  M08-random30-s9            raw    676 | routed    676 cov 0.80 l600   695 d   +32
+  M08-random50-s0            raw    785 | routed    785 cov 0.77 l600   905 d  +141
+  M08-random50-s1            raw    813 | routed    806 cov 0.75 l600  1133 d  +163
+  M08-random50-s2            raw    733 | routed    733 cov 0.78 l600   990 d   +89
+  M08-random50-s3            raw    768 | routed    768 cov 0.78 l600  1034 d  +124
+  M08-random50-s4            raw    699 | routed    699 cov 0.80 l600   875 d   +55
+  M08-random50-s5            raw    757 | routed    757 cov 0.77 l600   964 d  +113
+  M08-random50-s6            raw    726 | routed    721 cov 0.77 l600   889 d   +77
+  M08-random50-s7            raw    746 | routed    746 cov 0.77 l600   997 d  +103
+  M08-random50-s8            raw    806 | routed    800 cov 0.75 l600  1027 d  +156
+  M08-random50-s9            raw    939 | routed    910 cov 0.71 l600  1252 d  +266
+  M08-random70-s0            raw    983 | routed    977 cov 0.70 l600  1218 d  +334
+  M08-random70-s1            raw    791 | routed    786 cov 0.75 l600  1016 d  +142
+  M08-random70-s2            raw    831 | routed    825 cov 0.73 l600  1137 d  +181
+  M08-random70-s3            raw    910 | routed    905 cov 0.71 l600  1219 d  +261
+  M08-random70-s4            raw    857 | routed    857 cov 0.74 l600  1140 d  +213
+  M08-random70-s5            raw   1076 | routed   1063 cov 0.67 l600  1497 d  +419
+  M08-random70-s6            raw    891 | routed    885 cov 0.74 l600  1296 d  +241
+  M08-random70-s7            raw    889 | routed    876 cov 0.72 l600  1199 d  +232
+  M08-random70-s8            raw    894 | routed    894 cov 0.73 l600  1307 d  +250
+  M08-random70-s9            raw   1045 | routed   1024 cov 0.67 l600  1418 d  +380
+  M08-random90-s0            raw   1211 | routed   1096 cov 0.66 l600  1896 d  +452
+  M08-random90-s1            raw   1415 | routed   1393 cov 0.59 l600  2275 d  +750
+  M08-random90-s2            raw   1225 | routed   1167 cov 0.64 l600  1944 d  +523
+  M08-random90-s3            raw   1118 | routed   1113 cov 0.65 l600  1684 d  +469
+  M08-random90-s4            raw   1264 | routed   1258 cov 0.63 l600  1987 d  +614
+  M08-random90-s5            raw   1280 | routed   1100 cov 0.64 l600  1876 d  +456
+  M08-random90-s6            raw   1078 | routed   1065 cov 0.67 l600  1660 d  +421
+  M08-random90-s7            raw   1064 | routed   1058 cov 0.69 l600  1591 d  +414
+  M08-random90-s8            raw   1326 | routed    838 cov 0.69 l600  1146 d  +194
+  M08-random90-s9            raw   1234 | routed   1149 cov 0.64 l600  1821 d  +505
+  M11-wall-delay15s          raw    670 | routed    665 cov 0.80 l600   614 d   +21
+  M11-wall-delay30s          raw    670 | routed    665 cov 0.80 l600   614 d   +21
+  M11-wall-delay60s          raw    670 | routed    665 cov 0.80 l600   614 d   +21
+  M11-wall-delay120s         raw    703 | routed    692 cov 0.74 l600   649 d   +49
+  M12-force-noise30dB        raw    643 | routed    643 cov 0.80 l600   578 d    -1
+  M12-force-noise20dB        raw    647 | routed    647 cov 0.80 l600   583 d    +3
+  M12-force-noise5dB         raw    643 | routed    643 cov 0.81 l600   562 d    -1
+  M12-force-clip             raw    648 | routed    648 cov 0.80 l600   660 d    +4
+  M12-force-stuck1of3        raw    655 | routed    655 cov 0.80 l600   671 d   +11
+  M13-force-gain-20          raw    654 | routed    654 cov 0.80 l600   891 d   +10
+  M13-force-gain-10          raw    637 | routed    637 cov 0.80 l600   700 d    -7
+  M13-force-gain-5           raw    639 | routed    639 cov 0.80 l600   633 d    -5
+  M13-force-gain+5           raw    650 | routed    650 cov 0.80 l600   541 d    +6
+  M13-force-gain+10          raw    657 | routed    657 cov 0.80 l600   508 d   +13
+  M15-adjacent-image-1       raw    649 | routed    649 cov 0.79 l600   573 d    +5
+  M16-permuted               raw    644 | routed    644 cov 0.80 l600   582 d    +0
+  M16-stale-replay8          raw    644 | routed    644 cov 0.80 l600   582 d    +0
+M08 curve {0: 644, 10: 647, 30: 694, 50: 772, 70: 909, 90: 1124} AUC 717
+subsets {'F+I': 644, 'F only (M04=M02)': 812, 'I only (M05=M01)': 719, 'none (M07)': 720} worst F only (M04=M02)
+selective {'1.0': 644, '0.8': 617, '0.6': 586, '0.4': 529}
+per-tool worst {'T10': ('M08-random90-s4', 618), 'T3': ('M08-random90-s1', 969), 'T2': ('M08-random90-s1', 43), 'T6': ('M08-random90-s8', 341), 'T4': ('M08-random90-s2', 1117), 'T1': ('M08-random90-s1', 1368), 'T7': ('M08-random90-s1', 226), 'T5': ('M08-random90-s1', 1396), 'T8': ('M08-random90-s1', 469), 'T9': ('M08-random90-s1', 1129)}

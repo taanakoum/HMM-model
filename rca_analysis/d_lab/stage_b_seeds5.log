@@ -1,0 +1,50 @@
+fold 0 inner0 T10: SF 959 HMM 927 A1rwWF 904
+fold 0 inner1 T3: SF 653 HMM 892 A1rwWF 314
+fold 0 inner2 T2: SF 448 HMM 468 A1rwWF 292
+fold 0 inner3 T6: SF 826 HMM 709 A1rwWF 430
+fold 1 inner0 T3: SF 395 HMM 381 A1rwWF 288
+fold 1 inner1 T2: SF 1000 HMM 1058 A1rwWF 615
+fold 1 inner2 T6: SF 428 HMM 562 A1rwWF 490
+fold 1 inner3 T4: SF 353 HMM 375 A1rwWF 229
+fold 2 inner0 T2: SF 487 HMM 634 A1rwWF 389
+fold 2 inner1 T6: SF 697 HMM 722 A1rwWF 537
+fold 2 inner2 T4: SF 183 HMM 334 A1rwWF 420
+fold 2 inner3 T1: SF 575 HMM 485 A1rwWF 779
+fold 3 inner0 T6: SF 728 HMM 573 A1rwWF 387
+fold 3 inner1 T4: SF 577 HMM 651 A1rwWF 322
+fold 3 inner2 T1: SF 389 HMM 374 A1rwWF 509
+fold 3 inner3 T7: SF 946 HMM 886 A1rwWF 579
+fold 4 inner0 T4: SF 386 HMM 293 A1rwWF 189
+fold 4 inner1 T1: SF 333 HMM 364 A1rwWF 605
+fold 4 inner2 T7: SF 993 HMM 890 A1rwWF 369
+fold 4 inner3 T5: SF 1028 HMM 1013 A1rwWF 757
+fold 5 inner0 T1: SF 672 HMM 784 A1rwWF 814
+fold 5 inner1 T7: SF 749 HMM 704 A1rwWF 258
+fold 5 inner2 T5: SF 982 HMM 834 A1rwWF 759
+fold 5 inner3 T8: SF 384 HMM 445 A1rwWF 287
+fold 6 inner0 T7: SF 935 HMM 717 A1rwWF 546
+fold 6 inner1 T5: SF 1324 HMM 1142 A1rwWF 817
+fold 6 inner2 T8: SF 403 HMM 527 A1rwWF 278
+fold 6 inner3 T9: SF 233 HMM 204 A1rwWF 321
+fold 7 inner0 T5: SF 1091 HMM 980 A1rwWF 1158
+fold 7 inner1 T8: SF 391 HMM 438 A1rwWF 366
+fold 7 inner2 T9: SF 562 HMM 543 A1rwWF 239
+fold 7 inner3 T10: SF 979 HMM 942 A1rwWF 891
+fold 8 inner0 T8: SF 308 HMM 262 A1rwWF 388
+fold 8 inner1 T9: SF 185 HMM 313 A1rwWF 314
+fold 8 inner2 T10: SF 1157 HMM 1073 A1rwWF 1062
+fold 8 inner3 T3: SF 791 HMM 905 A1rwWF 923
+fold 9 inner0 T9: SF 572 HMM 489 A1rwWF 337
+fold 9 inner1 T10: SF 1266 HMM 1077 A1rwWF 1199
+fold 9 inner2 T3: SF 605 HMM 537 A1rwWF 384
+fold 9 inner3 T2: SF 640 HMM 708 A1rwWF 299
+
+finalist: D06-hmm[ct]
+  A1rwWF+M3                        MAE 525 bias -11 cov 0.91 nll nan | last600 361 (+290)
+  A1rwWF                           MAE 526 bias +16 cov 0.91 nll nan | last600 434 (+409)
+  D06-hmm[ct]                      MAE 655 bias -53 cov 0.79 nll 8.66 | last600 548 (+494)
+  D05-statefree                    MAE 665 bias -125 cov 0.77 nll 8.84 | last600 536 (+466)
+  population-clock                 MAE 720 bias +134 cov 0.67 nll nan | last600 661 (+580)
+  elapsed                          MAE 748 bias +32 cov nan nll nan | last600 519 (+260)
+primary (Holm): {'finalist_vs_A1rwWF': 0.117, 'finalist_vs_A1rwWF+M3': 0.158, 'finalist_vs_elapsed': 0.855, 'mechanism_hmm_vs_statefree': 0.855}
+HMM predictive loglik/obs: {'ct': -5.195686171687472, 'fixed': -5.200623734924787, 'statefree_line': -5.33641540737088} entropy {'ct': 1.052335339431546, 'fixed': 1.0393127331947856}

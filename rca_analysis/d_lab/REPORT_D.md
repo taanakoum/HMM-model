@@ -13,16 +13,20 @@ The owner chose "local lab analogues only": Ruche was unreachable from the lapto
 
 The numbers are therefore **lab evidence for the mechanism question, not a pipeline result**. A pipeline replication is listed under next steps.
 
-**Answer (seed 0 screen; 5-seed confirmation in §4).** No. The CT-HMM improves the likelihood of held-out wear readings (−5.20 vs −5.34 nats per observation) but does not improve held-out decisions:
+**Answer (5 seeds).** No detectable value. The CT-HMM improves the likelihood of held-out wear readings (−5.20 vs −5.34 nats per observation), but its effect on held-out decisions is small and inside the seed noise:
 
 | Decision measure | CT-HMM vs state-free expert |
 |---|---|
-| Equal-tool RUL MAE | +21 s worse (95% CI −60 to +101; 4/10 tools better; Holm p = 0.68) |
-| Last 600 s | 580 vs 582 s |
-| 90% coverage | 0.77 vs 0.80 |
-| Alarms | better than state-free, but only tie the elapsed-life control |
+| Equal-tool RUL MAE | −10 s (95% CI −52 to +31; 5/10 tools better; Holm p = 0.86) |
+| Last 600 s | 548 vs 536 s (HMM worse) |
+| 90% coverage | 0.79 vs 0.77 |
+| Alarms (seed 0) | better than state-free, but only tie the elapsed-life control |
 
-The kill rule fires: D07 is stopped, the negative result is recorded, and the state-free expert (D05) is kept as the simpler predictor. No lab arm beats the stored WP09 path, so the honest recommendation is to keep A1rwWF (+M3) as the deployed model.
+The per-rotation seed spread (≈ 70 s SD) is larger than the effect. The single-seed screen had the opposite sign (+21 s).
+
+Under the spec's tie rule (prefer the simpler model within one standard error), the kill rule applies: D07 is stopped, the negative result is recorded, and the state-free expert (D05) is kept.
+
+No lab arm beats the stored WP09 path. A1rwWF is better than the best lab arm by 129 s (CI +33 to +217). The honest recommendation is to keep A1rwWF (+M3) as the deployed model.
 
 ## 1. D-ledger
 
@@ -35,13 +39,13 @@ Abbreviations: OOF = out-of-fold; EB = empirical Bayes; PE = piecewise exponenti
 | D02 | Robust wear scales | **Done, rejected** | Student-t ν=4 IRLS + Huber readout: wear MAE F 44.8 / I 34.0 µm vs ridge 41.6 / 34.2. RUL via D04-eb: 755 vs 738 s. Ridge kept |
 | D03 | Phase supervision | **Done, rejected** | Lag-1 / same-phase / lag-8 difference rows: 887 / 904 / 920 s vs 738 s, with larger late bias (+553 to +730 s in the last 600 s) |
 | D04 | Shrinkage of the rate | **Done, adopted (EB)** | See below |
-| D05 | Is state needed? (mandatory control) | **Done, finalist** | State-free lognormal MLP expert on the D04 descriptors: **644 s** (seed 0) |
-| D06 | Fixed HMM vs CT-HMM | **Done, kill rule fires** | CT-HMM mixture 665, fixed-transition 664, CT-HMM posterior as shared-expert input 663 s; all worse than D05 (§3) |
+| D05 | Is state needed? (mandatory control) | **Done, finalist (tie rule)** | State-free lognormal MLP expert on the D04 descriptors: **665 s** (5 seeds; seed 0 gave 644) |
+| D06 | Fixed HMM vs CT-HMM | **Done, kill rule fires** | Seed 0: CT-HMM mixture 665, fixed-transition 664, shared-expert input 663 s, all worse than D05. 5 seeds: CT-HMM 655 vs D05 665 s, Δ −10 s, CI [−52, +31], p = 0.66 (§4). Likelihood better, decisions unchanged |
 | D07 | State count | **Stopped by the kill rule** | Would also change an invariant (needs the owner) |
 | D08 | Output family | **Done, rejected** | PE survival (K = 8 + 300/600 s edges): 740 s; better late coverage (0.79 in the last 600 s) but worse early life (991 s) |
 | D09 | Late over-prediction | **Done, partial** | Tail weight 1 + exp(−T/600): 665 s overall, last 600 s 524 (+431) vs 582 (+519) |
 | D10 | Smoothing | **Done, rejected as default** | M3 on D05: 674 s overall but last 600 s 367 (+230). Kalman endpoint filter: 699 / 425 (+144). Each trades about 30–55 s of overall MAE for late accuracy. α and q are tuned on leave-one-fit-tool-out OOF predictions |
-| D11 | Fail safe with no evidence | **Done, adopted** | Population fallback routing; the M07 signature passes (§6) |
+| D11 | Fail safe with no evidence | **Done, adopted** | Population fallback routing; the M07 signature passes; full stress matrix run for the finalist (§6.1) |
 | D12 | Transfer / outer replay | **Stopped (scope)** | Outer reads and MATWI need a milestone and Ruche |
 
 D04 shrinkage variants (ridge readout):
@@ -89,7 +93,7 @@ Comparators on identical events:
 
 T5 and T10, the extremes named by the spec (not tuned on): the HMM helps T10 (967 vs 1148 s) and hurts T5 slightly (1047 vs 1009 s). M3 smoothing badly hurts T5 (1458 s).
 
-## 3. Chapter 9 estimators: paired per-tool deltas (seed 0)
+## 3. Chapter 9 estimators: paired per-tool deltas (seed 0 screen; see §4 for 5 seeds)
 
 Method:
 
@@ -129,7 +133,47 @@ The failure is not a broken HMM: the state carries little information beyond the
 
 ## 4. Seed confirmation (5 seeds, mechanism arms)
 
-*Pending: `results/stage_b_seeds5.json`. Seeds 0–4 for D05 and D06-hmm[ct]. HMMs are deterministic per rotation, so the seeds vary only the experts. Seed 0 reproduces the screen exactly (rotation 0: 1028.043 / 946.6586).*
+Setup:
+
+- Seeds 0–4 for the D05 and D06-hmm[ct] experts.
+- The HMMs are deterministic per rotation (seed k·10 + r), so seeds vary only the experts.
+- Seed scores are averaged within each tool before the paired tests (§9.1).
+- Seed 0 reproduced the screen exactly (rotation 0: 1028.043 / 946.6586).
+- Source: `results/stage_b_seeds5.json`.
+
+Arm summaries:
+
+| Arm (5-seed mean) | MAE | Bias | 90% coverage | NLL | Last third | Last 600 s | Last 300 s | Worst tool |
+|---|---|---|---|---|---|---|---|---|
+| D05 state-free | 665 | −125 | 0.77 | 8.84 | 576 (+292) | 536 (+466) / cov 0.61 | 603 (+588) | 1106 (T5) |
+| D06 CT-HMM | 655 | −53 | 0.79 | 8.66 | 566 (+328) | 548 (+494) / cov 0.58 | 629 (+619) | 1005 (T10) |
+
+Paired comparisons:
+
+| Comparison (5 seeds) | Mean Δ | Median | Worst | Wins | 95% CI | Sign-flip p | Holm p | Leave-one-tool-out range |
+|---|---|---|---|---|---|---|---|---|
+| **Mechanism: CT-HMM vs state-free, MAE** | **−10** | +4 | +73 | 5/10 | [−52, +31] | 0.66 | 0.86 | −19 to +2 |
+| Mechanism: RUL NLL | −0.18 | — | — | 5/10 | [−0.71, +0.26] | 0.55 | (secondary) | — |
+| Best arm (CT-HMM) vs A1rwWF | +129 | +122 | +361 | 2/10 | [+33, +217] | 0.029 | 0.12 | +104 to +163 |
+| Best arm vs A1rwWF+M3 | +130 | +134 | +355 | 2/10 | [+21, +230] | 0.053 | 0.16 | +105 to +165 |
+| Best arm vs elapsed | −92 | −40 | +504 | 6/10 | [−305, +121] | 0.43 | 0.86 | −159 to −41 |
+
+Per-tool mechanism deltas, CT-HMM − state-free (s):
+
+| T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | T10 |
+|---|---|---|---|---|---|---|---|---|---|
+| +10 | +73 | +68 | +38 | −114 | −28 | −107 | +46 | −1 | −85 |
+
+The state helps the slow tool T10 and the fast tool T5, and hurts T2, T3 and T8.
+
+Seed spread: the per-rotation seed SD has median 70 s (maximum 309 s) for D05 and 65 s (maximum 199 s) for D06. This is larger than the mechanism effect, which is why the seed-0 screen (+21 s) and the 5-seed result (−10 s) differ in sign.
+
+**Mechanism verdict.** Incremental state value on held-out RUL decisions is bounded within about ±50 s and is not detectable with 10 tools. Likelihood improves consistently:
+
+- wear-reading predictive log-likelihood: −5.196 vs −5.336 per observation;
+- RUL NLL: −0.18 (not significant).
+
+Late-window metrics do not improve: the last-600 s MAE, bias and coverage are all slightly worse for the HMM. Under the pre-declared tie rule the simpler state-free expert is kept.
 
 ## 5. Late bias, calibration and alarms (seed 0)
 
@@ -183,10 +227,9 @@ Coverage of the spec matrix:
 - The lab has two modalities (force descriptors, photo embeddings) and no independent text. So M03 and M06 are **unsupported**, M04 ≡ M02 (force alone) and M05 ≡ M01 (image alone, without captions).
 - M14 (raw visual corruption) is **unsupported**: only embeddings exist.
 - M12 and M13 are **feature-level perturbations** (applied to the descriptors), not raw-signal perturbations.
-- Deviations from the spec:
-  - M08 uses 3 fixed schedules per rate, not 10;
-  - M11 is the one-operation photo delay only;
-  - M17 combines burst, drift and delay on an unseen tool (LOTO), with no unseen condition.
+- The table below is the stage-B comparison (3 schedules per M08 rate). The full spec schedules for the finalist are in §6.1.
+- M17 combines burst, drift and delay on an unseen tool (LOTO), with no unseen condition.
+- M16 reset clock and zero exposure are unsupported: the lab has no clock independent of τ.
 
 Each cell is routed MAE (s) / last 600 s MAE / 90% coverage:
 
@@ -210,6 +253,74 @@ Each cell is routed MAE (s) / last 600 s MAE / 90% coverage:
 | M15 stale image (−8 passes) | 698 | 704 |
 | M16 duplicates | 644, **exactly invariant** | 667, **exactly invariant** |
 | M17 burst + drift + delay | 691 | 715 |
+
+### 6.1 Full matrix for the finalist (D05 + D11 routing, seed 0; `results/stage_c_stress.json`)
+
+The run covers 89 views × 40 rotations. It reproduces the stage-B views exactly (rotation 0: M00, M07, M11 one-operation delay and M16 duplicates are identical to 4 decimals).
+
+The M12 10 dB cell differs from stage B (636 vs 650 s) only because it uses a fresh noise draw.
+
+| Family | Schedules | Routed equal-tool MAE (Δ from clean 644 s) |
+|---|---|---|
+| M08 random loss, 10 schedules each | 10 / 30 / 50 / 70 / 90% | 647 / 694 / 772 / 909 / 1124 (+3 / +50 / +128 / +265 / +480); range at 90%: 838–1393 |
+| M08 degradation curve | area under MAE vs drop probability, 0–0.9 | 717 s |
+| M11 wall delay, all modalities | 15 / 30 / 60 / 120 s | 665 / 665 / 665 / 692 |
+| M11 one-operation photo delay | — | 651 |
+| M12 force noise (feature level) | 30 / 20 / 10 / 5 dB | 643 / 647 / 636 / 643 |
+| M12 clipping (p10–p90 of the first 10 passes) / stuck third of force columns | — | 648 / 655 |
+| M13 gain ramp (feature level) | −20 / −10 / −5 / +5 / +10 / +20% | 654 / 637 / 639 / 650 / 657 / 673. Last 600 s: 891 / 700 / 633 / 541 / 508 / 459 (gain drift shifts late bias) |
+| M15 stale image −8 / adjacent-stage image −1 | — | 698 / 649 |
+| M16 duplicates / permuted equal arrivals / stale replay +8 | — | 644 / 644 / 644, **exactly invariant** |
+
+Notes on the M11 wall delays:
+
+- The 15–60 s results are identical because the gap between passes exceeds 60 s. Any delay up to one gap therefore acts as a one-pass delay of every reading.
+- At 120 s some readings arrive two queries late, and the last ones are never delivered.
+
+Worst supported subset (routed MAE):
+
+| Subset | MAE (s) |
+|---|---|
+| F+I | 644 |
+| Force only (M04 = M02) | **812 (worst)** |
+| Image only (M05 = M01) | 719 |
+| None (M07) | 720 |
+
+The photo stream carries most of the information, and force alone is worse than the population fallback.
+
+**Selective risk.** Abstaining on the widest 90% intervals:
+
+| Retained fraction | 100% | 80% | 60% | 40% |
+|---|---|---|---|---|
+| MAE (s) | 644 | 617 | 586 | 529 |
+
+The predicted width ranks error usefully.
+
+**Per-tool catastrophe check (§8.1).** The graceful average hides large failures on single tools, as the spec warns.
+
+Mean Δ over the 10 M08 schedules:
+
+| Loss rate | T1 | T3 | T4 | T5 | T9 |
+|---|---|---|---|---|---|
+| 50% | +311 | +289 | +395 | +458 | — |
+| 90% | +887 | +705 | +821 | **+998** | +661 |
+
+T5 is the fastest-wearing tool.
+
+Removing a whole modality:
+
+- M02 (no image): T5 +627 s, T4 +502 s.
+- M01 (no force): T1 +673 s.
+- M07 (no observations): T1, T3 and T5 each +436 to +515 s.
+
+Some tools improve when evidence is removed: T2, T6 and T7 under M07 by −78 to −398 s. For them the readouts are misleading, and the population clock is better.
+
+M17 (burst + drift + delay) stays mild on every tool (+5 to +150 s).
+
+**Stress verdict for the finalist.**
+
+- **Passes:** the D signature (M07: exact return to the population baseline and endpoint SD ratio 0.67 with routing), exact M16 invariance, robustness to feature-level noise, gain and stuck channels, and robustness to bursts and delays.
+- **Fails:** the spec's missing-modality guardrails (no image 812 s vs < 525; no force 719 s vs < 550). It also degrades catastrophically on the fast tools (T5, T1, T4) at ≥ 50% random loss.
 
 **D signature under M07** (endpoint SD ratio = mean (q95 − q05)/3.29 divided by the fit-tool endpoint SD):
 
@@ -241,8 +352,8 @@ The fallback fires on 100% of M07 queries and on 0.3% of natural queries.
 
 ## 8. Conclusions and next steps
 
-1. **Project D's question (lab):** once wear level and an uncertain, shrunk rate are modelled, a 3-state forward CT-HMM adds likelihood (+0.14 nats per reading) but no decision value. RUL MAE, late bias and coverage show no gain; alarms only reach the elapsed clock. Negative result; keep the state-free predictor.
-2. **Best honest upgrade: none over the stored WP09 path.** The lab state-free expert is 118 s behind A1rwWF on the same events (CI +11 to +226), with the caveat that it lacks the fusion vector `h`. Keep A1rwWF (+M3).
+1. **Project D's question (lab):** once wear level and an uncertain, shrunk rate are modelled, a 3-state forward CT-HMM adds likelihood (+0.14 nats per reading) but no detectable decision value. With 5 seeds: RUL MAE −10 s (CI −52 to +31); late-window MAE and coverage slightly worse; alarms only reach the elapsed clock. Negative result under the tie rule; keep the state-free predictor.
+2. **Best honest upgrade: none over the stored WP09 path.** The best lab arm is 129 s behind A1rwWF on the same events (5 seeds, CI +33 to +217), with the caveat that it lacks the fusion vector `h`. Keep A1rwWF (+M3).
 3. **Pipeline-only items left** (need Ruche, RCA iterations, `stage.py`, and owner approval where marked):
    - D01 completed folds.
    - A pipeline D05/D06 on the real fusion stream `h`. This is the only way the lab gap to A1rwWF can be attributed to the features rather than the model.
@@ -252,11 +363,12 @@ The fallback fires on 100% of M07 queries and on 0.3% of natural queries.
 
 ## 9. Artefacts and reproduction
 
-- Code: `rca_analysis/d_lab/` (`common.py`, `rate.py`, `hmm.py`, `experts.py`, `stage_a.py`, `stage_b.py`).
+- Code: `rca_analysis/d_lab/` (`common.py`, `rate.py`, `hmm.py`, `experts.py`, `stage_a.py`, `stage_b.py`, `stage_c_stress.py`).
 - Results:
   - `results/stage_a.json`
   - `results/stage_b_screen.json`
-  - `results/stage_b_seeds5.json` (pending)
+  - `results/stage_b_seeds5.json`
+  - `results/stage_c_stress.json` (full stress matrix; log `stage_c_stress.log`)
   - logs `stage_a.log`, `stage_b_screen.log`, `stage_b_seeds5.log`
 - **§2.3 export:** `results/predictions_screen.jsonl`, 2,856 rows (1,428 inner validation events × {D05-statefree, D06-hmm[ct]}, natural view). Fields:
   - dataset, group, tool, fold, rotation, arm, event_id, tau_s, endpoint;
@@ -271,6 +383,7 @@ The fallback fires on 100% of M07 queries and on 0.3% of natural queries.
 python -B -m rca_analysis.d_lab.stage_a --workers 2
 python -B -m rca_analysis.d_lab.stage_b --readout ridge --seeds 0 --hmm-steps 100 --tag screen --workers 2
 python -B -m rca_analysis.d_lab.stage_b --readout ridge --seeds 0,1,2,3,4 --hmm-steps 100 --tag seeds5 --workers 2 --light
+python -B -m rca_analysis.d_lab.stage_c_stress --workers 2
 ```
 
 **Training budget.** It mirrors §7.5 in lab units:
